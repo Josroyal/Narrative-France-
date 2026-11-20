@@ -1114,98 +1114,6 @@
       "role": "reply"
     },
     {
-      "id": "tg:stratpol/2315",
-      "kind": "post",
-      "platform": "telegram",
-      "lane": "telegram",
-      "time_iso": "2025-06-07T11:30:03Z",
-      "created_ms": 1749295803000,
-      "title": "https://rumble.com/v6ufixf-ici-moscou-ultima-ratio-regnum.html",
-      "text": "https://rumble.com/v6ufixf-ici-moscou-ultima-ratio-regnum.html",
-      "author": "stratpol",
-      "metrics": {
-        "likes": 0,
-        "retweets": 0,
-        "quotes": 0,
-        "replies": 0,
-        "views": 29100
-      },
-      "image": null,
-      "url": "https://t.me/stratpol/2315",
-      "has_note": false,
-      "discovery_order": 359,
-      "role": "amplifier"
-    },
-    {
-      "id": "tg:stratpol/2258",
-      "kind": "post",
-      "platform": "telegram",
-      "lane": "telegram",
-      "time_iso": "2025-05-16T13:06:10Z",
-      "created_ms": 1747400770000,
-      "title": "Cyber-attaque? Sabotage ? Mauvais coup des pays voisins? Dysfonctionnement des énergies renouvelables? Voici l'étude la plus complète sur l…",
-      "text": "Cyber-attaque? Sabotage ? Mauvais coup des pays voisins? Dysfonctionnement des énergies renouvelables? Voici l'étude la plus complète sur le sujet: https://stratpol.com/comprendre-le-black-out-en-espagne-et-portugal-du-28-avril-2025/",
-      "author": "stratpol",
-      "metrics": {
-        "likes": 0,
-        "retweets": 0,
-        "quotes": 0,
-        "replies": 0,
-        "views": 33800
-      },
-      "image": null,
-      "url": "https://t.me/stratpol/2258",
-      "has_note": false,
-      "discovery_order": 360,
-      "role": "amplifier"
-    },
-    {
-      "id": "tg:stratpol/2611",
-      "kind": "post",
-      "platform": "telegram",
-      "lane": "telegram",
-      "time_iso": "2025-11-09T17:04:05Z",
-      "created_ms": 1762707845000,
-      "title": "⚡️ 🚨 📺 UK, POLOGNE : LA WILLING ARMY POUR SAUVER L’UKRAINE ! 🇺🇦 🇬🇧 🇵🇱 🎙️ 55e épisode de Divergence avec Xavier Moreau, Fabrice Sorlin et Al…",
-      "text": "⚡️ 🚨 📺 UK, POLOGNE : LA WILLING ARMY POUR SAUVER L’UKRAINE ! 🇺🇦 🇬🇧 🇵🇱 🎙️ 55e épisode de Divergence avec Xavier Moreau, Fabrice Sorlin et Alexis Tarrade ! Au programme aujourd’hui : Friedrich Merz appelle à la création d’une grande armée allemande, évoquant même la possibilité de l’arme nucléaire . Pendant ce temps, du côté ukrainien, alors que la ville de Pokrovsk semble sur le point de tomber aux mains de l’armée russe, une « Willing Coalition » menée par Keir Starmer et Donald Tusk se prépare à un affrontement frontal ! https://youtu.be/a35CzYxGl2g?si=gTFV_r3aNbBUkyA1",
-      "author": "stratpol",
-      "metrics": {
-        "likes": 0,
-        "retweets": 0,
-        "quotes": 0,
-        "replies": 0,
-        "views": 26900
-      },
-      "image": "media/tg_stratpol_2611.jpg",
-      "url": "https://t.me/stratpol/2611",
-      "has_note": false,
-      "discovery_order": 361,
-      "role": "amplifier"
-    },
-    {
-      "id": "tg:stratpol/2609",
-      "kind": "post",
-      "platform": "telegram",
-      "lane": "telegram",
-      "time_iso": "2025-11-09T13:04:08Z",
-      "created_ms": 1762693448000,
-      "title": "https://odysee.com/@EchiquierMondial:2/IC071125_SITE+SN:d",
-      "text": "https://odysee.com/@EchiquierMondial:2/IC071125_SITE+SN:d",
-      "author": "stratpol",
-      "metrics": {
-        "likes": 0,
-        "retweets": 0,
-        "quotes": 0,
-        "replies": 0,
-        "views": 25200
-      },
-      "image": null,
-      "url": "https://t.me/stratpol/2609",
-      "has_note": false,
-      "discovery_order": 362,
-      "role": "amplifier"
-    },
-    {
       "id": "echo:x:1993029855936757826:shares",
       "kind": "echo",
       "platform": "x",
@@ -1910,290 +1818,270 @@
     {
       "t": 44,
       "op": "add_node",
-      "id": "tg:stratpol/2258"
-    },
-    {
-      "t": 45,
-      "op": "add_node",
-      "id": "tg:stratpol/2315"
-    },
-    {
-      "t": 46,
-      "op": "add_node",
-      "id": "tg:stratpol/2609"
-    },
-    {
-      "t": 47,
-      "op": "add_node",
-      "id": "tg:stratpol/2611"
-    },
-    {
-      "t": 48,
-      "op": "add_node",
       "id": "x:1993033437545218237"
     },
     {
-      "t": 49,
+      "t": 45,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993033437545218237"
     },
     {
-      "t": 50,
+      "t": 46,
       "op": "add_node",
       "id": "x:1993037269435891765"
     },
     {
-      "t": 51,
+      "t": 47,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993037269435891765"
     },
     {
-      "t": 52,
+      "t": 48,
       "op": "add_node",
       "id": "x:1993043564167606537"
     },
     {
-      "t": 53,
+      "t": 49,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993043564167606537"
     },
     {
-      "t": 54,
+      "t": 50,
       "op": "add_node",
       "id": "x:1993044026812252222"
     },
     {
-      "t": 55,
+      "t": 51,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993044026812252222"
     },
     {
-      "t": 56,
+      "t": 52,
       "op": "add_node",
       "id": "x:1993044277048623416"
     },
     {
-      "t": 57,
+      "t": 53,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993044277048623416"
     },
     {
-      "t": 58,
+      "t": 54,
       "op": "add_node",
       "id": "x:1993046058813759585"
     },
     {
-      "t": 59,
+      "t": 55,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993046058813759585"
     },
     {
-      "t": 60,
+      "t": 56,
       "op": "add_node",
       "id": "x:1993051801596445085"
     },
     {
-      "t": 61,
+      "t": 57,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993051801596445085"
     },
     {
-      "t": 62,
+      "t": 58,
       "op": "add_node",
       "id": "x:1993052925388624145"
     },
     {
-      "t": 63,
+      "t": 59,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993052925388624145"
     },
     {
-      "t": 64,
+      "t": 60,
       "op": "add_node",
       "id": "x:1993055745005453509"
     },
     {
-      "t": 65,
+      "t": 61,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993055745005453509"
     },
     {
-      "t": 66,
+      "t": 62,
       "op": "add_node",
       "id": "x:1993088096116863392"
     },
     {
-      "t": 67,
+      "t": 63,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1993088096116863392"
     },
     {
-      "t": 68,
+      "t": 64,
       "op": "add_node",
       "id": "x:1993194205041377788"
     },
     {
-      "t": 69,
+      "t": 65,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993194205041377788"
     },
     {
-      "t": 70,
+      "t": 66,
       "op": "add_node",
       "id": "x:1993200208231137655"
     },
     {
-      "t": 71,
+      "t": 67,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1993200208231137655"
     },
     {
-      "t": 72,
+      "t": 68,
       "op": "add_node",
       "id": "x:1993202392343756898"
     },
     {
-      "t": 73,
+      "t": 69,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993202392343756898"
     },
     {
-      "t": 74,
+      "t": 70,
       "op": "add_node",
       "id": "x:1993221019403010157"
     },
     {
-      "t": 75,
+      "t": 71,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993221019403010157"
     },
     {
-      "t": 76,
+      "t": 72,
       "op": "add_node",
       "id": "x:1993226379022741849"
     },
     {
-      "t": 77,
+      "t": 73,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993226379022741849"
     },
     {
-      "t": 78,
+      "t": 74,
       "op": "add_node",
       "id": "x:1993240421795758303"
     },
     {
-      "t": 79,
+      "t": 75,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993240421795758303"
     },
     {
-      "t": 80,
+      "t": 76,
       "op": "add_node",
       "id": "x:1993249629455237620"
     },
     {
-      "t": 81,
+      "t": 77,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993249629455237620"
     },
     {
-      "t": 82,
+      "t": 78,
       "op": "add_node",
       "id": "x:1993251067111591955"
     },
     {
-      "t": 83,
+      "t": 79,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993251067111591955"
     },
     {
-      "t": 84,
+      "t": 80,
       "op": "add_node",
       "id": "echo:x:1993029855936757826:replies"
     },
     {
-      "t": 85,
+      "t": 81,
       "op": "add_edge",
       "id": "ECHO:x:1993029855936757826->echo:x:1993029855936757826:replies"
     },
     {
-      "t": 86,
+      "t": 82,
       "op": "add_node",
       "id": "x:1993273146707783932"
     },
     {
-      "t": 87,
+      "t": 83,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1993273146707783932"
     },
     {
-      "t": 88,
+      "t": 84,
       "op": "add_node",
       "id": "x:1993273853481804017"
     },
     {
-      "t": 89,
+      "t": 85,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993273853481804017"
     },
     {
-      "t": 90,
+      "t": 86,
       "op": "add_node",
       "id": "x:1993296155296309400"
     },
     {
-      "t": 91,
+      "t": 87,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1993296155296309400"
     },
     {
-      "t": 92,
+      "t": 88,
       "op": "add_node",
       "id": "x:1993296579181384127"
     },
     {
-      "t": 93,
+      "t": 89,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1993296579181384127"
     },
     {
-      "t": 94,
+      "t": 90,
       "op": "add_node",
       "id": "x:1993302389831688489"
     },
     {
-      "t": 95,
+      "t": 91,
       "op": "add_edge",
       "id": "REPLIES_TO:x:1993029855936757826->x:1993302389831688489"
     },
     {
-      "t": 96,
+      "t": 92,
       "op": "add_node",
       "id": "echo:x:1993029855936757826:shares"
     },
     {
-      "t": 97,
+      "t": 93,
       "op": "add_edge",
       "id": "ECHO:x:1993029855936757826->echo:x:1993029855936757826:shares"
     },
     {
-      "t": 98,
+      "t": 94,
       "op": "add_node",
       "id": "x:1993935862657372504"
     },
     {
-      "t": 99,
+      "t": 95,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1993935862657372504"
     },
     {
-      "t": 100,
+      "t": 96,
       "op": "add_node",
       "id": "x:1994062083621532019"
     },
     {
-      "t": 101,
+      "t": 97,
       "op": "add_edge",
       "id": "QUOTES:x:1993029855936757826->x:1994062083621532019"
     }

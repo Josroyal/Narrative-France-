@@ -22,6 +22,27 @@ def safe_post_id(post_id: str) -> str:
     return _SAFE_POST_RE.sub("_", post_id).strip("_")
 
 
+def compute_dhash(image_path: Path, hash_size: int = 8) -> Optional[int]:
+    """Compute a 64-bit perceptual difference hash (dHash) using Pillow."""
+    try:
+        with Image.open(image_path) as img:
+            gray = img.convert("L").resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
+            pixels = list(gray.getdata())
+        bits = 0
+        for row in range(hash_size):
+            offset = row * (hash_size + 1)
+            for col in range(hash_size):
+                bits = (bits << 1) | (1 if pixels[offset + col] > pixels[offset + col + 1] else 0)
+        return bits
+    except Exception:
+        return None
+
+
+def hamming_distance(h1: int, h2: int) -> int:
+    """Bitwise Hamming distance between two perceptual hashes."""
+    return (h1 ^ h2).bit_count()
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

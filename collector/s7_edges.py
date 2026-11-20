@@ -5,6 +5,7 @@ import sqlite3
 from typing import Any, Dict, List, Optional
 
 from collector.db import get_case, get_case_posts, upsert_edge
+from collector.s6_telegram import extract_telegram_msg_refs
 from collector.urls import canonicalize, is_social_url, web_post_id
 
 
@@ -82,6 +83,8 @@ def build_edges(conn: sqlite3.Connection, case_id: str) -> Dict[str, Any]:
                 if cu and not is_social_url(cu):
                     art_id = web_post_id(cu)
                     _add_edge(art_id, pid, "CITES_SOURCE", f"outbound url match: {cu}")
+            for ch, mid in extract_telegram_msg_refs(outbound):
+                _add_edge(f"tg:{ch}/{mid}", pid, "CITES_SOURCE", f"direct telegram url: t.me/{ch}/{mid}")
 
         if p["platform"] == "telegram":
             metrics = json.loads(p.get("metrics_json") or "{}")
@@ -96,7 +99,7 @@ def build_edges(conn: sqlite3.Connection, case_id: str) -> Dict[str, Any]:
                         _add_edge(cand["post_id"], pid, "FORWARDED", f"forwarded_from: {fwd_from}")
                         break
 
-    # 2. Community Note citations -> seed tweet
+    # 2. Community Note citations -> seed tweet (web articles + direct Telegram posts)
     seed_id = f"x:{case['seed_tweet_id']}"
     note_urls = json.loads(case.get("note_urls_json") or "[]")
     for u in note_urls:
@@ -104,5 +107,7 @@ def build_edges(conn: sqlite3.Connection, case_id: str) -> Dict[str, Any]:
         if cu and not is_social_url(cu):
             art_id = web_post_id(cu)
             _add_edge(art_id, seed_id, "NOTE_CITES", case.get("note_text") or "Community Note citation")
+    for ch, mid in extract_telegram_msg_refs(note_urls):
+        _add_edge(f"tg:{ch}/{mid}", seed_id, "NOTE_CITES", case.get("note_text") or f"Community Note cites t.me/{ch}/{mid}")
 
     return {"edges_count": len(seen_edges), "anomalies": anomalies}

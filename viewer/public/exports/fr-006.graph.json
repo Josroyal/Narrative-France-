@@ -1,0 +1,1473 @@
+{
+  "case": {
+    "id": "fr-006",
+    "title": "Valdaï : communiqué Telegram MoD → X",
+    "note": {
+      "text": "Aucune preuve n'a été apportée ni par la russie ni par des observateurs indépendants. Le ministère de la défense russe n'a communiqué que sur 18 drones dans la région.    https://t.me/mod_russia/59869    Les habitants n'ont signalé ni alerte ni explosion.     https://www.themoscowtimes.com/2025/12/30/valdai-residents-report-no-signs-of-claimed-ukrainian-drone-attack-on-putin-residence-a91581",
+      "created_iso": "2025-12-30T17:12:57Z",
+      "first_shown_iso": "2025-12-31T02:14:16Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2005940689008263596",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T09:55:03Z",
+      "created_ms": 1767088503000,
+      "title": "Si cette attaque est avérée, cela sera l’ultime preuve que Zelensky et le système qui l’entoure ne veulent pas de la paix afin de se mainte…",
+      "text": "Si cette attaque est avérée, cela sera l’ultime preuve que Zelensky et le système qui l’entoure ne veulent pas de la paix afin de se maintenir au pouvoir. \n\nEspérons, malgré le bellicisme des européistes forcenés, qu’une paix juste et durable puisse advenir entre la Russie et l’Ukraine, pour la sécurité de notre continent.",
+      "author": "dupontaignan",
+      "metrics": {
+        "likes": 645,
+        "retweets": 247,
+        "quotes": 32,
+        "replies": 428,
+        "views": 56383
+      },
+      "image": null,
+      "url": "https://x.com/dupontaignan/status/2005940689008263596",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "x:2005660173562716404",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:20:23Z",
+      "created_ms": 1767021623000,
+      "title": "🚨🇺🇦🇷🇺 ALERTE INFO | L’Ukraine aurait tenté d’ASSASSINER Vladimir Poutine en visant sa résidence dans la région de Novgorod. La Russie va RI…",
+      "text": "🚨🇺🇦🇷🇺 ALERTE INFO | L’Ukraine aurait tenté d’ASSASSINER Vladimir Poutine en visant sa résidence dans la région de Novgorod. La Russie va RIPOSTER, annonce son ministre des Affaires étrangères. (média d’État) https://t.co/hE5nELEofr",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 12164,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 743,
+        "views": 0
+      },
+      "image": "media/x_2005660173562716404.jpg",
+      "url": "https://x.com/AlertesInfos/status/2005660173562716404",
+      "has_note": false,
+      "discovery_order": 357,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "web:e4ad4d142c66ec5a",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-12-30T00:00:00Z",
+      "created_ms": 1767052800000,
+      "title": "Valdai Residents Report No Signs of Claimed Ukrainian Drone Attack on Putin Residence - The Moscow Times",
+      "text": "Valdai Residents Report No Signs of Claimed Ukrainian Drone Attack on Putin Residence - The Moscow Times\n\nResidents of the town of Valdai in Russia’s Novgorod region said they neither heard nor saw signs of a large-scale drone attack overnight on Monday despite official claims that nearly 100 Ukrainian drones targeted President Vladimir Putin’s residence there.\nFourteen residents told the independent ou…",
+      "author": "themoscowtimes.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_e4ad4d142c66ec5a.jpg",
+      "url": "https://www.themoscowtimes.com/2025/12/30/valdai-residents-report-no-signs-of-claimed-ukrainian-drone-attack-on-putin-residence-a91581",
+      "has_note": false,
+      "discovery_order": 358,
+      "role": "origin"
+    },
+    {
+      "id": "x:2006018345422704842",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T15:03:38Z",
+      "created_ms": 1767107018000,
+      "title": "On a retrouvé Maurice Thorez…",
+      "text": "On a retrouvé Maurice Thorez…",
+      "author": "nicolas_richoux",
+      "metrics": {
+        "likes": 339,
+        "retweets": 46,
+        "quotes": 0,
+        "replies": 18,
+        "views": 9240
+      },
+      "image": null,
+      "url": "https://x.com/nicolas_richoux/status/2006018345422704842",
+      "has_note": false,
+      "discovery_order": 359,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2005700835582566862",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T18:01:57Z",
+      "created_ms": 1767031317000,
+      "title": "L’écourtement du concierge des trafics néonazi génocidaire pianobite amoureuse préférée de Macron serait-il en vue ?!…",
+      "text": "L’écourtement du concierge des trafics néonazi génocidaire pianobite amoureuse préférée de Macron serait-il en vue ?!…",
+      "author": "AmandineRoy",
+      "metrics": {
+        "likes": 25,
+        "retweets": 11,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1003
+      },
+      "image": null,
+      "url": "https://x.com/AmandineRoy/status/2005700835582566862",
+      "has_note": false,
+      "discovery_order": 386,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2005688427065532433",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T17:12:39Z",
+      "created_ms": 1767028359000,
+      "title": "La ficelle est un peu grosse.",
+      "text": "La ficelle est un peu grosse.",
+      "author": "Historionome",
+      "metrics": {
+        "likes": 130,
+        "retweets": 8,
+        "quotes": 0,
+        "replies": 40,
+        "views": 12079
+      },
+      "image": null,
+      "url": "https://x.com/Historionome/status/2005688427065532433",
+      "has_note": false,
+      "discovery_order": 388,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2005992246047543412",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T13:19:55Z",
+      "created_ms": 1767100795000,
+      "title": "@Bill_Duff @narendramodi These are Russian people who are saying this, not Ukraine.",
+      "text": "@Bill_Duff @narendramodi These are Russian people who are saying this, not Ukraine.\n\nCan you read?\n\nhttps://t.co/D3Hd6quLGq",
+      "author": "alex_kokcharov",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 41
+      },
+      "image": null,
+      "url": "https://x.com/alex_kokcharov/status/2005992246047543412",
+      "has_note": false,
+      "discovery_order": 408,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2005982462900572625",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T12:41:03Z",
+      "created_ms": 1767098463000,
+      "title": "@dupontaignan Évidemment, chez nous, ceux qui tombent volontairement dans le panneau ce sont les grands visionnaires comme Dupont-Aignan. h…",
+      "text": "@dupontaignan Évidemment, chez nous, ceux qui tombent volontairement dans le panneau ce sont les grands visionnaires comme Dupont-Aignan. https://t.co/rZQceUOWOE",
+      "author": "AmourskyCyrille",
+      "metrics": {
+        "likes": 741,
+        "retweets": 73,
+        "quotes": 4,
+        "replies": 24,
+        "views": 7039
+      },
+      "image": "media/x_2005982462900572625.jpg",
+      "url": "https://x.com/AmourskyCyrille/status/2005982462900572625",
+      "has_note": false,
+      "discovery_order": 409,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005982911770812784",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T12:42:50Z",
+      "created_ms": 1767098570000,
+      "title": "@dupontaignan Pourquoi croyez-vous tout ce que dit la Russie alors qu'elle ne fournit aucune preuve ?",
+      "text": "@dupontaignan Pourquoi croyez-vous tout ce que dit la Russie alors qu'elle ne fournit aucune preuve ?",
+      "author": "ObsDelphi",
+      "metrics": {
+        "likes": 560,
+        "retweets": 11,
+        "quotes": 0,
+        "replies": 28,
+        "views": 9348
+      },
+      "image": null,
+      "url": "https://x.com/ObsDelphi/status/2005982911770812784",
+      "has_note": false,
+      "discovery_order": 410,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005987686063170023",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T13:01:48Z",
+      "created_ms": 1767099708000,
+      "title": "@dupontaignan 📡 Radio Moscou !",
+      "text": "@dupontaignan 📡 Radio Moscou !",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 73,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1666
+      },
+      "image": null,
+      "url": "https://x.com/eksymons/status/2005987686063170023",
+      "has_note": false,
+      "discovery_order": 411,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005982986681073727",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T12:43:08Z",
+      "created_ms": 1767098588000,
+      "title": "@dupontaignan https://t.co/U7LxmIVlpp",
+      "text": "@dupontaignan https://t.co/U7LxmIVlpp",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 84,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 3,
+        "views": 600
+      },
+      "image": "media/x_2005982986681073727.jpg",
+      "url": "https://x.com/MePeanuts/status/2005982986681073727",
+      "has_note": false,
+      "discovery_order": 412,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005959297461530631",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T11:09:00Z",
+      "created_ms": 1767092940000,
+      "title": "@dupontaignan Évidemment que le prorusse Dupont-Aignan n’évoquera pas la piste la plus probable, celle d’une opération d’intoxication russe.",
+      "text": "@dupontaignan Évidemment que le prorusse Dupont-Aignan n’évoquera pas la piste la plus probable, celle d’une opération d’intoxication russe.\n\nÀ cette heure, aucune preuve n’a été produite. Mais Dupont-Aignan s’en fout car tout est bon pour salir l’Ukraine…",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 71,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1132
+      },
+      "image": null,
+      "url": "https://x.com/PandaLibertaire/status/2005959297461530631",
+      "has_note": false,
+      "discovery_order": 414,
+      "role": "reply"
+    },
+    {
+      "id": "x:2006001680979222763",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T13:57:25Z",
+      "created_ms": 1767103045000,
+      "title": "@dupontaignan Les 🇷🇺 sont incapables de fournir de preuves à l'heure des vidéos omniprésentes, des satellites, le gouverneur de la région n…",
+      "text": "@dupontaignan Les 🇷🇺 sont incapables de fournir de preuves à l'heure des vidéos omniprésentes, des satellites, le gouverneur de la région n'a signalé aucune attaque... et le collabo NDA répète à l'envie la propagande 🇷🇺... probablement gratuitement ce qui est la définition de l'idiot utile https://t.co/TkYtFDCBi8",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 35,
+        "retweets": 4,
+        "quotes": 1,
+        "replies": 1,
+        "views": 533
+      },
+      "image": "media/x_2006001680979222763.jpg",
+      "url": "https://x.com/houlgatais45444/status/2006001680979222763",
+      "has_note": false,
+      "discovery_order": 415,
+      "role": "reply"
+    },
+    {
+      "id": "x:2006047571261677786",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T16:59:46Z",
+      "created_ms": 1767113986000,
+      "title": "@dupontaignan Et la bombardement de la résidence de milliers de civils ukrainiens innocents, tous les jours depuis 4 ans, ça passe ou pas,…",
+      "text": "@dupontaignan Et la bombardement de la résidence de milliers de civils ukrainiens innocents, tous les jours depuis 4 ans, ça passe ou pas, petit collabo ?",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 78,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 0,
+        "views": 426
+      },
+      "image": null,
+      "url": "https://x.com/GrandSachoir/status/2006047571261677786",
+      "has_note": false,
+      "discovery_order": 416,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005987562125484517",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T13:01:18Z",
+      "created_ms": 1767099678000,
+      "title": "@dupontaignan Vous êtes un homme faible d’esprit. Sans aucune once de dignité. Votre minable carrière politique se résume à répéter bêtemen…",
+      "text": "@dupontaignan Vous êtes un homme faible d’esprit. Sans aucune once de dignité. Votre minable carrière politique se résume à répéter bêtement les mensonges d’une puissance (Russie) ennemie de la liberté et de la France. Gardez votre opinion pour vous, Monsieur 1,94%.",
+      "author": "ML3democrats",
+      "metrics": {
+        "likes": 51,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 1,
+        "views": 579
+      },
+      "image": null,
+      "url": "https://x.com/ML3democrats/status/2005987562125484517",
+      "has_note": false,
+      "discovery_order": 418,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005948843901260082",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T10:27:27Z",
+      "created_ms": 1767090447000,
+      "title": "@dupontaignan Rappel a la population.... a chaque fois que les russes envoient un drone piur tuer des civils, pendant les pourparlers  de p…",
+      "text": "@dupontaignan Rappel a la population.... a chaque fois que les russes envoient un drone piur tuer des civils, pendant les pourparlers  de paix.... et bien a chaque fois, le servile NdA ferme sa gueule.\nPourquoi? Pour qui ?  A qui rend-t-il service?  Qu'est ce que cela lui rapporte ?",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 51,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 453
+      },
+      "image": null,
+      "url": "https://x.com/Mrs69Xav/status/2005948843901260082",
+      "has_note": false,
+      "discovery_order": 420,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005670452300251454",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T16:01:14Z",
+      "created_ms": 1767024074000,
+      "title": "@AlertesInfos Merci d'éviter de répandre la propagande russe qui n'apporte aucune preuve.",
+      "text": "@AlertesInfos Merci d'éviter de répandre la propagande russe qui n'apporte aucune preuve.\n\nCette déclaration de la Russie vise à légitimer de futures attaques contre des infrastructures gouvernementales ukrainiennes dans les prochaines semaines.",
+      "author": "ObsDelphi",
+      "metrics": {
+        "likes": 2091,
+        "retweets": 159,
+        "quotes": 9,
+        "replies": 151,
+        "views": 134129
+      },
+      "image": null,
+      "url": "https://x.com/ObsDelphi/status/2005670452300251454",
+      "has_note": false,
+      "discovery_order": 434,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005660564647997642",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:21:56Z",
+      "created_ms": 1767021716000,
+      "title": "@AlertesInfos Zelensky cache toi dans un bunker rapidement https://t.co/5o7ohmibG0",
+      "text": "@AlertesInfos Zelensky cache toi dans un bunker rapidement https://t.co/5o7ohmibG0",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 1138,
+        "retweets": 13,
+        "quotes": 0,
+        "replies": 2,
+        "views": 13224
+      },
+      "image": null,
+      "url": "https://x.com/be_r0rs/status/2005660564647997642",
+      "has_note": false,
+      "discovery_order": 435,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005665108022972846",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:39:59Z",
+      "created_ms": 1767022799000,
+      "title": "@AlertesInfos Poutine : https://t.co/5gMUQmxbHl",
+      "text": "@AlertesInfos Poutine : https://t.co/5gMUQmxbHl",
+      "author": "MehdiiiDz_",
+      "metrics": {
+        "likes": 506,
+        "retweets": 39,
+        "quotes": 1,
+        "replies": 4,
+        "views": 17901
+      },
+      "image": null,
+      "url": "https://x.com/MehdiiiDz_/status/2005665108022972846",
+      "has_note": false,
+      "discovery_order": 436,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005670498525671678",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T16:01:25Z",
+      "created_ms": 1767024085000,
+      "title": "@AlertesInfos Et ça relaie sans pincettes la propagande évidente. Bravo.",
+      "text": "@AlertesInfos Et ça relaie sans pincettes la propagande évidente. Bravo.",
+      "author": "aemond",
+      "metrics": {
+        "likes": 327,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 7,
+        "views": 84789
+      },
+      "image": null,
+      "url": "https://x.com/aemond/status/2005670498525671678",
+      "has_note": false,
+      "discovery_order": 437,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005661449998524596",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:25:27Z",
+      "created_ms": 1767021927000,
+      "title": "@AlertesInfos Pile quand Trump annonce un « cessez-le-feu imminent » mdrr",
+      "text": "@AlertesInfos Pile quand Trump annonce un « cessez-le-feu imminent » mdrr",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 384,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 4,
+        "views": 16190
+      },
+      "image": null,
+      "url": "https://x.com/nordinhoo212/status/2005661449998524596",
+      "has_note": false,
+      "discovery_order": 438,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005702890816778640",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T18:10:07Z",
+      "created_ms": 1767031807000,
+      "title": "@AlertesInfos Grave erreur",
+      "text": "@AlertesInfos Grave erreur",
+      "author": "RealDeFiGregg",
+      "metrics": {
+        "likes": 49,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 50952
+      },
+      "image": null,
+      "url": "https://x.com/RealDeFiGregg/status/2005702890816778640",
+      "has_note": false,
+      "discovery_order": 439,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005660273819193585",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:20:47Z",
+      "created_ms": 1767021647000,
+      "title": "@AlertesInfos PTDRRRR on est foutus les frères heureux de vous avoir connu",
+      "text": "@AlertesInfos PTDRRRR on est foutus les frères heureux de vous avoir connu",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 201,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 4,
+        "views": 11181
+      },
+      "image": null,
+      "url": "https://x.com/BenzeLeGoat/status/2005660273819193585",
+      "has_note": false,
+      "discovery_order": 442,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005664203185824103",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:36:24Z",
+      "created_ms": 1767022584000,
+      "title": "@AlertesInfos C'est vrai 😯😡 https://t.co/azK3APWuKr",
+      "text": "@AlertesInfos C'est vrai 😯😡 https://t.co/azK3APWuKr",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 106,
+        "retweets": 27,
+        "quotes": 1,
+        "replies": 4,
+        "views": 4303
+      },
+      "image": "media/x_2005664203185824103.jpg",
+      "url": "https://x.com/macalusoy/status/2005664203185824103",
+      "has_note": false,
+      "discovery_order": 443,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005688946630762940",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T17:14:43Z",
+      "created_ms": 1767028483000,
+      "title": "@AlertesInfos Que la Russie nous débarrasse une bonne fois pour toute du petit dictateur assassin pan pan zizi Zélinski et que son peuple r…",
+      "text": "@AlertesInfos Que la Russie nous débarrasse une bonne fois pour toute du petit dictateur assassin pan pan zizi Zélinski et que son peuple récupère au plus vite  tous les milliards détournés . Quant à nous, nous devons exiger les 70 milliards volés à la France et notamment à nos hôpitaux  !",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 107,
+        "retweets": 19,
+        "quotes": 1,
+        "replies": 6,
+        "views": 1605
+      },
+      "image": null,
+      "url": "https://x.com/NATHALI3468168/status/2005688946630762940",
+      "has_note": false,
+      "discovery_order": 444,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005663760825131346",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T15:34:38Z",
+      "created_ms": 1767022478000,
+      "title": "@AlertesInfos Macron s’il te plaît,même si tu a un ego énorme, n'intervient pas 😩 Déjà que tu nous nique en France, si ont plus tu nous raj…",
+      "text": "@AlertesInfos Macron s’il te plaît,même si tu a un ego énorme, n'intervient pas 😩 Déjà que tu nous nique en France, si ont plus tu nous rajoute la guerre... https://t.co/3Tkj1wDaXx",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 100,
+        "retweets": 8,
+        "quotes": 0,
+        "replies": 4,
+        "views": 11443
+      },
+      "image": null,
+      "url": "https://x.com/Nico8160/status/2005663760825131346",
+      "has_note": false,
+      "discovery_order": 445,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005681744369049685",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T16:46:06Z",
+      "created_ms": 1767026766000,
+      "title": "@AlertesInfos Aux abrutis qui aboient en meute (seuls ils ne sont pas grand chose 🐶🐾🚽as usual) contre Vladimir Poutine… Dites vous bien une…",
+      "text": "@AlertesInfos Aux abrutis qui aboient en meute (seuls ils ne sont pas grand chose 🐶🐾🚽as usual) contre Vladimir Poutine… Dites vous bien une chose, avec le neurone qu’il vous reste de libre, c’est que s’il disparaît, d’autres bien plus bellicistes que lui, riposteront avec fracas 💥",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 78,
+        "retweets": 11,
+        "quotes": 1,
+        "replies": 7,
+        "views": 2540
+      },
+      "image": null,
+      "url": "https://x.com/Domko67/status/2005681744369049685",
+      "has_note": false,
+      "discovery_order": 446,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005676873205100891",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T16:26:44Z",
+      "created_ms": 1767025604000,
+      "title": "@AlertesInfos Il faut que ce Zelensky disparaisse à jamais, j’espère que les ukrainiens sont chargeront avant qu’il ne soit trop tard pour…",
+      "text": "@AlertesInfos Il faut que ce Zelensky disparaisse à jamais, j’espère que les ukrainiens sont chargeront avant qu’il ne soit trop tard pour eux",
+      "author": "HChalvignac",
+      "metrics": {
+        "likes": 80,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 3,
+        "views": 958
+      },
+      "image": null,
+      "url": "https://x.com/HChalvignac/status/2005676873205100891",
+      "has_note": false,
+      "discovery_order": 447,
+      "role": "reply"
+    },
+    {
+      "id": "x:2005683543268286544",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T16:53:15Z",
+      "created_ms": 1767027195000,
+      "title": "@AlertesInfos Qui qui qu'est Zélensky ! https://t.co/jLXqfSaY7h",
+      "text": "@AlertesInfos Qui qui qu'est Zélensky ! https://t.co/jLXqfSaY7h",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 36,
+        "retweets": 21,
+        "quotes": 0,
+        "replies": 3,
+        "views": 2877
+      },
+      "image": "media/x_2005683543268286544.jpg",
+      "url": "https://x.com/boucherarnaud4/status/2005683543268286544",
+      "has_note": false,
+      "discovery_order": 448,
+      "role": "reply"
+    },
+    {
+      "id": "tg:mod_russia/59869",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2025-12-29T04:44:46Z",
+      "created_ms": 1766983486000,
+      "title": "🎖 🎖 В течение прошедшей ночи в период с 23.00 мск 28 декабря до 7.00 мск 29 декабря дежурными средствами ПВО перехвачены и уничтожены 89 ук…",
+      "text": "🎖 🎖 В течение прошедшей ночи в период с 23.00 мск 28 декабря до 7.00 мск 29 декабря дежурными средствами ПВО перехвачены и уничтожены 89 украинских беспилотных летательных аппаратов самолетного типа: ▫️ 49 – над территорией Брянской области, ▫️ 18 – над территорией Новгородской области, ▫️ 11 – над территорией Республики Адыгея, ▫️ 7 – над территорией Краснодарского края, ▫️ 1 – над акваторией Азовского моря, ▫️ 1 – над территорией Орловской области, ▫️ 1 – над территорией Ростовской области, ▫️ 1 – над территорией Смоленской области. 🔹 Подписаться на канал 🔹 Мы в МАХ",
+      "author": "mod_russia",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 246000
+      },
+      "image": null,
+      "url": "https://t.me/mod_russia/59869",
+      "has_note": false,
+      "discovery_order": 449,
+      "role": "amplifier"
+    },
+    {
+      "id": "echo:x:2005940689008263596:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T18:47:37Z",
+      "created_ms": 1767120457000,
+      "title": "+3 shares",
+      "text": "+3 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 3,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2005660173562716404:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T09:12:19Z",
+      "created_ms": 1767085939000,
+      "title": "+24 shares",
+      "text": "+24 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 24,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:web:e4ad4d142c66ec5a:shares",
+      "kind": "echo",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-12-31T22:16:51Z",
+      "created_ms": 1767219411000,
+      "title": "+19 shares",
+      "text": "+19 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 19,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2005940689008263596:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-30T15:13:16Z",
+      "created_ms": 1767107596000,
+      "title": "+16 replies",
+      "text": "+16 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 16,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2005660173562716404:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-12-29T20:14:13Z",
+      "created_ms": 1767039253000,
+      "title": "+2 replies",
+      "text": "+2 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2005660173562716404->x:2005940689008263596",
+      "source": "x:2005660173562716404",
+      "target": "x:2005940689008263596",
+      "type": "QUOTES",
+      "delta_t_ms": 66880000,
+      "confidence": 1.0,
+      "weight": 9.332
+    },
+    {
+      "id": "QUOTES:x:2005940689008263596->x:2006018345422704842",
+      "source": "x:2005940689008263596",
+      "target": "x:2006018345422704842",
+      "type": "QUOTES",
+      "delta_t_ms": 18515000,
+      "confidence": 1.0,
+      "weight": 8.175
+    },
+    {
+      "id": "QUOTES:x:2005660173562716404->x:2005700835582566862",
+      "source": "x:2005660173562716404",
+      "target": "x:2005700835582566862",
+      "type": "QUOTES",
+      "delta_t_ms": 9694000,
+      "confidence": 1.0,
+      "weight": 5.758
+    },
+    {
+      "id": "QUOTES:x:2005660173562716404->x:2005688427065532433",
+      "source": "x:2005660173562716404",
+      "target": "x:2005688427065532433",
+      "type": "QUOTES",
+      "delta_t_ms": 6736000,
+      "confidence": 1.0,
+      "weight": 6.989
+    },
+    {
+      "id": "CITES_SOURCE:web:e4ad4d142c66ec5a->x:2005992246047543412",
+      "source": "web:e4ad4d142c66ec5a",
+      "target": "x:2005992246047543412",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 47995000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005982462900572625",
+      "source": "x:2005940689008263596",
+      "target": "x:2005982462900572625",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9960000,
+      "confidence": 1.0,
+      "weight": 8.983
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005982911770812784",
+      "source": "x:2005940689008263596",
+      "target": "x:2005982911770812784",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10067000,
+      "confidence": 1.0,
+      "weight": 8.505
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005987686063170023",
+      "source": "x:2005940689008263596",
+      "target": "x:2005987686063170023",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 11205000,
+      "confidence": 1.0,
+      "weight": 6.234
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005982986681073727",
+      "source": "x:2005940689008263596",
+      "target": "x:2005982986681073727",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10085000,
+      "confidence": 1.0,
+      "weight": 6.438
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005959297461530631",
+      "source": "x:2005940689008263596",
+      "target": "x:2005959297461530631",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4437000,
+      "confidence": 1.0,
+      "weight": 6.292
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2006001680979222763",
+      "source": "x:2005940689008263596",
+      "target": "x:2006001680979222763",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 14542000,
+      "confidence": 1.0,
+      "weight": 5.735
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2006047571261677786",
+      "source": "x:2005940689008263596",
+      "target": "x:2006047571261677786",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 25483000,
+      "confidence": 1.0,
+      "weight": 6.361
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005987562125484517",
+      "source": "x:2005940689008263596",
+      "target": "x:2005987562125484517",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 11175000,
+      "confidence": 1.0,
+      "weight": 6.075
+    },
+    {
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005948843901260082",
+      "source": "x:2005940689008263596",
+      "target": "x:2005948843901260082",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1944000,
+      "confidence": 1.0,
+      "weight": 5.928
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005670452300251454",
+      "source": "x:2005660173562716404",
+      "target": "x:2005670452300251454",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2451000,
+      "confidence": 1.0,
+      "weight": 10.078
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005660564647997642",
+      "source": "x:2005660173562716404",
+      "target": "x:2005660564647997642",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 93000,
+      "confidence": 1.0,
+      "weight": 9.267
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005665108022972846",
+      "source": "x:2005660173562716404",
+      "target": "x:2005665108022972846",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1176000,
+      "confidence": 1.0,
+      "weight": 8.514
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005670498525671678",
+      "source": "x:2005660173562716404",
+      "target": "x:2005670498525671678",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2462000,
+      "confidence": 1.0,
+      "weight": 7.905
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005661449998524596",
+      "source": "x:2005660173562716404",
+      "target": "x:2005661449998524596",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 304000,
+      "confidence": 1.0,
+      "weight": 8.077
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005702890816778640",
+      "source": "x:2005660173562716404",
+      "target": "x:2005702890816778640",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10184000,
+      "confidence": 1.0,
+      "weight": 5.803
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005660273819193585",
+      "source": "x:2005660173562716404",
+      "target": "x:2005660273819193585",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 24000,
+      "confidence": 1.0,
+      "weight": 7.35
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005664203185824103",
+      "source": "x:2005660173562716404",
+      "target": "x:2005664203185824103",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 961000,
+      "confidence": 1.0,
+      "weight": 7.11
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005688946630762940",
+      "source": "x:2005660173562716404",
+      "target": "x:2005688946630762940",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6860000,
+      "confidence": 1.0,
+      "weight": 7.004
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005663760825131346",
+      "source": "x:2005660173562716404",
+      "target": "x:2005663760825131346",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 855000,
+      "confidence": 1.0,
+      "weight": 6.738
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005681744369049685",
+      "source": "x:2005660173562716404",
+      "target": "x:2005681744369049685",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5143000,
+      "confidence": 1.0,
+      "weight": 6.609
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005676873205100891",
+      "source": "x:2005660173562716404",
+      "target": "x:2005676873205100891",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3981000,
+      "confidence": 1.0,
+      "weight": 6.486
+    },
+    {
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005683543268286544",
+      "source": "x:2005660173562716404",
+      "target": "x:2005683543268286544",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5572000,
+      "confidence": 1.0,
+      "weight": 6.306
+    },
+    {
+      "id": "NOTE_CITES:web:e4ad4d142c66ec5a->x:2005940689008263596",
+      "source": "web:e4ad4d142c66ec5a",
+      "target": "x:2005940689008263596",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 35703000,
+      "confidence": 1.0,
+      "weight": 9.332
+    },
+    {
+      "id": "NOTE_CITES:tg:mod_russia/59869->x:2005940689008263596",
+      "source": "tg:mod_russia/59869",
+      "target": "x:2005940689008263596",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 105017000,
+      "confidence": 1.0,
+      "weight": 9.332
+    },
+    {
+      "id": "ECHO:x:2005940689008263596->echo:x:2005940689008263596:shares",
+      "source": "x:2005940689008263596",
+      "target": "echo:x:2005940689008263596:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 31954000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2005660173562716404->echo:x:2005660173562716404:shares",
+      "source": "x:2005660173562716404",
+      "target": "echo:x:2005660173562716404:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 64316000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:web:e4ad4d142c66ec5a->echo:web:e4ad4d142c66ec5a:shares",
+      "source": "web:e4ad4d142c66ec5a",
+      "target": "echo:web:e4ad4d142c66ec5a:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 166611000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2005940689008263596->echo:x:2005940689008263596:replies",
+      "source": "x:2005940689008263596",
+      "target": "echo:x:2005940689008263596:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 19093000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2005660173562716404->echo:x:2005660173562716404:replies",
+      "source": "x:2005660173562716404",
+      "target": "echo:x:2005660173562716404:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 17630000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2005940689008263596"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2005660173562716404"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "QUOTES:x:2005660173562716404->x:2005940689008263596"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:e4ad4d142c66ec5a"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:e4ad4d142c66ec5a->x:2005940689008263596"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "tg:mod_russia/59869"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:tg:mod_russia/59869->x:2005940689008263596"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2005660273819193585"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005660273819193585"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2005660564647997642"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005660564647997642"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2005661449998524596"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005661449998524596"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2005663760825131346"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005663760825131346"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2005664203185824103"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005664203185824103"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2005665108022972846"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005665108022972846"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2005670452300251454"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005670452300251454"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2005670498525671678"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005670498525671678"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2005676873205100891"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005676873205100891"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2005681744369049685"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005681744369049685"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2005683543268286544"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005683543268286544"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2005688427065532433"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "QUOTES:x:2005660173562716404->x:2005688427065532433"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2005688946630762940"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005688946630762940"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2005700835582566862"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2005660173562716404->x:2005700835582566862"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2005702890816778640"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005660173562716404->x:2005702890816778640"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "echo:x:2005660173562716404:replies"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "ECHO:x:2005660173562716404->echo:x:2005660173562716404:replies"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "echo:x:2005660173562716404:shares"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "ECHO:x:2005660173562716404->echo:x:2005660173562716404:shares"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2005948843901260082"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005948843901260082"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2005959297461530631"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005959297461530631"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2005982462900572625"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005982462900572625"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2005982911770812784"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005982911770812784"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2005982986681073727"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005982986681073727"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2005987562125484517"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005987562125484517"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2005987686063170023"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2005987686063170023"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2005992246047543412"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:e4ad4d142c66ec5a->x:2005992246047543412"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "x:2006001680979222763"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2006001680979222763"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2006018345422704842"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "QUOTES:x:2005940689008263596->x:2006018345422704842"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "echo:x:2005940689008263596:replies"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "ECHO:x:2005940689008263596->echo:x:2005940689008263596:replies"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "x:2006047571261677786"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2005940689008263596->x:2006047571261677786"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "echo:x:2005940689008263596:shares"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "ECHO:x:2005940689008263596->echo:x:2005940689008263596:shares"
+    },
+    {
+      "t": 67,
+      "op": "add_node",
+      "id": "echo:web:e4ad4d142c66ec5a:shares"
+    },
+    {
+      "t": 68,
+      "op": "add_edge",
+      "id": "ECHO:web:e4ad4d142c66ec5a->echo:web:e4ad4d142c66ec5a:shares"
+    }
+  ]
+}

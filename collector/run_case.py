@@ -14,7 +14,7 @@ from collector.s2_hydrate import hydrate_tweet
 from collector.s3_backward import run_backward
 from collector.s4_sources import run_sources
 from collector.s5_forward_x import run_forward
-from collector.s6_telegram import run_telegram
+from collector.s6_telegram import fetch_cited_telegram_posts, run_telegram
 from collector.s7_edges import build_edges
 from collector.s8_qa import run_qa
 from collector.s9_export import export_case
@@ -138,17 +138,22 @@ def run_pipeline(
             else:
                 print(f"[{case_id}] Step 5: already done (status={case['status']})")
 
-        # Step 6: Telegram (optional)
+        # Step 6: Telegram (direct t.me/<ch>/<id> citations + optional configured channels)
         if stop_idx >= STAGES.index("telegram"):
+            n_cited_tg = fetch_cited_telegram_posts(conn, case_id)
+            if n_cited_tg:
+                print(f"[{case_id}] Step 6: fetched {n_cited_tg} directly cited Telegram post(s)")
             channels = case_cfg.get("telegram_channels") or []
             if channels:
                 print(f"[{case_id}] Step 6: Telegram channels {channels}")
                 w_before = int(case_cfg.get("window_days_before", cfg["date_windows"]["default_window_days_before"]))
+                w_after = int(case_cfg.get("window_days_after", cfg["date_windows"]["default_window_days_after"]))
                 n_tg = run_telegram(
                     conn,
                     case_id,
                     channels,
                     window_days_before=w_before,
+                    window_days_after=w_after,
                     queries=case_cfg.get("telegram_queries"),
                 )
                 print(f"[{case_id}]   telegram matches={n_tg}")

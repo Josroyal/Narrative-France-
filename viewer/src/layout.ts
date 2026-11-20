@@ -97,14 +97,22 @@ export function buildEditorialLayout(
     }
   }
 
-  // 2b. Identify Telegram channel posts (up to 3 most viewed)
-  const telegramNodes = graph.nodes
+  // 2b. Identify Telegram posts: split VERIFIED cited Telegram sources vs unverified parallel context
+  const verifiedTgIds = new Set(
+    graph.edges
+      .filter((e) => e.type === 'NOTE_CITES' || e.type === 'CITES_SOURCE' || e.type === 'FORWARDED')
+      .map((e) => e.source)
+  );
+  const allTelegramNodes = graph.nodes
     .filter((n) => n.platform === 'telegram' && n.kind === 'post')
-    .sort((a, b) => (b.metrics?.views || 0) - (a.metrics?.views || 0))
-    .slice(0, 3);
+    .sort((a, b) => (b.metrics?.views || 0) - (a.metrics?.views || 0));
+
+  const verifiedTgSources = allTelegramNodes.filter((n) => verifiedTgIds.has(n.id)).slice(0, 2);
+  const parallelTgNodes = allTelegramNodes.filter((n) => !verifiedTgIds.has(n.id)).slice(0, 2);
 
   const spineIds = new Set<string>([
     ...sources.map((s) => s.id),
+    ...verifiedTgSources.map((tg) => tg.id),
     ...backwardChain.map((b) => b.id),
     ...(seedNode ? [seedNode.id] : []),
   ]);
@@ -160,7 +168,7 @@ export function buildEditorialLayout(
   }
 
   // 4. Compute Clean Editorial Coordinates (pure verified spine left->right; parallel Telegram context kept separate)
-  const hasTelegram = telegramNodes.length > 0;
+  const hasParallelTg = parallelTgNodes.length > 0;
   const hasBackward = backwardChain.length > 0;
 
   let nextColX = 40;
@@ -223,7 +231,7 @@ export function buildEditorialLayout(
     accent: 'cyan',
   });
 
-  // Add Origin Sources (Col 1)
+  // Add Origin Sources (Col 1: press/official web sources + any directly cited Telegram primary sources)
   let sourceY = SPINE_Y;
   sources.forEach((src) => {
     rfNodes.push({
@@ -235,15 +243,19 @@ export function buildEditorialLayout(
     events.push({ t: t++, op: 'add_node', id: src.id });
     sourceY += src.image ? 250 : 155;
   });
+  verifiedTgSources.forEach((tg) => {
+    rfNodes.push({
+      id: tg.id,
+      type: 'post',
+      position: { x: COL_SOURCE, y: sourceY },
+      data: { ...tg, is_crimson: false } as unknown as Record<string, unknown>,
+    });
+    events.push({ t: t++, op: 'add_node', id: tg.id });
+    sourceY += 195;
+  });
 
-  // Add Parallel Telegram Context BELOW the Noted Claim / Note area (never inserted as a fake causal hop!)
-  const verifiedTgEdges = new Set(
-    graph.edges
-      .filter((e) => e.type === 'CITES_SOURCE' || e.type === 'FORWARDED')
-      .map((e) => `${e.source}->${e.target}`)
-  );
-
-  if (hasTelegram) {
+  // Add Parallel Telegram Context BELOW the Note area (only for unverified topic matches)
+  if (hasParallelTg) {
     const tgHeaderY = SPINE_Y + 320;
     pushStage('stage-tg', COL_NOTE, tgHeaderY, {
       step: 'TG',
@@ -252,7 +264,7 @@ export function buildEditorialLayout(
       accent: 'telegram',
     });
     let tgY = tgHeaderY + 72;
-    telegramNodes.forEach((tg) => {
+    parallelTgNodes.forEach((tg) => {
       rfNodes.push({
         id: tg.id,
         type: 'post',
@@ -316,7 +328,7 @@ export function buildEditorialLayout(
     }
   }
 
-  // Connect ALL Origin Sources cleanly left-to-right into the verified X spine (never routed through unverified Telegram)
+  // Connect ALL verified Origin Sources (web + directly cited Telegram) left-to-right into the X spine
   const firstSpineX = backwardChain[0] || seedNode;
   if (firstSpineX) {
     sources.forEach((src, idx) => {
@@ -345,12 +357,38 @@ export function buildEditorialLayout(
       });
       events.push({ t: t++, op: 'add_edge', id: sEdgeId });
     });
+
+    verifiedTgSources.forEach((tg) => {
+      const tgEdgeId = `VERIFIED_TG:${tg.id}->${firstSpineX.id}`;
+      const dt =
+        getTimeMs(firstSpineX) > 0 && getTimeMs(tg) > 0
+          ? Math.max(0, getTimeMs(firstSpineX) - getTimeMs(tg))
+          : null;
+      rfEdges.push({
+        id: tgEdgeId,
+        source: tg.id,
+        target: firstSpineX.id,
+        sourceHandle: 'right',
+        targetHandle: 'left',
+        type: 'custom',
+        data: {
+          id: tgEdgeId,
+          source: tg.id,
+          target: firstSpineX.id,
+          type: 'CITES_SOURCE',
+          delta_t_ms: dt,
+          confidence: 1.0,
+          weight: 2.4,
+          label: 'TELEGRAM SOURCE',
+        } as unknown as Record<string, unknown>,
+      });
+      events.push({ t: t++, op: 'add_edge', id: tgEdgeId });
+    });
   }
 
-  // Connect Parallel Telegram posts honestly: dashed INFERRED edge explicitly labeled 'PARALLEL TOPIC · UNVERIFIED'
-  if (hasTelegram && seedNode) {
-    telegramNodes.forEach((tg, idx) => {
-      const isVerified = verifiedTgEdges.has(`${tg.id}->${seedNode.id}`);
+  // Connect Parallel (unverified) Telegram posts separately with dashed INFERRED edge
+  if (hasParallelTg && seedNode) {
+    parallelTgNodes.forEach((tg, idx) => {
       const tgEdgeId = `TG_CONTEXT:${seedNode.id}->${tg.id}`;
       rfEdges.push({
         id: tgEdgeId,
@@ -363,11 +401,11 @@ export function buildEditorialLayout(
           id: tgEdgeId,
           source: seedNode.id,
           target: tg.id,
-          type: isVerified ? 'FORWARDED' : 'INFERRED',
+          type: 'INFERRED',
           delta_t_ms: null,
-          confidence: isVerified ? 1.0 : 0.4,
+          confidence: 0.4,
           weight: 1.6,
-          label: idx === 0 ? (isVerified ? 'DIRECT LINK' : 'PARALLEL TOPIC · UNVERIFIED') : undefined,
+          label: idx === 0 ? 'PARALLEL TOPIC · UNVERIFIED' : undefined,
         } as unknown as Record<string, unknown>,
       });
       events.push({ t: t++, op: 'add_edge', id: tgEdgeId });

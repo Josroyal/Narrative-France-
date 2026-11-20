@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narrative Observatory France — Interactive OSINT & Vigilance Simulator</title>
+
+  <!-- Editorial & Technical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- D3.js v7 + Three.js + QRCode.js + Lucide Icons via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Modern Web Guidance: Feature-detected Invoker Commands Polyfill -->
+  <script type="module">
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      (async () => {
+        try { await import('https://esm.run/invokers-polyfill'); } catch (_) {}
+      })();
+    }
+  </script>
+
+  <style>
+    :root {
+      accent-color: #0F172A;
+    }
+
+    body {
+      background-color: #F4F2EC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Fine architectural drafting grid */
+    .drafting-canvas {
+      background-color: #F4F2EC;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.11) 1px, transparent 1px),
+        linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 120px 120px, 120px 120px;
+    }
+
+    /* Ultra-clean frosted glass floating panels */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px) saturate(190%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 12px 36px -8px rgba(15, 23, 42, 0.08),
+        0 2px 6px -1px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-dark {
+      background: rgba(13, 18, 28, 0.84);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Modern Web Guidance: Top-layer dialog animations */
+    dialog[open] {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+    }
+
+    dialog {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.24s;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      transition-behavior: allow-discrete;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0);
+      backdrop-filter: blur(0px);
+      transition: display 0.24s allow-discrete, overlay 0.24s allow-discrete, background-color 0.24s ease, backdrop-filter 0.24s ease;
+    }
+
+    dialog[open]::backdrop {
+      background-color: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(5px);
+
+      @starting-style {
+        background-color: rgba(15, 23, 42, 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+
+    /* Custom Scrubber Range Input */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0F172A;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      margin-top: -6px;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.22);
+      background: #E11D48;
+    }
+
+    .token-del {
+      background: rgba(225, 29, 72, 0.12);
+      color: #BE123C;
+      text-decoration: line-through;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .token-ins {
+      background: rgba(217, 119, 6, 0.16);
+      color: #92400E;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border-bottom: 1.5px solid #D97706;
+    }
+
+    /* 3D projected labels */
+    .label-3d {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      #bulletin-dialog,
+      #bulletin-dialog * {
+        visibility: visible;
+      }
+
+      #bulletin-dialog {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="h-screen w-screen flex flex-col drafting-canvas select-none">
+
+  <!-- ======================= TOP FLOATING BAR ======================= -->
+  <header class="fixed top-4 left-4 right-4 z-30 flex items-center justify-between pointer-events-none">
+
+    <!-- Left: Brand + Live Scenario Switcher -->
+    <div class="glass-card rounded-2xl px-3.5 py-2 flex items-center gap-3 pointer-events-auto">
+      <div class="flex items-center gap-2 pr-3 border-r border-slate-200/80">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+        </span>
+        <span class="font-serif font-semibold text-base tracking-tight text-slate-900">Observatoire Narratif</span>
+        <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-900 text-white">MX7</span>
+      </div>
+
+      <select id="scenario-select" aria-label="Choisir un scénario"
+        class="bg-transparent text-xs font-medium text-slate-800 focus:outline-none cursor-pointer pr-1">
+        <option value="0">Cas #089 — Rationnement d'eau &amp; écoles (Rhône → Gironde)</option>
+        <option value="1">Cas #094 — Faux arrêté de réquisition (Hauts-de-France)</option>
+        <option value="2">Cas #102 — Carte agricole INRAE 2019 (Bretagne)</option>
+      </select>
+    </div>
+
+    <!-- Center: 3 Interactive Modes -->
+    <nav class="glass-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto"
+      aria-label="Modes de simulation">
+      <button type="button" data-mode="phylogeny"
+        class="mode-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 bg-slate-900 text-white shadow-sm cursor-pointer">
+        <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
+        <span>1. Arbre Vivant &amp; Inoculation</span>
+      </button>
+      <button type="button" data-mode="cartography"
+        class="mode-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+        <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+        <span>2. Contagion &amp; Coupe-Feu (96 Dépts)</span>
+      </button>
+      <button type="button" data-mode="raid3d"
+        class="mode-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+        <i data-lucide="orbit" class="w-3.5 h-3.5"></i>
+        <span>3. Laboratoire Anti-Raid 3D</span>
+      </button>
+    </nav>
+
+    <!-- Right: Action Modals -->
+    <div class="glass-card rounded-2xl p-1.5 flex items-center gap-1.5 pointer-events-auto">
+      <button type="button" commandfor="probe-dialog" command="show-modal"
+        class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-800 hover:bg-slate-100/80 transition flex items-center gap-1.5 cursor-pointer">
+        <i data-lucide="scan-eye" class="w-3.5 h-3.5 text-amber-600"></i>
+        <span>Micro-Sonde (60s)</span>
+      </button>
+      <button type="button" commandfor="bulletin-dialog" command="show-modal"
+        class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-white transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+        <span>Bulletin QR</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================= MAIN INTERACTIVE STAGE ======================= -->
+  <main class="relative flex-1 w-full h-full overflow-hidden">
+
+    <!-- =======================================================================
+         MODE 1: LIVING PHYLOGENY + PARTICLE SWARMS + SURGICAL INOCULATION
+         ======================================================================= -->
+    <section id="mode-phylogeny" class="w-full h-full relative">
+      <svg id="phylogeny-svg" class="w-full h-full block cursor-grab active:cursor-grabbing"></svg>
+
+      <!-- Left Floating Counterfactual Control & Impact Meter -->
+      <div class="fixed top-20 left-6 z-20 glass-card rounded-2xl p-4 w-84 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Intervention Sentinelle
+            Directe</span>
+          <span id="phylo-shield-pill"
+            class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">0 Sonde
+            Active</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <strong>Cliquez sur n'importe quel nœud</strong> pour y injecter une preuve primaire horodatée et couper
+          instantanément le flux de particules vers ses branches filles.
+        </p>
+
+        <!-- Visual Counterfactual Impact Comparison Bars -->
+        <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] font-mono text-slate-500">
+              <span>SANS SENTINELLES</span>
+              <span id="bar-baseline-val" class="tabular-nums">115 300 vues</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 mt-1 overflow-hidden">
+              <div class="h-full bg-slate-400 rounded-full w-full"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[10px] font-mono">
+              <span class="text-emerald-700 font-semibold">AVEC VOS SONDES</span>
+              <span id="bar-actual-val" class="font-semibold text-slate-900 tabular-nums">115 300 vues</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 mt-1 overflow-hidden">
+              <div id="bar-actual-fill" class="h-full bg-rose-600 rounded-full transition-all duration-500"
+                style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-slate-500">Exposition évitée :</span>
+            <span id="saved-views-badge" class="text-emerald-700 font-semibold tabular-nums">0 vue (-0%)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-inoculate-fimi" type="button"
+            class="flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span id="btn-inoculate-text">Neutraliser le Super-Propagateur</span>
+          </button>
+          <button id="btn-reset-phylo" type="button"
+            class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 cursor-pointer"
+            title="Tout réinitialiser">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Floating Forensic Lens + 5-Axis Rhetorical Radar Polygon -->
+      <div class="fixed top-20 right-6 z-20 glass-card rounded-2xl p-4 w-88 space-y-3">
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+          <span id="lens-step-tag">ÉTAPE • T+12H</span>
+          <span id="lens-reach-tag" class="text-rose-600 font-semibold tabular-nums">34 000 vues</span>
+        </div>
+
+        <div>
+          <h3 id="lens-node-title" class="font-serif text-lg text-slate-900 leading-snug">Hub Miroir Pravda-FR (FIMI)
+          </h3>
+          <div id="lens-disarm-badge"
+            class="inline-block mt-1 text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+            DISARM T0086 : Décontextualisation + Flooding
+          </div>
+        </div>
+
+        <!-- Compact Visual Token Mutation Box -->
+        <div id="lens-diff-box"
+          class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 font-serif text-xs text-slate-800 leading-relaxed">
+          « Maintenance <span class="token-del">40 min la nuit</span> → <span class="token-ins">Tickets de rationnement
+            &amp; écoles fermées lundi</span> »
+        </div>
+
+        <!-- Animated 5-Axis SVG Rhetorical Radar Chart -->
+        <div class="pt-1 flex items-center gap-3">
+          <svg id="radar-svg" viewBox="0 0 130 120" class="w-28 h-24 shrink-0 overflow-visible"></svg>
+          <div class="space-y-1 text-[10px] font-mono text-slate-600 flex-1">
+            <div class="text-[9px] uppercase text-slate-400">Empreinte Sémantique</div>
+            <div class="flex justify-between"><span>Appel à la peur</span><strong id="r-val-fear"
+                class="text-slate-900 tabular-nums">94%</strong></div>
+            <div class="flex justify-between"><span>Omission contexte</span><strong id="r-val-omit"
+                class="text-slate-900 tabular-nums">90%</strong></div>
+            <div class="flex justify-between"><span>Urgence factice</span><strong id="r-val-urg"
+                class="text-slate-900 tabular-nums">88%</strong></div>
+            <div class="flex justify-between"><span>Sync. Bot (Δt)</span><strong id="r-val-bot"
+                class="text-slate-900 tabular-nums">96%</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODE 2: FRANCE 96 DÉPARTEMENTS CONTAGION COMETS & FIREBREAKS
+         ======================================================================= -->
+    <section id="mode-cartography" class="hidden w-full h-full relative">
+      <svg id="carto-svg" class="w-full h-full block cursor-grab active:cursor-grabbing"></svg>
+
+      <!-- Floating Hover Tooltip on Map -->
+      <div id="carto-tooltip"
+        class="pointer-events-none fixed z-40 hidden glass-card rounded-xl px-3 py-2 text-xs shadow-xl"></div>
+
+      <!-- Left Floating Cartography Firebreak Controller -->
+      <div class="fixed top-20 left-6 z-20 glass-card rounded-2xl p-4 w-84 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Météo Narrative &amp;
+            Coupe-Feu</span>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-medium">IGN
+            Lambert-93</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Les comètes rouges tracent les sauts de contagion inter-départementaux. <strong>Cliquez sur un
+            département</strong> pour déployer un <em>Kit Cellule Locale</em> et stopper les comètes en aval.
+        </p>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-[11px] font-mono">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Foyer
+              Critique</span>
+            <span id="carto-infected-count" class="text-rose-600 font-semibold tabular-nums">6 dépts</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Bouclier
+              Cellule Locale</span>
+            <span id="carto-shield-count" class="text-sky-700 font-semibold tabular-nums">0 actif</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Protégé
+              en aval</span>
+            <span id="carto-saved-count" class="text-emerald-700 font-semibold tabular-nums">0 dépt</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btn-shield-hubs" type="button"
+            class="flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer shadow-sm">
+            Protéger les Nœuds Clés (69 &amp; 75)
+          </button>
+          <button id="btn-clear-carto" type="button"
+            class="px-3 py-2 rounded-xl text-xs border border-slate-200 hover:bg-slate-100 text-slate-600 cursor-pointer">
+            Purger
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODE 3: 3D FORCEFIELD & CROSS-ECOSYSTEM BRIDGE LAB (Three.js + 3D HUD)
+         ======================================================================= -->
+    <section id="mode-raid3d" class="hidden w-full h-full relative bg-[#080C14]">
+      <canvas id="raid3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+      <!-- 3D Projected Floating HTML Labels (Updated in real time from 3D coordinates) -->
+      <div id="labels-3d-container" class="pointer-events-none absolute inset-0 overflow-hidden z-10">
+        <div id="lbl-core"
+          class="label-3d px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-mono text-[10px] backdrop-blur-md shadow-lg">
+          Noyau de Consensus • σ = 0.96
+        </div>
+        <div id="lbl-eco-a"
+          class="label-3d px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono text-[10px] backdrop-blur-sm">
+          Écosystème A (Presse &amp; Élus)
+        </div>
+        <div id="lbl-eco-b"
+          class="label-3d px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-[10px] backdrop-blur-sm">
+          Écosystème B (Collectifs Citoyens)
+        </div>
+        <div id="lbl-raid"
+          class="label-3d hidden px-2.5 py-0.5 rounded-md bg-rose-500/30 border border-rose-400/60 text-rose-200 font-mono text-[10px] backdrop-blur-sm">
+          Essaim Coordonné (60 Bots Synchronisés)
+        </div>
+      </div>
+
+      <!-- Left 3D Interactive Stress-Test Control Deck -->
+      <div class="fixed top-20 left-6 z-20 glass-dark rounded-2xl p-4 w-88 text-slate-100 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400">Stress-Test Mathématique 3D</span>
+          <span id="raid-status-pill"
+            class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">BOUCLIER
+            ACTIF</span>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Observez les impulsions lumineuses dorées reliant les écosystèmes A et B. Lancez une attaque coordonnée et
+          basculez la règle de gouvernance en temps réel.
+        </p>
+
+        <!-- Governance Switcher -->
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-mono uppercase text-slate-400">1. Règle de Validation :</div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800 text-[11px]">
+            <button id="btn-rule-bridged" type="button"
+              class="py-1.5 px-2 rounded-lg font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer transition">
+              Pontage MX7 (Protégé)
+            </button>
+            <button id="btn-rule-naive" type="button"
+              class="py-1.5 px-2 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer transition">
+              Majorité Simple (Naïf)
+            </button>
+          </div>
+        </div>
+
+        <!-- Raid Launch Controls -->
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-mono uppercase text-slate-400">2. Simuler un Raid Coordonné :</div>
+          <div class="flex gap-2">
+            <button id="btn-fire-raid" type="button"
+              class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/30 flex items-center justify-center gap-1.5 cursor-pointer transition">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span>Injecter Essaim Bot (60)</span>
+            </button>
+            <button id="btn-purge-raid" type="button"
+              class="px-3 py-2 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+              Purger
+            </button>
+          </div>
+        </div>
+
+        <!-- Camera Angle Presets -->
+        <div class="space-y-1.5 pt-1 border-t border-slate-800">
+          <div class="text-[10px] font-mono uppercase text-slate-400">3. Caméra 3D :</div>
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+            <button type="button" data-cam="overview"
+              class="cam-preset py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Vue
+              Globale</button>
+            <button type="button" data-cam="top"
+              class="cam-preset py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Vue
+              Zénithale</button>
+            <button type="button" data-cam="core"
+              class="cam-preset py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Focus
+              Bouclier</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= BOTTOM UNIVERSAL TIME-SCRUBBER & Rt WAVEFORM ======================= -->
+  <footer class="fixed bottom-4 left-6 right-6 z-30 glass-card rounded-2xl px-4 py-2.5 flex items-center gap-4">
+    <button id="btn-play" type="button"
+      class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shrink-0 cursor-pointer transition shadow-sm"
+      title="Lecture / Pause">
+      <i data-lucide="play" class="w-4 h-4"></i>
+    </button>
+
+    <div class="w-28 shrink-0">
+      <div class="text-[10px] font-mono uppercase text-slate-400">Horloge Virale</div>
+      <div id="clock-display" class="font-mono text-sm font-semibold text-slate-900 tabular-nums">T + 38.0 h</div>
+    </div>
+
+    <div class="relative flex-1 flex items-center h-10">
+      <svg id="timeline-spark-svg" viewBox="0 0 600 38" preserveAspectRatio="none"
+        class="w-full h-9 pointer-events-none opacity-80"></svg>
+      <input id="timeline-slider" type="range" min="2" max="48" step="0.5" value="38" aria-label="Curseur temporel"
+        class="absolute inset-0 w-full h-full z-10" />
+    </div>
+
+    <div class="flex items-center gap-5 pl-3 border-l border-slate-200/80 shrink-0 font-mono text-xs">
+      <div>
+        <div class="text-[10px] text-slate-400">REPRODUCTION R<sub>t</sub></div>
+        <div id="kpi-rt-val" class="font-semibold text-rose-600 text-sm tabular-nums">2.48</div>
+      </div>
+      <div>
+        <div class="text-[10px] text-slate-400">EXPOSITION TOTALE</div>
+        <div id="kpi-reach-val" class="font-semibold text-slate-900 text-sm tabular-nums">115 300</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= MODAL 1: 60s SENTINEL MICRO-PROBE ======================= -->
+  <dialog id="probe-dialog" closedby="any"
+    class="m-auto w-full max-w-lg rounded-3xl bg-white border border-slate-200 text-slate-900 p-0 shadow-2xl overflow-hidden">
+    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <div class="text-[10px] font-mono uppercase tracking-wider text-amber-700">Micro-Sonde Citoyenne • Zéro-Opinion
+        </div>
+        <h2 class="font-serif text-xl text-slate-900 mt-0.5">Vérification forensique en 60 secondes</h2>
+      </div>
+      <button type="button" commandfor="probe-dialog" command="close"
+        class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="p-5 space-y-4 text-xs">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">Source Primaire (T+0h)</div>
+          <p id="probe-origin-text" class="font-serif text-sm text-slate-800">« Test hydraulique de 40 minutes la nuit,
+            sans aucune coupure scolaire. »</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200">
+          <div class="font-mono text-[10px] text-rose-700 uppercase mb-1">Mutation Virale (T+12h)</div>
+          <p id="probe-mutated-text" class="font-serif text-sm text-rose-950">« ALERTE : Tickets de rationnement d'eau
+            et fermeture des écoles dès lundi ! »</p>
+        </div>
+      </div>
+      <button id="btn-confirm-probe" type="button"
+        class="w-full py-2.5 rounded-xl font-medium bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition shadow-sm">
+        Valider l'annotation DISARM T0086 &amp; Activer le Bouclier sur le Graphe
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ======================= MODAL 2: CELLULE LOCALE BULLETIN (QR) ======================= -->
+  <dialog id="bulletin-dialog" closedby="any"
+    class="m-auto w-full max-w-xl rounded-3xl bg-white border border-slate-200 text-slate-900 p-0 shadow-2xl overflow-hidden">
+    <div class="p-5 border-b border-slate-100 flex items-center justify-between no-print">
+      <div>
+        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Kit Clé-en-Main • Mairies,
+          Préfectures &amp; Presse Locale</div>
+        <h2 class="font-serif text-xl text-slate-900 mt-0.5">Bulletin « Cellule Locale »</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" type="button"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900 text-white cursor-pointer">Imprimer /
+          PDF</button>
+        <button type="button" commandfor="bulletin-dialog" command="close"
+          class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <div class="p-6 flex items-center justify-between gap-5 text-xs">
+      <div class="space-y-2">
+        <div id="bulletin-id-tag" class="font-mono text-[10px] text-rose-700 font-semibold">ALERTE VÉRIFIÉE •
+          NAR-2026-089</div>
+        <h3 id="bulletin-headline" class="font-serif text-xl text-slate-900">Rumeur de rationnement d'eau potable et
+          fermeture d'écoles</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Synthèse forensique prête à diffuser permettant aux acteurs locaux de présenter la source primaire horodatée
+          et la preuve de décontextualisation avant le pic viral.
+        </p>
+      </div>
+      <div class="p-2.5 border border-slate-200 rounded-2xl shrink-0 flex flex-col items-center">
+        <div id="qr-target" class="w-20 h-20"></div>
+        <span class="font-mono text-[9px] text-slate-400 mt-1">PREUVE OSINT</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================= INTERACTIVE ENGINE ======================= -->
+  <script>
+    lucide.createIcons();
+
+    // Dialog light-dismiss & command fallback
+    document.querySelectorAll('dialog[closedby="any"]').forEach((d) => {
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    });
+    document.querySelectorAll('button[commandfor]').forEach(
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('commandfor'));
+        const cmd = btn.getAttribute('command');
+        if (!target) return;
+        if (cmd === 'show-modal' && !target.open) target.showModal();
+        if (cmd === 'close' && target.open) target.close();
+      });
+    });
+
+    // ======================= MULTI-SCENARIO DATASETS =======================
+    const SCENARIOS = [
+      {
+        id: 'NAR-2026-089',
+        title: "Rumeur de rationnement d'eau potable et fermeture d'écoles",
+        peakRt: 2.48,
+        nodes: [
+          { id: 'n0', label: 'Acte Syndical Eau (PDF)', birth: 0, type: 'origin', reach: 500, disarm: 'Source Primaire #2026-114', radar: [5, 0, 5, 0, 10],
+            diff: '« Exercice technique de sectorisation hydraulique pendant <strong>40 minutes la nuit</strong>, sans impact scolaire. »' },
+          { id: 'n1', parent: 'n0', label: 'Brève Presse Locale', birth: 4, type: 'press', reach: 3800, disarm: 'Compte-rendu factuel', radar: [15, 10, 15, 5, 18],
+            diff: '« Travaux nocturnes ponctuels de 40 min sur le réseau d’eau mardi prochain. »' },
+          { id: 'n2', parent: 'n1', label: 'Communiqué Mairie', birth: 11, type: 'press', reach: 3100, disarm: 'Confirmation institutionnelle', radar: [8, 5, 10, 0, 12],
+            diff: '« Rappel : aucune coupure d’eau en journée ni dans les écoles de la métropole. »' },
+          { id: 'n3', parent: 'n0', label: 'Capture PDF Tronquée', birth: 6, type: 'drift', reach: 11200, disarm: 'DISARM T0086 : Omission durée', radar: [58, 88, 64, 25, 62],
+            diff: '« Maintenance <span class="token-del">de 40 min la nuit sans impact</span> → <span class="token-ins">Coupure d’eau secteur scolaire</span> »' },
+          { id: 'n4', parent: 'n3', label: 'Hub Miroir Pravda-FR (FIMI)', birth: 12, type: 'fimi', isSuper: true, reach: 38000, disarm: 'DISARM T0086 + T0049 Flooding', radar: [94, 92, 90, 96, 89],
+            diff: '« <span class="token-del">Maintenance 40 min</span> → <span class="token-ins">ALERTE : Tickets de rationnement d’eau &amp; écoles fermées lundi !</span> »' },
+          { id: 'n5', parent: 'n4', label: 'Canal TG « Infos Lyon »', birth: 17, type: 'fimi', reach: 16500, disarm: 'DISARM TA14 : Amplification', radar: [91, 86, 88, 90, 84],
+            diff: '« Exclusif : les élus cachent la pénurie d’eau potable dans les cantines ! »' },
+          { id: 'n6', parent: 'n4', label: 'Essaim 42 Bots X (Δt=18s)', birth: 20, type: 'fimi', reach: 21400, disarm: 'DISARM T0049 : Raid synchronisé', radar: [96, 92, 95, 99, 93],
+            diff: '« Rationnement d’eau imminent dans 12 départements : partagez avant censure ! »' },
+          { id: 'n7', parent: 'n5', label: 'Boucle WhatsApp Parents 69', birth: 25, type: 'viral', reach: 9200, disarm: 'Transfert vocal hyper-local', radar: [88, 80, 92, 35, 76],
+            diff: '« Message vocal : Gardez vos enfants lundi, plus d’eau potable à l’école ! »' },
+          { id: 'n8', parent: 'n5', label: 'Groupe Facebook Gironde 33', birth: 29, type: 'viral', reach: 8400, disarm: 'Saut inter-départemental', radar: [84, 78, 85, 42, 74],
+            diff: '« Bordeaux touché aussi par la fermeture secrète des écoles lundi ? »' },
+          { id: 'n9', parent: 'n6', label: 'TikTok / Reels Alarmiste', birth: 33, type: 'viral', reach: 14200, disarm: 'Mise en scène dramatisée', radar: [95, 90, 94, 72, 88],
+            diff: '« Vidéo virale : comment survivre au rationnement d’eau municipal »' }
+        ]
+      },
+      {
+        id: 'NAR-2026-094',
+        title: "Faux arrêté préfectoral de réquisition de logements vacants",
+        peakRt: 1.96,
+        nodes: [
+          { id: 'n0', label: 'Délibération Rénovation', birth: 0, type: 'origin', reach: 450, disarm: 'Acte Municipal #2026-402', radar: [5, 0, 5, 0, 8],
+            diff: '« Prime incitative volontaire pour la rénovation énergétique des logements vacants. »' },
+          { id: 'n1', parent: 'n0', label: 'Article Voix du Nord', birth: 5, type: 'press', reach: 4100, disarm: 'Information locale vérifiée', radar: [12, 8, 10, 0, 14],
+            diff: '« Subventions accrues pour remettre les biens vacants sur le marché locatif. »' },
+          { id: 'n2', parent: 'n0', label: 'Faux Cerfa Préfectoral', birth: 9, type: 'fimi', isSuper: true, reach: 29500, disarm: 'DISARM T0085 : Faux document', radar: [92, 95, 89, 94, 91],
+            diff: '« <span class="token-del">Prime incitative volontaire</span> → <span class="token-ins">Arrêté de réquisition immédiate sans indemnité des résidences !</span> »' },
+          { id: 'n3', parent: 'n2', label: 'Essaim 64 Comptes Sync', birth: 15, type: 'fimi', reach: 22000, disarm: 'DISARM T0049 : Flooding RRN', radar: [95, 90, 93, 98, 90],
+            diff: '« Les maires signent en cachette la confiscation des maisons familiales dès décembre ! »' },
+          { id: 'n4', parent: 'n3', label: 'Forums Propriétaires 59/62', birth: 23, type: 'viral', reach: 12400, disarm: 'Panique patrimoniale locale', radar: [86, 75, 88, 45, 79],
+            diff: '« Quelqu’un peut confirmer ce document de la préfecture de Lille sur les réquisitions ? »' },
+          { id: 'n5', parent: 'n3', label: 'Chaîne Vidéo Souverainiste', birth: 30, type: 'viral', reach: 16800, disarm: 'Généralisation nationale', radar: [90, 84, 86, 65, 85],
+            diff: '« Spoliation immobilière : le plan secret testé dans les Hauts-de-France ! »' }
+        ]
+      },
+      {
+        id: 'NAR-2026-102',
+        title: "Carte académique INRAE 2019 recyclée en blocage des marchés bretons",
+        peakRt: 1.54,
+        nodes: [
+          { id: 'n0', label: 'Diapo Colloque INRAE (2019)', birth: 0, type: 'origin', reach: 300, disarm: 'Archive HAL-Science 2019', radar: [5, 0, 0, 0, 5],
+            diff: '« Simulation académique théorique (millésime 2019) sur un bassin versant fictif. »' },
+          { id: 'n1', parent: 'n0', label: 'Reels Sans Date (2019 rogné)', birth: 8, type: 'drift', isSuper: true, reach: 24000, disarm: 'DISARM T0086 : Omission date', radar: [84, 96, 91, 55, 78],
+            diff: '« <span class="token-del">Exercice théorique 2019</span> → <span class="token-ins">URGENT : Carte secrète des marchés bretons interdits cette semaine !</span> »' },
+          { id: 'n2', parent: 'n1', label: 'Groupes Agriculteurs 35/29', birth: 16, type: 'viral', reach: 11500, disarm: 'Partage préventif local', radar: [78, 82, 85, 30, 70],
+            diff: '« Cette carte tourne partout à Rennes, est-ce un vrai arrêté sanitaire ? »' },
+          { id: 'n3', parent: 'n1', label: 'Comptes Clickbait Viraux', birth: 24, type: 'fimi', reach: 18200, disarm: 'Ferme d’engagement anxiogène', radar: [89, 90, 92, 82, 84],
+            diff: '« Pénurie organisée : voici les départements où les marchés vont fermer ! »' }
+        ]
+      }
+    ];
+
+    let currentScenario = SCENARIOS[0];
+    let currentTimeHours = 38.0;
+    let isPlaying = false;
+    let activeMode = 'phylogeny';
+
+    // Set of inoculated node IDs in Mode 1
+    const inoculatedNodeIds = new Set();
+
+    // Helper: check if a node or any of its ancestors is inoculated
+    function isNodeNeutralized(nodeId, nodesList) {
+      let curr = nodesList.find((n) => n.id === nodeId);
+      while (curr) {
+        if (inoculatedNodeIds.has(curr.id)) return true;
+        curr = nodesList.find((n) => n.id === curr.parent);
+      }
+      return false;
+    }
+
+    // ============================================================================
+    // MODE 1: D3 LIVING PHYLOGENY WITH PARTICLE SWARMS & RADAR POLYGON
+    // ============================================================================
+    let phyloSim, phyloParticleTimer;
+    let phyloNodeElements, phyloLinkElements;
+
+    function buildPhylogeny(scenario) {
+      const svg = d3.select('#phylogeny-svg');
+      svg.selectAll('*').remove();
+      if (phyloSim) phyloSim.stop();
+      if (phyloParticleTimer) phyloParticleTimer.stop();
+
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+      const nodes = scenario.nodes.map((d) => ({ ...d }));
+      const links = nodes
+        .filter((n) => n.parent)
+        .map((n) => ({ source: n.parent, target: n.id }));
+
+      nodes.forEach((n, idx) => {
+        const xRatio = n.birth / 36;
+        n.x = 160 + xRatio * (width - 340);
+        n.y = height * 0.48 + (idx % 2 === 0 ? -1 : 1) * (35 + idx * 16);
+        if (n.id === 'n0') {
+          n.fx = 150;
+          n.fy = height * 0.48;
+        }
+      });
+
+      // Subtle Temporal Meridian Lines
+      const bgGroup = svg.append('g');
+      [0, 12, 24, 36, 48].forEach((h) => {
+        const x = 150 + (h / 48) * (width - 300);
+        bgGroup.append('line')
+          .attr('x1', x).attr('x2', x)
+          .attr('y1', 85).attr('y2', height - 85)
+          .attr('stroke', 'rgba(15, 23, 42, 0.06)')
+          .attr('stroke-dasharray', '3,5');
+        bgGroup.append('text')
+          .attr('x', x).attr('y', height - 68)
+          .attr('text-anchor', 'middle')
+          .attr('font-family', 'JetBrains Mono, monospace')
+          .attr('font-size', '10px')
+          .attr('fill', '#94A3B8')
+          .text(`T + ${h}h`);
+      });
+
+      const ribbonGroup = svg.append('g');
+      const particleGroup = svg.append('g');
+      const rippleGroup = svg.append('g');
+      const nodeGroup = svg.append('g');
+
+      phyloSim = d3.forceSimulation(nodes)
+        .force('link', d3.forceLink(links).id((d) => d.id).distance(125).strength(0.85))
+        .force('charge', d3.forceManyBody().strength(-520))
+        .force('x', d3.forceX((d) => 150 + (d.birth / 42) * (width - 300)).strength(0.75))
+        .force('y', d3.forceY((d) => {
+          if (d.type === 'press') return height * 0.27;
+          if (d.type === 'origin') return height * 0.48;
+          return height * 0.60;
+        }).strength(0.32))
+        .force('collide', d3.forceCollide(46));
+
+      phyloLinkElements = ribbonGroup.selectAll('path')
+        .data(links)
+        .enter()
+        .append('path')
+        .attr('fill', 'none')
+        .attr('stroke-linecap', 'round');
+
+      // Create flowing particles along each link
+      const particles = [];
+      links.forEach((link) => {
+        for (let i = 0; i < 6; i++) {
+          const dot = particleGroup.append('circle').attr('r', 3);
+          particles.push({
+            dot,
+            link,
+            t: i / 6 + Math.random() * 0.12,
+            speed: 0.0045 + Math.random() * 0.002
+          });
+        }
+      });
+
+      phyloNodeElements = nodeGroup.selectAll('g.phylo-node')
+        .data(nodes)
+        .enter()
+        .append('g')
+        .attr('class', 'phylo-node cursor-pointer')
+        .call(
+          d3.drag()
+            .on('start', (event, d) => {
+              if (!event.active) phyloSim.alphaTarget(0.3).restart();
+              d.fx = d.x; d.fy = d.y;
+            })
+            .on('drag', (event, d) => {
+              d.fx = event.x; d.fy = event.y;
+            })
+            .on('end', (event, d) => {
+              if (!event.active) phyloSim.alphaTarget(0);
+              if (d.id !== 'n0') { d.fx = null; d.fy = null; }
+            })
+        )
+        .on('mouseenter', (_, d) => updateLensAndRadar(d, nodes))
+        .on('click', (_, d) => {
+          if (d.id === 'n0') return;
+          if (inoculatedNodeIds.has(d.id)) {
+            inoculatedNodeIds.delete(d.id);
+          } else {
+            inoculatedNodeIds.add(d.id);
+            spawnShockwaveRipple(rippleGroup, d.x, d.y, '#059669');
+          }
+          refreshPhylogenyVisuals(nodes, links);
+          updateLensAndRadar(d, nodes);
+          renderTimelineSparkline();
+        });
+
+      // Outer pulsing ring
+      phyloNodeElements.append('circle')
+        .attr('class', 'node-ring')
+        .attr('r', 28)
+        .attr('fill', 'none')
+        .attr('stroke-width', 2)
+        .attr('stroke-dasharray', '4,3');
+
+      // Main circle
+      phyloNodeElements.append('circle')
+        .attr('class', 'node-circle')
+        .attr('stroke', '#FFFFFF')
+        .attr('stroke-width', 2.5);
+
+      // Center icon/badge text
+      phyloNodeElements.append('text')
+        .attr('class', 'node-glyph')
+        .attr('dy', '0.35em')
+        .attr('text-anchor', 'middle')
+        .attr('font-family', 'JetBrains Mono, monospace')
+        .attr('font-size', '10px')
+        .attr('font-weight', '700')
+        .attr('fill', '#FFFFFF')
+        .attr('pointer-events', 'none');
+
+      // Node title label
+      phyloNodeElements.append('text')
+        .attr('y', 33)
+        .attr('text-anchor', 'middle')
+        .attr('font-family', 'Inter, sans-serif')
+        .attr('font-size', '11px')
+        .attr('font-weight', '600')
+        .attr('fill', '#0F172A')
+        .attr('pointer-events', 'none')
+        .text((d) => d.label);
+
+      // Timestamp tag
+      phyloNodeElements.append('text')
+        .attr('y', -25)
+        .attr('text-anchor', 'middle')
+        .attr('font-family', 'JetBrains Mono, monospace')
+        .attr('font-size', '9.5px')
+        .attr('fill', '#64748B')
+        .attr('pointer-events', 'none')
+        .text((d) => `T+${d.birth}h`);
+
+      phyloSim.on('tick', () => {
+        phyloLinkElements.attr('d', (d) => {
+          const dx = d.target.x - d.source.x;
+          const dy = d.target.y - d.source.y;
+          const dr = Math.sqrt(dx * dx + dy * dy) * 1.25;
+          return `M${d.source.x},${d.source.y}A${dr},${dr} 0 0,1 ${d.target.x},${d.target.y}`;
+        });
+        phyloNodeElements.attr('transform', (d) => `translate(${d.x}, ${d.y})`);
+      });
+
+      // Continuous Particle Animation Timer
+      phyloParticleTimer = d3.timer(() => {
+        particles.forEach((p) => {
+          const targetNode = p.link.target;
+          const visible = targetNode.birth <= currentTimeHours;
+          const neutralized = isNodeNeutralized(targetNode.id, nodes);
+
+          if (!visible || neutralized) {
+            p.dot.attr('opacity', 0);
+            return;
+          }
+
+          p.t = (p.t + p.speed) % 1;
+          const sx = p.link.source.x;
+          const sy = p.link.source.y;
+          const tx = p.link.target.x;
+          const ty = p.link.target.y;
+          const x = sx + (tx - sx) * p.t;
+          const y = sy + (ty - sy) * p.t - Math.sin(p.t * Math.PI) * 14;
+
+          p.dot
+            .attr('cx', x)
+            .attr('cy', y)
+            .attr('fill', targetNode.type === 'press' ? '#0284C7' : '#E11D48')
+            .attr('opacity', 0.85);
+        });
+      });
+
+      refreshPhylogenyVisuals(nodes, links);
+      const superNode = nodes.find((n) => n.isSuper) || nodes[1];
+      updateLensAndRadar(superNode, nodes);
+    }
+
+    function spawnShockwaveRipple(group, x, y, color) {
+      group.append('circle')
+        .attr('cx', x)
+        .attr('cy', y)
+        .attr('r', 14)
+        .attr('fill', 'none')
+        .attr('stroke', color)
+        .attr('stroke-width', 3)
+        .attr('opacity', 0.9)
+        .transition()
+        .duration(750)
+        .ease(d3.easeCubicOut)
+        .attr('r', 95)
+        .attr('stroke-width', 0.5)
+        .attr('opacity', 0)
+        .remove();
+    }
+
+    function refreshPhylogenyVisuals(nodes, links) {
+      if (!phyloNodeElements) return;
+
+      const getColor = (d) => {
+        if (inoculatedNodeIds.has(d.id)) return '#059669'; // Shielded node!
+        if (isNodeNeutralized(d.id, nodes)) return '#94A3B8'; // Downstream neutralized
+        if (d.type === 'origin') return '#0284C7';
+        if (d.type === 'press') return '#0EA5E9';
+        if (d.type === 'drift') return '#D97706';
+        return '#E11D48';
+      };
+
+      phyloNodeElements.transition().duration(250)
+        .style('opacity', (d) => {
+          if (d.birth > currentTimeHours) return 0.08;
+          if (isNodeNeutralized(d.id, nodes) && !inoculatedNodeIds.has(d.id)) return 0.28;
+          return 1;
+        });
+
+      phyloNodeElements.select('.node-circle')
+        .transition().duration(250)
+        .attr('r', (d) => {
+          if (d.birth > currentTimeHours) return 6;
+          if (isNodeNeutralized(d.id, nodes) && !inoculatedNodeIds.has(d.id)) return 8;
+          return Math.max(13, Math.min(26, Math.sqrt(d.reach) * 0.125));
+        })
+        .attr('fill', getColor);
+
+      phyloNodeElements.select('.node-glyph')
+        .text((d) => {
+          if (inoculatedNodeIds.has(d.id)) return '✓';
+          if (d.isSuper) return '!';
+          return '';
+        });
+
+      phyloNodeElements.select('.node-ring')
+        .attr('stroke', (d) => {
+          if (inoculatedNodeIds.has(d.id)) return '#059669';
+          if (d.isSuper) return '#E11D48';
+          return 'transparent';
+        });
+
+      phyloLinkElements.transition().duration(250)
+        .attr('stroke', (d) => {
+          if (isNodeNeutralized(d.target.id, nodes)) return '#CBD5E1';
+          if (d.target.type === 'press') return '#0EA5E9';
+          if (d.target.type === 'drift') return '#D97706';
+          return '#E11D48';
+        })
+        .attr('stroke-width', (d) => {
+          if (d.target.birth > currentTimeHours) return 1;
+          if (isNodeNeutralized(d.target.id, nodes)) return 1.5;
+          return Math.max(2, Math.sqrt(d.target.reach) * 0.042);
+        })
+        .attr('stroke-dasharray', (d) => (isNodeNeutralized(d.target.id, nodes) ? '4,5' : null))
+        .style('opacity', (d) => (d.target.birth > currentTimeHours ? 0.06 : 0.65));
+
+      // Counterfactual KPI calculations
+      const activeNodes = nodes.filter((n) => n.birth <= currentTimeHours);
+      const baselineReach = d3.sum(activeNodes, (n) => n.reach);
+      const actualReach = d3.sum(activeNodes, (n) =>
+        isNodeNeutralized(n.id, nodes) ? Math.round(n.reach * 0.05) : n.reach
+      );
+      const saved = Math.max(0, baselineReach - actualReach);
+      const savedPct = baselineReach > 0 ? Math.round((saved / baselineReach) * 100) : 0;
+
+      document.getElementById('bar-baseline-val').textContent = `${baselineReach.toLocaleString('fr-FR')} vues`;
+      document.getElementById('bar-actual-val').textContent = `${actualReach.toLocaleString('fr-FR')} vues`;
+      const fillEl = document.getElementById('bar-actual-fill');
+      fillEl.style.width = `${Math.max(6, 100 - savedPct)}%`;
+      fillEl.className = savedPct > 20
+        ? 'h-full bg-emerald-600 rounded-full transition-all duration-500'
+        : 'h-full bg-rose-600 rounded-full transition-all duration-500';
+      document.getElementById('saved-views-badge').textContent = `-${saved.toLocaleString('fr-FR')} vues (-${savedPct}%)`;
+
+      const pill = document.getElementById('phylo-shield-pill');
+      if (inoculatedNodeIds.size > 0) {
+        pill.textContent = `${inoculatedNodeIds.size} Sonde(s) Active(s)`;
+        pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
+        document.getElementById('btn-inoculate-text').textContent = 'Retirer les Sondes';
+      } else {
+        pill.textContent = '0 Sonde Active';
+        pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold';
+        document.getElementById('btn-inoculate-text').textContent = 'Neutraliser le Super-Propagateur';
+      }
+
+      const effRt = inoculatedNodeIds.size > 0
+        ? Math.max(0.72, currentScenario.peakRt * (1 - savedPct / 115))
+        : Math.min(currentScenario.peakRt, 0.75 + (currentTimeHours / 36) * (currentScenario.peakRt - 0.75));
+
+      const rtEl = document.getElementById('kpi-rt-val');
+      rtEl.textContent = effRt.toFixed(2);
+      rtEl.className = effRt >= 1.0
+        ? 'font-semibold text-rose-600 text-sm tabular-nums'
+        : 'font-semibold text-emerald-600 text-sm tabular-nums';
+      document.getElementById('kpi-reach-val').textContent = actualReach.toLocaleString('fr-FR');
+    }
+
+    // 5-Axis Rhetorical Radar Polygon inside Floating Lens
+    function updateLensAndRadar(node, nodesList) {
+      const neutralized = isNodeNeutralized(node.id, nodesList);
+      const effReach = neutralized ? Math.round(node.reach * 0.05) : node.reach;
+
+      document.getElementById('lens-step-tag').textContent = `NŒUD • T+${node.birth}H`;
+      document.getElementById('lens-reach-tag').textContent = `${effReach.toLocaleString('fr-FR')} vues`;
+      document.getElementById('lens-node-title').textContent = node.label;
+      document.getElementById('lens-disarm-badge').textContent = node.disarm;
+      document.getElementById('lens-diff-box').innerHTML = node.diff;
+
+      const [fear, omit, urg, bot] = node.radar;
+      document.getElementById('r-val-fear').textContent = `${fear}%`;
+      document.getElementById('r-val-omit').textContent = `${omit}%`;
+      document.getElementById('r-val-urg').textContent = `${urg}%`;
+      document.getElementById('r-val-bot').textContent = `${bot}%`;
+
+      // Render 5-Axis Radar Polygon in #radar-svg
+      const svg = d3.select('#radar-svg');
+      svg.selectAll('*').remove();
+      const cx = 65, cy = 60, maxR = 44;
+      const axes = ['PEUR', 'OMIT', 'URG', 'BOT', 'DIV'];
+
+      // Concentric pentagons
+      [0.35, 0.7, 1.0].forEach((lvl) => {
+        const pts = axes.map((_, i) => {
+          const angle = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+          return `${cx + Math.cos(angle) * maxR * lvl},${cy + Math.sin(angle) * maxR * lvl}`;
+        }).join(' ');
+        svg.append('polygon')
+          .attr('points', pts)
+          .attr('fill', 'none')
+          .attr('stroke', '#CBD5E1')
+          .attr('stroke-width', 0.8);
+      });
+
+      // Axis spokes & labels
+      axes.forEach((lbl, i) => {
+        const angle = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+        const x2 = cx + Math.cos(angle) * maxR;
+        const y2 = cy + Math.sin(angle) * maxR;
+        svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', x2).attr('y2', y2).attr('stroke', '#E2E8F0');
+        svg.append('text')
+          .attr('x', cx + Math.cos(angle) * (maxR + 11))
+          .attr('y', cy + Math.sin(angle) * (maxR + 11) + 3)
+          .attr('text-anchor', 'middle')
+          .attr('font-family', 'JetBrains Mono, monospace')
+          .attr('font-size', '7.5px')
+          .attr('fill', '#64748B')
+          .text(lbl);
+      });
+
+      // Data polygon
+      const dataPts = node.radar.map((val, i) => {
+        const angle = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+        const r = (val / 100) * maxR;
+        return `${cx + Math.cos(angle) * r},${cy + Math.sin(angle) * r}`;
+      }).join(' ');
+
+      const polyColor = neutralized ? '#059669' : node.type === 'origin' || node.type === 'press' ? '#0284C7' : '#E11D48';
+      svg.append('polygon')
+        .attr('points', dataPts)
+        .attr('fill', polyColor)
+        .attr('fill-opacity', 0.25)
+        .attr('stroke', polyColor)
+        .attr('stroke-width', 2);
+    }
+
+    document.getElementById('btn-inoculate-fimi').addEventListener('click', () => {
+      const superNode = currentScenario.nodes.find((n) => n.isSuper);
+      if (!superNode) return;
+      if (inoculatedNodeIds.size > 0) {
+        inoculatedNodeIds.clear();
+      } else {
+        inoculatedNodeIds.add(superNode.id);
+      }
+      buildPhylogeny(currentScenario);
+      renderTimelineSparkline();
+    });
+
+    document.getElementById('btn-reset-phylo').addEventListener('click', () => {
+      inoculatedNodeIds.clear();
+      currentTimeHours = 38;
+      document.getElementById('timeline-slider').value = 38;
+      document.getElementById('clock-display').textContent = 'T + 38.0 h';
+      buildPhylogeny(currentScenario);
+      renderTimelineSparkline();
+    });
+
+    // ============================================================================
+    // MODE 2: FRANCE 96 DÉPARTEMENTS WITH TRAVELING CONTAGION COMETS & SHIELDS
+    // ============================================================================
+    let cartoInitialized = false;
+    let cartoDeptSel, cartoArcSel, cartoShieldBadgesG, cartoCometTimer;
+    const shieldedDepts = new Set();
+
+    const DEPT_ONSET = { '69': 4, '75': 9, '33': 15, '13': 18, '59': 21, '62': 25, '35': 27, '44': 31, '31': 34, '67': 36 };
+    const DEPT_ARCS = [
+      { from: '69', to: '75', hour: 9 },
+      { from: '69', to: '33', hour: 15 },
+      { from: '69', to: '13', hour: 18 },
+      { from: '75', to: '59', hour: 21 },
+      { from: '59', to: '62', hour: 25 },
+      { from: '75', to: '35', hour: 27 },
+      { from: '35', to: '44', hour: 31 },
+      { from: '33', to: '31', hour: 34 }
+    ];
+
+    function isDeptProtected(code) {
+      if (shieldedDepts.has(code)) return true;
+      const parentArc = DEPT_ARCS.find((a) => a.to === code);
+      if (parentArc && isDeptProtected(parentArc.from)) return true;
+      return false;
+    }
+
+    async function initCartography() {
+      if (cartoInitialized) {
+        refreshCartography();
+        return;
+      }
+      cartoInitialized = true;
+
+      const svg = d3.select('#carto-svg');
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+      const g = svg.append('g');
+      svg.call(d3.zoom().scaleExtent([0.85, 6]).on('zoom', (e) => g.attr('transform', e.transform)));
+
+      const tooltip = document.getElementById('carto-tooltip');
+
+      try {
+        const geojson = await d3.json(
+          'https://cdn.jsdelivr.net/gh/gregoiredavid/france-geojson@master/departements-version-simplifiee.geojson'
+        );
+
+        const projection = d3.geoConicConformal()
+          .center([2.454071, 46.279229])
+          .scale(Math.min(width, height) * 3.55)
+          .translate([width / 2, height / 2]);
+
+        const path = d3.geoPath().projection(projection);
+        const centroids = {};
+
+        cartoDeptSel = g.selectAll('path.dept')
+          .data(geojson.features)
+          .enter()
+          .append('path')
+          .attr('class', 'dept cursor-pointer transition-colors duration-200')
+          .attr('d', path)
+          .attr('stroke', '#F4F2EC')
+          .attr('stroke-width', 1)
+          .each((d) => { centroids[d.properties.code] = path.centroid(d); })
+          .on('mousemove', (event, d) => {
+            const code = d.properties.code;
+            const shielded = shieldedDepts.has(code);
+            tooltip.classList.remove('hidden');
+            tooltip.style.left = `${event.clientX + 14}px`;
+            tooltip.style.top = `${event.clientY + 14}px`;
+            tooltip.innerHTML = `
+              <div class="font-serif font-semibold text-sm text-slate-900">${d.properties.nom} (${code})</div>
+              <div class="font-mono text-[10px] ${shielded ? 'text-sky-700' : 'text-slate-500'} mt-0.5">
+                ${shielded ? '✓ Bouclier Cellule Locale Actif' : 'Cliquez pour déployer un coupe-feu local'}
+              </div>
+            `;
+          })
+          .on('mouseleave', () => tooltip.classList.add('hidden'))
+          .on('click', (_, d) => {
+            const code = d.properties.code;
+            if (shieldedDepts.has(code)) shieldedDepts.delete(code);
+            else shieldedDepts.add(code);
+            refreshCartography();
+          });
+
+        // Contagion Arcs
+        const arcNodes = [];
+        cartoArcSel = g.selectAll('path.c-arc')
+          .data(DEPT_ARCS)
+          .enter()
+          .append('path')
+          .attr('class', 'c-arc pointer-events-none')
+          .attr('d', (a) => {
+            const c1 = centroids[a.from];
+            const c2 = centroids[a.to];
+            if (!c1 || !c2) return '';
+            const dx = c2[0] - c1[0];
+            const dy = c2[1] - c1[1];
+            const dr = Math.sqrt(dx * dx + dy * dy) * 1.25;
+            return `M${c1[0]},${c1[1]}A${dr},${dr} 0 0,1 ${c2[0]},${c2[1]}`;
+          })
+          .attr('fill', 'none')
+          .attr('stroke-width', 2.2)
+          .each(function (a) {
+            arcNodes.push({ pathEl: this, arc: a, offset: Math.random() });
+          });
+
+        // Traveling Comets Layer
+        const cometG = g.append('g').attr('class', 'pointer-events-none');
+        arcNodes.forEach((an) => {
+          an.comet = cometG.append('circle').attr('r', 4).attr('fill', '#E11D48');
+        });
+
+        cartoShieldBadgesG = g.append('g').attr('class', 'pointer-events-none');
+
+        // Hotspot department codes
+        Object.keys(DEPT_ONSET).forEach((code) => {
+          const c = centroids[code];
+          if (!c) return;
+          g.append('text')
+            .attr('x', c[0]).attr('y', c[1] + 3)
+            .attr('text-anchor', 'middle')
+            .attr('font-family', 'JetBrains Mono, monospace')
+            .attr('font-size', '9.5px')
+            .attr('font-weight', '700')
+            .attr('fill', '#0F172A')
+            .attr('pointer-events', 'none')
+            .text(code);
+        });
+
+        // Animate Comets along active Contagion Arcs
+        cartoCometTimer = d3.timer(() => {
+          if (activeMode !== 'cartography') return;
+          arcNodes.forEach((an) => {
+            const blocked = isDeptProtected(an.arc.from) || isDeptProtected(an.arc.to);
+            const active = currentTimeHours >= an.arc.hour && !blocked;
+            if (!active) {
+              an.comet.attr('opacity', 0);
+              return;
+            }
+            const len = an.pathEl.getTotalLength();
+            if (len === 0) return;
+            an.offset = (an.offset + 0.008) % 1;
+            const pt = an.pathEl.getPointAtLength(an.offset * len);
+            an.comet.attr('cx', pt.x).attr('cy', pt.y).attr('opacity', 0.95);
+          });
+        });
+
+        refreshCartography();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function refreshCartography() {
+      if (!cartoDeptSel) return;
+
+      let infectedCount = 0;
+      let savedCount = 0;
+
+      cartoDeptSel.attr('fill', (d) => {
+        const code = d.properties.code;
+        if (shieldedDepts.has(code)) return '#0284C7';
+        const onset = DEPT_ONSET[code];
+        if (!onset || currentTimeHours < onset) return '#E5E2D9';
+        if (isDeptProtected(code)) {
+          savedCount++;
+          return '#A7F3D0';
+        }
+        infectedCount++;
+        return currentTimeHours - onset > 10 ? '#E11D48' : '#F59E0B';
+      });
+
+      cartoArcSel
+        .attr('stroke', (a) => (isDeptProtected(a.from) || isDeptProtected(a.to) ? '#0284C7' : '#E11D48'))
+        .attr('stroke-dasharray', (a) => (isDeptProtected(a.from) || isDeptProtected(a.to) ? '3,5' : null))
+        .style('opacity', (a) => (currentTimeHours >= a.hour ? 0.78 : 0.08));
+
+      document.getElementById('carto-infected-count').textContent = `${infectedCount} dépt(s)`;
+      document.getElementById('carto-shield-count').textContent = `${shieldedDepts.size} actif(s)`;
+      document.getElementById('carto-saved-count').textContent = `${savedCount} protégé(s)`;
+    }
+
+    document.getElementById('btn-shield-hubs').addEventListener('click', () => {
+      shieldedDepts.add('69');
+      shieldedDepts.add('75');
+      refreshCartography();
+    });
+
+    document.getElementById('btn-clear-carto').addEventListener('click', () => {
+      shieldedDepts.clear();
+      refreshCartography();
+    });
+
+    // ============================================================================
+    // MODE 3: THREE.JS 3D FORCEFIELD, BRIDGE PULSES & REAL-TIME PROJECTED HUD
+    // ============================================================================
+    let threeReady = false;
+    let raidRule = 'bridged';
+    let botSwarm = [];
+    let coreMesh, domeMesh, threeWorld, threeCamera, threeScene, threeRenderer;
+    let targetCamPos = new THREE.Vector3(0, 24, 68);
+
+    function initThreeLab() {
+      if (threeReady) return;
+      threeReady = true;
+
+      const canvas = document.getElementById('raid3d-canvas');
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      threeScene = new THREE.Scene();
+      threeCamera = new THREE.PerspectiveCamera(46, width / height, 0.1, 1000);
+      threeCamera.position.copy(targetCamPos);
+
+      threeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      threeRenderer.setSize(width, height);
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      threeRenderer.setClearColor(0x080c14, 1);
+
+      threeWorld = new THREE.Group();
+      threeScene.add(threeWorld);
+
+      const grid = new THREE.GridHelper(120, 28, 0x1e293b, 0x111827);
+      grid.position.= -   threeWorld.add(grid);
+
+      threeScene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const pLight = new THREE.PointLight(0x38bdf8, 2.2, 180);
+      pLight.position.set(25, 45, 35);
+      threeScene.add(pLight);
+
+      // Consensus Core Sphere
+      coreMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(2.8, 32, 32),
+        new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.5, roughness: 0.2 })
+      );
+      coreMesh.position.set(0, 6, 0);
+      threeWorld.add(coreMesh);
+
+      // Geodesic Anti-Infiltration Forcefield Dome
+      domeMesh = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(7.2, 2),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.28 })
+      );
+      domeMesh.position.copy(coreMesh.position);
+      threeWorld.add(domeMesh);
+
+      // Ecosystem A (Left) & Ecosystem B (Right) + Traveling Golden Bridge Pulses
+      const sphereGeo = new THREE.SphereGeometry(0.82, 16, 16);
+      const bridgePulses = [];
+
+      for (let i = 0; i < 20; i++) {
+        const mA = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+        mA.position.set(-24 + (Math.random() - 0.5) * 9, 6 + (Math.random() - 0.5) * 7, (Math.random() - 0.5) * 10);
+        threeWorld.add(mA);
+
+        const mB = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0x34d399 }));
+        mB.position.set(24 + (Math.random() - 0.5) * 9, 6 + (Math.random() - 0.5) * 7, (Math.random() - 0.5) * 10);
+        threeWorld.add(mB);
+
+        if (i < 12) {
+          const curve = new THREE.QuadraticBezierCurve3(
+            mA.position,
+            new THREE.Vector3(0, 12 + (i % 4) * 1.5, 0),
+            mB.position
+          );
+          const pts = curve.getPoints(28);
+          const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+          const lineMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.32 });
+          threeWorld.add(new THREE.Line(lineGeo, lineMat));
+
+          // Golden pulse particle traveling along the bridge curve
+          const pulseMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.42, 8, 8),
+            new THREE.MeshBasicMaterial({ color: 0xfde047 })
+          );
+          threeWorld.add(pulseMesh);
+          bridgePulses.push({ mesh: pulseMesh, curve, t: Math.random(), speed: 0.004 + Math.random() * 0.003 });
+        }
+      }
+
+      // Orbit Dragging
+      let dragging = false, px = 0, py = 0;
+      canvas.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; });
+      window.addEventListener('pointerup', () => (dragging = false));
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        threeWorld.rotation.y += (e.clientX - px) * 0.006;
+        threeWorld.rotation.x = Math.max(-0.45, Math.min(0.45, threeWorld.rotation.x + (e.clientY - py) * 0.005));
+        px = e.clientX; py = e.clientY;
+      });
+
+      function projectLabel(el, vec3) {
+        const v = vec3.clone();
+        v.applyMatrix4(threeWorld.matrixWorld);
+        v.project(threeCamera);
+        const x = (v.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-(v.y * 0.5) + 0.5) * window.innerHeight;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (activeMode !== 'raid3d') return;
+
+        threeCamera.position.lerp(targetCamPos, 0.05);
+        threeCamera.lookAt(0, 2, 0);
+
+        if (!dragging) threeWorld.rotation.y += 0.0018;
+
+        // Animate Golden Cross-Ecosystem Bridge Pulses
+        bridgePulses.forEach((bp) => {
+          bp.t = (bp.t + bp.speed) % 1;
+          bp.mesh.position.copy(bp.curve.getPoint(bp.t));
+        });
+
+        // Animate Bot Swarm
+        botSwarm.forEach((bot) => {
+          const target = raidRule === 'bridged' ? domeMesh.position : coreMesh.position;
+          const dir = new THREE.Vector3().subVectors(target, bot.mesh.position);
+          const dist = dir.length();
+          dir.normalize();
+
+          if (raidRule === 'bridged') {
+            if (dist > 7.8) {
+              bot.mesh.position.addScaledVector(dir, 0.32);
+            } else {
+              // Deflected by Geodesic Shield!
+              bot.mesh.position.y -= 0.42;
+              bot.mesh.position.x += (Math.random() - 0.5) * 0.5;
+              domeMesh.material.opacity = 0.55;
+            }
+          } else {
+            if (dist > 2.4) bot.mesh.position.addScaledVector(dir, 0.35);
+          }
+        });
+
+        domeMesh.material.opacity = Math.max(0.26, domeMesh.material.opacity * 0.96);
+
+        // Update Core Position & Shield visibility
+        if (botSwarm.length > 0 && raidRule === 'naive') {
+          coreMesh.position.lerp(new THREE.Vector3(14, -7, 4), 0.04);
+          coreMesh.material.color.setHex(0xf43f5e);
+          coreMesh.material.emissive.setHex(0xe11d48);
+          domeMesh.visible = false;
+        } else {
+          coreMesh.position.lerp(new THREE.Vector3(0, 6, 0), 0.06);
+          coreMesh.material.color.setHex(0x34d399);
+          coreMesh.material.emissive.setHex(0x059669);
+          domeMesh.visible = true;
+          domeMesh.position.copy(coreMesh.position);
+          domeMesh.rotation.y -= 0.012;
+        }
+
+        // Project 3D coordinates to 2D Floating HTML Labels
+        projectLabel(document.getElementById('lbl-core'), new THREE.Vector3(coreMesh.position.x, coreMesh.position.y + 4.8, coreMesh.position.z));
+        projectLabel(document.getElementById('lbl-eco-a'), new THREE.Vector3(-24, 12, 0));
+        projectLabel(document.getElementById('lbl-eco-b'), new THREE.Vector3(24, 12, 0));
+        if (botSwarm.length > 0) {
+          projectLabel(document.getElementById('lbl-raid'), new THREE.Vector3(16, -11, 4));
+        }
+
+        threeRenderer.render(threeScene, threeCamera);
+      }
+      animate();
+    }
+
+    function spawnRaidSwarm() {
+      if (!threeWorld) return;
+      const coneGeo = new THREE.ConeGeometry(0.65, 1.7, 8);
+      const coneMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.65 });
+      for (let i = 0; i < 60; i++) {
+        const mesh = new THREE.Mesh(coneGeo, coneMat);
+        mesh.position.set(16 + (Math.random() - 0.5) * 18, -13 - Math.random() * 6, (Math.random() - 0.5) * 18);
+        threeWorld.add(mesh);
+        botSwarm.push({ mesh });
+      }
+      document.getElementById('lbl-raid').classList.remove('hidden');
+      updateRaidStatusUI();
+    }
+
+    function purgeRaidSwarm() {
+      botSwarm.forEach((b) => threeWorld.remove(b.mesh));
+      botSwarm = [];
+      document.getElementById('lbl-raid').classList.add('hidden');
+      updateRaidStatusUI();
+    }
+
+    function updateRaidStatusUI() {
+      const pill = document.getElementById('raid-status-pill');
+      const coreLbl = document.getElementById('lbl-core');
+      if (botSwarm.length > 0 && raidRule === 'naive') {
+        pill.textContent = 'CAPTURÉ PAR LE RAID';
+        pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/25 text-rose-300 border border-rose-500/40';
+        coreLbl.textContent = '⚠ Consensus Capturé par Essaim Bot !';
+        coreLbl.className = 'label-3d px-2.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 font-mono text-[10px] backdrop-blur-md shadow-lg';
+      } else if (botSwarm.length > 0 && raidRule === 'bridged') {
+        pill.textContent = 'RAID REPOUSSÉ (σ=0.96)';
+        pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        coreLbl.textContent = '✓ Raid Bloqué par Pontage Inter-Écosystèmes';
+        coreLbl.className = 'label-3d px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-mono text-[10px] backdrop-blur-md shadow-lg';
+      } else {
+        pill.textContent = 'BOUCLIER ACTIF';
+        pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        coreLbl.textContent = 'Noyau de Consensus • σ = 0.96';
+        coreLbl.className = 'label-3d px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-mono text-[10px] backdrop-blur-md shadow-lg';
+      }
+    }
+
+    document.getElementById('btn-fire-raid').addEventListener('click', spawnRaidSwarm);
+    document.getElementById('btn-purge-raid').addEventListener('click', purgeRaidSwarm);
+
+    document.getElementById('btn-rule-bridged').addEventListener('click', () => {
+      raidRule = 'bridged';
+      document.getElementById('btn-rule-bridged').className = 'py-1.5 px-2 rounded-lg font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer transition';
+      document.getElementById('btn-rule-naive').className = 'py-1.5 px-2 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer transition';
+      updateRaidStatusUI();
+    });
+
+    document.getElementById('btn-rule-naive').addEventListener('click', () => {
+      raidRule = 'naive';
+      document.getElementById('btn-rule-naive').className = 'py-1.5 px-2 rounded-lg font-medium bg-rose-500/25 text-rose-300 border border-rose-500/40 cursor-pointer transition';
+      document.getElementById('btn-rule-bridged').className = 'py-1.5 px-2 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer transition';
+      updateRaidStatusUI();
+    });
+
+    document.querySelectorAll('.cam-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = btn.getAttribute('data-cam');
+        if (preset === 'overview') targetCamPos.set(0, 24, 68);
+        if (preset === 'top') targetCamPos.set(0, 75, 12);
+        if (preset === 'core') targetCamPos.set(0, 10, 32);
+      });
+    });
+
+    // ============================================================================
+    // UNIVERSAL TIMELINE SCRUBBER & SCENARIO SWITCHER
+    // ============================================================================
+    function renderTimelineSparkline() {
+      const svg = d3.select('#timeline-spark-svg');
+      svg.selectAll('*').remove();
+
+      const hasShield = inoculatedNodeIds.size > 0;
+      const pts = d3.range(0, 49, 2).map((h) => {
+        const rt = hasShield && h >= 12
+          ? Math.max(0.68, currentScenario.peakRt * Math.exp(-(h - 12) * 0.085))
+          : 0.65 + (currentScenario.peakRt - 0.65) * Math.sin(Math.min(Math.PI * 0.85, (h / 36) * Math.PI * 0.72));
+        return { h, rt };
+      });
+
+      const x = d3.scaleLinear().domain([0, 48]).range([0, 600]);
+      const y = d3.scaleLinear().domain([0, 2.8]).range([36, 2]);
+
+      const area = d3.area().x((d) => x(d.h)).y0(38).y1((d) => y(d.rt)).curve(d3.curveCatmullRom);
+      svg.append('path')
+        .datum(pts)
+        .attr('d', area)
+        .attr('fill', hasShield ? 'rgba(5, 150, 105, 0.22)' : 'rgba(225, 29, 72, 0.18)');
+
+      const line = d3.line().x((d) => x(d.h)).y((d) => y(d.rt)).curve(d3.curveCatmullRom);
+      svg.append('path')
+        .datum(pts)
+        .attr('d', line)
+        .attr('fill', 'none')
+        .attr('stroke', hasShield ? '#059669' : '#E11D48')
+        .attr('stroke-width', 2);
+    }
+
+    const slider = document.getElementById('timeline-slider');
+    slider.addEventListener('input', (e) => {
+      currentTimeHours = parseFloat(e.target.value);
+      document.getElementById('clock-display').textContent = `T + ${currentTimeHours.toFixed(1)} h`;
+      refreshPhylogenyVisuals(currentScenario.nodes, []);
+      refreshCartography();
+    });
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      if (isPlaying && currentTimeHours >= 48) currentTimeHours = 2;
+    });
+
+    setInterval(() => {
+      if (!isPlaying) return;
+      currentTimeHours += 0.5;
+      if (currentTimeHours >= 48) {
+        currentTimeHours = 48;
+        isPlaying = false;
+      }
+      slider.value = currentTimeHours;
+      document.getElementById('clock-display').textContent = `T + ${currentTimeHours.toFixed(1)} h`;
+      refreshPhylogenyVisuals(currentScenario.nodes, []);
+      refreshCartography();
+    }, 55);
+
+    // Mode Switching
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMode = btn.getAttribute('data-mode');
+        ['phylogeny', 'cartography', 'raid3d'].forEach((m) => {
+          document.getElementById(`mode-${m}`).classList.toggle('hidden', m !== activeMode);
+        });
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'mode-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 bg-slate-900 text-white shadow-sm cursor-pointer'
+            : 'mode-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer';
+        });
+        if (activeMode === 'cartography') initCartography();
+        if (activeMode === 'raid3d') initThreeLab();
+      });
+    });
+
+    // Scenario Switching
+    function selectScenario(idx) {
+      currentScenario = SCENARIOS[idx];
+      inoculatedNodeIds.clear();
+      buildPhylogeny(currentScenario);
+      renderTimelineSparkline();
+
+      document.getElementById('bulletin-id-tag').textContent = `ALERTE VÉRIFIÉE • ${currentScenario.id}`;
+      document.getElementById('bulletin-headline').textContent = currentScenario.title;
+      const qrBox = document.getElementById('qr-target');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, {
+        text: `https://observatoire-narratif.fr/trace/${currentScenario.id}`,
+        width: 76,
+        height: 76,
+        colorDark: '#0F172A',
+        colorLight: '#FFFFFF'
+      });
+    }
+
+    document.getElementById('scenario-select').addEventListener('change', (e) => {
+      selectScenario(Number(e.target.value));
+    });
+
+    document.getElementById('btn-confirm-probe').addEventListener('click', () => {
+      document.getElementById('probe-dialog').close();
+      const superNode = currentScenario.nodes.find((n) => n.isSuper);
+      if (superNode) {
+        inoculatedNodeIds.add(superNode.id);
+        buildPhylogeny(currentScenario);
+        renderTimelineSparkline();
+      }
+    });
+
+    // Initial Boot
+    selectScenario(0);
+  </script>
+</body>
+
+</html>

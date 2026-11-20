@@ -769,52 +769,6 @@
       "role": "reply"
     },
     {
-      "id": "tg:trottasilvano/40328",
-      "kind": "post",
-      "platform": "telegram",
-      "lane": "telegram",
-      "time_iso": "2025-01-04T06:18:46Z",
-      "created_ms": 1735971526000,
-      "title": "Ce médecin traite ses patients atteints de cancer avec de de l' ivermectine , du mébendazole et du fenbendazole. Et ils commencent à lui fa…",
-      "text": "Ce médecin traite ses patients atteints de cancer avec de de l' ivermectine , du mébendazole et du fenbendazole. Et ils commencent à lui faire part des résultats de leurs tests et les témoignages sont à couper le souffle ! Les trolls de Big Pharma suffoquent.... https://x.com/makismd/status/1875265828842590279?s=46&t=el6_DPv2BxD85K-hXjASWw",
-      "author": "trottasilvano",
-      "metrics": {
-        "likes": 0,
-        "retweets": 0,
-        "quotes": 0,
-        "replies": 0,
-        "views": 69500
-      },
-      "image": null,
-      "url": "https://t.me/trottasilvano/40328",
-      "has_note": false,
-      "discovery_order": 357,
-      "role": "amplifier"
-    },
-    {
-      "id": "tg:trottasilvano/39897",
-      "kind": "post",
-      "platform": "telegram",
-      "lane": "telegram",
-      "time_iso": "2024-12-17T17:51:09Z",
-      "created_ms": 1734457869000,
-      "title": "Plusieurs études l'ont démontré, mais cela ne plait pas à Big Pharma. Une patiente de 70 ans atteinte d’un cancer du sein de stade 4 avec m…",
-      "text": "Plusieurs études l'ont démontré, mais cela ne plait pas à Big Pharma. Une patiente de 70 ans atteinte d’un cancer du sein de stade 4 avec métastases osseuses et cérébrales constate une amélioration spectaculaire de sa qualité de vie ! https://pgibertie.com/2024/12/16/une-patiente-de-70-ans-atteinte-dun-cancer-du-sein-de-stade-4-avec-metastases-osseuses-et-cerebrales-constate-une-amelioration-spectaculaire-de-sa-qualite-de-vie/",
-      "author": "trottasilvano",
-      "metrics": {
-        "likes": 0,
-        "retweets": 0,
-        "quotes": 0,
-        "replies": 0,
-        "views": 64800
-      },
-      "image": null,
-      "url": "https://t.me/trottasilvano/39897",
-      "has_note": false,
-      "discovery_order": 358,
-      "role": "amplifier"
-    },
-    {
       "id": "echo:x:2118606814355026066:shares",
       "kind": "echo",
       "platform": "x",
@@ -1248,280 +1202,270 @@
     {
       "t": 15,
       "op": "add_node",
-      "id": "tg:trottasilvano/39897"
-    },
-    {
-      "t": 16,
-      "op": "add_node",
-      "id": "tg:trottasilvano/40328"
-    },
-    {
-      "t": 17,
-      "op": "add_node",
       "id": "x:2118633603231776840"
     },
     {
-      "t": 18,
+      "t": 16,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118633603231776840"
     },
     {
-      "t": 19,
+      "t": 17,
       "op": "add_node",
       "id": "x:2118648664264679669"
     },
     {
-      "t": 20,
+      "t": 18,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118648664264679669"
     },
     {
-      "t": 21,
+      "t": 19,
       "op": "add_node",
       "id": "x:2118664709125685524"
     },
     {
-      "t": 22,
+      "t": 20,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118664709125685524"
     },
     {
-      "t": 23,
+      "t": 21,
       "op": "add_node",
       "id": "x:2118674210826432936"
     },
     {
-      "t": 24,
+      "t": 22,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118674210826432936"
     },
     {
-      "t": 25,
+      "t": 23,
       "op": "add_node",
       "id": "x:2118696473823158711"
     },
     {
-      "t": 26,
+      "t": 24,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118696473823158711"
     },
     {
-      "t": 27,
+      "t": 25,
       "op": "add_node",
       "id": "x:2118699523270910435"
     },
     {
-      "t": 28,
+      "t": 26,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118699523270910435"
     },
     {
-      "t": 29,
+      "t": 27,
       "op": "add_node",
       "id": "x:2118728677252886747"
     },
     {
-      "t": 30,
+      "t": 28,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118728677252886747"
     },
     {
-      "t": 31,
+      "t": 29,
       "op": "add_node",
       "id": "x:2118737558213447949"
     },
     {
-      "t": 32,
+      "t": 30,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118737558213447949"
     },
     {
-      "t": 33,
+      "t": 31,
       "op": "add_node",
       "id": "x:2118751759451709503"
     },
     {
-      "t": 34,
+      "t": 32,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118751759451709503"
     },
     {
-      "t": 35,
+      "t": 33,
       "op": "add_node",
       "id": "x:2118754950914142631"
     },
     {
-      "t": 36,
+      "t": 34,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118754950914142631"
     },
     {
-      "t": 37,
+      "t": 35,
       "op": "add_node",
       "id": "x:2118761926712803334"
     },
     {
-      "t": 38,
+      "t": 36,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118761926712803334"
     },
     {
-      "t": 39,
+      "t": 37,
       "op": "add_node",
       "id": "x:2118766397803123095"
     },
     {
-      "t": 40,
+      "t": 38,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118766397803123095"
     },
     {
-      "t": 41,
+      "t": 39,
       "op": "add_node",
       "id": "x:2118771796786692526"
     },
     {
-      "t": 42,
+      "t": 40,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118771796786692526"
     },
     {
-      "t": 43,
+      "t": 41,
       "op": "add_node",
       "id": "x:2118778767535727076"
     },
     {
-      "t": 44,
+      "t": 42,
       "op": "add_edge",
       "id": "QUOTES:x:2118606814355026066->x:2118778767535727076"
     },
     {
-      "t": 45,
+      "t": 43,
       "op": "add_node",
       "id": "x:2118782553230569730"
     },
     {
-      "t": 46,
+      "t": 44,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118782553230569730"
     },
     {
-      "t": 47,
+      "t": 45,
       "op": "add_node",
       "id": "x:2118828308028850305"
     },
     {
-      "t": 48,
+      "t": 46,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118828308028850305"
     },
     {
-      "t": 49,
+      "t": 47,
       "op": "add_node",
       "id": "x:2118832512067596366"
     },
     {
-      "t": 50,
+      "t": 48,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118832512067596366"
     },
     {
-      "t": 51,
+      "t": 49,
       "op": "add_node",
       "id": "x:2118850640562774209"
     },
     {
-      "t": 52,
+      "t": 50,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118850640562774209"
     },
     {
-      "t": 53,
+      "t": 51,
       "op": "add_node",
       "id": "x:2118940017691128278"
     },
     {
-      "t": 54,
+      "t": 52,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118940017691128278"
     },
     {
-      "t": 55,
+      "t": 53,
       "op": "add_node",
       "id": "x:2118994530754265549"
     },
     {
-      "t": 56,
+      "t": 54,
       "op": "add_edge",
       "id": "REPLIES_TO:x:2118606814355026066->x:2118994530754265549"
     },
     {
-      "t": 57,
+      "t": 55,
       "op": "add_node",
       "id": "echo:x:2118606814355026066:replies"
     },
     {
-      "t": 58,
+      "t": 56,
       "op": "add_edge",
       "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:replies"
     },
     {
-      "t": 59,
+      "t": 57,
       "op": "add_node",
       "id": "x:2119133175293374702"
     },
     {
-      "t": 60,
+      "t": 58,
       "op": "add_edge",
       "id": "QUOTES:x:2118606814355026066->x:2119133175293374702"
     },
     {
-      "t": 61,
+      "t": 59,
       "op": "add_node",
       "id": "echo:x:2118606814355026066:shares"
     },
     {
-      "t": 62,
+      "t": 60,
       "op": "add_edge",
       "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:shares"
     },
     {
-      "t": 63,
+      "t": 61,
       "op": "add_node",
       "id": "x:2119243899877118104"
     },
     {
-      "t": 64,
+      "t": 62,
       "op": "add_edge",
       "id": "QUOTES:x:2118606814355026066->x:2119243899877118104"
     },
     {
-      "t": 65,
+      "t": 63,
       "op": "add_node",
       "id": "x:2119504255656583279"
     },
     {
-      "t": 66,
+      "t": 64,
       "op": "add_edge",
       "id": "QUOTES:x:2118606814355026066->x:2119504255656583279"
     },
     {
-      "t": 67,
+      "t": 65,
       "op": "add_node",
       "id": "x:2119510519271002235"
     },
     {
-      "t": 68,
+      "t": 66,
       "op": "add_edge",
       "id": "QUOTES:x:2118606814355026066->x:2119510519271002235"
     },
     {
-      "t": 69,
+      "t": 67,
       "op": "add_node",
       "id": "x:2119699425102582209"
     },
     {
-      "t": 70,
+      "t": 68,
       "op": "add_edge",
       "id": "QUOTES:x:2118606814355026066->x:2119699425102582209"
     }

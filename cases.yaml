@@ -41,3 +41,11 @@ cases:
     window_days_after: 14
     telegram_channels: ["stratpol"]
     telegram_queries: ["sabotage", "nucléaire"]
+
+  - case_id: fr-006
+    title: "Valdaï : communiqué Telegram MoD → X"
+    seed_tweet_id: "2005940689008263596"
+    note_id: "2006050888318582914"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
