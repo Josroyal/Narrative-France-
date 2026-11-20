@@ -1,0 +1,1389 @@
+{
+  "case": {
+    "id": "fr-010",
+    "title": "Faux élu PS d'Occitanie (Navarro)",
+    "note": {
+      "text": "Manuel Navarro n'est pas élu PS d'Occitanie. Il a démissionné en 2015 de son poste de 1er adjoint à L'Isle-en-Dodon et n'exerce plus aucun mandat électif.    https://www.ladepeche.fr/article/2015/08/19/2161499-crise-confiance-mairie-1er-adjoint-explique.html  https://x.com/ideashumanumest/status/2107015121692131362  https://www.ladepeche.fr/elections/resultats/haute-garonne_31/l-isle-en-dodon_31230  https://fr.wikipedia.org/wiki/Mandature_2021-2028_du_conseil_r%C3%A9gional_d%27Occitanie",
+      "created_iso": "2026-10-13T10:41:30Z",
+      "first_shown_iso": "2026-10-14T08:17:35Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2109916428195524903",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T07:57:31Z",
+      "created_ms": 1791878251000,
+      "title": "Bonjour @faureolivier et @rglucks1.",
+      "text": "Bonjour @faureolivier et @rglucks1.\n\nPeut-on être élu PS d’Occitanie et écrire ces horreurs et ces menaces de mort ?\n\nUne voix pour condamner chez PS/PP ? https://t.co/oYvqyToSRY",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 3914,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 71,
+        "views": 0
+      },
+      "image": "media/x_2109916428195524903.jpg",
+      "url": "https://x.com/AvecJLM/status/2109916428195524903",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:18b9e72ee32d618d",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2021-05-29T00:00:00Z",
+      "created_ms": 1622246400000,
+      "title": "Mandature 2021-2028 du conseil régional d'Occitanie — Wikipédia",
+      "text": "Mandature 2021-2028 du conseil régional d'Occitanie — Wikipédia\n\nLe 12 décembre 2022, le groupe Occitanie courageuse scinde en raison de conflit interne sur les positions vis à vis de la majorité régionale et de la façon de traiter les dossiers[5].\n↑«Régionales 2021 en Occitanie: découvrez les noms des 158 élus de la nouvelle assemblée après le 2e tour des électi…",
+      "author": "fr.wikipedia.org",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://fr.wikipedia.org/wiki/Mandature_2021-2028_du_conseil_r%C3%A9gional_d%27Occitanie",
+      "has_note": false,
+      "discovery_order": 627,
+      "role": "origin"
+    },
+    {
+      "id": "web:87bbc8075c824310",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2015-08-19T00:00:00Z",
+      "created_ms": 1439942400000,
+      "title": "Crise de confiance à la mairie : le 1er adjoint s'explique",
+      "text": "Crise de confiance à la mairie : le 1er adjoint s'explique\n\nCrise de confiance à la mairie : le 1er adjoint s'explique\nLes alliances d'hier ont volé en éclats. Manuel Navarro a envoyé sa lettre de démission de 1er adjoint à la mairie de L'Isle-en-Dodon le 31 juillet au préfet, mais en gardant son statut de conseiller municipal. À plusieurs reprises, il s'est…",
+      "author": "ladepeche.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_87bbc8075c824310.jpg",
+      "url": "https://www.ladepeche.fr/article/2015/08/19/2161499-crise-confiance-mairie-1er-adjoint-explique.html",
+      "has_note": false,
+      "discovery_order": 628,
+      "role": "origin"
+    },
+    {
+      "id": "web:039387cf98fc189e",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-03-22T00:00:00Z",
+      "created_ms": 1774137600000,
+      "title": "L'Isle-en-Dodon (31230) : Résultats du second tour des élections municipales 2026",
+      "text": "L'Isle-en-Dodon (31230) : Résultats du second tour des élections municipales 2026\n\nRésultats du second tour des élections municipales 2026 \nL'Isle-en-Dodon (31230)\n                                                        \n                            \nRésultats du 2ème tour\n  - Chantal DENAX\n  - Michel MONFERRAN\n  - Céline CROCE\n  - Dominique FRECHOU\n  - Nathalie COUSSE-BROCAS\n  - P…",
+      "author": "ladepeche.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_039387cf98fc189e.jpg",
+      "url": "https://www.ladepeche.fr/elections/resultats/haute-garonne_31/l-isle-en-dodon_31230",
+      "has_note": false,
+      "discovery_order": 629,
+      "role": "origin"
+    },
+    {
+      "id": "x:2109923286897283146",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T08:24:46Z",
+      "created_ms": 1791879886000,
+      "title": "Ce maire du @partisocialiste publie des insultes, souvent racistes et validistes envers des élus de la République.",
+      "text": "Ce maire du @partisocialiste publie des insultes, souvent racistes et validistes envers des élus de la République.\n\n@rglucks1, est-ce de cette manière que vous mènerez campagne ?\n\n@faureolivier, le PS revient-il à une DA vallsiste raciste ? https://t.co/zkE9O9PLUl",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 229,
+        "retweets": 71,
+        "quotes": 2,
+        "replies": 8,
+        "views": 5589
+      },
+      "image": "media/x_2109923286897283146.jpg",
+      "url": "https://x.com/lxndr_l/status/2109923286897283146",
+      "has_note": false,
+      "discovery_order": 630,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2110223272025481557",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-14T04:16:48Z",
+      "created_ms": 1791951408000,
+      "title": "Hallucinant, mais je ne suis pas surpris les élus DELGA en Occitanie sont pour beaucoup d’entres eux racistes 🤮",
+      "text": "Hallucinant, mais je ne suis pas surpris les élus DELGA en Occitanie sont pour beaucoup d’entres eux racistes 🤮",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 10,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 0,
+        "views": 394
+      },
+      "image": null,
+      "url": "https://x.com/estival48/status/2110223272025481557",
+      "has_note": false,
+      "discovery_order": 631,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109945520537944481",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:53:07Z",
+      "created_ms": 1791885187000,
+      "title": "La brutalisation de la vie politique, la vraie.",
+      "text": "La brutalisation de la vie politique, la vraie.",
+      "author": "bruno_amable",
+      "metrics": {
+        "likes": 123,
+        "retweets": 35,
+        "quotes": 0,
+        "replies": 0,
+        "views": 5102
+      },
+      "image": null,
+      "url": "https://x.com/bruno_amable/status/2109945520537944481",
+      "has_note": false,
+      "discovery_order": 632,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109897220279685474",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T06:41:11Z",
+      "created_ms": 1791873671000,
+      "title": "L’antisémitisme tranquille d’une insoumise.",
+      "text": "L’antisémitisme tranquille d’une insoumise. \n\nPeut-on se revendiquer d’un « Front Populaire » et avoir les mêmes réflexes que les antisémites qui voulaient coller une balle dans le dos de Blum ?\n\nUne voix chez LFI pour dire que c’est abject ? https://t.co/UuJyFzMnHm",
+      "author": "aur_rousseau",
+      "metrics": {
+        "likes": 1760,
+        "retweets": 428,
+        "quotes": 49,
+        "replies": 282,
+        "views": 260825
+      },
+      "image": "media/x_2109897220279685474.jpg",
+      "url": "https://x.com/aur_rousseau/status/2109897220279685474",
+      "has_note": false,
+      "discovery_order": 635,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109932286405693895",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:00:32Z",
+      "created_ms": 1791882032000,
+      "title": "Le PS est mort avec Mitterrand, depuis ce parti est un ramassis de branleurs opportunistes.",
+      "text": "Le PS est mort avec Mitterrand, depuis ce parti est un ramassis de branleurs opportunistes.",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 33,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 4,
+        "views": 882
+      },
+      "image": null,
+      "url": "https://x.com/LeilaColom16760/status/2109932286405693895",
+      "has_note": false,
+      "discovery_order": 644,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109906005995778452",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T07:16:06Z",
+      "created_ms": 1791875766000,
+      "title": "Visiblement, les glucksmanniens n'ont rien à envier à la \"meute\" LFI. Mêmes techniques, mêmes propos, mêmes dérives.",
+      "text": "Visiblement, les glucksmanniens n'ont rien à envier à la \"meute\" LFI. Mêmes techniques, mêmes propos, mêmes dérives.",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 52,
+        "retweets": 7,
+        "quotes": 7,
+        "replies": 45,
+        "views": 10355
+      },
+      "image": null,
+      "url": "https://x.com/NBernard76857/status/2109906005995778452",
+      "has_note": false,
+      "discovery_order": 645,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109937798484783264",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:22:26Z",
+      "created_ms": 1791883346000,
+      "title": "@NBernard76857 \"Mêmes techniques, mêmes propos, mêmes dérives\", vraiment ? Il y a eu des saillies racistes et antisémites de la part des \"G…",
+      "text": "@NBernard76857 \"Mêmes techniques, mêmes propos, mêmes dérives\", vraiment ? Il y a eu des saillies racistes et antisémites de la part des \"Glucksmanniens\" depuis dimanche ? Des soutiens à la mollarchie ou \"aux iraniens luttant contre la vie chère\" ? À la Chine ? Des appels à destituer Zelensky ?",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 22,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 522
+      },
+      "image": null,
+      "url": "https://x.com/SamuelIWS/status/2109937798484783264",
+      "has_note": false,
+      "discovery_order": 646,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109756081685598416",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-12T21:20:21Z",
+      "created_ms": 1791840021000,
+      "title": "J’aimerais que l’antisémitisme lorsqu’il sévit à gauche soit dénoncé, on ne peut tolérer ces publications dignes du RN https://t.co/XWzeVhk…",
+      "text": "J’aimerais que l’antisémitisme lorsqu’il sévit à gauche soit dénoncé, on ne peut tolérer ces publications dignes du RN https://t.co/XWzeVhkchj",
+      "author": "Disparue23",
+      "metrics": {
+        "likes": 712,
+        "retweets": 100,
+        "quotes": 13,
+        "replies": 52,
+        "views": 38847
+      },
+      "image": "media/x_2109756081685598416.jpg",
+      "url": "https://x.com/Disparue23/status/2109756081685598416",
+      "has_note": false,
+      "discovery_order": 648,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109904055430427081",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T07:08:21Z",
+      "created_ms": 1791875301000,
+      "title": "@AmelieLabrande @CainHeleverok Il va falloir arrêter de faire semblant. C’est devenu normal et accepté chez les soutiens de LFI, ça pullule…",
+      "text": "@AmelieLabrande @CainHeleverok Il va falloir arrêter de faire semblant. C’est devenu normal et accepté chez les soutiens de LFI, ça pullule dans tous les commentaires sans que personne ne s’en émeuve.",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 28,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 8,
+        "views": 1226
+      },
+      "image": null,
+      "url": "https://x.com/schumpsmith/status/2109904055430427081",
+      "has_note": false,
+      "discovery_order": 649,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2110264485487194417",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-14T07:00:34Z",
+      "created_ms": 1791961234000,
+      "title": "Si seulement vous aviez exclu ceux qui battent leur femme de votre parti",
+      "text": "Si seulement vous aviez exclu ceux qui battent leur femme de votre parti\nOu celles et ceux qui tiennent des propos antisémites… ou encore celui pour qui on conseille aux jeunes femmes de ne pas être seule avec lui. \nMais non.  \nEn revanche au @partisocialiste  lui a été exclu.",
+      "author": "PMoal29",
+      "metrics": {
+        "likes": 12,
+        "retweets": 3,
+        "quotes": 1,
+        "replies": 3,
+        "views": 636
+      },
+      "image": null,
+      "url": "https://x.com/PMoal29/status/2110264485487194417",
+      "has_note": false,
+      "discovery_order": 650,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109985852428279984",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T12:33:23Z",
+      "created_ms": 1791894803000,
+      "title": "Encore un soutien de Glucksmann qui étale son racisme crasse https://t.co/BkUk0NKjxX",
+      "text": "Encore un soutien de Glucksmann qui étale son racisme crasse https://t.co/BkUk0NKjxX",
+      "author": "Manouck44",
+      "metrics": {
+        "likes": 163,
+        "retweets": 90,
+        "quotes": 1,
+        "replies": 12,
+        "views": 2532
+      },
+      "image": "media/x_2109985852428279984.jpg",
+      "url": "https://x.com/Manouck44/status/2109985852428279984",
+      "has_note": false,
+      "discovery_order": 651,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2109959571666280575",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T10:48:57Z",
+      "created_ms": 1791888537000,
+      "title": "WOW. On va voir ce que les gens qui donnent tout le temps des leçons d'antisémitisme vont dire sur le racisme décomplexé.",
+      "text": "WOW. On va voir ce que les gens qui donnent tout le temps des leçons d'antisémitisme vont dire sur le racisme décomplexé.",
+      "author": "Mlle_N_75",
+      "metrics": {
+        "likes": 62,
+        "retweets": 12,
+        "quotes": 0,
+        "replies": 4,
+        "views": 2546
+      },
+      "image": null,
+      "url": "https://x.com/Mlle_N_75/status/2109959571666280575",
+      "has_note": false,
+      "discovery_order": 656,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2110017308777124210",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T14:38:23Z",
+      "created_ms": 1791902303000,
+      "title": "Est-ce que je rêve ou un Élu PS souhaite « la pendaison » de Bally Bagayoko car il est contre la violence policière contre les lycéens ?!!!!",
+      "text": "Est-ce que je rêve ou un Élu PS souhaite « la pendaison » de Bally Bagayoko car il est contre la violence policière contre les lycéens ?!!!!",
+      "author": "EmmaRobinsonss",
+      "metrics": {
+        "likes": 171,
+        "retweets": 72,
+        "quotes": 0,
+        "replies": 7,
+        "views": 2303
+      },
+      "image": null,
+      "url": "https://x.com/EmmaRobinsonss/status/2110017308777124210",
+      "has_note": false,
+      "discovery_order": 657,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2110134816427372862",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T22:25:19Z",
+      "created_ms": 1791930319000,
+      "title": "@AvecJLM @rglucks1 Non. Il a d’ailleurs été immédiatement exclu. Si tous les partis pouvaient en faire autant.",
+      "text": "@AvecJLM @rglucks1 Non. Il a d’ailleurs été immédiatement exclu. Si tous les partis pouvaient en faire autant.",
+      "author": "faureolivier",
+      "metrics": {
+        "likes": 341,
+        "retweets": 18,
+        "quotes": 3,
+        "replies": 10,
+        "views": 10532
+      },
+      "image": null,
+      "url": "https://x.com/faureolivier/status/2110134816427372862",
+      "has_note": false,
+      "discovery_order": 658,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109924633403347434",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T08:30:07Z",
+      "created_ms": 1791880207000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Je confirme, j'y habite,",
+      "text": "@AvecJLM @faureolivier @rglucks1 Je confirme, j'y habite,\nle PS d'Occitanie (la partie du littoral méditerranéen) est un rassemblement de racistes avéré.\nDans mon coin c'est avant tout la haine des \"arabes\", le PS était très apprécié des rapatriés avant la percée du FN.\nMénard, Frêche, Delga sont des exemples",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 246,
+        "retweets": 16,
+        "quotes": 0,
+        "replies": 9,
+        "views": 11929
+      },
+      "image": null,
+      "url": "https://x.com/ArnoL1run/status/2109924633403347434",
+      "has_note": false,
+      "discovery_order": 659,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109943678852809037",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:45:48Z",
+      "created_ms": 1791884748000,
+      "title": "@AvecJLM @DeeploInsoumis @faureolivier @rglucks1 Va falloir voter RN pour faire barrage au @partisocialiste en occitanie https://t.co/vUO4B…",
+      "text": "@AvecJLM @DeeploInsoumis @faureolivier @rglucks1 Va falloir voter RN pour faire barrage au @partisocialiste en occitanie https://t.co/vUO4BjO3WN",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 86,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 4,
+        "views": 5841
+      },
+      "image": "media/x_2109943678852809037.jpg",
+      "url": "https://x.com/sheetan73/status/2109943678852809037",
+      "has_note": false,
+      "discovery_order": 660,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109954521652945209",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T10:28:53Z",
+      "created_ms": 1791887333000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Le fil de ce type, prétendument \"socialiste\", est une épouvante.",
+      "text": "@AvecJLM @faureolivier @rglucks1 Le fil de ce type, prétendument \"socialiste\", est une épouvante.\nInsultes, injures, fake news, racisme, misogynie ...\nAutre exemple : https://t.co/Y6rOO2IH57",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 66,
+        "retweets": 8,
+        "quotes": 1,
+        "replies": 1,
+        "views": 5146
+      },
+      "image": "media/x_2109954521652945209.jpg",
+      "url": "https://x.com/doublepix/status/2109954521652945209",
+      "has_note": false,
+      "discovery_order": 661,
+      "role": "reply"
+    },
+    {
+      "id": "x:2110036075498610843",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T15:52:57Z",
+      "created_ms": 1791906777000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Socialiste je dis NON ❌",
+      "text": "@AvecJLM @faureolivier @rglucks1 Socialiste je dis NON ❌\nEt soutien à @BallyBagayoko on va plus rien laisser passer, ça suffit https://t.co/HvJ7olvC5x",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 79,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 4,
+        "views": 2225
+      },
+      "image": "media/x_2110036075498610843.jpg",
+      "url": "https://x.com/HalimaDelimi/status/2110036075498610843",
+      "has_note": false,
+      "discovery_order": 662,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109943562909458453",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:45:20Z",
+      "created_ms": 1791884720000,
+      "title": "@AvecJLM @kAsSFrAk @faureolivier @rglucks1 Les propos tenus par Navarro manuel à l’encontre de Bally Bagayoko sont infâmes. Cela mérite une…",
+      "text": "@AvecJLM @kAsSFrAk @faureolivier @rglucks1 Les propos tenus par Navarro manuel à l’encontre de Bally Bagayoko sont infâmes. Cela mérite une plainte ! Ne nous laissons plus salir de la sorte.",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 66,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 0,
+        "views": 6386
+      },
+      "image": null,
+      "url": "https://x.com/Paola34090/status/2109943562909458453",
+      "has_note": false,
+      "discovery_order": 663,
+      "role": "reply"
+    },
+    {
+      "id": "x:2110014211132645561",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T14:26:04Z",
+      "created_ms": 1791901564000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Viré du PS https://t.co/gjaNLogULo",
+      "text": "@AvecJLM @faureolivier @rglucks1 Viré du PS https://t.co/gjaNLogULo",
+      "author": "Bob30031583",
+      "metrics": {
+        "likes": 69,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 3695
+      },
+      "image": "media/x_2110014211132645561.jpg",
+      "url": "https://x.com/Bob30031583/status/2110014211132645561",
+      "has_note": false,
+      "discovery_order": 664,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109932333486801092",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:00:43Z",
+      "created_ms": 1791882043000,
+      "title": "@AvecJLM @faureolivier @rglucks1 J'ai parcouru son fil: le mec est tordu comme c'est pas possible !",
+      "text": "@AvecJLM @faureolivier @rglucks1 J'ai parcouru son fil: le mec est tordu comme c'est pas possible !",
+      "author": "kcirtap56890",
+      "metrics": {
+        "likes": 47,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 5985
+      },
+      "image": null,
+      "url": "https://x.com/kcirtap56890/status/2109932333486801092",
+      "has_note": false,
+      "discovery_order": 665,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109919645801095446",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T08:10:18Z",
+      "created_ms": 1791879018000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Glaçant",
+      "text": "@AvecJLM @faureolivier @rglucks1 Glaçant",
+      "author": "bramare1955",
+      "metrics": {
+        "likes": 35,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 7986
+      },
+      "image": null,
+      "url": "https://x.com/bramare1955/status/2109919645801095446",
+      "has_note": false,
+      "discovery_order": 666,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109956274347532600",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T10:35:51Z",
+      "created_ms": 1791887751000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Quand je dis que le PS est devenu un parti d'extrême droite je me fais insulter par leurs militants droita…",
+      "text": "@AvecJLM @faureolivier @rglucks1 Quand je dis que le PS est devenu un parti d'extrême droite je me fais insulter par leurs militants droitardés alors que c'est juste une réalité.",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 34,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 4,
+        "views": 4055
+      },
+      "image": null,
+      "url": "https://x.com/mcfly_hg/status/2109956274347532600",
+      "has_note": false,
+      "discovery_order": 667,
+      "role": "reply"
+    },
+    {
+      "id": "x:2109945330209075390",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T09:52:22Z",
+      "created_ms": 1791885142000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Cet élu du PS qui menace de la \"corde\" un Noir est aussi membre du KKK ?",
+      "text": "@AvecJLM @faureolivier @rglucks1 Cet élu du PS qui menace de la \"corde\" un Noir est aussi membre du KKK ?",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 20,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 2,
+        "views": 3623
+      },
+      "image": null,
+      "url": "https://x.com/alex_bachelor/status/2109945330209075390",
+      "has_note": false,
+      "discovery_order": 668,
+      "role": "reply"
+    },
+    {
+      "id": "x:2110024559587926503",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T15:07:12Z",
+      "created_ms": 1791904032000,
+      "title": "@AvecJLM @faureolivier @rglucks1 Bonjour les électeurs du @partisocialiste alors après les très extrêmes droitiers valls cazeneuve delga vo…",
+      "text": "@AvecJLM @faureolivier @rglucks1 Bonjour les électeurs du @partisocialiste alors après les très extrêmes droitiers valls cazeneuve delga vous vous croyez toujours de gauche. Coucou @marinetondelier alors tu vas encore nous faire chier avec ta primaire ?",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 8,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 0,
+        "views": 922
+      },
+      "image": null,
+      "url": "https://x.com/MarinaDe67805/status/2110024559587926503",
+      "has_note": false,
+      "discovery_order": 669,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2109916428195524903:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T20:09:41Z",
+      "created_ms": 1791922181000,
+      "title": "+14 shares",
+      "text": "+14 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 14,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2109897220279685474:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T20:09:41Z",
+      "created_ms": 1791922181000,
+      "title": "+3 replies",
+      "text": "+3 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 3,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2109937798484783264:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T11:05:51Z",
+      "created_ms": 1791889551000,
+      "title": "+1 replies",
+      "text": "+1 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2109904055430427081:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T10:57:20Z",
+      "created_ms": 1791889040000,
+      "title": "+1 replies",
+      "text": "+1 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2109916428195524903:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-13T14:23:00Z",
+      "created_ms": 1791901380000,
+      "title": "+13 replies",
+      "text": "+13 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 13,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2109923286897283146",
+      "source": "x:2109916428195524903",
+      "target": "x:2109923286897283146",
+      "type": "QUOTES",
+      "delta_t_ms": 1635000,
+      "confidence": 1.0,
+      "weight": 8.028
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2110223272025481557",
+      "source": "x:2109916428195524903",
+      "target": "x:2110223272025481557",
+      "type": "QUOTES",
+      "delta_t_ms": 73157000,
+      "confidence": 1.0,
+      "weight": 4.739
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2109945520537944481",
+      "source": "x:2109916428195524903",
+      "target": "x:2109945520537944481",
+      "type": "QUOTES",
+      "delta_t_ms": 6936000,
+      "confidence": 1.0,
+      "weight": 7.295
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2109932286405693895",
+      "source": "x:2109916428195524903",
+      "target": "x:2109932286405693895",
+      "type": "QUOTES",
+      "delta_t_ms": 3781000,
+      "confidence": 1.0,
+      "weight": 5.712
+    },
+    {
+      "id": "REPLIES_TO:x:2109906005995778452->x:2109937798484783264",
+      "source": "x:2109906005995778452",
+      "target": "x:2109937798484783264",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7580000,
+      "confidence": 1.0,
+      "weight": 4.949
+    },
+    {
+      "id": "REPLIES_TO:x:2109756081685598416->x:2109904055430427081",
+      "source": "x:2109756081685598416",
+      "target": "x:2109904055430427081",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 35280000,
+      "confidence": 1.0,
+      "weight": 5.204
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2110264485487194417",
+      "source": "x:2109916428195524903",
+      "target": "x:2110264485487194417",
+      "type": "QUOTES",
+      "delta_t_ms": 82983000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2109985852428279984",
+      "source": "x:2109916428195524903",
+      "target": "x:2109985852428279984",
+      "type": "QUOTES",
+      "delta_t_ms": 16552000,
+      "confidence": 1.0,
+      "weight": 7.934
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2109959571666280575",
+      "source": "x:2109916428195524903",
+      "target": "x:2109959571666280575",
+      "type": "QUOTES",
+      "delta_t_ms": 10286000,
+      "confidence": 1.0,
+      "weight": 6.412
+    },
+    {
+      "id": "QUOTES:x:2109916428195524903->x:2110017308777124210",
+      "source": "x:2109916428195524903",
+      "target": "x:2110017308777124210",
+      "type": "QUOTES",
+      "delta_t_ms": 24052000,
+      "confidence": 1.0,
+      "weight": 7.831
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110134816427372862",
+      "source": "x:2109916428195524903",
+      "target": "x:2110134816427372862",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 52068000,
+      "confidence": 1.0,
+      "weight": 8.054
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109924633403347434",
+      "source": "x:2109916428195524903",
+      "target": "x:2109924633403347434",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1956000,
+      "confidence": 1.0,
+      "weight": 7.694
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109943678852809037",
+      "source": "x:2109916428195524903",
+      "target": "x:2109943678852809037",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6497000,
+      "confidence": 1.0,
+      "weight": 6.509
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109954521652945209",
+      "source": "x:2109916428195524903",
+      "target": "x:2109954521652945209",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9082000,
+      "confidence": 1.0,
+      "weight": 6.4
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110036075498610843",
+      "source": "x:2109916428195524903",
+      "target": "x:2110036075498610843",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 28526000,
+      "confidence": 1.0,
+      "weight": 6.347
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109943562909458453",
+      "source": "x:2109916428195524903",
+      "target": "x:2109943562909458453",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6469000,
+      "confidence": 1.0,
+      "weight": 6.334
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110014211132645561",
+      "source": "x:2109916428195524903",
+      "target": "x:2110014211132645561",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 23313000,
+      "confidence": 1.0,
+      "weight": 6.234
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109932333486801092",
+      "source": "x:2109916428195524903",
+      "target": "x:2109932333486801092",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3792000,
+      "confidence": 1.0,
+      "weight": 5.803
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109919645801095446",
+      "source": "x:2109916428195524903",
+      "target": "x:2109919645801095446",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 767000,
+      "confidence": 1.0,
+      "weight": 5.501
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109956274347532600",
+      "source": "x:2109916428195524903",
+      "target": "x:2109956274347532600",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9500000,
+      "confidence": 1.0,
+      "weight": 5.53
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109945330209075390",
+      "source": "x:2109916428195524903",
+      "target": "x:2109945330209075390",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6891000,
+      "confidence": 1.0,
+      "weight": 4.949
+    },
+    {
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110024559587926503",
+      "source": "x:2109916428195524903",
+      "target": "x:2110024559587926503",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 25781000,
+      "confidence": 1.0,
+      "weight": 4.739
+    },
+    {
+      "id": "NOTE_CITES:web:87bbc8075c824310->x:2109916428195524903",
+      "source": "web:87bbc8075c824310",
+      "target": "x:2109916428195524903",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 351935851000,
+      "confidence": 1.0,
+      "weight": 10.6
+    },
+    {
+      "id": "NOTE_CITES:web:039387cf98fc189e->x:2109916428195524903",
+      "source": "web:039387cf98fc189e",
+      "target": "x:2109916428195524903",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 17740651000,
+      "confidence": 1.0,
+      "weight": 10.6
+    },
+    {
+      "id": "NOTE_CITES:web:18b9e72ee32d618d->x:2109916428195524903",
+      "source": "web:18b9e72ee32d618d",
+      "target": "x:2109916428195524903",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 169631851000,
+      "confidence": 1.0,
+      "weight": 10.6
+    },
+    {
+      "id": "ECHO:x:2109916428195524903->echo:x:2109916428195524903:shares",
+      "source": "x:2109916428195524903",
+      "target": "echo:x:2109916428195524903:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 43930000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2109897220279685474->echo:x:2109897220279685474:replies",
+      "source": "x:2109897220279685474",
+      "target": "echo:x:2109897220279685474:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 48510000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2109937798484783264->echo:x:2109937798484783264:replies",
+      "source": "x:2109937798484783264",
+      "target": "echo:x:2109937798484783264:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6205000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2109904055430427081->echo:x:2109904055430427081:replies",
+      "source": "x:2109904055430427081",
+      "target": "echo:x:2109904055430427081:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 13739000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2109916428195524903->echo:x:2109916428195524903:replies",
+      "source": "x:2109916428195524903",
+      "target": "echo:x:2109916428195524903:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 23129000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2109916428195524903"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:87bbc8075c824310"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:87bbc8075c824310->x:2109916428195524903"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:18b9e72ee32d618d"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:18b9e72ee32d618d->x:2109916428195524903"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:039387cf98fc189e"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:039387cf98fc189e->x:2109916428195524903"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2109756081685598416"
+    },
+    {
+      "t": 8,
+      "op": "add_node",
+      "id": "x:2109897220279685474"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2109904055430427081"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109756081685598416->x:2109904055430427081"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2109906005995778452"
+    },
+    {
+      "t": 12,
+      "op": "add_node",
+      "id": "x:2109919645801095446"
+    },
+    {
+      "t": 13,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109919645801095446"
+    },
+    {
+      "t": 14,
+      "op": "add_node",
+      "id": "x:2109923286897283146"
+    },
+    {
+      "t": 15,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2109923286897283146"
+    },
+    {
+      "t": 16,
+      "op": "add_node",
+      "id": "x:2109924633403347434"
+    },
+    {
+      "t": 17,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109924633403347434"
+    },
+    {
+      "t": 18,
+      "op": "add_node",
+      "id": "x:2109932286405693895"
+    },
+    {
+      "t": 19,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2109932286405693895"
+    },
+    {
+      "t": 20,
+      "op": "add_node",
+      "id": "x:2109932333486801092"
+    },
+    {
+      "t": 21,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109932333486801092"
+    },
+    {
+      "t": 22,
+      "op": "add_node",
+      "id": "x:2109937798484783264"
+    },
+    {
+      "t": 23,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109906005995778452->x:2109937798484783264"
+    },
+    {
+      "t": 24,
+      "op": "add_node",
+      "id": "x:2109943562909458453"
+    },
+    {
+      "t": 25,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109943562909458453"
+    },
+    {
+      "t": 26,
+      "op": "add_node",
+      "id": "x:2109943678852809037"
+    },
+    {
+      "t": 27,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109943678852809037"
+    },
+    {
+      "t": 28,
+      "op": "add_node",
+      "id": "x:2109945330209075390"
+    },
+    {
+      "t": 29,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109945330209075390"
+    },
+    {
+      "t": 30,
+      "op": "add_node",
+      "id": "x:2109945520537944481"
+    },
+    {
+      "t": 31,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2109945520537944481"
+    },
+    {
+      "t": 32,
+      "op": "add_node",
+      "id": "x:2109954521652945209"
+    },
+    {
+      "t": 33,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109954521652945209"
+    },
+    {
+      "t": 34,
+      "op": "add_node",
+      "id": "x:2109956274347532600"
+    },
+    {
+      "t": 35,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2109956274347532600"
+    },
+    {
+      "t": 36,
+      "op": "add_node",
+      "id": "x:2109959571666280575"
+    },
+    {
+      "t": 37,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2109959571666280575"
+    },
+    {
+      "t": 38,
+      "op": "add_node",
+      "id": "echo:x:2109904055430427081:replies"
+    },
+    {
+      "t": 39,
+      "op": "add_edge",
+      "id": "ECHO:x:2109904055430427081->echo:x:2109904055430427081:replies"
+    },
+    {
+      "t": 40,
+      "op": "add_node",
+      "id": "echo:x:2109937798484783264:replies"
+    },
+    {
+      "t": 41,
+      "op": "add_edge",
+      "id": "ECHO:x:2109937798484783264->echo:x:2109937798484783264:replies"
+    },
+    {
+      "t": 42,
+      "op": "add_node",
+      "id": "x:2109985852428279984"
+    },
+    {
+      "t": 43,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2109985852428279984"
+    },
+    {
+      "t": 44,
+      "op": "add_node",
+      "id": "echo:x:2109916428195524903:replies"
+    },
+    {
+      "t": 45,
+      "op": "add_edge",
+      "id": "ECHO:x:2109916428195524903->echo:x:2109916428195524903:replies"
+    },
+    {
+      "t": 46,
+      "op": "add_node",
+      "id": "x:2110014211132645561"
+    },
+    {
+      "t": 47,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110014211132645561"
+    },
+    {
+      "t": 48,
+      "op": "add_node",
+      "id": "x:2110017308777124210"
+    },
+    {
+      "t": 49,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2110017308777124210"
+    },
+    {
+      "t": 50,
+      "op": "add_node",
+      "id": "x:2110024559587926503"
+    },
+    {
+      "t": 51,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110024559587926503"
+    },
+    {
+      "t": 52,
+      "op": "add_node",
+      "id": "x:2110036075498610843"
+    },
+    {
+      "t": 53,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110036075498610843"
+    },
+    {
+      "t": 54,
+      "op": "add_node",
+      "id": "echo:x:2109916428195524903:shares"
+    },
+    {
+      "t": 55,
+      "op": "add_edge",
+      "id": "ECHO:x:2109916428195524903->echo:x:2109916428195524903:shares"
+    },
+    {
+      "t": 56,
+      "op": "add_node",
+      "id": "echo:x:2109897220279685474:replies"
+    },
+    {
+      "t": 57,
+      "op": "add_edge",
+      "id": "ECHO:x:2109897220279685474->echo:x:2109897220279685474:replies"
+    },
+    {
+      "t": 58,
+      "op": "add_node",
+      "id": "x:2110134816427372862"
+    },
+    {
+      "t": 59,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2109916428195524903->x:2110134816427372862"
+    },
+    {
+      "t": 60,
+      "op": "add_node",
+      "id": "x:2110223272025481557"
+    },
+    {
+      "t": 61,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2110223272025481557"
+    },
+    {
+      "t": 62,
+      "op": "add_node",
+      "id": "x:2110264485487194417"
+    },
+    {
+      "t": 63,
+      "op": "add_edge",
+      "id": "QUOTES:x:2109916428195524903->x:2110264485487194417"
+    }
+  ]
+}

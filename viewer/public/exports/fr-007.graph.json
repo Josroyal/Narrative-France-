@@ -1,0 +1,1389 @@
+{
+  "case": {
+    "id": "fr-007",
+    "title": "Déclaration de Macron à Trappes",
+    "note": {
+      "text": "Ce que dit E. Macron est faux  2012 Toulouse, Merah tue 3 enfants parce qu’ils sont juifs  2015 Hyper Cacher Coulibaly demande aux clients s’ils sont juifs et assassine 4 pers  2016 Père Hamel égorgé dans son église   + nbreux autres ex. d’actes &quot;planifiés&quot; déjoués ou non  https://fr.wikipedia.org/wiki/Attentats_de_mars_2012_en_France  https://www.bbc.com/news/world-europe-17428860  https://fr.wikipedia.org/wiki/Prise_d%27otages_de_l%27Hyper_Cacher  https://www.leparisien.fr/faits-divers/9-h-25-les-terroristes-surgissent-dans-l-eglise-27-07-2016-5997187.php  https://www.franceinfo.fr/faits-divers/affaire/fusillades-dans-le-sud-ouest/la-plaie-est-toujours-ouverte-au-proces-d-abdelkader-merah-des-temoins-racontent-l-atrocite-de-la-tuerie-a-l-ecole-juive-ozar-hatorah_3271607.html",
+      "created_iso": "2026-10-23T19:44:52Z",
+      "first_shown_iso": "2026-10-23T22:11:38Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2113697799166648667",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:23:20Z",
+      "created_ms": 1792779800000,
+      "title": "Déclaration depuis Trappes. https://t.co/laKDcT3WTJ",
+      "text": "Déclaration depuis Trappes. https://t.co/laKDcT3WTJ",
+      "author": "EmmanuelMacron",
+      "metrics": {
+        "likes": 6097,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 3692,
+        "views": 0
+      },
+      "image": "media/x_2113697799166648667.jpg",
+      "url": "https://x.com/EmmanuelMacron/status/2113697799166648667",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:2f97011e1aed3f2e",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2012-03-19T00:00:00Z",
+      "created_ms": 1332115200000,
+      "title": "Shootings in Toulouse and Montauban: What we know",
+      "text": "Shootings in Toulouse and Montauban: What we know\n\nA gunman suspected of carrying out three attacks that left seven people dead and two wounded in south-western France has been shot dead by police after a siege at his flat.\nMohammed Merah, 23, a French citizen of Algerian extraction, is said to have told police he wanted to avenge Palestinian childr…",
+      "author": "bbc.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_2f97011e1aed3f2e.jpg",
+      "url": "https://www.bbc.com/news/world-europe-17428860",
+      "has_note": false,
+      "discovery_order": 450,
+      "role": "origin"
+    },
+    {
+      "id": "web:c7619c6a90fdddaf",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2012-03-19T00:00:00Z",
+      "created_ms": 1332115200000,
+      "title": "Attentats de mars 2012 en France — Wikipédia",
+      "text": "Attentats de mars 2012 en France — Wikipédia\n\nAttentats de mars 2012 en France\nLes attentats de mars 2012 en France, ou tueries de mars 2012 à Toulouse et Montauban, sont une série d'attentats islamistes qui se sont déroulés en , tuant sept personnes : trois militaires dont deux de confession musulmane et quatre civils, dont un rabbin et trois…",
+      "author": "fr.wikipedia.org",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://fr.wikipedia.org/wiki/Attentats_de_mars_2012_en_France",
+      "has_note": false,
+      "discovery_order": 451,
+      "role": "origin"
+    },
+    {
+      "id": "web:db4389b642458187",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "fr.wikipedia.org",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://fr.wikipedia.org/wiki/Prise_d%27otages_de_l%27Hyper_Cacher",
+      "has_note": false,
+      "discovery_order": 452,
+      "role": "origin"
+    },
+    {
+      "id": "web:12a70e2a9e38e1a5",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2019-04-08T00:00:00Z",
+      "created_ms": 1554681600000,
+      "title": "\"La plaie est toujours ouverte\" : au procès d'Abdelkader Merah, des témoins racontent l'atrocité de la tuerie à l'école juive Ozar Hatorah",
+      "text": "\"La plaie est toujours ouverte\" : au procès d'Abdelkader Merah, des témoins racontent l'atrocité de la tuerie à l'école juive Ozar Hatorah\n\nCet article date de plus de sept ans.\n\"La plaie est toujours ouverte\" : au procès d'Abdelkader Merah, des témoins racontent l'atrocité de la tuerie à l'école juive Ozar Hatorah\nAbdelkader Merah est jugé en appel par la cour d’assises de Paris. En première instance, le frère du tueur avait été acquit…",
+      "author": "franceinfo.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_12a70e2a9e38e1a5.jpg",
+      "url": "https://www.franceinfo.fr/faits-divers/affaire/fusillades-dans-le-sud-ouest/la-plaie-est-toujours-ouverte-au-proces-d-abdelkader-merah-des-temoins-racontent-l-atrocite-de-la-tuerie-a-l-ecole-juive-ozar-hatorah_3271607.html",
+      "has_note": false,
+      "discovery_order": 453,
+      "role": "origin"
+    },
+    {
+      "id": "web:89ec60dd16edc201",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "leparisien.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.leparisien.fr/faits-divers/9-h-25-les-terroristes-surgissent-dans-l-eglise-27-07-2016-5997187.php",
+      "has_note": false,
+      "discovery_order": 454,
+      "role": "origin"
+    },
+    {
+      "id": "x:2113711709793755628",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:18:37Z",
+      "created_ms": 1792783117000,
+      "title": "Monsieur le président de la République,",
+      "text": "Monsieur le président de la République, \n\nCet ignoble attentat, d’une gravité exceptionnelle, choque tout le pays et appelle une réponse judiciaire implacable.\n\nMais hélas, contrairement à ce que vous déclarez, ce n’est « la première fois » que des Français sont visés et tués, dans le cadre d’une opération terroriste planifiée, « en raison de leur couleur de peau ou de leur religion » : votre fonction éminente vous impose de ne pas oublier les victimes juives de l’école Ozar Hatorah de Toulouse ou de l’Hyper Casher, le père Hamel assassiné dans son église, les fidèles catholiques de la basilique Notre-Dame de Nice, et toutes les autres victimes innocentes.",
+      "author": "J_Bardella",
+      "metrics": {
+        "likes": 22080,
+        "retweets": 4200,
+        "quotes": 297,
+        "replies": 1387,
+        "views": 1019994
+      },
+      "image": null,
+      "url": "https://x.com/J_Bardella/status/2113711709793755628",
+      "has_note": false,
+      "discovery_order": 455,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113739535594975651",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T21:09:11Z",
+      "created_ms": 1792789751000,
+      "title": "Macron: \"What happened today...and I say this..marks a turning point, because it is the first time there has been a terrorist act planned t…",
+      "text": "Macron: \"What happened today...and I say this..marks a turning point, because it is the first time there has been a terrorist act planned to kill our fellow citizens and our children on the basis of their skin color or the religion attributed to them.\"\n\nCommunity note got him.",
+      "author": "TRobinsonNewEra",
+      "metrics": {
+        "likes": 8341,
+        "retweets": 1320,
+        "quotes": 24,
+        "replies": 309,
+        "views": 285135
+      },
+      "image": null,
+      "url": "https://x.com/TRobinsonNewEra/status/2113739535594975651",
+      "has_note": false,
+      "discovery_order": 456,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113708516087046508",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:05:55Z",
+      "created_ms": 1792782355000,
+      "title": "Non monsieur le Président, en 2012, des Français, dont des enfants, ont été assassinés par Merah en raison de leur religion. En 2015, à l'H…",
+      "text": "Non monsieur le Président, en 2012, des Français, dont des enfants, ont été assassinés par Merah en raison de leur religion. En 2015, à l'Hypercacher, aussi. Il serait bien de s'en souvenir.",
+      "author": "NPolony",
+      "metrics": {
+        "likes": 2958,
+        "retweets": 673,
+        "quotes": 25,
+        "replies": 252,
+        "views": 49938
+      },
+      "image": null,
+      "url": "https://x.com/NPolony/status/2113708516087046508",
+      "has_note": false,
+      "discovery_order": 459,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113742137028444285",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T21:19:31Z",
+      "created_ms": 1792790371000,
+      "title": "C’est la première fois qu’il y a un acte raciste en France??? Menteur.",
+      "text": "C’est la première fois qu’il y a un acte raciste en France??? Menteur.",
+      "author": "YungNegrowski",
+      "metrics": {
+        "likes": 369,
+        "retweets": 83,
+        "quotes": 0,
+        "replies": 0,
+        "views": 3031
+      },
+      "image": null,
+      "url": "https://x.com/YungNegrowski/status/2113742137028444285",
+      "has_note": false,
+      "discovery_order": 461,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113889933655994858",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-24T07:06:49Z",
+      "created_ms": 1792825609000,
+      "title": "Charlie Hebdo, l’Hyper Cacher, le Bataclan, Nice, Samuel Paty…",
+      "text": "Charlie Hebdo, l’Hyper Cacher, le Bataclan, Nice, Samuel Paty…\n\nCes attentats ont marqué toute une génération. La mienne.\n\nEt Emmanuel Macron ose aujourd’hui parler de « tournant » après le terrible drame de Trappes ?\n\nMonsieur le Président, où étiez-vous pendant toutes ces années ?",
+      "author": "ClaireGeronimii",
+      "metrics": {
+        "likes": 934,
+        "retweets": 201,
+        "quotes": 2,
+        "replies": 37,
+        "views": 5880
+      },
+      "image": null,
+      "url": "https://x.com/ClaireGeronimii/status/2113889933655994858",
+      "has_note": false,
+      "discovery_order": 472,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113714755437482022",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:30:43Z",
+      "created_ms": 1792783843000,
+      "title": "Ça suffit monsieur le Président !!!!!",
+      "text": "Ça suffit monsieur le Président !!!!! \nVous vous foutez de qui ? \nDepuis 2020 seulement c’est une folie ⬇️\n\nLe 18 octobre 2020 à Paris il y a eu une tentative de meurtre sous la tour Eiffel, c’était deux femmes voilées poignardées aux cris de « Sales Arabes ! », \n\nLe 10 septembre 2021 à Marseille une tentative de meurtre contre un livreur, il y a eu un homme poignardé par un individu hurlant des propos anti-arabes.\n\nLe 8 décembre 2021 à Paris une attaque au sabre du parc de Bercy il y a bien eu une attaque contre des migrants au sabre (blessant grièvement deux Soudanais).\n\nLe 23 décembre 2022 à Paris un Attentat raciste c’est bien William Malet qui a tué trois Kurdes et en blesse trois autres, se déclarant « raciste pathologique ».\n\nLe 31 août 2024 dans le Nord le meurtre de Djamel Bendjaballah, il y a bien eu volontairement un homme qui a percuté et écrasé à plusieurs reprises par un automobiliste lié à la mouvance identitaire et survivaliste, qui l'avait auparavant abreuvé d'insultes racistes.\n\nLe 25 avril 2025 dans le Gard il y a eu un assassinat dans la mosquée, Aboubakar Cissé a été poignardé dans une mosquée la revendication était islamophobe.\n\nLe 31 mai 2025 à Puget-sur-Argens dans le Var il y a eu un assassinat terroriste de Hichem Miraoui : Abattu par un voisin proférant des insultes anti-maghrébines…\n\nLe 6 janvier 2026 dans le Rhône il y a eu un meurtre d'Ismaël Aali un jeune homme retrouvé noyé après des humiliations à caractère raciste filmées….\n\nAlors cessez de minimiser…",
+      "author": "sebastiendelogu",
+      "metrics": {
+        "likes": 4196,
+        "retweets": 1269,
+        "quotes": 42,
+        "replies": 0,
+        "views": 96555
+      },
+      "image": null,
+      "url": "https://x.com/sebastiendelogu/status/2113714755437482022",
+      "has_note": false,
+      "discovery_order": 473,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113743356815716795",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T21:24:22Z",
+      "created_ms": 1792790662000,
+      "title": "Monsieur le Président, cet attentat lâche, condamné avec la plus grande fermeté, n'est pas le premier acte terroriste qui vise nos concitoy…",
+      "text": "Monsieur le Président, cet attentat lâche, condamné avec la plus grande fermeté, n'est pas le premier acte terroriste qui vise nos concitoyens en raison de leur origine ou de leur religion. Rappelez-vous Mohammed Merah, qui a assassiné des enfants à l'école juive à Toulouse. Rappelez-vous aussi l'assassinat d'Ilan Halimi. Il n'y a pas de hiérarchie dans ce discours : toutes les victimes ont été frappées par la même barbarie. \n#Trappes",
+      "author": "omarsouleimane",
+      "metrics": {
+        "likes": 267,
+        "retweets": 65,
+        "quotes": 1,
+        "replies": 0,
+        "views": 2577
+      },
+      "image": null,
+      "url": "https://x.com/omarsouleimane/status/2113743356815716795",
+      "has_note": false,
+      "discovery_order": 474,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113950515130249577",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-24T11:07:32Z",
+      "created_ms": 1792840052000,
+      "title": "Jusqu’où ira-t-il dans la manipulation la plus abjecte pour diviser les Français ?",
+      "text": "Jusqu’où ira-t-il dans la manipulation la plus abjecte pour diviser les Français ?\n\n« Ce qui s’est passé aujourd’hui c’est un tournant. C’est la première fois qu’il y a un acte terroriste planifié pour tuer nos compatriotes, nos enfants, a raison de leur couleur de peau ou de la religion qu’on leur donne ».\n\nÀ l’horreur et la douleur d’hier, Emmanuel Macron ajoute la récupération politicienne,  oubliant, entre autres malheureusement, les victimes de l’attaque de l’Hypercacher, ou l’égorgement du père Hamel. \nIl est indigne de présider la France !",
+      "author": "dupontaignan",
+      "metrics": {
+        "likes": 500,
+        "retweets": 148,
+        "quotes": 1,
+        "replies": 19,
+        "views": 8147
+      },
+      "image": null,
+      "url": "https://x.com/dupontaignan/status/2113950515130249577",
+      "has_note": false,
+      "discovery_order": 484,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113709896818692167",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:11:24Z",
+      "created_ms": 1792782684000,
+      "title": "@EmmanuelMacron Menteur.",
+      "text": "@EmmanuelMacron Menteur.",
+      "author": "bouliboulibouli",
+      "metrics": {
+        "likes": 5794,
+        "retweets": 240,
+        "quotes": 1,
+        "replies": 29,
+        "views": 68354
+      },
+      "image": null,
+      "url": "https://x.com/bouliboulibouli/status/2113709896818692167",
+      "has_note": false,
+      "discovery_order": 492,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113711837414101057",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:19:07Z",
+      "created_ms": 1792783147000,
+      "title": "@EmmanuelMacron Vraiment Mr Macron, la 1ère fois ? https://t.co/7mrpKwZHLH",
+      "text": "@EmmanuelMacron Vraiment Mr Macron, la 1ère fois ? https://t.co/7mrpKwZHLH",
+      "author": "KaanNathalie",
+      "metrics": {
+        "likes": 2306,
+        "retweets": 87,
+        "quotes": 3,
+        "replies": 16,
+        "views": 22430
+      },
+      "image": "media/x_2113711837414101057.jpg",
+      "url": "https://x.com/KaanNathalie/status/2113711837414101057",
+      "has_note": false,
+      "discovery_order": 493,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113699191339786499",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:28:52Z",
+      "created_ms": 1792780132000,
+      "title": "@EmmanuelMacron Tu as bougé ton cul pour ce monsieur qui s’est fait égorger à Trappes il y a trois mois par deux musulmans ??????? https://…",
+      "text": "@EmmanuelMacron Tu as bougé ton cul pour ce monsieur qui s’est fait égorger à Trappes il y a trois mois par deux musulmans ??????? https://t.co/yKiythca7J",
+      "author": "LaDelichieuse",
+      "metrics": {
+        "likes": 1804,
+        "retweets": 82,
+        "quotes": 2,
+        "replies": 17,
+        "views": 20368
+      },
+      "image": "media/x_2113699191339786499.jpg",
+      "url": "https://x.com/LaDelichieuse/status/2113699191339786499",
+      "has_note": false,
+      "discovery_order": 494,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113713381681312150",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:25:15Z",
+      "created_ms": 1792783515000,
+      "title": "@EmmanuelMacron « C’est la première fois qu’il y a un acte terroriste planifié pour tuer nos compatriotes, nos enfants, a raison de leur co…",
+      "text": "@EmmanuelMacron « C’est la première fois qu’il y a un acte terroriste planifié pour tuer nos compatriotes, nos enfants, a raison de leur couleur de peau ou de la religion qu’on leur donne ? »\n\nHONTE À VOUS ! 😤\n\nQuelle colère immense d’entendre ça venant du Président de la République. https://t.co/EHuJ23YMXD",
+      "author": "LBleuBlancRouge",
+      "metrics": {
+        "likes": 1377,
+        "retweets": 138,
+        "quotes": 3,
+        "replies": 9,
+        "views": 15203
+      },
+      "image": "media/x_2113713381681312150.jpg",
+      "url": "https://x.com/LBleuBlancRouge/status/2113713381681312150",
+      "has_note": false,
+      "discovery_order": 495,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113698388734566545",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:25:41Z",
+      "created_ms": 1792779941000,
+      "title": "@EmmanuelMacron Tu as bien raison, le racisme tue depuis longtemps ... https://t.co/bVmnsSsOZO",
+      "text": "@EmmanuelMacron Tu as bien raison, le racisme tue depuis longtemps ... https://t.co/bVmnsSsOZO",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 1625,
+        "retweets": 45,
+        "quotes": 1,
+        "replies": 4,
+        "views": 16399
+      },
+      "image": "media/x_2113698388734566545.jpg",
+      "url": "https://x.com/LCEDG1/status/2113698388734566545",
+      "has_note": false,
+      "discovery_order": 496,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113698246187184277",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:25:07Z",
+      "created_ms": 1792779907000,
+      "title": "@EmmanuelMacron On te déteste vraiment pas assez.",
+      "text": "@EmmanuelMacron On te déteste vraiment pas assez.\n\nPour Lola, Philippine, Thomas et tant d'autres, c'était un jour comme les autres. Par contre LA SEULE FOIS où c'est un blanc qui tient l'arme, t'annules tous tes RDV pour te rendre sur place et tenter de nous faire oublier ton bilan 🤡",
+      "author": "Shuyaftw",
+      "metrics": {
+        "likes": 1477,
+        "retweets": 47,
+        "quotes": 1,
+        "replies": 14,
+        "views": 24206
+      },
+      "image": null,
+      "url": "https://x.com/Shuyaftw/status/2113698246187184277",
+      "has_note": false,
+      "discovery_order": 497,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113708080466628957",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:04:11Z",
+      "created_ms": 1792782251000,
+      "title": "🔴😳 Non mais JE REVE LÀ ???? RÉVEILLEZ-MOI DE CE CAUCHEMAR !",
+      "text": "🔴😳 Non mais JE REVE LÀ ???? RÉVEILLEZ-MOI DE CE CAUCHEMAR ! \n\nIl ne vient quand même pas de dire  « C’est la première fois qu’il y a un acte terroriste planifié pour tuer nos compatriotes, nos enfants, a raison de leur couleur de peau ou de la religion qu’on leur donne ? »\n\nDans un pays qui a connu le meurtre de Sarah Halimi, l’attentat de la Rue Copernic, le massacre de l’école Ozar-Hatorah où 3 enfants furent tués a bout portant, le Père Hamel, l’Hyper Casher et les innombrables attentats terroristes qui ont ensanglanté notre pays, c’est tellement sidérant. \n\nDans quel pays vivez-vous depuis 20 ans @EmmanuelMacron ? 😤\n\nVous n’êtes vraiment jamais à la hauteur, même dans des moments aussi graves. \n\nJ’ai une pensée émue pour toutes les familles de Ilan Halimi, Jonathan Sandler, Gabriel Sandler, Arieh Sandler, Myriam Monsonégo, Philippe Braham, Yohan Cohen, Yoav Hattab, François-Michel Saada, Jacques Hamel, Nadine Devillers, Simone Barreto Silva, Vincent Loquès, Ashur Sarnaya, Aboubakar Cissé, Hichem Miraoui qui attendent ça ce soir de la part du PRÉSIDENT DE LEUR PAYS.",
+      "author": "LBleuBlancRouge",
+      "metrics": {
+        "likes": 964,
+        "retweets": 85,
+        "quotes": 1,
+        "replies": 10,
+        "views": 16741
+      },
+      "image": null,
+      "url": "https://x.com/LBleuBlancRouge/status/2113708080466628957",
+      "has_note": false,
+      "discovery_order": 498,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113715803388272999",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:34:53Z",
+      "created_ms": 1792784093000,
+      "title": "@EmmanuelMacron Dites leur en face. https://t.co/T2Gue95Agg",
+      "text": "@EmmanuelMacron Dites leur en face. https://t.co/T2Gue95Agg",
+      "author": "gregroose1",
+      "metrics": {
+        "likes": 1157,
+        "retweets": 57,
+        "quotes": 0,
+        "replies": 6,
+        "views": 17529
+      },
+      "image": "media/x_2113715803388272999.jpg",
+      "url": "https://x.com/gregroose1/status/2113715803388272999",
+      "has_note": false,
+      "discovery_order": 499,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113711553535213812",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:17:59Z",
+      "created_ms": 1792783079000,
+      "title": "@EmmanuelMacron Vraiment Mr Macron la 1ère fois ? https://t.co/P0bi73Vxkw",
+      "text": "@EmmanuelMacron Vraiment Mr Macron la 1ère fois ? https://t.co/P0bi73Vxkw",
+      "author": "KaanNathalie",
+      "metrics": {
+        "likes": 902,
+        "retweets": 54,
+        "quotes": 1,
+        "replies": 3,
+        "views": 11665
+      },
+      "image": "media/x_2113711553535213812.jpg",
+      "url": "https://x.com/KaanNathalie/status/2113711553535213812",
+      "has_note": false,
+      "discovery_order": 500,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113699496823550288",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:30:05Z",
+      "created_ms": 1792780205000,
+      "title": "@EmmanuelMacron Et nos compatriotes juifs tués par des islamistes français !?!? Après les IA des émeutes, vous vous mettez à nier le réel :…",
+      "text": "@EmmanuelMacron Et nos compatriotes juifs tués par des islamistes français !?!? Après les IA des émeutes, vous vous mettez à nier le réel : vous êtes fou. Afuera!",
+      "author": "philippeherlin",
+      "metrics": {
+        "likes": 694,
+        "retweets": 37,
+        "quotes": 0,
+        "replies": 7,
+        "views": 7317
+      },
+      "image": null,
+      "url": "https://x.com/philippeherlin/status/2113699496823550288",
+      "has_note": false,
+      "discovery_order": 501,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113707119648366709",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:00:22Z",
+      "created_ms": 1792782022000,
+      "title": "@EmmanuelMacron Il faut fermer CNEWS… si tu veux protéger la République.",
+      "text": "@EmmanuelMacron Il faut fermer CNEWS… si tu veux protéger la République.",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 801,
+        "retweets": 19,
+        "quotes": 0,
+        "replies": 10,
+        "views": 17233
+      },
+      "image": null,
+      "url": "https://x.com/SagitLise/status/2113707119648366709",
+      "has_note": false,
+      "discovery_order": 502,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113711388874973322",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T19:17:20Z",
+      "created_ms": 1792783040000,
+      "title": "@EmmanuelMacron Vraiment Mr Macron? la 1ère fois ? https://t.co/tpoEnZGa1A",
+      "text": "@EmmanuelMacron Vraiment Mr Macron? la 1ère fois ? https://t.co/tpoEnZGa1A",
+      "author": "KaanNathalie",
+      "metrics": {
+        "likes": 640,
+        "retweets": 22,
+        "quotes": 1,
+        "replies": 2,
+        "views": 9204
+      },
+      "image": "media/x_2113711388874973322.jpg",
+      "url": "https://x.com/KaanNathalie/status/2113711388874973322",
+      "has_note": false,
+      "discovery_order": 503,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113703847252427046",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:47:22Z",
+      "created_ms": 1792781242000,
+      "title": "@EmmanuelMacron Tes propos ont participé à la montée du racisme en France. Tu es responsable et tu seras jugé. Démissionne.",
+      "text": "@EmmanuelMacron Tes propos ont participé à la montée du racisme en France. Tu es responsable et tu seras jugé. Démissionne.",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 576,
+        "retweets": 12,
+        "quotes": 1,
+        "replies": 2,
+        "views": 16143
+      },
+      "image": null,
+      "url": "https://x.com/KcTitiju/status/2113703847252427046",
+      "has_note": false,
+      "discovery_order": 504,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113702932491174110",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:43:44Z",
+      "created_ms": 1792781024000,
+      "title": "@EmmanuelMacron Immense enculé que tu es.",
+      "text": "@EmmanuelMacron Immense enculé que tu es.\nDes dizaines de blancs tués par l’immigration depuis 20 ans et le tournant c’est un schizophrène qui tire au hasard ?\nDégage loin.",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 524,
+        "retweets": 11,
+        "quotes": 0,
+        "replies": 2,
+        "views": 8765
+      },
+      "image": null,
+      "url": "https://x.com/6BBR9/status/2113702932491174110",
+      "has_note": false,
+      "discovery_order": 505,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113703544666964248",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:46:10Z",
+      "created_ms": 1792781170000,
+      "title": "@EmmanuelMacron NON ! Pauvre type ! Ce n'est malheureusement pas le 1er attentats lié au racisme !",
+      "text": "@EmmanuelMacron NON ! Pauvre type ! Ce n'est malheureusement pas le 1er attentats lié au racisme !\nhier, 21 octobre, Myriam Monsonego aurait dû fêter ses 23 ans... Elle avait seulement 8 ans lorsqu'elle a été assassinée par Mohamed Merah.\nFais attention à ce que tu dis abruti ! https://t.co/XqPHIrEyNh",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 481,
+        "retweets": 26,
+        "quotes": 0,
+        "replies": 8,
+        "views": 5486
+      },
+      "image": "media/x_2113703544666964248.jpg",
+      "url": "https://x.com/AngelMiche51377/status/2113703544666964248",
+      "has_note": false,
+      "discovery_order": 506,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113706088440996105",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:56:16Z",
+      "created_ms": 1792781776000,
+      "title": "@EmmanuelMacron Un petit rappel macron apparement tu à la mémoire courte https://t.co/RQmCGU4ntP",
+      "text": "@EmmanuelMacron Un petit rappel macron apparement tu à la mémoire courte https://t.co/RQmCGU4ntP",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 440,
+        "retweets": 28,
+        "quotes": 1,
+        "replies": 3,
+        "views": 6172
+      },
+      "image": "media/x_2113706088440996105.jpg",
+      "url": "https://x.com/BaptisteC48439/status/2113706088440996105",
+      "has_note": false,
+      "discovery_order": 507,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113701165527621874",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T18:36:43Z",
+      "created_ms": 1792780603000,
+      "title": "@EmmanuelMacron Ce n'est pas la 1ere fois que vos prises de parole me choquent mais là je crois que vous avez atteint l'apocalypse.",
+      "text": "@EmmanuelMacron Ce n'est pas la 1ere fois que vos prises de parole me choquent mais là je crois que vous avez atteint l'apocalypse.\nNon ce n'est pas la première fois que nos enfants sont tués en raison de la race ou la religion. Jamais je n'oublierais en tant que Toulousaine https://t.co/20WfiDXUSp",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 338,
+        "retweets": 31,
+        "quotes": 2,
+        "replies": 6,
+        "views": 8460
+      },
+      "image": "media/x_2113701165527621874.jpg",
+      "url": "https://x.com/assosanspass/status/2113701165527621874",
+      "has_note": false,
+      "discovery_order": 509,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2113697799166648667:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T20:54:26Z",
+      "created_ms": 1793652866000,
+      "title": "+29 shares",
+      "text": "+29 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 29,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2113697799166648667:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T23:28:30Z",
+      "created_ms": 1792798110000,
+      "title": "+8 replies",
+      "text": "+8 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 8,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113711709793755628",
+      "source": "x:2113697799166648667",
+      "target": "x:2113711709793755628",
+      "type": "QUOTES",
+      "delta_t_ms": 3317000,
+      "confidence": 1.0,
+      "weight": 12.889
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113739535594975651",
+      "source": "x:2113697799166648667",
+      "target": "x:2113739535594975651",
+      "type": "QUOTES",
+      "delta_t_ms": 9951000,
+      "confidence": 1.0,
+      "weight": 11.742
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113708516087046508",
+      "source": "x:2113697799166648667",
+      "target": "x:2113708516087046508",
+      "type": "QUOTES",
+      "delta_t_ms": 2555000,
+      "confidence": 1.0,
+      "weight": 10.723
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113742137028444285",
+      "source": "x:2113697799166648667",
+      "target": "x:2113742137028444285",
+      "type": "QUOTES",
+      "delta_t_ms": 10571000,
+      "confidence": 1.0,
+      "weight": 8.413
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113889933655994858",
+      "source": "x:2113697799166648667",
+      "target": "x:2113889933655994858",
+      "type": "QUOTES",
+      "delta_t_ms": 45809000,
+      "confidence": 1.0,
+      "weight": 9.423
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113714755437482022",
+      "source": "x:2113697799166648667",
+      "target": "x:2113714755437482022",
+      "type": "QUOTES",
+      "delta_t_ms": 4043000,
+      "confidence": 1.0,
+      "weight": 11.217
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113743356815716795",
+      "source": "x:2113697799166648667",
+      "target": "x:2113743356815716795",
+      "type": "QUOTES",
+      "delta_t_ms": 10862000,
+      "confidence": 1.0,
+      "weight": 8.093
+    },
+    {
+      "id": "QUOTES:x:2113697799166648667->x:2113950515130249577",
+      "source": "x:2113697799166648667",
+      "target": "x:2113950515130249577",
+      "type": "QUOTES",
+      "delta_t_ms": 60252000,
+      "confidence": 1.0,
+      "weight": 8.853
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113709896818692167",
+      "source": "x:2113697799166648667",
+      "target": "x:2113709896818692167",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2884000,
+      "confidence": 1.0,
+      "weight": 11.119
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113711837414101057",
+      "source": "x:2113697799166648667",
+      "target": "x:2113711837414101057",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3347000,
+      "confidence": 1.0,
+      "weight": 10.102
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113699191339786499",
+      "source": "x:2113697799166648667",
+      "target": "x:2113699191339786499",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 332000,
+      "confidence": 1.0,
+      "weight": 9.847
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113713381681312150",
+      "source": "x:2113697799166648667",
+      "target": "x:2113713381681312150",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3715000,
+      "confidence": 1.0,
+      "weight": 9.658
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113698388734566545",
+      "source": "x:2113697799166648667",
+      "target": "x:2113698388734566545",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 141000,
+      "confidence": 1.0,
+      "weight": 9.694
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113698246187184277",
+      "source": "x:2113697799166648667",
+      "target": "x:2113698246187184277",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 107000,
+      "confidence": 1.0,
+      "weight": 9.598
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113708080466628957",
+      "source": "x:2113697799166648667",
+      "target": "x:2113708080466628957",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2451000,
+      "confidence": 1.0,
+      "weight": 9.241
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113715803388272999",
+      "source": "x:2113697799166648667",
+      "target": "x:2113715803388272999",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4293000,
+      "confidence": 1.0,
+      "weight": 9.363
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113711553535213812",
+      "source": "x:2113697799166648667",
+      "target": "x:2113711553535213812",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3279000,
+      "confidence": 1.0,
+      "weight": 9.114
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113699496823550288",
+      "source": "x:2113697799166648667",
+      "target": "x:2113699496823550288",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 405000,
+      "confidence": 1.0,
+      "weight": 8.81
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113707119648366709",
+      "source": "x:2113697799166648667",
+      "target": "x:2113707119648366709",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2222000,
+      "confidence": 1.0,
+      "weight": 8.907
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113711388874973322",
+      "source": "x:2113697799166648667",
+      "target": "x:2113711388874973322",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3240000,
+      "confidence": 1.0,
+      "weight": 8.687
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113703847252427046",
+      "source": "x:2113697799166648667",
+      "target": "x:2113703847252427046",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1442000,
+      "confidence": 1.0,
+      "weight": 8.544
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113702932491174110",
+      "source": "x:2113697799166648667",
+      "target": "x:2113702932491174110",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1224000,
+      "confidence": 1.0,
+      "weight": 8.435
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113703544666964248",
+      "source": "x:2113697799166648667",
+      "target": "x:2113703544666964248",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1370000,
+      "confidence": 1.0,
+      "weight": 8.408
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113706088440996105",
+      "source": "x:2113697799166648667",
+      "target": "x:2113706088440996105",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1976000,
+      "confidence": 1.0,
+      "weight": 8.336
+    },
+    {
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113701165527621874",
+      "source": "x:2113697799166648667",
+      "target": "x:2113701165527621874",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 803000,
+      "confidence": 1.0,
+      "weight": 8.11
+    },
+    {
+      "id": "NOTE_CITES:web:c7619c6a90fdddaf->x:2113697799166648667",
+      "source": "web:c7619c6a90fdddaf",
+      "target": "x:2113697799166648667",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 460664600000,
+      "confidence": 1.0,
+      "weight": 11.087
+    },
+    {
+      "id": "NOTE_CITES:web:2f97011e1aed3f2e->x:2113697799166648667",
+      "source": "web:2f97011e1aed3f2e",
+      "target": "x:2113697799166648667",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 460664600000,
+      "confidence": 1.0,
+      "weight": 11.087
+    },
+    {
+      "id": "NOTE_CITES:web:db4389b642458187->x:2113697799166648667",
+      "source": "web:db4389b642458187",
+      "target": "x:2113697799166648667",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 11.087
+    },
+    {
+      "id": "NOTE_CITES:web:89ec60dd16edc201->x:2113697799166648667",
+      "source": "web:89ec60dd16edc201",
+      "target": "x:2113697799166648667",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 11.087
+    },
+    {
+      "id": "NOTE_CITES:web:12a70e2a9e38e1a5->x:2113697799166648667",
+      "source": "web:12a70e2a9e38e1a5",
+      "target": "x:2113697799166648667",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 238098200000,
+      "confidence": 1.0,
+      "weight": 11.087
+    },
+    {
+      "id": "ECHO:x:2113697799166648667->echo:x:2113697799166648667:shares",
+      "source": "x:2113697799166648667",
+      "target": "echo:x:2113697799166648667:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 873066000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2113697799166648667->echo:x:2113697799166648667:replies",
+      "source": "x:2113697799166648667",
+      "target": "echo:x:2113697799166648667:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 18310000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2113697799166648667"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:2f97011e1aed3f2e"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:2f97011e1aed3f2e->x:2113697799166648667"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:c7619c6a90fdddaf"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:c7619c6a90fdddaf->x:2113697799166648667"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:12a70e2a9e38e1a5"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:12a70e2a9e38e1a5->x:2113697799166648667"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:db4389b642458187"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:db4389b642458187->x:2113697799166648667"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "web:89ec60dd16edc201"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:89ec60dd16edc201->x:2113697799166648667"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2113698246187184277"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113698246187184277"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2113698388734566545"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113698388734566545"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2113699191339786499"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113699191339786499"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2113699496823550288"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113699496823550288"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2113701165527621874"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113701165527621874"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2113702932491174110"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113702932491174110"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2113703544666964248"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113703544666964248"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2113703847252427046"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113703847252427046"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2113706088440996105"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113706088440996105"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2113707119648366709"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113707119648366709"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2113708080466628957"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113708080466628957"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2113708516087046508"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113708516087046508"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2113709896818692167"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113709896818692167"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2113711388874973322"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113711388874973322"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2113711553535213812"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113711553535213812"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2113711709793755628"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113711709793755628"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2113711837414101057"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113711837414101057"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2113713381681312150"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113713381681312150"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2113714755437482022"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113714755437482022"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2113715803388272999"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113697799166648667->x:2113715803388272999"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2113739535594975651"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113739535594975651"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2113742137028444285"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113742137028444285"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2113743356815716795"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113743356815716795"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "echo:x:2113697799166648667:replies"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "ECHO:x:2113697799166648667->echo:x:2113697799166648667:replies"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2113889933655994858"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113889933655994858"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "x:2113950515130249577"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113697799166648667->x:2113950515130249577"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "echo:x:2113697799166648667:shares"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "ECHO:x:2113697799166648667->echo:x:2113697799166648667:shares"
+    }
+  ]
+}

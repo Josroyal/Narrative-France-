@@ -364,7 +364,7 @@ async def _run_forward_async(
             for item in items:
                 store_twscrape_tweet(
                     conn, item, case_id, "forward_reply", raw_ref=raw_path,
-                    raw_dir=raw_dir, media_dir=media_dir, download_media=download_media
+                    raw_dir=raw_dir, media_dir=media_dir, download_media=False
                 )
 
     update_case_status(conn, case_id, "forward_done")

@@ -49,3 +49,43 @@ cases:
     window_days_before: 7
     window_days_after: 14
     telegram_channels: []
+
+  - case_id: fr-007
+    title: "Déclaration de Macron à Trappes"
+    seed_tweet_id: "2113697799166648667"
+    note_id: "2113718316774633712"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-008
+    title: "Circulaire sur les prestations sociales"
+    seed_tweet_id: "2112215277345935507"
+    note_id: "2112256143791690194"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-009
+    title: "PLF 2027 : Gouvernement vs Medef (20 Md€)"
+    seed_tweet_id: "2107020806572163199"
+    note_id: "2107094741619724697"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-010
+    title: "Faux élu PS d'Occitanie (Navarro)"
+    seed_tweet_id: "2109916428195524903"
+    note_id: "2109957697218986476"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-011
+    title: "Dette française et spread franco-allemand"
+    seed_tweet_id: "2113358754507075795"
+    note_id: "2113616149682274373"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []

@@ -1,0 +1,1347 @@
+{
+  "case": {
+    "id": "fr-009",
+    "title": "PLF 2027 : Gouvernement vs Medef (20 Md€)",
+    "note": {
+      "text": "&commat;SoyonsPrecisGv est le compte fact-checking officiel du gouvernement. Les 20 Md€ du Medef incluent mesures vs promesses antérieures (voir son post et Rexecode). Chiffres varient selon baseline (HCFP ~17 Md€ PO net, IFRAP ~20 bruts).   https://x.com/medef/status/2107077640670544098  http://www.hcfp.fr/liste-avis/avis-ndeg2026-5-lois-de-finances-2027  https://www.ifrap.org/budget-et-fiscalite/depenses-recettes-premier-bilan-du-budget-2027  https://lcp.fr/actualites/soyons-precis-le-gouvernement-lance-son-propre-compte-de-fact-checking-sur-x-442969",
+      "created_iso": "2026-10-05T13:05:08Z",
+      "first_shown_iso": "2026-10-05T16:39:51Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2107020806572163199",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T08:11:21Z",
+      "created_ms": 1791187881000,
+      "title": ".@PatrickMartin_1",
+      "text": ".@PatrickMartin_1 \n\n20 Md€ de prélèvements supplémentaires sur les entreprises ? C’est faux.\n\nEn retenant l’ensemble des mesures qui concernent les entreprises, l’effort supplémentaire prévu en 2027 est de 6,5 Md€. Trois fois moins.\n\n8 Md€ d’économies perdues avec la https://t.co/lWSFwDemXd",
+      "author": "SoyonsPrecisGv",
+      "metrics": {
+        "likes": 114,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 144,
+        "views": 0
+      },
+      "image": "media/x_2107020806572163199.jpg",
+      "url": "https://x.com/SoyonsPrecisGv/status/2107020806572163199",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:e086da8241239e26",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-01T00:00:00Z",
+      "created_ms": 1790812800000,
+      "title": "Avis relatif aux projets de lois de finances et de financement de la sécurité sociale pour l’année 2027",
+      "text": "Avis relatif aux projets de lois de finances et de financement de la sécurité sociale pour l’année 2027\n\nLe Haut Conseil des finances publiques a été saisi le 18 septembre 2026 des prévisions macroéconomiques et de finances publiques inscrites dans les projets de loi de finances et de financement de la sécurité sociale pour 2027. Cet avis est rendu dans un un contexte géopolitique incertain, en raison…",
+      "author": "hcfp.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "http://www.hcfp.fr/liste-avis/avis-ndeg2026-5-lois-de-finances-2027",
+      "has_note": false,
+      "discovery_order": 574,
+      "role": "origin"
+    },
+    {
+      "id": "web:c8856b5297ae00f6",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-02T00:00:00Z",
+      "created_ms": 1790899200000,
+      "title": "Dépenses, recettes : premier bilan du budget 2027",
+      "text": "Dépenses, recettes : premier bilan du budget 2027\n\nDépenses, recettes : premier bilan du budget 2027\nLa première version du budget 2027 présentée par le gouvernement prévoit 17,2 Md€ de prélèvement obligatoires supplémentaires, dont 10,5 Md€ uniquement sur le travail. Charge de la dette incluse, il compte alors plus de hausses de prélèvements obliga…",
+      "author": "ifrap.org",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_c8856b5297ae00f6.jpg",
+      "url": "https://www.ifrap.org/budget-et-fiscalite/depenses-recettes-premier-bilan-du-budget-2027",
+      "has_note": false,
+      "discovery_order": 575,
+      "role": "origin"
+    },
+    {
+      "id": "web:fa443c92cf14f147",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-05T00:00:00Z",
+      "created_ms": 1791158400000,
+      "title": "\"Soyons précis\": le gouvernement lance son propre compte de fact-checking sur X | LCP - Assemblée nationale",
+      "text": "\"Soyons précis\": le gouvernement lance son propre compte de fact-checking sur X | LCP - Assemblée nationale\n\nMatignon a annoncé, ce lundi 5 octobre, la création d'un compte de fact-checking de l'action du gouvernement sur X. \"Il répondra dès lors qu’une erreur factuelle peut être objectivement établie\", précisent les services du Premier ministre, Sébastien Lecornu.\nLe premier message publié ce lundi s'adre…",
+      "author": "lcp.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_fa443c92cf14f147.jpg",
+      "url": "https://lcp.fr/actualites/soyons-precis-le-gouvernement-lance-son-propre-compte-de-fact-checking-sur-x-442969",
+      "has_note": false,
+      "discovery_order": 576,
+      "role": "origin"
+    },
+    {
+      "id": "x:2107193517416341738",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T19:37:38Z",
+      "created_ms": 1791229058000,
+      "title": "Soyons très précis: En France, les impôts (peu importe comment la nomenklatura les appelle, taxes, cotisations ou autres) augmentent 4x plu…",
+      "text": "Soyons très précis: En France, les impôts (peu importe comment la nomenklatura les appelle, taxes, cotisations ou autres) augmentent 4x plus vite que l'inflation et 10x plus vite que l'économie. https://t.co/1Fb9nTCRYH",
+      "author": "pavelreplies",
+      "metrics": {
+        "likes": 120,
+        "retweets": 35,
+        "quotes": 4,
+        "replies": 3,
+        "views": 3573
+      },
+      "image": "media/x_2107193517416341738.jpg",
+      "url": "https://x.com/pavelreplies/status/2107193517416341738",
+      "has_note": false,
+      "discovery_order": 577,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107077915926004195",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T11:58:17Z",
+      "created_ms": 1791201497000,
+      "title": "🇫🇷 FLASH | Le Gouvernement lance un compte de FACT-CHECKING sur X, baptisé « Soyons précis » (@SoyonsPrecisGv).",
+      "text": "🇫🇷 FLASH | Le Gouvernement lance un compte de FACT-CHECKING sur X, baptisé « Soyons précis » (@SoyonsPrecisGv).\n\nSon objectif est répondre aux informations jugées fausses ou trompeuses, notamment concernant le budget 2027, en s’appuyant sur « des faits, des chiffres et des sources officielles ».\n\nLe compte entend promouvoir « un débat public fondé sur des données vérifiables ».",
+      "author": "CerfiaFR",
+      "metrics": {
+        "likes": 451,
+        "retweets": 48,
+        "quotes": 66,
+        "replies": 168,
+        "views": 135946
+      },
+      "image": "media/x_2107077915926004195.jpg",
+      "url": "https://x.com/CerfiaFR/status/2107077915926004195",
+      "has_note": false,
+      "discovery_order": 578,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107091657124368689",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T12:52:53Z",
+      "created_ms": 1791204773000,
+      "title": "@CerfiaFR @SoyonsPrecisGv Il n’y a qu’un seul tweet, et celui-ci est faux. La note de communauté arrive.",
+      "text": "@CerfiaFR @SoyonsPrecisGv Il n’y a qu’un seul tweet, et celui-ci est faux. La note de communauté arrive. \n\nhttps://t.co/MnZteu0Mei",
+      "author": "LouisCallipyge_",
+      "metrics": {
+        "likes": 25,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 0,
+        "views": 290
+      },
+      "image": null,
+      "url": "https://x.com/LouisCallipyge_/status/2107091657124368689",
+      "has_note": false,
+      "discovery_order": 579,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107115363188281710",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T14:27:05Z",
+      "created_ms": 1791210425000,
+      "title": "Première publication du compte et première note de la communauté.",
+      "text": "Première publication du compte et première note de la communauté.\n\nChampion, frère.",
+      "author": "SirAfuera",
+      "metrics": {
+        "likes": 327,
+        "retweets": 46,
+        "quotes": 0,
+        "replies": 9,
+        "views": 5076
+      },
+      "image": null,
+      "url": "https://x.com/SirAfuera/status/2107115363188281710",
+      "has_note": false,
+      "discovery_order": 582,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107150790075027608",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T16:47:51Z",
+      "created_ms": 1791218871000,
+      "title": "Mauvaise foi totale; la seule prolongation de la surtaxe IS en 2027 (meme à un taux abaissé) est une augmentation d'impôts de 5 milliards c…",
+      "text": "Mauvaise foi totale; la seule prolongation de la surtaxe IS en 2027 (meme à un taux abaissé) est une augmentation d'impôts de 5 milliards contre le droit existant.\nC'est d'ailleurs comme ca que le gouvernement peut calculer un prétendu ajustement budgétaire de 54 milliards!",
+      "author": "LevyAntoine",
+      "metrics": {
+        "likes": 60,
+        "retweets": 10,
+        "quotes": 0,
+        "replies": 0,
+        "views": 3112
+      },
+      "image": null,
+      "url": "https://x.com/LevyAntoine/status/2107150790075027608",
+      "has_note": false,
+      "discovery_order": 583,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107054729289220201",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T10:26:09Z",
+      "created_ms": 1791195969000,
+      "title": "Le gouvernement lance un compte de fact-checking.",
+      "text": "Le gouvernement lance un compte de fact-checking.\n\n« L’objectif est simple : rétablir les faits en s’appuyant sur des données vérifiables et des sources officielles », nous explique-t-on. @ParisMatch",
+      "author": "Florian_Tardif",
+      "metrics": {
+        "likes": 37,
+        "retweets": 12,
+        "quotes": 11,
+        "replies": 26,
+        "views": 51619
+      },
+      "image": null,
+      "url": "https://x.com/Florian_Tardif/status/2107054729289220201",
+      "has_note": false,
+      "discovery_order": 586,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107078813708374426",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T12:01:51Z",
+      "created_ms": 1791201711000,
+      "title": "Le gouvernement lance ce lundi un compte X de riposte en mode fact-checking assez mordant. Première cible : @PatrickMartin_1",
+      "text": "Le gouvernement lance ce lundi un compte X de riposte en mode fact-checking assez mordant. Première cible : @PatrickMartin_1\nMordant et un peu malhonnête : les 6,5 mds de hausses entreprises évoqués \"oublient\" 5,5 mds de surtaxe \"exceptionnelle\" d'IS en + #SoyonsPrecis #Indeed",
+      "author": "LEGENRA",
+      "metrics": {
+        "likes": 48,
+        "retweets": 15,
+        "quotes": 0,
+        "replies": 3,
+        "views": 4184
+      },
+      "image": null,
+      "url": "https://x.com/LEGENRA/status/2107078813708374426",
+      "has_note": false,
+      "discovery_order": 588,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107200596340253061",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T20:05:46Z",
+      "created_ms": 1791230746000,
+      "title": "Une note de la communauté pour le tout premier tweet du compte de fact-checking du gouvernement.",
+      "text": "Une note de la communauté pour le tout premier tweet du compte de fact-checking du gouvernement.",
+      "author": "GrablyR",
+      "metrics": {
+        "likes": 26,
+        "retweets": 8,
+        "quotes": 1,
+        "replies": 2,
+        "views": 3910
+      },
+      "image": null,
+      "url": "https://x.com/GrablyR/status/2107200596340253061",
+      "has_note": false,
+      "discovery_order": 591,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107177480184295559",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T18:33:55Z",
+      "created_ms": 1791225235000,
+      "title": "Premier post, première désinformation, première NC, premier ratio, on part donc sur une censure de Twitter",
+      "text": "Premier post, première désinformation, première NC, premier ratio, on part donc sur une censure de Twitter",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 28,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 0,
+        "views": 942
+      },
+      "image": null,
+      "url": "https://x.com/Qraaal/status/2107177480184295559",
+      "has_note": false,
+      "discovery_order": 597,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107124323248988525",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T15:02:41Z",
+      "created_ms": 1791212561000,
+      "title": "Premier poste du compte de propagande de debunkage du gouvernement et direct une note de la communauté !",
+      "text": "Premier poste du compte de propagande de debunkage du gouvernement et direct une note de la communauté !\n\nChangez rien 😄",
+      "author": "Poulin2012",
+      "metrics": {
+        "likes": 364,
+        "retweets": 113,
+        "quotes": 0,
+        "replies": 5,
+        "views": 10889
+      },
+      "image": null,
+      "url": "https://x.com/Poulin2012/status/2107124323248988525",
+      "has_note": false,
+      "discovery_order": 598,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107083106586914819",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T12:18:54Z",
+      "created_ms": 1791202734000,
+      "title": "Le Gouvernement vient de lancer un compte de fact checking.",
+      "text": "Le Gouvernement vient de lancer un compte de fact checking. \n\nSa première cible ? Le représentant des entrepreneurs ! \n\nNicolas est ravi de cette nouvelle mission de l’administration. Retirez-leur le chéquier !",
+      "author": "knafo_sarah",
+      "metrics": {
+        "likes": 2701,
+        "retweets": 635,
+        "quotes": 7,
+        "replies": 44,
+        "views": 69144
+      },
+      "image": null,
+      "url": "https://x.com/knafo_sarah/status/2107083106586914819",
+      "has_note": false,
+      "discovery_order": 599,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107082125929283928",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T12:15:01Z",
+      "created_ms": 1791202501000,
+      "title": "Ça commence mal... https://t.co/pPQ5n5DLqC",
+      "text": "Ça commence mal... https://t.co/pPQ5n5DLqC",
+      "author": "MatthiasRN",
+      "metrics": {
+        "likes": 67,
+        "retweets": 23,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1323
+      },
+      "image": "media/x_2107082125929283928.jpg",
+      "url": "https://x.com/MatthiasRN/status/2107082125929283928",
+      "has_note": false,
+      "discovery_order": 600,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2105617322211733799",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-01T11:14:24Z",
+      "created_ms": 1790853264000,
+      "title": "#PLF|📣Le @HCFP_fr  publie son avis sur les PLF et PLFSS 2027, dans un contexte d’incertitude lié au conflit au Moyen-Orient, à la hausse de…",
+      "text": "#PLF|📣Le @HCFP_fr  publie son avis sur les PLF et PLFSS 2027, dans un contexte d’incertitude lié au conflit au Moyen-Orient, à la hausse des taux et relativement à l’adoption même du budget.\nPour l’avis ➡  https://t.co/qwpUD4rVtG\nPour un résumé ⬇\n1/4🧶\n#HCFP #FinancesPubliques https://t.co/2n6YWnhiIl",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 6,
+        "retweets": 12,
+        "quotes": 3,
+        "replies": 1,
+        "views": 8604
+      },
+      "image": "media/x_2105617322211733799.jpg",
+      "url": "https://x.com/HCFP_fr/status/2105617322211733799",
+      "has_note": false,
+      "discovery_order": 601,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2107077640670544098",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T11:57:11Z",
+      "created_ms": 1791201431000,
+      "title": "Soyons précis, justement.",
+      "text": "Soyons précis, justement. \nLes 20 Mds€ correspondent à l’effort demandé aux entreprises par rapport au droit existant, sur la base de ce qui avait été promis aux entreprises lors de l’examen des PLF 2025 et 2026. \n\nFaire comme si certaines hausses temporaires étaient devenues la norme permet peut-être de réduire artificiellement le chiffre, mais cela ne réduit pas la facture.\n\nÀ force d’alourdir le coût du travail et la fiscalité des entreprises, c’est la croissance et l’emploi que l’on fragilise.\n\nVoici le chiffrage précis de @Rexecode à partir des PLF et PLFSS 2027.",
+      "author": "medef",
+      "metrics": {
+        "likes": 479,
+        "retweets": 54,
+        "quotes": 7,
+        "replies": 6,
+        "views": 24337
+      },
+      "image": "media/x_2107077640670544098.jpg",
+      "url": "https://x.com/medef/status/2107077640670544098",
+      "has_note": false,
+      "discovery_order": 602,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107080310479306861",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T12:07:48Z",
+      "created_ms": 1791202068000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Vous avez confondu avec le budget 1984. https://t.co/YKuLYLMIms",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Vous avez confondu avec le budget 1984. https://t.co/YKuLYLMIms",
+      "author": "MatthiasRN",
+      "metrics": {
+        "likes": 59,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1020
+      },
+      "image": "media/x_2107080310479306861.jpg",
+      "url": "https://x.com/MatthiasRN/status/2107080310479306861",
+      "has_note": false,
+      "discovery_order": 603,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107103821465841963",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T13:41:13Z",
+      "created_ms": 1791207673000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Supprimez ce compte. Ça sera mieux. Le gouvernement français n’a pas à faire du « fact-checking » public,…",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Supprimez ce compte. Ça sera mieux. Le gouvernement français n’a pas à faire du « fact-checking » public, forcément partiel des partenaires sociaux. Please.",
+      "author": "versac",
+      "metrics": {
+        "likes": 54,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 844
+      },
+      "image": null,
+      "url": "https://x.com/versac/status/2107103821465841963",
+      "has_note": false,
+      "discovery_order": 604,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107136393973567494",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T15:50:39Z",
+      "created_ms": 1791215439000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Baissez les impôts",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Baissez les impôts \nRéduisez votre train de vie\n\n160 milliards vous vous démerdez merci bien",
+      "author": "ChienSurpris",
+      "metrics": {
+        "likes": 50,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 520
+      },
+      "image": null,
+      "url": "https://x.com/ChienSurpris/status/2107136393973567494",
+      "has_note": false,
+      "discovery_order": 605,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107080940577006017",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T12:10:18Z",
+      "created_ms": 1791202218000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 @grok : qui a raison entre le post initial et cette réponse du MEDEF ?",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 @grok : qui a raison entre le post initial et cette réponse du MEDEF ?\n\nhttps://t.co/mCrhE4q2lr",
+      "author": "MatthiasRN",
+      "metrics": {
+        "likes": 31,
+        "retweets": 10,
+        "quotes": 0,
+        "replies": 2,
+        "views": 1499
+      },
+      "image": null,
+      "url": "https://x.com/MatthiasRN/status/2107080940577006017",
+      "has_note": false,
+      "discovery_order": 606,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107125477752360992",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T15:07:17Z",
+      "created_ms": 1791212837000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Bonjour, est-ce vrai qu'une grosse partie des dépenses d'éducation sont en fait des dépenses de retraites,…",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Bonjour, est-ce vrai qu'une grosse partie des dépenses d'éducation sont en fait des dépenses de retraites, et qu'on augmente artificiellement le salaire brut des professeurs pour cacher le déficit des retraites ? Merci pour votre réponse précise.",
+      "author": "wittgensteinien",
+      "metrics": {
+        "likes": 145,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 2,
+        "views": 3315
+      },
+      "image": null,
+      "url": "https://x.com/wittgensteinien/status/2107125477752360992",
+      "has_note": false,
+      "discovery_order": 608,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107102906940080368",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T13:37:35Z",
+      "created_ms": 1791207455000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Dans votre bio vous dites : « on source », dans votre 1er post: ZERO SOURCE",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Dans votre bio vous dites : « on source », dans votre 1er post: ZERO SOURCE\n\nDu coup merci de fermer le compte et de rendre l’argent aux contribuables. \n\nLe fact checking “t’inquiète” on a déjà donné",
+      "author": "beltanr84",
+      "metrics": {
+        "likes": 156,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1236
+      },
+      "image": null,
+      "url": "https://x.com/beltanr84/status/2107102906940080368",
+      "has_note": false,
+      "discovery_order": 609,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107099804354650152",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T13:25:16Z",
+      "created_ms": 1791206716000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 C’est quoi encore ces conneries de fact checking ??????",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 C’est quoi encore ces conneries de fact checking ??????\nPutain on a 3600 milliards de dette. RÉDUISEZ LES PUTAINS DE DÉPENSES.",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 137,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1010
+      },
+      "image": null,
+      "url": "https://x.com/silvermat2/status/2107099804354650152",
+      "has_note": false,
+      "discovery_order": 610,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107095895166812245",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T13:09:44Z",
+      "created_ms": 1791205784000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Attention à ne pas vous prendre des community notes (ce serait la honte)",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Attention à ne pas vous prendre des community notes (ce serait la honte)",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 62,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 840
+      },
+      "image": null,
+      "url": "https://x.com/EuroScrutin/status/2107095895166812245",
+      "has_note": false,
+      "discovery_order": 611,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107071017554456905",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T11:30:52Z",
+      "created_ms": 1791199852000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 vous ne savez visiblement pas lire. ou vous êtes de mauvaise foi.",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 vous ne savez visiblement pas lire. ou vous êtes de mauvaise foi.\n\nrelisez sa phrase sur les 8Mds. en entier.",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 60,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 1151
+      },
+      "image": null,
+      "url": "https://x.com/jdl288/status/2107071017554456905",
+      "has_note": false,
+      "discovery_order": 612,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107077157776486533",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T11:55:16Z",
+      "created_ms": 1791201316000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Le plus savoureux : pour corriger le Medef, vous changez son périmètre. Martin parle de 2026 + 2027 ; vous…",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Le plus savoureux : pour corriger le Medef, vous changez son périmètre. Martin parle de 2026 + 2027 ; vous répondez « 2027 seul ». Et le HCFP classe bien le gel des allègements comme 2,9 Md€ de prélèvements nouveaux. « Soyons précis ». 😉",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 48,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 802
+      },
+      "image": null,
+      "url": "https://x.com/BanksterCorp/status/2107077157776486533",
+      "has_note": false,
+      "discovery_order": 613,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107107505977331882",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T13:55:52Z",
+      "created_ms": 1791208552000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 En étant précis, vous pouvez nous dire combien ce compte coûte aux contribuables Français ?",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 En étant précis, vous pouvez nous dire combien ce compte coûte aux contribuables Français ?",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 28,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 1,
+        "views": 345
+      },
+      "image": null,
+      "url": "https://x.com/Sceptique4/status/2107107505977331882",
+      "has_note": false,
+      "discovery_order": 614,
+      "role": "reply"
+    },
+    {
+      "id": "x:2107144199191900386",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T16:21:40Z",
+      "created_ms": 1791217300000,
+      "title": "@SoyonsPrecisGv @PatrickMartin_1 Premier post, et déjà une community note mdr. La macronie n'est que mensonge, misère et mort.",
+      "text": "@SoyonsPrecisGv @PatrickMartin_1 Premier post, et déjà une community note mdr. La macronie n'est que mensonge, misère et mort.",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 28,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 242
+      },
+      "image": null,
+      "url": "https://x.com/Karm5624/status/2107144199191900386",
+      "has_note": false,
+      "discovery_order": 615,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2107020806572163199:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T19:47:59Z",
+      "created_ms": 1791229679000,
+      "title": "+12 shares",
+      "text": "+12 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 12,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2107020806572163199:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-05T18:49:46Z",
+      "created_ms": 1791226186000,
+      "title": "+12 replies",
+      "text": "+12 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 12,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107193517416341738",
+      "source": "x:2107020806572163199",
+      "target": "x:2107193517416341738",
+      "type": "QUOTES",
+      "delta_t_ms": 41177000,
+      "confidence": 1.0,
+      "weight": 7.345
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107091657124368689",
+      "source": "x:2107020806572163199",
+      "target": "x:2107091657124368689",
+      "type": "QUOTES",
+      "delta_t_ms": 16892000,
+      "confidence": 1.0,
+      "weight": 5.312
+    },
+    {
+      "id": "REPLIES_TO:x:2107077915926004195->x:2107091657124368689",
+      "source": "x:2107077915926004195",
+      "target": "x:2107091657124368689",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3276000,
+      "confidence": 1.0,
+      "weight": 5.312
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107115363188281710",
+      "source": "x:2107020806572163199",
+      "target": "x:2107115363188281710",
+      "type": "QUOTES",
+      "delta_t_ms": 22544000,
+      "confidence": 1.0,
+      "weight": 8.144
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107150790075027608",
+      "source": "x:2107020806572163199",
+      "target": "x:2107150790075027608",
+      "type": "QUOTES",
+      "delta_t_ms": 30990000,
+      "confidence": 1.0,
+      "weight": 6.334
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107054729289220201",
+      "source": "x:2107020806572163199",
+      "target": "x:2107054729289220201",
+      "type": "QUOTES",
+      "delta_t_ms": 8088000,
+      "confidence": 1.0,
+      "weight": 6.509
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107078813708374426",
+      "source": "x:2107020806572163199",
+      "target": "x:2107078813708374426",
+      "type": "QUOTES",
+      "delta_t_ms": 13830000,
+      "confidence": 1.0,
+      "weight": 6.306
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107200596340253061",
+      "source": "x:2107020806572163199",
+      "target": "x:2107200596340253061",
+      "type": "QUOTES",
+      "delta_t_ms": 42865000,
+      "confidence": 1.0,
+      "weight": 5.712
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107177480184295559",
+      "source": "x:2107020806572163199",
+      "target": "x:2107177480184295559",
+      "type": "QUOTES",
+      "delta_t_ms": 37354000,
+      "confidence": 1.0,
+      "weight": 5.585
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107124323248988525",
+      "source": "x:2107020806572163199",
+      "target": "x:2107124323248988525",
+      "type": "QUOTES",
+      "delta_t_ms": 24680000,
+      "confidence": 1.0,
+      "weight": 8.52
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107083106586914819",
+      "source": "x:2107020806572163199",
+      "target": "x:2107083106586914819",
+      "type": "QUOTES",
+      "delta_t_ms": 14853000,
+      "confidence": 1.0,
+      "weight": 10.622
+    },
+    {
+      "id": "QUOTES:x:2107020806572163199->x:2107082125929283928",
+      "source": "x:2107020806572163199",
+      "target": "x:2107082125929283928",
+      "type": "QUOTES",
+      "delta_t_ms": 14620000,
+      "confidence": 1.0,
+      "weight": 6.71
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107077640670544098",
+      "source": "x:2107020806572163199",
+      "target": "x:2107077640670544098",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 13550000,
+      "confidence": 1.0,
+      "weight": 8.553
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107080310479306861",
+      "source": "x:2107020806572163199",
+      "target": "x:2107080310479306861",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 14187000,
+      "confidence": 1.0,
+      "weight": 6.075
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107103821465841963",
+      "source": "x:2107020806572163199",
+      "target": "x:2107103821465841963",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 19792000,
+      "confidence": 1.0,
+      "weight": 5.947
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107136393973567494",
+      "source": "x:2107020806572163199",
+      "target": "x:2107136393973567494",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 27558000,
+      "confidence": 1.0,
+      "weight": 5.867
+    },
+    {
+      "id": "QUOTES:x:2107077640670544098->x:2107080940577006017",
+      "source": "x:2107077640670544098",
+      "target": "x:2107080940577006017",
+      "type": "QUOTES",
+      "delta_t_ms": 787000,
+      "confidence": 1.0,
+      "weight": 5.846
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107080940577006017",
+      "source": "x:2107020806572163199",
+      "target": "x:2107080940577006017",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 14337000,
+      "confidence": 1.0,
+      "weight": 5.846
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107125477752360992",
+      "source": "x:2107020806572163199",
+      "target": "x:2107125477752360992",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 24956000,
+      "confidence": 1.0,
+      "weight": 7.083
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107102906940080368",
+      "source": "x:2107020806572163199",
+      "target": "x:2107102906940080368",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 19574000,
+      "confidence": 1.0,
+      "weight": 7.062
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107099804354650152",
+      "source": "x:2107020806572163199",
+      "target": "x:2107099804354650152",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 18835000,
+      "confidence": 1.0,
+      "weight": 6.951
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107095895166812245",
+      "source": "x:2107020806572163199",
+      "target": "x:2107095895166812245",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 17903000,
+      "confidence": 1.0,
+      "weight": 6.057
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107071017554456905",
+      "source": "x:2107020806572163199",
+      "target": "x:2107071017554456905",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 11971000,
+      "confidence": 1.0,
+      "weight": 6.022
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107077157776486533",
+      "source": "x:2107020806572163199",
+      "target": "x:2107077157776486533",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 13435000,
+      "confidence": 1.0,
+      "weight": 5.781
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107107505977331882",
+      "source": "x:2107020806572163199",
+      "target": "x:2107107505977331882",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 20671000,
+      "confidence": 1.0,
+      "weight": 5.472
+    },
+    {
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107144199191900386",
+      "source": "x:2107020806572163199",
+      "target": "x:2107144199191900386",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 29419000,
+      "confidence": 1.0,
+      "weight": 5.204
+    },
+    {
+      "id": "NOTE_CITES:web:e086da8241239e26->x:2107020806572163199",
+      "source": "web:e086da8241239e26",
+      "target": "x:2107020806572163199",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 375081000,
+      "confidence": 1.0,
+      "weight": 6.719
+    },
+    {
+      "id": "NOTE_CITES:web:c8856b5297ae00f6->x:2107020806572163199",
+      "source": "web:c8856b5297ae00f6",
+      "target": "x:2107020806572163199",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 288681000,
+      "confidence": 1.0,
+      "weight": 6.719
+    },
+    {
+      "id": "NOTE_CITES:web:fa443c92cf14f147->x:2107020806572163199",
+      "source": "web:fa443c92cf14f147",
+      "target": "x:2107020806572163199",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 29481000,
+      "confidence": 1.0,
+      "weight": 6.719
+    },
+    {
+      "id": "ECHO:x:2107020806572163199->echo:x:2107020806572163199:shares",
+      "source": "x:2107020806572163199",
+      "target": "echo:x:2107020806572163199:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 41798000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2107020806572163199->echo:x:2107020806572163199:replies",
+      "source": "x:2107020806572163199",
+      "target": "echo:x:2107020806572163199:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 38305000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2107020806572163199"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:e086da8241239e26"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:e086da8241239e26->x:2107020806572163199"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:c8856b5297ae00f6"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:c8856b5297ae00f6->x:2107020806572163199"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:fa443c92cf14f147"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:fa443c92cf14f147->x:2107020806572163199"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2105617322211733799"
+    },
+    {
+      "t": 8,
+      "op": "add_node",
+      "id": "x:2107054729289220201"
+    },
+    {
+      "t": 9,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107054729289220201"
+    },
+    {
+      "t": 10,
+      "op": "add_node",
+      "id": "x:2107071017554456905"
+    },
+    {
+      "t": 11,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107071017554456905"
+    },
+    {
+      "t": 12,
+      "op": "add_node",
+      "id": "x:2107077157776486533"
+    },
+    {
+      "t": 13,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107077157776486533"
+    },
+    {
+      "t": 14,
+      "op": "add_node",
+      "id": "x:2107077640670544098"
+    },
+    {
+      "t": 15,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107077640670544098"
+    },
+    {
+      "t": 16,
+      "op": "add_node",
+      "id": "x:2107077915926004195"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2107078813708374426"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107078813708374426"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2107080310479306861"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107080310479306861"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2107080940577006017"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107077640670544098->x:2107080940577006017"
+    },
+    {
+      "t": 23,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107080940577006017"
+    },
+    {
+      "t": 24,
+      "op": "add_node",
+      "id": "x:2107082125929283928"
+    },
+    {
+      "t": 25,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107082125929283928"
+    },
+    {
+      "t": 26,
+      "op": "add_node",
+      "id": "x:2107083106586914819"
+    },
+    {
+      "t": 27,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107083106586914819"
+    },
+    {
+      "t": 28,
+      "op": "add_node",
+      "id": "x:2107091657124368689"
+    },
+    {
+      "t": 29,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107091657124368689"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107077915926004195->x:2107091657124368689"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2107095895166812245"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107095895166812245"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2107099804354650152"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107099804354650152"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2107102906940080368"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107102906940080368"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2107103821465841963"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107103821465841963"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2107107505977331882"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107107505977331882"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2107115363188281710"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107115363188281710"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2107124323248988525"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107124323248988525"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2107125477752360992"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107125477752360992"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2107136393973567494"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107136393973567494"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2107144199191900386"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2107020806572163199->x:2107144199191900386"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2107150790075027608"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107150790075027608"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2107177480184295559"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107177480184295559"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "echo:x:2107020806572163199:replies"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "ECHO:x:2107020806572163199->echo:x:2107020806572163199:replies"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "x:2107193517416341738"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107193517416341738"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "echo:x:2107020806572163199:shares"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "ECHO:x:2107020806572163199->echo:x:2107020806572163199:shares"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "x:2107200596340253061"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "QUOTES:x:2107020806572163199->x:2107200596340253061"
+    }
+  ]
+}

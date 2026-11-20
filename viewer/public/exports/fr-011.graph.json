@@ -1,0 +1,1669 @@
+{
+  "case": {
+    "id": "fr-011",
+    "title": "Dette française et spread franco-allemand",
+    "note": {
+      "text": "Le spread franco-allemand s'est élargi en raison de ventes massives d'obligations françaises et d'achats de Bunds allemands comme valeur refuge, avec des rendements allemands en baisse et aucune baisse de demande constatée pour les titres allemands.    https://www.reuters.com/world/europe/french-debt-risk-premium-reaches-euro-zone-sovereign-crisis-levels-2026-10-22/  https://www.boersen-zeitung.de/kapitalmaerkte/investoren-verkaufen-massiv-franzoesische-staatsanleihen-und-kaufen-bunds  https://www.aft.gouv.fr/en/dernieres-adjudications  https://www.deutsche-finanzagentur.de/en/federal-securities/issuance-results",
+      "created_iso": "2026-10-23T12:58:53Z",
+      "first_shown_iso": "2026-10-23T19:11:32Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2113358754507075795",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:06Z",
+      "created_ms": 1792698966000,
+      "title": "D'ailleurs, la taille du spread franco-allemand à long terme pourrait même devenir un problème pour l'Allemagne pour financer sa dette car,…",
+      "text": "D'ailleurs, la taille du spread franco-allemand à long terme pourrait même devenir un problème pour l'Allemagne pour financer sa dette car, en l'absence de risque, les prêteurs prêtent aux pays avec des meilleurs taux.",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 88,
+        "retweets": 9,
+        "quotes": 238,
+        "replies": 273,
+        "views": 430645
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358754507075795",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "x:2113358752019558750",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:05Z",
+      "created_ms": 1792698965000,
+      "title": "Enfin, aucune crise de liquidité à l’horizon : les acteurs prêts à financer la dette française sont même plus nombreux depuis la hausse des…",
+      "text": "Enfin, aucune crise de liquidité à l’horizon : les acteurs prêts à financer la dette française sont même plus nombreux depuis la hausse des taux.\n\nEt pour cause : prêter rapporte davantage.",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 54,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 7,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358752019558750",
+      "has_note": false,
+      "discovery_order": 683,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113358750115635242",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:04Z",
+      "created_ms": 1792698964000,
+      "title": "Reste le coût de l’emprunt. Mais rappelons quelques faits : seuls nos emprunts les plus récents sont à 5 %. Et nous avons déjà connu des ta…",
+      "text": "Reste le coût de l’emprunt. Mais rappelons quelques faits : seuls nos emprunts les plus récents sont à 5 %. Et nous avons déjà connu des taux supérieurs dans les années 90 (et tx US et RU &gt; Fr).\nEt la charge de la dette, rapportée au PIB, reste inférieure à celle des années 90.",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 49,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 9,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358750115635242",
+      "has_note": false,
+      "discovery_order": 684,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113358746860884268",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:04Z",
+      "created_ms": 1792698964000,
+      "title": "Alors posons la question: si nous avons la même monnaie, l’Allemagne ou l’Italie ont-elles vraiment intérêt à voir la France faire défaut ?",
+      "text": "Alors posons la question: si nous avons la même monnaie, l’Allemagne ou l’Italie ont-elles vraiment intérêt à voir la France faire défaut ?\nÉvidemment non. Leurs économies n’y résisteraient pas.",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 45,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358746860884268",
+      "has_note": false,
+      "discovery_order": 685,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113358743606038780",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:03Z",
+      "created_ms": 1792698963000,
+      "title": "À l’origine, l’euro a été conçu avec une ambition : permettre à tous les pays européens d’emprunter au même taux.",
+      "text": "À l’origine, l’euro a été conçu avec une ambition : permettre à tous les pays européens d’emprunter au même taux.\nAujourd’hui, les marchés distinguent un taux français, italien, allemand, portugais etc.\nMais dans les faits, nous avons tous la même monnaie (l'euro).",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 48,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358743606038780",
+      "has_note": false,
+      "discovery_order": 686,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113358740401324205",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:02Z",
+      "created_ms": 1792698962000,
+      "title": "On agite aussi l'épouvantail du « spread » entre la France et l’Allemagne.",
+      "text": "On agite aussi l'épouvantail du « spread » entre la France et l’Allemagne.\nMais que signifie réellement cet écart de taux entre deux pays qui partagent la même monnaie ?",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 36,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 3,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358740401324205",
+      "has_note": false,
+      "discovery_order": 687,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "x:2113358738069352598",
+      "kind": "missing",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "Unknown",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2113358738069352598",
+      "has_note": false,
+      "discovery_order": 688,
+      "role": "amplifier"
+    },
+    {
+      "id": "web:56bd909b929c2656",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "aft.gouv.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.aft.gouv.fr/en/dernieres-adjudications",
+      "has_note": false,
+      "discovery_order": 689,
+      "role": "origin"
+    },
+    {
+      "id": "web:8b33725c88512e96",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-22T00:00:00Z",
+      "created_ms": 1792627200000,
+      "title": "Investoren verkaufen massiv französische Staatsanleihen und kaufen Bunds | Börsen-Zeitung",
+      "text": "Investoren verkaufen massiv französische Staatsanleihen und kaufen Bunds | Börsen-Zeitung\n\nInvestoren verkaufen massiv französische Staatsanleihen und kaufen Bunds\nFinanzmärkte\nFrankreichs Anleihenrendite klettert bis auf 5,14 Prozent\nEuro-Krise verschärft sich dramatisch – Dax fällt zurück\nwrü/dpa-afx Frankfurt\nAm Donnerstag hat sich die Krise in der Eurozone verschärft. So ist die Rendi…",
+      "author": "boersen-zeitung.de",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_8b33725c88512e96.jpg",
+      "url": "https://www.boersen-zeitung.de/kapitalmaerkte/investoren-verkaufen-massiv-franzoesische-staatsanleihen-und-kaufen-bunds",
+      "has_note": false,
+      "discovery_order": 690,
+      "role": "origin"
+    },
+    {
+      "id": "web:189991e66772a713",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "deutsche-finanzagentur.de",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.deutsche-finanzagentur.de/en/federal-securities/issuance-results",
+      "has_note": false,
+      "discovery_order": 691,
+      "role": "origin"
+    },
+    {
+      "id": "web:556fa4cc0849db4e",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "reuters.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.reuters.com/world/europe/french-debt-risk-premium-reaches-euro-zone-sovereign-crisis-levels-2026-10-22/",
+      "has_note": false,
+      "discovery_order": 692,
+      "role": "origin"
+    },
+    {
+      "id": "x:2113610252499210325",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T12:35:27Z",
+      "created_ms": 1792758927000,
+      "title": "Reuters — Pour concurrencer la France sur le marché obligataire, l’Allemagne va émettre un nouveau titre baptisé « Frankreichs Staatsausfal…",
+      "text": "Reuters — Pour concurrencer la France sur le marché obligataire, l’Allemagne va émettre un nouveau titre baptisé « Frankreichs Staatsausfall-indexierte Bundesanleihen » (FSIB).\n\nCes nouvelles obligations permettront de résoudre un problème majeur identifié par le célèbre économiste de télévision Thomas Porcher : l’Allemagne s’engagera à ne pas rembourser ses créanciers en cas de défaut de la France.\n\nCette initiative risque de provoquer la colère de Paris, car elle menace de remettre en cause l’avantage concurrentiel durement acquis par la France sur le marché de la dette souveraine. Du côté allemand, le ministère des finances pointe une compétition déloyale de la France pour justifier cette innovation financière.",
+      "author": "sc_cath",
+      "metrics": {
+        "likes": 1507,
+        "retweets": 201,
+        "quotes": 41,
+        "replies": 68,
+        "views": 80309
+      },
+      "image": null,
+      "url": "https://x.com/sc_cath/status/2113610252499210325",
+      "has_note": false,
+      "discovery_order": 693,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113509102571737232",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T05:53:31Z",
+      "created_ms": 1792734811000,
+      "title": "Quand le spread part en exponentiel c’est un signe que les investisseurs sont attirés par la France.",
+      "text": "Quand le spread part en exponentiel c’est un signe que les investisseurs sont attirés par la France. \nFaut le savoir hein https://t.co/mrFs89MPxP",
+      "author": "asaron_",
+      "metrics": {
+        "likes": 326,
+        "retweets": 15,
+        "quotes": 0,
+        "replies": 8,
+        "views": 12693
+      },
+      "image": "media/x_2113509102571737232.jpg",
+      "url": "https://x.com/asaron_/status/2113509102571737232",
+      "has_note": false,
+      "discovery_order": 695,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113518807088021846",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T06:32:05Z",
+      "created_ms": 1792737125000,
+      "title": "Se faire appeler économiste sans savoir comment se forment les prix sur un marché.",
+      "text": "Se faire appeler économiste sans savoir comment se forment les prix sur un marché.",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 103,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 7,
+        "views": 2507
+      },
+      "image": null,
+      "url": "https://x.com/gbullier/status/2113518807088021846",
+      "has_note": false,
+      "discovery_order": 696,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113555362032861384",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T08:57:20Z",
+      "created_ms": 1792745840000,
+      "title": "Non là t'abuse, jamais vu un economiste écrire des conneries pareilles",
+      "text": "Non là t'abuse, jamais vu un economiste écrire des conneries pareilles\n\nEn 2016, les banques et assureurs cherchaient le pays qui versaient les taux les plus bas pour éviter le risque systémique\n\nElles acceptaient de payer des pénalités auprès de la BCE pour ne pas prêter ni placer leur argent\n\nEt là tu vas me dire d'un miracle, le paradygme a changé ?",
+      "author": "Lysndr_Finance",
+      "metrics": {
+        "likes": 256,
+        "retweets": 8,
+        "quotes": 0,
+        "replies": 24,
+        "views": 10302
+      },
+      "image": null,
+      "url": "https://x.com/Lysndr_Finance/status/2113555362032861384",
+      "has_note": false,
+      "discovery_order": 697,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113540904296346069",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T07:59:53Z",
+      "created_ms": 1792742393000,
+      "title": "Retenez un principe simple en finance: Si les taux montent en France par rapport à l'Allemagne, ça veut dire que les gens VENDENT la France…",
+      "text": "Retenez un principe simple en finance: Si les taux montent en France par rapport à l'Allemagne, ça veut dire que les gens VENDENT la France et ACHETENT l'Allemagne. \nC'est aussi simple que ça. Thomas raconte n'importe quoi! \nSi les prêteurs préféraient prêter au pays avec le meilleur taux, les taux français BAISSERAIENT et non l'inverse.",
+      "author": "zebigoudee",
+      "metrics": {
+        "likes": 463,
+        "retweets": 55,
+        "quotes": 1,
+        "replies": 29,
+        "views": 11934
+      },
+      "image": null,
+      "url": "https://x.com/zebigoudee/status/2113540904296346069",
+      "has_note": false,
+      "discovery_order": 699,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113526544219897965",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T07:02:50Z",
+      "created_ms": 1792738970000,
+      "title": "Je ne sais plus quoi dire",
+      "text": "Je ne sais plus quoi dire",
+      "author": "traderform",
+      "metrics": {
+        "likes": 613,
+        "retweets": 27,
+        "quotes": 0,
+        "replies": 40,
+        "views": 19174
+      },
+      "image": null,
+      "url": "https://x.com/traderform/status/2113526544219897965",
+      "has_note": false,
+      "discovery_order": 700,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113573453273968694",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T10:09:14Z",
+      "created_ms": 1792750154000,
+      "title": "🤓Rions un peu avec la liste des 70 derniers \"économistes\" qui soutiennent encore le programme économique délirant de #LFI.",
+      "text": "🤓Rions un peu avec la liste des 70 derniers \"économistes\" qui soutiennent encore le programme économique délirant de #LFI.\n\nUne liste emmenée par les inénarrables Éric Berr et Aurélie Trouvé, coresponsables du \"département d'économie\" de l'Institut La Boétie, structure liée à LFI. Aurélie Trouvé est par ailleurs députée LFI.\n\nC'est vous dire si c'est du lourd.\n\nSpoiler : l'éco-système LFI soutient le programme de LFI. Si ça c'est pas de l'économie circulaire !\n\n↩️\nhttps://t.co/Efy8Fv1piF",
+      "author": "sjowall69",
+      "metrics": {
+        "likes": 892,
+        "retweets": 286,
+        "quotes": 18,
+        "replies": 21,
+        "views": 23230
+      },
+      "image": null,
+      "url": "https://x.com/sjowall69/status/2113573453273968694",
+      "has_note": false,
+      "discovery_order": 702,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113589215233499153",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T11:11:52Z",
+      "created_ms": 1792753912000,
+      "title": "Jamais rien lu d'aussi con et le type est censé etre economiste ?",
+      "text": "Jamais rien lu d'aussi con et le type est censé etre economiste ?\n\nCa fait flipper\n\nLes économistes de gauche c'est un sketch\n\nBref pour tout ceux qui comprennent le fonctionnement d'un marché le spread entre les taux est exavtrment ce que price le marché : Le risque de faillite\n\nSi le taux de la France est 1.6% plus élévé que celui de l'Allemagne c'est que la France a grand minimun 1.6% de chance de faire faillite par an selon les marchés\n\nDonc environ au moins 20% en tout. C'est tres tres loin d'etre negligeable",
+      "author": "Dark_Emi_",
+      "metrics": {
+        "likes": 157,
+        "retweets": 12,
+        "quotes": 0,
+        "replies": 15,
+        "views": 7220
+      },
+      "image": null,
+      "url": "https://x.com/Dark_Emi_/status/2113589215233499153",
+      "has_note": false,
+      "discovery_order": 705,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113531102287507481",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T07:20:56Z",
+      "created_ms": 1792740056000,
+      "title": "D'ailleurs, on voit bien que les prêteurs se ruent sur les tentatives d'émissions obligataires du Ghana (taux de 25%), de la Turquie (35%)…",
+      "text": "D'ailleurs, on voit bien que les prêteurs se ruent sur les tentatives d'émissions obligataires du Ghana (taux de 25%), de la Turquie (35%) ou du Pakistan (13%).\n\nHa non, en fait. Thomas Porcher raconterait-il n'importe quoi, comme d'habitude ?",
+      "author": "Boumboumfr",
+      "metrics": {
+        "likes": 1120,
+        "retweets": 82,
+        "quotes": 3,
+        "replies": 15,
+        "views": 21165
+      },
+      "image": null,
+      "url": "https://x.com/Boumboumfr/status/2113531102287507481",
+      "has_note": false,
+      "discovery_order": 710,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113570511741436199",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T09:57:32Z",
+      "created_ms": 1792749452000,
+      "title": "🤣🤣🤣🤣",
+      "text": "🤣🤣🤣🤣\nWe have a winner.",
+      "author": "jeuasommenulle",
+      "metrics": {
+        "likes": 303,
+        "retweets": 17,
+        "quotes": 0,
+        "replies": 20,
+        "views": 14945
+      },
+      "image": null,
+      "url": "https://x.com/jeuasommenulle/status/2113570511741436199",
+      "has_note": false,
+      "discovery_order": 712,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2114061783774167286",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-24T18:29:41Z",
+      "created_ms": 1792866581000,
+      "title": "Vous avez été nombreux à réagir à ce tweet.",
+      "text": "Vous avez été nombreux à réagir à ce tweet. \n\nEt la pauvreté du raisonnement de certains me déçoit beaucoup (je ne parle pas des trolls). \n\nVisiblement quelques rappels s'imposent.",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 127,
+        "retweets": 31,
+        "quotes": 33,
+        "replies": 119,
+        "views": 197700
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2114061783774167286",
+      "has_note": false,
+      "discovery_order": 714,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113604388690198847",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T12:12:09Z",
+      "created_ms": 1792757529000,
+      "title": "https://t.co/zSeAXqWwEG",
+      "text": "https://t.co/zSeAXqWwEG",
+      "author": "sc_cath",
+      "metrics": {
+        "likes": 537,
+        "retweets": 22,
+        "quotes": 0,
+        "replies": 21,
+        "views": 13169
+      },
+      "image": null,
+      "url": "https://x.com/sc_cath/status/2113604388690198847",
+      "has_note": false,
+      "discovery_order": 718,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113584019829051678",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T10:51:13Z",
+      "created_ms": 1792752673000,
+      "title": "Quand le NFP disaient que leur programmes était \"validé\" par des super économistes ils pensaient à lui pour info",
+      "text": "Quand le NFP disaient que leur programmes était \"validé\" par des super économistes ils pensaient à lui pour info",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 906,
+        "retweets": 77,
+        "quotes": 1,
+        "replies": 4,
+        "views": 7712
+      },
+      "image": null,
+      "url": "https://x.com/7sur7lad/status/2113584019829051678",
+      "has_note": false,
+      "discovery_order": 719,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113574629847470293",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T10:13:54Z",
+      "created_ms": 1792750434000,
+      "title": "Ahurissant que ce type soit l’économiste le plus invité sur les plateaux de France.",
+      "text": "Ahurissant que ce type soit l’économiste le plus invité sur les plateaux de France.\n\nCe qu’il dit est souvent, comme ici, incroyablement stupide. Mais ça plaît, parce que les gens cherchent un récit rassurant, qui leur permet d’échapper à la réalité.\n\nC’est extrêmement dangereux, parce que plus le déni sera long, plus la chute sera brutale.\n\nPeu importe, il aura le beau rôle, en fustigeant un système qu’il aura, avec d’autres, méthodiquement empêché de réformer.",
+      "author": "Cobra_FX_",
+      "metrics": {
+        "likes": 1249,
+        "retweets": 234,
+        "quotes": 3,
+        "replies": 35,
+        "views": 22622
+      },
+      "image": null,
+      "url": "https://x.com/Cobra_FX_/status/2113574629847470293",
+      "has_note": false,
+      "discovery_order": 720,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113556922196725926",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T09:03:32Z",
+      "created_ms": 1792746212000,
+      "title": "\"économiste\" https://t.co/rWNLfWhSro",
+      "text": "\"économiste\" https://t.co/rWNLfWhSro",
+      "author": "NicolasAlfonsi",
+      "metrics": {
+        "likes": 210,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 12,
+        "views": 2587
+      },
+      "image": null,
+      "url": "https://x.com/NicolasAlfonsi/status/2113556922196725926",
+      "has_note": false,
+      "discovery_order": 721,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113551926503641100",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T08:43:41Z",
+      "created_ms": 1792745021000,
+      "title": "On en a entendues, des conneries sorties par des économistes-charlatans de gauche, mais alors là…",
+      "text": "On en a entendues, des conneries sorties par des économistes-charlatans de gauche, mais alors là…",
+      "author": "jenesaispasmec",
+      "metrics": {
+        "likes": 200,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 4,
+        "views": 5356
+      },
+      "image": null,
+      "url": "https://x.com/jenesaispasmec/status/2113551926503641100",
+      "has_note": false,
+      "discovery_order": 722,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113538328217948668",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T07:49:39Z",
+      "created_ms": 1792741779000,
+      "title": "Je pense que parler de lyssenkisme économique n'est pas exagéré.",
+      "text": "Je pense que parler de lyssenkisme économique n'est pas exagéré.",
+      "author": "VraiconAlpin",
+      "metrics": {
+        "likes": 172,
+        "retweets": 18,
+        "quotes": 0,
+        "replies": 3,
+        "views": 3452
+      },
+      "image": null,
+      "url": "https://x.com/VraiconAlpin/status/2113538328217948668",
+      "has_note": false,
+      "discovery_order": 723,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113533515476177174",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T07:30:32Z",
+      "created_ms": 1792740632000,
+      "title": "Le monsieur qui veut vendre la tour Eiffel pour rembourser la dette nous explique en substance que les OAT à 10 ans à 5% sont une bonne nou…",
+      "text": "Le monsieur qui veut vendre la tour Eiffel pour rembourser la dette nous explique en substance que les OAT à 10 ans à 5% sont une bonne nouvelle pour la France",
+      "author": "ToadVousEpie",
+      "metrics": {
+        "likes": 380,
+        "retweets": 19,
+        "quotes": 0,
+        "replies": 11,
+        "views": 5395
+      },
+      "image": null,
+      "url": "https://x.com/ToadVousEpie/status/2113533515476177174",
+      "has_note": false,
+      "discovery_order": 724,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2113358757430513905",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-22T19:56:06Z",
+      "created_ms": 1792698966000,
+      "title": "Le prétendu « problème » de la dette publique française est donc avant tout une question de « confiance » avec nos partenaires européens.",
+      "text": "Le prétendu « problème » de la dette publique française est donc avant tout une question de « confiance » avec nos partenaires européens.\n\nAutrement dit : le problème est plus moral qu'économique.",
+      "author": "PorcherThomas",
+      "metrics": {
+        "likes": 52,
+        "retweets": 5,
+        "quotes": 5,
+        "replies": 18,
+        "views": 43194
+      },
+      "image": null,
+      "url": "https://x.com/PorcherThomas/status/2113358757430513905",
+      "has_note": false,
+      "discovery_order": 727,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113514691926409402",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T06:15:44Z",
+      "created_ms": 1792736144000,
+      "title": "@PorcherThomas À quand le temps du prix de l'humour économique ?",
+      "text": "@PorcherThomas À quand le temps du prix de l'humour économique ?",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 584,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 8596
+      },
+      "image": null,
+      "url": "https://x.com/momo33438178/status/2113514691926409402",
+      "has_note": false,
+      "discovery_order": 728,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113531324669579698",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T07:21:49Z",
+      "created_ms": 1792740109000,
+      "title": "@PorcherThomas Vous devriez avoir honte de ridiculiser ainsi aux yeux du monde, avec vos confrères Piketty et Zucman, la recherche économiq…",
+      "text": "@PorcherThomas Vous devriez avoir honte de ridiculiser ainsi aux yeux du monde, avec vos confrères Piketty et Zucman, la recherche économique française.",
+      "author": "Boumboumfr",
+      "metrics": {
+        "likes": 505,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 1,
+        "views": 7281
+      },
+      "image": null,
+      "url": "https://x.com/Boumboumfr/status/2113531324669579698",
+      "has_note": false,
+      "discovery_order": 729,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113513933197684913",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T06:12:43Z",
+      "created_ms": 1792735963000,
+      "title": "@PorcherThomas J en ai lu des conneries sur le spread oat-bund mais alors là 😅",
+      "text": "@PorcherThomas J en ai lu des conneries sur le spread oat-bund mais alors là 😅",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 303,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 0,
+        "views": 7666
+      },
+      "image": null,
+      "url": "https://x.com/JeRicane11/status/2113513933197684913",
+      "has_note": false,
+      "discovery_order": 730,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113545829499973963",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T08:19:28Z",
+      "created_ms": 1792743568000,
+      "title": "@PorcherThomas \"en l'absence de risque, les prêteurs prêtent aux pays avec des meilleurs taux\" Vous êtes conscient que le taux d'intérêt re…",
+      "text": "@PorcherThomas \"en l'absence de risque, les prêteurs prêtent aux pays avec des meilleurs taux\" Vous êtes conscient que le taux d'intérêt reflète le risque ?",
+      "author": "DGodefridi",
+      "metrics": {
+        "likes": 230,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 5164
+      },
+      "image": null,
+      "url": "https://x.com/DGodefridi/status/2113545829499973963",
+      "has_note": false,
+      "discovery_order": 732,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113520639340323276",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T06:39:22Z",
+      "created_ms": 1792737562000,
+      "title": "@PorcherThomas C'est impressionnant, tordre à ce point là réalité pour les faire coller son idéologie.",
+      "text": "@PorcherThomas C'est impressionnant, tordre à ce point là réalité pour les faire coller son idéologie.",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 194,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 1,
+        "views": 5900
+      },
+      "image": null,
+      "url": "https://x.com/Hypnobate/status/2113520639340323276",
+      "has_note": false,
+      "discovery_order": 733,
+      "role": "reply"
+    },
+    {
+      "id": "x:2113507855802265853",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T05:48:34Z",
+      "created_ms": 1792734514000,
+      "title": "@PorcherThomas Non, les prêteurs gèrent avant tout un risque. Le taux c’est la prime de risque.",
+      "text": "@PorcherThomas Non, les prêteurs gèrent avant tout un risque. Le taux c’est la prime de risque.",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 87,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 2,
+        "views": 3928
+      },
+      "image": null,
+      "url": "https://x.com/nbeaumal1/status/2113507855802265853",
+      "has_note": false,
+      "discovery_order": 734,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2113358754507075795:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-25T22:25:49Z",
+      "created_ms": 1792967149000,
+      "title": "+14 shares",
+      "text": "+14 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 14,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2113358752019558750:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T05:50:03Z",
+      "created_ms": 1792734603000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2113358754507075795:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T15:22:28Z",
+      "created_ms": 1792768948000,
+      "title": "+18 replies",
+      "text": "+18 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 18,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2113358752019558750:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-23T16:40:37Z",
+      "created_ms": 1792773637000,
+      "title": "+6 replies",
+      "text": "+6 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "REPLIES_TO:x:2113358752019558750->x:2113358754507075795",
+      "source": "x:2113358752019558750",
+      "target": "x:2113358754507075795",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1000,
+      "confidence": 1.0,
+      "weight": 8.882
+    },
+    {
+      "id": "REPLIES_TO:x:2113358750115635242->x:2113358752019558750",
+      "source": "x:2113358750115635242",
+      "target": "x:2113358752019558750",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1000,
+      "confidence": 1.0,
+      "weight": 5.908
+    },
+    {
+      "id": "REPLIES_TO:x:2113358746860884268->x:2113358750115635242",
+      "source": "x:2113358746860884268",
+      "target": "x:2113358750115635242",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 0,
+      "confidence": 1.0,
+      "weight": 5.803
+    },
+    {
+      "id": "REPLIES_TO:x:2113358743606038780->x:2113358746860884268",
+      "source": "x:2113358743606038780",
+      "target": "x:2113358746860884268",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1000,
+      "confidence": 1.0,
+      "weight": 5.712
+    },
+    {
+      "id": "REPLIES_TO:x:2113358740401324205->x:2113358743606038780",
+      "source": "x:2113358740401324205",
+      "target": "x:2113358743606038780",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1000,
+      "confidence": 1.0,
+      "weight": 5.781
+    },
+    {
+      "id": "REPLIES_TO:x:2113358738069352598->x:2113358740401324205",
+      "source": "x:2113358738069352598",
+      "target": "x:2113358740401324205",
+      "type": "REPLIES_TO",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 5.472
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113610252499210325",
+      "source": "x:2113358754507075795",
+      "target": "x:2113610252499210325",
+      "type": "QUOTES",
+      "delta_t_ms": 59961000,
+      "confidence": 1.0,
+      "weight": 9.879
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113509102571737232",
+      "source": "x:2113358754507075795",
+      "target": "x:2113509102571737232",
+      "type": "QUOTES",
+      "delta_t_ms": 35845000,
+      "confidence": 1.0,
+      "weight": 7.966
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113518807088021846",
+      "source": "x:2113358754507075795",
+      "target": "x:2113518807088021846",
+      "type": "QUOTES",
+      "delta_t_ms": 38159000,
+      "confidence": 1.0,
+      "weight": 6.729
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113555362032861384",
+      "source": "x:2113358754507075795",
+      "target": "x:2113555362032861384",
+      "type": "QUOTES",
+      "delta_t_ms": 46874000,
+      "confidence": 1.0,
+      "weight": 7.67
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113540904296346069",
+      "source": "x:2113358754507075795",
+      "target": "x:2113540904296346069",
+      "type": "QUOTES",
+      "delta_t_ms": 43427000,
+      "confidence": 1.0,
+      "weight": 8.494
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113526544219897965",
+      "source": "x:2113358754507075795",
+      "target": "x:2113526544219897965",
+      "type": "QUOTES",
+      "delta_t_ms": 40004000,
+      "confidence": 1.0,
+      "weight": 8.655
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113589215233499153",
+      "source": "x:2113358754507075795",
+      "target": "x:2113589215233499153",
+      "type": "QUOTES",
+      "delta_t_ms": 54946000,
+      "confidence": 1.0,
+      "weight": 7.224
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113531102287507481",
+      "source": "x:2113358754507075795",
+      "target": "x:2113531102287507481",
+      "type": "QUOTES",
+      "delta_t_ms": 41090000,
+      "confidence": 1.0,
+      "weight": 9.382
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113570511741436199",
+      "source": "x:2113358754507075795",
+      "target": "x:2113570511741436199",
+      "type": "QUOTES",
+      "delta_t_ms": 50486000,
+      "confidence": 1.0,
+      "weight": 7.905
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2114061783774167286",
+      "source": "x:2113358754507075795",
+      "target": "x:2114061783774167286",
+      "type": "QUOTES",
+      "delta_t_ms": 167615000,
+      "confidence": 1.0,
+      "weight": 7.733
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113604388690198847",
+      "source": "x:2113358754507075795",
+      "target": "x:2113604388690198847",
+      "type": "QUOTES",
+      "delta_t_ms": 58563000,
+      "confidence": 1.0,
+      "weight": 8.503
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113584019829051678",
+      "source": "x:2113358754507075795",
+      "target": "x:2113584019829051678",
+      "type": "QUOTES",
+      "delta_t_ms": 53707000,
+      "confidence": 1.0,
+      "weight": 9.167
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113574629847470293",
+      "source": "x:2113358754507075795",
+      "target": "x:2113574629847470293",
+      "type": "QUOTES",
+      "delta_t_ms": 51468000,
+      "confidence": 1.0,
+      "weight": 9.7
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113556922196725926",
+      "source": "x:2113358754507075795",
+      "target": "x:2113556922196725926",
+      "type": "QUOTES",
+      "delta_t_ms": 47246000,
+      "confidence": 1.0,
+      "weight": 7.438
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113551926503641100",
+      "source": "x:2113358754507075795",
+      "target": "x:2113551926503641100",
+      "type": "QUOTES",
+      "delta_t_ms": 46055000,
+      "confidence": 1.0,
+      "weight": 7.377
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113538328217948668",
+      "source": "x:2113358754507075795",
+      "target": "x:2113538328217948668",
+      "type": "QUOTES",
+      "delta_t_ms": 42813000,
+      "confidence": 1.0,
+      "weight": 7.377
+    },
+    {
+      "id": "QUOTES:x:2113358754507075795->x:2113533515476177174",
+      "source": "x:2113358754507075795",
+      "target": "x:2113533515476177174",
+      "type": "QUOTES",
+      "delta_t_ms": 41666000,
+      "confidence": 1.0,
+      "weight": 8.142
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113358757430513905",
+      "source": "x:2113358754507075795",
+      "target": "x:2113358757430513905",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 0,
+      "confidence": 1.0,
+      "weight": 6.292
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113514691926409402",
+      "source": "x:2113358754507075795",
+      "target": "x:2113514691926409402",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 37178000,
+      "confidence": 1.0,
+      "weight": 8.513
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113531324669579698",
+      "source": "x:2113358754507075795",
+      "target": "x:2113531324669579698",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 41143000,
+      "confidence": 1.0,
+      "weight": 8.366
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113513933197684913",
+      "source": "x:2113358754507075795",
+      "target": "x:2113513933197684913",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 36997000,
+      "confidence": 1.0,
+      "weight": 7.803
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113545829499973963",
+      "source": "x:2113358754507075795",
+      "target": "x:2113545829499973963",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 44602000,
+      "confidence": 1.0,
+      "weight": 7.506
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113520639340323276",
+      "source": "x:2113358754507075795",
+      "target": "x:2113520639340323276",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 38596000,
+      "confidence": 1.0,
+      "weight": 7.345
+    },
+    {
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113507855802265853",
+      "source": "x:2113358754507075795",
+      "target": "x:2113507855802265853",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 35548000,
+      "confidence": 1.0,
+      "weight": 6.45
+    },
+    {
+      "id": "NOTE_CITES:web:556fa4cc0849db4e->x:2113358754507075795",
+      "source": "web:556fa4cc0849db4e",
+      "target": "x:2113358754507075795",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.882
+    },
+    {
+      "id": "NOTE_CITES:web:8b33725c88512e96->x:2113358754507075795",
+      "source": "web:8b33725c88512e96",
+      "target": "x:2113358754507075795",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 71766000,
+      "confidence": 1.0,
+      "weight": 8.882
+    },
+    {
+      "id": "NOTE_CITES:web:56bd909b929c2656->x:2113358754507075795",
+      "source": "web:56bd909b929c2656",
+      "target": "x:2113358754507075795",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.882
+    },
+    {
+      "id": "NOTE_CITES:web:189991e66772a713->x:2113358754507075795",
+      "source": "web:189991e66772a713",
+      "target": "x:2113358754507075795",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.882
+    },
+    {
+      "id": "ECHO:x:2113358754507075795->echo:x:2113358754507075795:shares",
+      "source": "x:2113358754507075795",
+      "target": "echo:x:2113358754507075795:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 268183000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2113358752019558750->echo:x:2113358752019558750:shares",
+      "source": "x:2113358752019558750",
+      "target": "echo:x:2113358752019558750:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 35638000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2113358754507075795->echo:x:2113358754507075795:replies",
+      "source": "x:2113358754507075795",
+      "target": "echo:x:2113358754507075795:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 69982000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2113358752019558750->echo:x:2113358752019558750:replies",
+      "source": "x:2113358752019558750",
+      "target": "echo:x:2113358752019558750:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 74672000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2113358754507075795"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2113358752019558750"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358752019558750->x:2113358754507075795"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "x:2113358750115635242"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358750115635242->x:2113358752019558750"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "x:2113358746860884268"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358746860884268->x:2113358750115635242"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2113358743606038780"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358743606038780->x:2113358746860884268"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2113358740401324205"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358740401324205->x:2113358743606038780"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2113358738069352598"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358738069352598->x:2113358740401324205"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "web:8b33725c88512e96"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:8b33725c88512e96->x:2113358754507075795"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "web:56bd909b929c2656"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:56bd909b929c2656->x:2113358754507075795"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "web:189991e66772a713"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:189991e66772a713->x:2113358754507075795"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "web:556fa4cc0849db4e"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:556fa4cc0849db4e->x:2113358754507075795"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2113358757430513905"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113358757430513905"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2113507855802265853"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113507855802265853"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "echo:x:2113358752019558750:shares"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "ECHO:x:2113358752019558750->echo:x:2113358752019558750:shares"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2113509102571737232"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113509102571737232"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2113513933197684913"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113513933197684913"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2113514691926409402"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113514691926409402"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2113518807088021846"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113518807088021846"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2113520639340323276"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113520639340323276"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2113526544219897965"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113526544219897965"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2113531102287507481"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113531102287507481"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2113531324669579698"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113531324669579698"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2113533515476177174"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113533515476177174"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2113538328217948668"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113538328217948668"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2113540904296346069"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113540904296346069"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2113545829499973963"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2113358754507075795->x:2113545829499973963"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2113551926503641100"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113551926503641100"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2113555362032861384"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113555362032861384"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2113556922196725926"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113556922196725926"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "x:2113570511741436199"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113570511741436199"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2113573453273968694"
+    },
+    {
+      "t": 60,
+      "op": "add_node",
+      "id": "x:2113574629847470293"
+    },
+    {
+      "t": 61,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113574629847470293"
+    },
+    {
+      "t": 62,
+      "op": "add_node",
+      "id": "x:2113584019829051678"
+    },
+    {
+      "t": 63,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113584019829051678"
+    },
+    {
+      "t": 64,
+      "op": "add_node",
+      "id": "x:2113589215233499153"
+    },
+    {
+      "t": 65,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113589215233499153"
+    },
+    {
+      "t": 66,
+      "op": "add_node",
+      "id": "x:2113604388690198847"
+    },
+    {
+      "t": 67,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113604388690198847"
+    },
+    {
+      "t": 68,
+      "op": "add_node",
+      "id": "x:2113610252499210325"
+    },
+    {
+      "t": 69,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2113610252499210325"
+    },
+    {
+      "t": 70,
+      "op": "add_node",
+      "id": "echo:x:2113358754507075795:replies"
+    },
+    {
+      "t": 71,
+      "op": "add_edge",
+      "id": "ECHO:x:2113358754507075795->echo:x:2113358754507075795:replies"
+    },
+    {
+      "t": 72,
+      "op": "add_node",
+      "id": "echo:x:2113358752019558750:replies"
+    },
+    {
+      "t": 73,
+      "op": "add_edge",
+      "id": "ECHO:x:2113358752019558750->echo:x:2113358752019558750:replies"
+    },
+    {
+      "t": 74,
+      "op": "add_node",
+      "id": "x:2114061783774167286"
+    },
+    {
+      "t": 75,
+      "op": "add_edge",
+      "id": "QUOTES:x:2113358754507075795->x:2114061783774167286"
+    },
+    {
+      "t": 76,
+      "op": "add_node",
+      "id": "echo:x:2113358754507075795:shares"
+    },
+    {
+      "t": 77,
+      "op": "add_edge",
+      "id": "ECHO:x:2113358754507075795->echo:x:2113358754507075795:shares"
+    }
+  ]
+}

@@ -449,14 +449,18 @@ interface UniverseViewProps {
   resetToken: number;
 }
 
-const FREE_ANCHORS = [
-  { x: 60, y: 60 },
-  { x: 500, y: 120 },
-  { x: 110, y: 510 },
-  { x: 560, y: 550 },
-  { x: 960, y: 80 },
-  { x: 980, y: 510 },
-];
+function computeFreeAnchor(idx: number): { x: number; y: number } {
+  const cols = 4;
+  const col = idx % cols;
+  const row = Math.floor(idx / cols);
+  // Subtle organic stagger so it feels like an investigative board, not a rigid spreadsheet
+  const staggerY = col % 2 === 1 ? 48 : 0;
+  const staggerX = row % 2 === 1 ? 26 : 0;
+  return {
+    x: 40 + col * 420 + staggerX,
+    y: 40 + row * 465 + staggerY,
+  };
+}
 
 export function UniverseView({ availableFiles, onSelectCase, resetToken }: UniverseViewProps) {
   const { fitView } = useReactFlow();
@@ -618,9 +622,12 @@ export function UniverseView({ availableFiles, onSelectCase, resetToken }: Unive
         if (isExpandActionRef.current && prevPos.has(c.id)) {
           pos = prevPos.get(c.id)!;
         } else if (arrangeMode === 'timeline' || arrangeMode === 'virality') {
-          pos = { x: 40 + idx * 420, y: 120 + (idx % 2) * 30 };
+          const cols = Math.min(5, Math.max(3, Math.ceil(sorted.length / 2)));
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          pos = { x: 40 + col * 410, y: 80 + row * 460 + (col % 2) * 24 };
         } else {
-          pos = FREE_ANCHORS[idx % FREE_ANCHORS.length];
+          pos = computeFreeAnchor(idx);
         }
         return {
           id: c.id,

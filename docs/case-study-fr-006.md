@@ -56,6 +56,18 @@ Every step ran through [collector/run_case.py](../collector/run_case.py) with di
    - Exported **35 visible nodes**, **34 edges**, **69 animation events** to `exports/fr-006.graph.json` (synced to [viewer/public/exports/fr-006.graph.json](../viewer/public/exports/fr-006.graph.json)).
    - Passed **9/9 QA checks** (`reports/fr-006.qa.md`).
 
+### Methodological Transparency: What `fr-006` Proves vs. What Remains to Live-Test
+
+Nothing about `mod_russia` or message `59869` was hardcoded in code or in [cases.yaml](../cases.yaml) (`telegram_channels: []` is empty for `fr-006`). However, it is important to distinguish the **two Telegram collection paths** in `s6_telegram.py`:
+
+- **Path A — Direct Citation Extraction (`fetch_cited_telegram_posts`) — PROVEN LIVE on `fr-006`:**
+  - The pipeline received only `seed_tweet_id` and `note_id` (selected after scanning `data/notes/` for live French notes containing a `t.me/` link).
+  - From that input alone, the collector automatically extracted `https://t.me/mod_russia/59869` from the Community Note, scraped and cached `t.me/s/mod_russia/59869`, and built the verified `NOTE_CITES` edge (`+29.2 h`, `confidence = 1.0`). The same path also triggers automatically whenever any collected X post links to a `t.me/<channel>/<msg_id>` URL.
+- **Path B — Blind Watchlist Hunting (`run_telegram` via `telegram_channels`) — PARTIALLY VERIFIED:**
+  - When no `t.me/` URL is present, `run_telegram()` scans configured public channels within `[seed - window_days_before, seed + window_days_after]` and requires an exact canonical URL match, a 4-word source phrase match, or a perceptual `dHash` image match (`Hamming distance <= 8`).
+  - **False-positive rejection is verified live** (`fr-004` and `fr-005` cleanly returned `0` matches instead of attaching stale 2024/2025 posts from `@trottasilvano` and `@stratpol`).
+  - **Live blind true-positive discovery** (catching an unlinked Telegram post solely via `dHash` / exact URL / 4-word phrase inside the 7-day window) has **not** yet been exercised by `fr-006` and remains a test item for Phase 2 watchlist evaluation.
+
 ---
 
 ## 4. Institutional Methodologies Behind Our Cross-Platform Connections (VIGINUM, EEAS FIMI, DISARM)

@@ -50,8 +50,67 @@ def _ensure_case_in_db(conn: sqlite3.Connection, case_cfg: Dict[str, Any]) -> Di
     return get_case(conn, case_id)  # type: ignore
 
 
+def _ui_used_media_names(graph: Dict[str, Any]) -> set:
+    """Return image filenames actually rendered in Case View or Universe View."""
+    nodes = graph.get("nodes") or []
+    edges = graph.get("edges") or []
+    by_id = {n["id"]: n for n in nodes}
+    used = set()
+
+    def _add(n: Optional[Dict[str, Any]]) -> None:
+        if n and n.get("image"):
+            used.add(Path(n["image"]).name)
+
+    # 1. Top 4 valid Origin Sources cited by Note (or fallback valid sources)
+    note_src_ids = {e["source"] for e in edges if e.get("type") == "NOTE_CITES"}
+    valid_sources = [
+        n for n in nodes
+        if n.get("kind") == "source"
+        and (n.get("text") or "").strip()
+        and "deleted or unavailable" not in (n.get("title") or "").lower()
+    ]
+    note_sources = [n for n in valid_sources if not note_src_ids or n["id"] in note_src_ids]
+    shown_sources = sorted(note_sources or valid_sources, key=lambda n: 0 if n.get("image") else 1)[:4]
+    for s in shown_sources:
+        _add(s)
+
+    # 2. Seed + backward spine posts + verified Telegram posts
+    seed = next((n for n in nodes if n.get("role") == "seed" or n.get("has_note")), None)
+    _add(seed)
+    spine_ids = {seed["id"]} if seed else set()
+    if seed:
+        curr = seed["id"]
+        for _ in range(5):
+            pe = next(
+                (e for e in edges if e.get("target") == curr and e.get("type") in ("QUOTES", "REPLIES_TO") and e.get("source") in by_id),
+                None,
+            )
+            if not pe or pe["source"] in spine_ids:
+                break
+            curr = pe["source"]
+            spine_ids.add(curr)
+            _add(by_id[curr])
+
+    for n in nodes:
+        if n.get("platform") == "telegram":
+            _add(n)
+
+    # 3. Single top-engagement amplifier per case (for Universe View Quick Peek)
+    non_spine_posts = [
+        n for n in nodes
+        if n.get("kind") == "post" and n["id"] not in spine_ids and n.get("platform") == "x"
+    ]
+    if non_spine_posts:
+        top_amp = max(non_spine_posts, key=lambda n: int((n.get("metrics") or {}).get("likes") or 0))
+        _add(top_amp)
+
+    return used
+
+
 def sync_viewer_assets(exports_dir: Path, media_dir: Path, viewer_public_dir: Path) -> None:
-    """Copy exports/*.graph.json and data/media/* into viewer/public/ for static serving."""
+    """Copy exports/*.graph.json and ONLY UI-rendered thumbnails into viewer/public/."""
+    import json
+
     if not viewer_public_dir.parent.exists():
         return
     out_exports = viewer_public_dir / "exports"
@@ -60,17 +119,29 @@ def sync_viewer_assets(exports_dir: Path, media_dir: Path, viewer_public_dir: Pa
     out_media.mkdir(parents=True, exist_ok=True)
 
     index_entries = []
+    needed_media = set()
     if exports_dir.exists():
         for f in sorted(exports_dir.glob("*.graph.json")):
             shutil.copy2(f, out_exports / f.name)
             index_entries.append(f.name)
+            try:
+                needed_media.update(_ui_used_media_names(json.loads(f.read_text(encoding="utf-8"))))
+            except Exception:
+                pass
     (out_exports / "index.json").write_text(
         json_dumps_pretty(index_entries), encoding="utf-8"
     )
 
+    # Copy only needed UI images and prune stale/unused files from viewer/public/media/
     if media_dir.exists():
-        for f in media_dir.glob("*.jpg"):
-            shutil.copy2(f, out_media / f.name)
+        for fname in sorted(needed_media):
+            src = media_dir / fname
+            if src.exists():
+                shutil.copy2(src, out_media / fname)
+
+    for existing in list(out_media.glob("*.jpg")):
+        if existing.name not in needed_media:
+            existing.unlink()
 
 
 def json_dumps_pretty(obj: Any) -> str:

@@ -1,0 +1,1473 @@
+{
+  "case": {
+    "id": "fr-008",
+    "title": "Circulaire sur les prestations sociales",
+    "note": {
+      "text": "Une circulaire administrative a une valeur juridique limitée (infra-réglementaire) : elle donne des instructions internes à l’administration sans créer de nouvelles règles de droit contraignantes ni modifier les prestations sociales, régies par la loi et les décrets.    https://www.legifrance.gouv.fr/contenu/Media/files/autour-de-la-loi/guide-de-legistique/2024_08_19_fiche_1.3.7_circulaires_et_instructions_0.pdf  https://fr.wikipedia.org/wiki/Hi%C3%A9rarchie_des_normes_en_droit_fran%C3%A7ais  https://www.service-public.fr/particuliers/vosdroits/F19778  https://www.vie-publique.fr/loi/304588-projet-de-loi-casseur-payeur-reparation-dommages-saisie-allocations",
+      "created_iso": "2026-10-19T18:54:43Z",
+      "first_shown_iso": "2026-10-20T12:37:50Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2112215277345935507",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T16:12:19Z",
+      "created_ms": 1792426339000,
+      "title": "Casseurs, pilleurs, voleurs : les prestations sociales, c’est terminé !",
+      "text": "Casseurs, pilleurs, voleurs : les prestations sociales, c’est terminé !\n\nNous prenons une circulaire avec @GDarmanin pour que les délinquants se voient retirer de leurs prestations sociales l’équivalent des sommes issues de leurs trafics ou recel. 👇\nhttps://rmc.bfmtv.com/actualites/politique/info-rmc-le-gouvernement-veut-amputer-les-aides-sociales-des-pilleurs_AN-202610190666.html",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 2593,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 648,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/VincentJeanbrun/status/2112215277345935507",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:ff78ff9ec0ccee1e",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2011-11-24T00:00:00Z",
+      "created_ms": 1322092800000,
+      "title": "Hiérarchie des normes en droit français — Wikipédia",
+      "text": "Hiérarchie des normes en droit français — Wikipédia\n\nHiérarchie des normes en droit français\nLa hiérarchie des normes en droit français est une vision hiérarchique des normes juridiques françaises ainsi que de l'application des traités signés par la France. Cette hiérarchie, représentée sous la forme d'une pyramide au sommet de laquelle se trouve la C…",
+      "author": "fr.wikipedia.org",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://fr.wikipedia.org/wiki/Hi%C3%A9rarchie_des_normes_en_droit_fran%C3%A7ais",
+      "has_note": false,
+      "discovery_order": 517,
+      "role": "origin"
+    },
+    {
+      "id": "web:f8186bf99fc1eb1d",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2024-08-19T00:00:00Z",
+      "created_ms": 1724025600000,
+      "title": "%PDF-1.7",
+      "text": "%PDF-1.7\n%����\n526 0 obj\n<>stream\nh��W�n�F����� �=yE[�'�`9i�(r%��H��R�Oܧh;�-�6}���]��g�o�Ymƙ6!<`��Lh���`-��kŔ�olK����B�=f��̓�0_\n�ў0(���{� ��zФ�Q�G�Aq1�G���Kt�)�&)JL�e\tӮ7�����bfsH�7��!�hU��eZ$�;��,j�(�PAe��F�^A�E��E[�����?\nX���&���=�F�(���\"�������T܍1!1H�\n\\��Q4O��[GQ�Fyn��ND�\n8�Q��~<��x�Y+�|��7:�K[ǳ�,…",
+      "author": "legifrance.gouv.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.legifrance.gouv.fr/contenu/Media/files/autour-de-la-loi/guide-de-legistique/2024_08_19_fiche_1.3.7_circulaires_et_instructions_0.pdf",
+      "has_note": false,
+      "discovery_order": 518,
+      "role": "origin"
+    },
+    {
+      "id": "web:cd0e7e161c8cee3d",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-19T00:00:00Z",
+      "created_ms": 1792368000000,
+      "title": "INFO RMC. Le gouvernement veut amputer les aides sociales des pilleurs",
+      "text": "INFO RMC. Le gouvernement veut amputer les aides sociales des pilleurs\n\nINFO RMC. Le gouvernement veut amputer les aides sociales des pilleurs\n\"Ceux qui ont cassé doivent payer\", répète depuis ce week-end le gouvernement. Ceux qui ont pillé verront aussi ce principe s'appliquer. Dans une circulaire que RMC a pu consulter, le ministre du Logement Vincent Jeanbrun, et cel…",
+      "author": "rmc.bfmtv.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_cd0e7e161c8cee3d.jpg",
+      "url": "https://rmc.bfmtv.com/actualites/politique/info-rmc-le-gouvernement-veut-amputer-les-aides-sociales-des-pilleurs_AN-202610190666.html",
+      "has_note": false,
+      "discovery_order": 519,
+      "role": "origin"
+    },
+    {
+      "id": "web:ab1b789c90bfa9f2",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-04-01T00:00:00Z",
+      "created_ms": 1775001600000,
+      "title": "RSA : demandeur de 25 ans et plus",
+      "text": "RSA : demandeur de 25 ans et plus\n\nRSA : demandeur de 25 ans et plus\nVérifié le 01 avril 2026 - Service Public / Direction de l'information légale et administrative (Premier ministre)\nVous êtes âgé d'au moins 25 ans et vos ressources sont modestes ? Vous pouvez demander sous certaines conditions le revenu de solidarité active (RSA).…",
+      "author": "service-public.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_ab1b789c90bfa9f2.jpg",
+      "url": "https://www.service-public.fr/particuliers/vosdroits/F19778",
+      "has_note": false,
+      "discovery_order": 520,
+      "role": "origin"
+    },
+    {
+      "id": "web:6296e5d2228a5927",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "This website requires JS enabled and cookies",
+      "text": "This website requires JS enabled and cookies",
+      "author": "vie-publique.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.vie-publique.fr/loi/304588-projet-de-loi-casseur-payeur-reparation-dommages-saisie-allocations",
+      "has_note": false,
+      "discovery_order": 521,
+      "role": "origin"
+    },
+    {
+      "id": "x:2112242306094907405",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T17:59:43Z",
+      "created_ms": 1792432783000,
+      "title": "Pyramide de Kelsen: Les circulaires (et instructions de service) se situent tout en bas de la pyramide de Kelsen, au sein du bloc réglement…",
+      "text": "Pyramide de Kelsen: Les circulaires (et instructions de service) se situent tout en bas de la pyramide de Kelsen, au sein du bloc réglementaire .En principe, une circulaire est une simple mesure d'ordre interne à l'administration. Elle est destinée à expliquer ou commenter un texte de loi ou un décret à destination des agents publics, mais elle ne crée pas de nouvelle règle de droit.",
+      "author": "Maitre_Bauer",
+      "metrics": {
+        "likes": 200,
+        "retweets": 85,
+        "quotes": 2,
+        "replies": 11,
+        "views": 5781
+      },
+      "image": null,
+      "url": "https://x.com/Maitre_Bauer/status/2112242306094907405",
+      "has_note": false,
+      "discovery_order": 522,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112285340052472018",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T20:50:44Z",
+      "created_ms": 1792443044000,
+      "title": "Les revenus illicites sont déjà pris en compte dans la détermination des prestations sociales.",
+      "text": "Les revenus illicites sont déjà pris en compte dans la détermination des prestations sociales.\n\nIls en sont au point de se réjouir d’inventer des choses qui existent déjà pour donner l’impression de faire quelque chose.\n\nC’est stratosphérique. https://t.co/glq0Q0lBhO",
+      "author": "Thomas_Mng",
+      "metrics": {
+        "likes": 126,
+        "retweets": 55,
+        "quotes": 3,
+        "replies": 2,
+        "views": 11881
+      },
+      "image": "media/x_2112285340052472018.jpg",
+      "url": "https://x.com/Thomas_Mng/status/2112285340052472018",
+      "has_note": false,
+      "discovery_order": 523,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112258057984155742",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T19:02:19Z",
+      "created_ms": 1792436539000,
+      "title": "Une « circulaire ministérielle » qui prétend compléter (!) une loi... qui n'a même pas encore été votée. 🙃",
+      "text": "Une « circulaire ministérielle » qui prétend compléter (!) une loi... qui n'a même pas encore été votée. 🙃\n\nDouble salto-arrière de la hiérarchie des normes.\n\nPlus sérieusement, ce grand concours Lépine des inepties politico-juridiques est aussi consternant que contre-productif.",
+      "author": "N_Hervieu",
+      "metrics": {
+        "likes": 983,
+        "retweets": 359,
+        "quotes": 11,
+        "replies": 7,
+        "views": 24304
+      },
+      "image": null,
+      "url": "https://x.com/N_Hervieu/status/2112258057984155742",
+      "has_note": false,
+      "discovery_order": 524,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112816944814395777",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-21T08:03:08Z",
+      "created_ms": 1792569788000,
+      "title": ".@VincentJeanbrun Voilà comment nos élus sont payés avec notre argent : à mentir sur X ! Tu flippes de voir @JLMelenchon   au pouvoir car l…",
+      "text": ".@VincentJeanbrun Voilà comment nos élus sont payés avec notre argent : à mentir sur X ! Tu flippes de voir @JLMelenchon   au pouvoir car la fin de votre système de privilèges approche. Range ton cinéma en carton et rends le pognon. 🤡💰❌",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 18,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 0,
+        "views": 320
+      },
+      "image": null,
+      "url": "https://x.com/The_Aprontie/status/2112816944814395777",
+      "has_note": false,
+      "discovery_order": 526,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112582663546532133",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-20T16:32:11Z",
+      "created_ms": 1792513931000,
+      "title": "Cette circulaire ne s'applique pas au détournement de fonds publics je tiens à rassurer Marine Le Pen",
+      "text": "Cette circulaire ne s'applique pas au détournement de fonds publics je tiens à rassurer Marine Le Pen",
+      "author": "Maitre_Eolas",
+      "metrics": {
+        "likes": 822,
+        "retweets": 176,
+        "quotes": 0,
+        "replies": 7,
+        "views": 14233
+      },
+      "image": null,
+      "url": "https://x.com/Maitre_Eolas/status/2112582663546532133",
+      "has_note": false,
+      "discovery_order": 528,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112284666132938865",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T20:48:03Z",
+      "created_ms": 1792442883000,
+      "title": "Fermez là! Vous n’avez rien fait !",
+      "text": "Fermez là! Vous n’avez rien fait !",
+      "author": "Marc_Doyer",
+      "metrics": {
+        "likes": 141,
+        "retweets": 27,
+        "quotes": 0,
+        "replies": 5,
+        "views": 3053
+      },
+      "image": null,
+      "url": "https://x.com/Marc_Doyer/status/2112284666132938865",
+      "has_note": false,
+      "discovery_order": 530,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112244792075620703",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:09:36Z",
+      "created_ms": 1792433376000,
+      "title": "Merci !",
+      "text": "Merci !",
+      "author": "Margotte57000",
+      "metrics": {
+        "likes": 55,
+        "retweets": 18,
+        "quotes": 0,
+        "replies": 3,
+        "views": 915
+      },
+      "image": null,
+      "url": "https://x.com/Margotte57000/status/2112244792075620703",
+      "has_note": false,
+      "discovery_order": 531,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112608671683522561",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-20T18:15:32Z",
+      "created_ms": 1792520132000,
+      "title": "Quand ils dévoient à longue d'année la définition d' \"Etat de Droit\", on a un exemple ici où ils le piétinent.",
+      "text": "Quand ils dévoient à longue d'année la définition d' \"Etat de Droit\", on a un exemple ici où ils le piétinent.\n\nSous l'applaudissement général à la faveur d'une campagne médiatique aidant le discours ultra répressif qui fait oublier à tous que ce qu'ils font est illégal.",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 22,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 1,
+        "views": 708
+      },
+      "image": null,
+      "url": "https://x.com/Alex_Mbz/status/2112608671683522561",
+      "has_note": false,
+      "discovery_order": 535,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112240021508120673",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T17:50:39Z",
+      "created_ms": 1792432239000,
+      "title": "Couvres feu, casseurs/payeurs, premières comparutions dès aujourd'hui avec prison ferme pour personnes sans casier, régulation des prochain…",
+      "text": "Couvres feu, casseurs/payeurs, premières comparutions dès aujourd'hui avec prison ferme pour personnes sans casier, régulation des prochaines manifs, etc... le gouvernement fait peu de bruit mais prend bien la mesure du problème. Reste à s'occuper des banlieues gangrénées par une jeunesse anti républicaine et plus simplement anti France, une bonne fois pour toute.",
+      "author": "Songsa93",
+      "metrics": {
+        "likes": 153,
+        "retweets": 56,
+        "quotes": 0,
+        "replies": 6,
+        "views": 2484
+      },
+      "image": null,
+      "url": "https://x.com/Songsa93/status/2112240021508120673",
+      "has_note": false,
+      "discovery_order": 536,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112429167685836835",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-20T06:22:15Z",
+      "created_ms": 1792477335000,
+      "title": "M les Ministres",
+      "text": "M les Ministres\nMerci de nous indiquer la valeur d’une circulaire par rapport à la loi dans l’échelle des normes juridiques ?\nCours de première année de droit.",
+      "author": "palais_au",
+      "metrics": {
+        "likes": 489,
+        "retweets": 100,
+        "quotes": 0,
+        "replies": 8,
+        "views": 6726
+      },
+      "image": null,
+      "url": "https://x.com/palais_au/status/2112429167685836835",
+      "has_note": false,
+      "discovery_order": 543,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112286453946294692",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T20:55:09Z",
+      "created_ms": 1792443309000,
+      "title": "Résumons: 2 ministres prennent donc une circulaire pour appliquer le projet de loi « casseurs payeurs » même pas encore examiné par le Parl…",
+      "text": "Résumons: 2 ministres prennent donc une circulaire pour appliquer le projet de loi « casseurs payeurs » même pas encore examiné par le Parlement !!! Sérieux ?",
+      "author": "mpdelagontrie",
+      "metrics": {
+        "likes": 22,
+        "retweets": 9,
+        "quotes": 0,
+        "replies": 4,
+        "views": 1117
+      },
+      "image": null,
+      "url": "https://x.com/mpdelagontrie/status/2112286453946294692",
+      "has_note": false,
+      "discovery_order": 548,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2112257099954811081",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:58:31Z",
+      "created_ms": 1792436311000,
+      "title": "@VincentJeanbrun @GDarmanin C'est illégal. Une circulaire ne peut pas faire ça. Vous êtes des poutiniens.",
+      "text": "@VincentJeanbrun @GDarmanin C'est illégal. Une circulaire ne peut pas faire ça. Vous êtes des poutiniens.",
+      "author": "HadrienClouet",
+      "metrics": {
+        "likes": 494,
+        "retweets": 48,
+        "quotes": 1,
+        "replies": 37,
+        "views": 7305
+      },
+      "image": null,
+      "url": "https://x.com/HadrienClouet/status/2112257099954811081",
+      "has_note": false,
+      "discovery_order": 549,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112251486931747104",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:36:12Z",
+      "created_ms": 1792434972000,
+      "title": "@VincentJeanbrun @GDarmanin Votre circulaire n’a strictement aucune valeur juridique. Une circulaire ministérielle n’est en aucun cas sourc…",
+      "text": "@VincentJeanbrun @GDarmanin Votre circulaire n’a strictement aucune valeur juridique. Une circulaire ministérielle n’est en aucun cas source de droit.",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 127,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 4012
+      },
+      "image": null,
+      "url": "https://x.com/odalage/status/2112251486931747104",
+      "has_note": false,
+      "discovery_order": 550,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112252956418482319",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:42:03Z",
+      "created_ms": 1792435323000,
+      "title": "@VincentJeanbrun @GDarmanin Vous êtes juste inaudible, vivement qu'on vous dégage!",
+      "text": "@VincentJeanbrun @GDarmanin Vous êtes juste inaudible, vivement qu'on vous dégage!",
+      "author": "FredGaulois",
+      "metrics": {
+        "likes": 45,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 0,
+        "views": 788
+      },
+      "image": null,
+      "url": "https://x.com/FredGaulois/status/2112252956418482319",
+      "has_note": false,
+      "discovery_order": 551,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112238164681044413",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T17:43:16Z",
+      "created_ms": 1792431796000,
+      "title": "@VincentJeanbrun @GDarmanin Il faut supprimer tout droit aux aides (APL, RSA, CAF...) pendant 15 ans pour les condamnés.  Ras-le-bol.",
+      "text": "@VincentJeanbrun @GDarmanin Il faut supprimer tout droit aux aides (APL, RSA, CAF...) pendant 15 ans pour les condamnés.  Ras-le-bol.",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 190,
+        "retweets": 13,
+        "quotes": 0,
+        "replies": 15,
+        "views": 4632
+      },
+      "image": null,
+      "url": "https://x.com/CEDREFINANCE/status/2112238164681044413",
+      "has_note": false,
+      "discovery_order": 552,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112234116275962100",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T17:27:11Z",
+      "created_ms": 1792430831000,
+      "title": "@VincentJeanbrun @GDarmanin Et comme d'habitude aucune prestation sociale ne sera retirée !",
+      "text": "@VincentJeanbrun @GDarmanin Et comme d'habitude aucune prestation sociale ne sera retirée !\nOn parie ?",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 129,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 4565
+      },
+      "image": null,
+      "url": "https://x.com/jickyjustine/status/2112234116275962100",
+      "has_note": false,
+      "discovery_order": 556,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112244414794080662",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:08:06Z",
+      "created_ms": 1792433286000,
+      "title": "@VincentJeanbrun @Daustrasie @GDarmanin Juste les sommes issues  ?",
+      "text": "@VincentJeanbrun @Daustrasie @GDarmanin Juste les sommes issues  ?\nLes magasins cassés, la terreur, les flics caillassés ????\nEt vous allez  juste déduire les 5 mascaras de  chez Sephora ?\nAvec ou sans tva ?\nC’est une blague ????",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 100,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 4,
+        "views": 2422
+      },
+      "image": null,
+      "url": "https://x.com/VAL14_VAL14/status/2112244414794080662",
+      "has_note": false,
+      "discovery_order": 557,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112236511748088223",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T17:36:42Z",
+      "created_ms": 1792431402000,
+      "title": "@VincentJeanbrun @GDarmanin Et la déchéance de nationalité.",
+      "text": "@VincentJeanbrun @GDarmanin Et la déchéance de nationalité.",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 80,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2251
+      },
+      "image": null,
+      "url": "https://x.com/HInconnue55599/status/2112236511748088223",
+      "has_note": false,
+      "discovery_order": 558,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112418805070606393",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-20T05:41:04Z",
+      "created_ms": 1792474864000,
+      "title": "@VincentJeanbrun @GDarmanin Une circulaire ne peut pas créer du droit réservé au domaine de la loi, et cette loi n'a même pas été votée en…",
+      "text": "@VincentJeanbrun @GDarmanin Une circulaire ne peut pas créer du droit réservé au domaine de la loi, et cette loi n'a même pas été votée en première lecture.\n\nVous agissez comme un seigneur médiéval, ou un dictateur.\n\nL'édit royal c'edt terminé. Allez passer ne serait-ce qu'1h dans un cours de droit.",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 31,
+        "retweets": 9,
+        "quotes": 1,
+        "replies": 1,
+        "views": 994
+      },
+      "image": null,
+      "url": "https://x.com/isa_dartagnan/status/2112418805070606393",
+      "has_note": false,
+      "discovery_order": 559,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112238323318096000",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T17:43:54Z",
+      "created_ms": 1792431834000,
+      "title": "@VincentJeanbrun @Isabelbornet @GDarmanin Retirez aussi le coût des réparations et indemnisations.",
+      "text": "@VincentJeanbrun @Isabelbornet @GDarmanin Retirez aussi le coût des réparations et indemnisations.\n\nLe consentement à l’impôt de beaucoup de Français se dissout lentement mais sûrement.",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 44,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1100
+      },
+      "image": null,
+      "url": "https://x.com/NapsSo/status/2112238323318096000",
+      "has_note": false,
+      "discovery_order": 560,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112246711942889513",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:17:14Z",
+      "created_ms": 1792433834000,
+      "title": "@VincentJeanbrun @GDarmanin ☝️du coup on va prendre vos prestations sociales pour rembourser les 1400 milliards d'€ de dettes,  suite au pi…",
+      "text": "@VincentJeanbrun @GDarmanin ☝️du coup on va prendre vos prestations sociales pour rembourser les 1400 milliards d'€ de dettes,  suite au pillage des comptes publics que vous avez organisés ?",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 37,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1511
+      },
+      "image": null,
+      "url": "https://x.com/BenoitLeCam/status/2112246711942889513",
+      "has_note": false,
+      "discovery_order": 561,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112266676221944114",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T19:36:34Z",
+      "created_ms": 1792438594000,
+      "title": "@VincentJeanbrun @GDarmanin Rends l'argent https://t.co/dclofL8Kdl",
+      "text": "@VincentJeanbrun @GDarmanin Rends l'argent https://t.co/dclofL8Kdl",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 28,
+        "retweets": 8,
+        "quotes": 0,
+        "replies": 2,
+        "views": 499
+      },
+      "image": "media/x_2112266676221944114.jpg",
+      "url": "https://x.com/Atheepratiquant/status/2112266676221944114",
+      "has_note": false,
+      "discovery_order": 562,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112250450527588513",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:32:05Z",
+      "created_ms": 1792434725000,
+      "title": "@VincentJeanbrun @AnneSoeurACG @GDarmanin J’y crois pas une seconde…déjà pour faire une carte grise ça prend 2 mois et vous allez nous fair…",
+      "text": "@VincentJeanbrun @AnneSoeurACG @GDarmanin J’y crois pas une seconde…déjà pour faire une carte grise ça prend 2 mois et vous allez nous faire croire que l’administration va être capable de faire ça…",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 40,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 1618
+      },
+      "image": null,
+      "url": "https://x.com/URoyalev94811/status/2112250450527588513",
+      "has_note": false,
+      "discovery_order": 563,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112295328330191034",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T21:30:25Z",
+      "created_ms": 1792445425000,
+      "title": "@VincentJeanbrun @GDarmanin @VincentJeanbrun Donc votre rôle maintenant c'est juste de faire des menaces bidon sur RMC et sur les réseaux ?…",
+      "text": "@VincentJeanbrun @GDarmanin @VincentJeanbrun Donc votre rôle maintenant c'est juste de faire des menaces bidon sur RMC et sur les réseaux ? Vous inventez des circulaires illégales pour faire les gros bras à la télé parce que vous êtes incapables de gérer le pays. Ridicule. 🤡📺❌",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 26,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 0,
+        "views": 436
+      },
+      "image": null,
+      "url": "https://x.com/The_Aprontie/status/2112295328330191034",
+      "has_note": false,
+      "discovery_order": 564,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112246877488132547",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T18:17:53Z",
+      "created_ms": 1792433873000,
+      "title": "@VincentJeanbrun @GDarmanin Et comme chaque fois vous nous sortez le blablabla habituel et vous ne ferez rien",
+      "text": "@VincentJeanbrun @GDarmanin Et comme chaque fois vous nous sortez le blablabla habituel et vous ne ferez rien",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 29,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 308
+      },
+      "image": null,
+      "url": "https://x.com/cyril05421446/status/2112246877488132547",
+      "has_note": false,
+      "discovery_order": 565,
+      "role": "reply"
+    },
+    {
+      "id": "x:2112277686702014912",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T20:20:19Z",
+      "created_ms": 1792441219000,
+      "title": "@VincentJeanbrun @GDarmanin Comment ça l’équivalent ? Retirez TOUTES les prestations sociales putain pourquoi vous êtes si lents dans tout",
+      "text": "@VincentJeanbrun @GDarmanin Comment ça l’équivalent ? Retirez TOUTES les prestations sociales putain pourquoi vous êtes si lents dans tout",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 27,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 489
+      },
+      "image": null,
+      "url": "https://x.com/AlainDucasse9/status/2112277686702014912",
+      "has_note": false,
+      "discovery_order": 566,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2112215277345935507:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-20T16:45:39Z",
+      "created_ms": 1792514739000,
+      "title": "+16 shares",
+      "text": "+16 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 16,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2112215277345935507:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-20T03:08:02Z",
+      "created_ms": 1792465682000,
+      "title": "+10 replies",
+      "text": "+10 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 10,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2112285340052472018:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T20:59:52Z",
+      "created_ms": 1792443592000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "CITES_SOURCE:web:cd0e7e161c8cee3d->x:2112215277345935507",
+      "source": "web:cd0e7e161c8cee3d",
+      "target": "x:2112215277345935507",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 58339000,
+      "confidence": 1.0,
+      "weight": 10.147
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112242306094907405",
+      "source": "x:2112215277345935507",
+      "target": "x:2112242306094907405",
+      "type": "QUOTES",
+      "delta_t_ms": 6444000,
+      "confidence": 1.0,
+      "weight": 8.025
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112285340052472018",
+      "source": "x:2112215277345935507",
+      "target": "x:2112285340052472018",
+      "type": "QUOTES",
+      "delta_t_ms": 16705000,
+      "confidence": 1.0,
+      "weight": 7.556
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112258057984155742",
+      "source": "x:2112215277345935507",
+      "target": "x:2112258057984155742",
+      "type": "QUOTES",
+      "delta_t_ms": 10200000,
+      "confidence": 1.0,
+      "weight": 9.705
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112816944814395777",
+      "source": "x:2112215277345935507",
+      "target": "x:2112816944814395777",
+      "type": "QUOTES",
+      "delta_t_ms": 143449000,
+      "confidence": 1.0,
+      "weight": 5.204
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112582663546532133",
+      "source": "x:2112215277345935507",
+      "target": "x:2112582663546532133",
+      "type": "QUOTES",
+      "delta_t_ms": 87592000,
+      "confidence": 1.0,
+      "weight": 9.276
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112284666132938865",
+      "source": "x:2112215277345935507",
+      "target": "x:2112284666132938865",
+      "type": "QUOTES",
+      "delta_t_ms": 16544000,
+      "confidence": 1.0,
+      "weight": 7.306
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112244792075620703",
+      "source": "x:2112215277345935507",
+      "target": "x:2112244792075620703",
+      "type": "QUOTES",
+      "delta_t_ms": 7037000,
+      "confidence": 1.0,
+      "weight": 6.474
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112608671683522561",
+      "source": "x:2112215277345935507",
+      "target": "x:2112608671683522561",
+      "type": "QUOTES",
+      "delta_t_ms": 93793000,
+      "confidence": 1.0,
+      "weight": 5.472
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112240021508120673",
+      "source": "x:2112215277345935507",
+      "target": "x:2112240021508120673",
+      "type": "QUOTES",
+      "delta_t_ms": 5900000,
+      "confidence": 1.0,
+      "weight": 7.642
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112429167685836835",
+      "source": "x:2112215277345935507",
+      "target": "x:2112429167685836835",
+      "type": "QUOTES",
+      "delta_t_ms": 50996000,
+      "confidence": 1.0,
+      "weight": 8.69
+    },
+    {
+      "id": "QUOTES:x:2112215277345935507->x:2112286453946294692",
+      "source": "x:2112215277345935507",
+      "target": "x:2112286453946294692",
+      "type": "QUOTES",
+      "delta_t_ms": 16970000,
+      "confidence": 1.0,
+      "weight": 5.585
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112257099954811081",
+      "source": "x:2112215277345935507",
+      "target": "x:2112257099954811081",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9972000,
+      "confidence": 1.0,
+      "weight": 8.526
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112251486931747104",
+      "source": "x:2112215277345935507",
+      "target": "x:2112251486931747104",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 8633000,
+      "confidence": 1.0,
+      "weight": 6.871
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112252956418482319",
+      "source": "x:2112215277345935507",
+      "target": "x:2112252956418482319",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 8984000,
+      "confidence": 1.0,
+      "weight": 5.846
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112238164681044413",
+      "source": "x:2112215277345935507",
+      "target": "x:2112238164681044413",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5457000,
+      "confidence": 1.0,
+      "weight": 7.418
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112234116275962100",
+      "source": "x:2112215277345935507",
+      "target": "x:2112234116275962100",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4492000,
+      "confidence": 1.0,
+      "weight": 6.854
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112244414794080662",
+      "source": "x:2112215277345935507",
+      "target": "x:2112244414794080662",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6947000,
+      "confidence": 1.0,
+      "weight": 6.619
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112236511748088223",
+      "source": "x:2112215277345935507",
+      "target": "x:2112236511748088223",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5063000,
+      "confidence": 1.0,
+      "weight": 6.334
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112418805070606393",
+      "source": "x:2112215277345935507",
+      "target": "x:2112418805070606393",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 48525000,
+      "confidence": 1.0,
+      "weight": 5.867
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112238323318096000",
+      "source": "x:2112215277345935507",
+      "target": "x:2112238323318096000",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5495000,
+      "confidence": 1.0,
+      "weight": 5.735
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112246711942889513",
+      "source": "x:2112215277345935507",
+      "target": "x:2112246711942889513",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7495000,
+      "confidence": 1.0,
+      "weight": 5.558
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112266676221944114",
+      "source": "x:2112215277345935507",
+      "target": "x:2112266676221944114",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 12255000,
+      "confidence": 1.0,
+      "weight": 5.687
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112250450527588513",
+      "source": "x:2112215277345935507",
+      "target": "x:2112250450527588513",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 8386000,
+      "confidence": 1.0,
+      "weight": 5.585
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112295328330191034",
+      "source": "x:2112215277345935507",
+      "target": "x:2112295328330191034",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 19086000,
+      "confidence": 1.0,
+      "weight": 5.346
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112246877488132547",
+      "source": "x:2112215277345935507",
+      "target": "x:2112246877488132547",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7534000,
+      "confidence": 1.0,
+      "weight": 5.241
+    },
+    {
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112277686702014912",
+      "source": "x:2112215277345935507",
+      "target": "x:2112277686702014912",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 14880000,
+      "confidence": 1.0,
+      "weight": 5.241
+    },
+    {
+      "id": "NOTE_CITES:web:f8186bf99fc1eb1d->x:2112215277345935507",
+      "source": "web:f8186bf99fc1eb1d",
+      "target": "x:2112215277345935507",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 68400739000,
+      "confidence": 1.0,
+      "weight": 10.147
+    },
+    {
+      "id": "NOTE_CITES:web:ff78ff9ec0ccee1e->x:2112215277345935507",
+      "source": "web:ff78ff9ec0ccee1e",
+      "target": "x:2112215277345935507",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 470333539000,
+      "confidence": 1.0,
+      "weight": 10.147
+    },
+    {
+      "id": "NOTE_CITES:web:ab1b789c90bfa9f2->x:2112215277345935507",
+      "source": "web:ab1b789c90bfa9f2",
+      "target": "x:2112215277345935507",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 17424739000,
+      "confidence": 1.0,
+      "weight": 10.147
+    },
+    {
+      "id": "NOTE_CITES:web:6296e5d2228a5927->x:2112215277345935507",
+      "source": "web:6296e5d2228a5927",
+      "target": "x:2112215277345935507",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 10.147
+    },
+    {
+      "id": "ECHO:x:2112215277345935507->echo:x:2112215277345935507:shares",
+      "source": "x:2112215277345935507",
+      "target": "echo:x:2112215277345935507:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 88400000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2112215277345935507->echo:x:2112215277345935507:replies",
+      "source": "x:2112215277345935507",
+      "target": "echo:x:2112215277345935507:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 39343000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2112285340052472018->echo:x:2112285340052472018:shares",
+      "source": "x:2112285340052472018",
+      "target": "echo:x:2112285340052472018:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 548000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2112215277345935507"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:ff78ff9ec0ccee1e"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:ff78ff9ec0ccee1e->x:2112215277345935507"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:f8186bf99fc1eb1d"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:f8186bf99fc1eb1d->x:2112215277345935507"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:ab1b789c90bfa9f2"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:ab1b789c90bfa9f2->x:2112215277345935507"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:cd0e7e161c8cee3d"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:cd0e7e161c8cee3d->x:2112215277345935507"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "web:6296e5d2228a5927"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:6296e5d2228a5927->x:2112215277345935507"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2112234116275962100"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112234116275962100"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2112236511748088223"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112236511748088223"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2112238164681044413"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112238164681044413"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2112238323318096000"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112238323318096000"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2112240021508120673"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112240021508120673"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2112242306094907405"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112242306094907405"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2112244414794080662"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112244414794080662"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2112244792075620703"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112244792075620703"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2112246711942889513"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112246711942889513"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2112246877488132547"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112246877488132547"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2112250450527588513"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112250450527588513"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2112251486931747104"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112251486931747104"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2112252956418482319"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112252956418482319"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2112257099954811081"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112257099954811081"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2112258057984155742"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112258057984155742"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2112266676221944114"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112266676221944114"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2112277686702014912"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112277686702014912"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2112284666132938865"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112284666132938865"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2112285340052472018"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112285340052472018"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2112286453946294692"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112286453946294692"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "echo:x:2112285340052472018:shares"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "ECHO:x:2112285340052472018->echo:x:2112285340052472018:shares"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2112295328330191034"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112295328330191034"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "echo:x:2112215277345935507:replies"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "ECHO:x:2112215277345935507->echo:x:2112215277345935507:replies"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "x:2112418805070606393"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2112215277345935507->x:2112418805070606393"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2112429167685836835"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112429167685836835"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "x:2112582663546532133"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112582663546532133"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "echo:x:2112215277345935507:shares"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "ECHO:x:2112215277345935507->echo:x:2112215277345935507:shares"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "x:2112608671683522561"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112608671683522561"
+    },
+    {
+      "t": 67,
+      "op": "add_node",
+      "id": "x:2112816944814395777"
+    },
+    {
+      "t": 68,
+      "op": "add_edge",
+      "id": "QUOTES:x:2112215277345935507->x:2112816944814395777"
+    }
+  ]
+}
