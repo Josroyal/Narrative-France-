@@ -1,0 +1,39 @@
+paths:
+  db_path: data/observatory.sqlite
+  raw_dir: data/raw
+  media_dir: data/media
+  exports_dir: exports
+  reports_dir: reports
+  candidates_csv: data/candidates.csv
+  notes_dir: data/notes
+  accounts_db: accounts.db
+
+budgets:
+  max_x_requests_per_case: 80
+  max_x_requests_total: 400
+  switch_account_every: 25
+  max_backward_depth: 10
+  max_key_tweets_per_case: 5
+  key_tweet_min_likes: 50
+  key_tweet_min_quotes: 1
+  max_quote_pages: 2
+  max_url_search_pages: 3
+  max_replies: 40
+
+delays:
+  x_delay_min_sec: 5.0
+  x_delay_max_sec: 10.0
+  http_timeout_sec: 10.0
+
+date_windows:
+  notes_since: "2025-01-01"
+  default_window_days_before: 7
+  default_window_days_after: 14
+
+export:
+  top_engagement_keep: 25
+  target_min_nodes: 15
+  target_max_nodes: 80
+  image_max_width: 480
+  image_quality: 85
+  private_account_follower_threshold: 10000

@@ -1,0 +1,1767 @@
+{
+  "case": {
+    "id": "fr-001",
+    "title": "Amendement I-1358 : taxe au Go",
+    "note": {
+      "text": "L'amendement I-1358 (taxe au Go) a été cosigné par Aurélien Rousseau² et Sacha Houlié⁴, les deux députés Place publique¹, et adopté le 30/10/2026¹ ³.      ¹ : https://www.assemblee-nationale.fr/dyn/17/amendements/3210A/AN/1358  ² : https://lcp.fr/programmes/la-politique-et-moi/aurelien-rousseau-depute-socialiste-place-publique-des-yvelines  ³ : https://kulturegeek.fr/news-362953/lassemblee-nationale-adopte-taxe-gigaoctet-parti-socialiste  ⁴ : https://lcp.fr/actualites/a-l-assemblee-les-ex-macronistes-sacha-houlie-et-belkhir-belhaddad-vont-rejoindre-les",
+      "created_iso": "2026-11-03T11:37:12Z",
+      "first_shown_iso": "2026-11-03T15:31:09Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2117509892575821965",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T06:51:14Z",
+      "created_ms": 1793688674000,
+      "title": "Cher Gaël, cher Gilles,  cher JB, cher Octave, cher Tariq et bien d’autres,",
+      "text": "Cher Gaël, cher Gilles,  cher JB, cher Octave, cher Tariq et bien d’autres,\n\nVous connaissez mon engagement à vos côtés. Ma détermination à soutenir le numérique français.\n\nCette idée - vous le savez mais ça va mieux en le disant - ne correspond pas à la ligne de place publique.",
+      "author": "AuroreLalucq",
+      "metrics": {
+        "likes": 132,
+        "retweets": 41,
+        "quotes": 9,
+        "replies": 44,
+        "views": 56218
+      },
+      "image": null,
+      "url": "https://x.com/AuroreLalucq/status/2117509892575821965",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "x:2116452969793151347",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T08:51:24Z",
+      "created_ms": 1793436684000,
+      "title": "J'ai lu l'amendement I-1358 au PLF 2027, adopté ce vendredi à l'Assemblée : une taxe de 0,055 € par Go envoyé vers les abonnés des FAI fran…",
+      "text": "J'ai lu l'amendement I-1358 au PLF 2027, adopté ce vendredi à l'Assemblée : une taxe de 0,055 € par Go envoyé vers les abonnés des FAI français. Le chiffre est abstrait, alors comparons-le. Corrigez-moi si vous voyez des erreurs.\n\nDeux comparaisons et un cas concret :\n\n1. Le https://t.co/3dYyV9jNWi",
+      "author": "olesovhcom",
+      "metrics": {
+        "likes": 2319,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 190,
+        "views": 0
+      },
+      "image": "media/x_2116452969793151347.jpg",
+      "url": "https://x.com/olesovhcom/status/2116452969793151347",
+      "has_note": false,
+      "discovery_order": 1,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "web:f321c6a766804123",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-30T00:00:00Z",
+      "created_ms": 1793318400000,
+      "title": "Projet de loi de finances pour 2027 (no 3210) Amendement n°I-1358",
+      "text": "Projet de loi de finances pour 2027 (no 3210) Amendement n°I-1358\n\n- Texte visé : Projet de loi de finances pour 2027, n° 3210\n- Stade de lecture : 1ère lecture (1ère assemblée saisie)\n- Examiné par : Assemblée nationale (séance publique)\n- Code concerné : Code pénal\nLe titre II de la première partie du livre premier du code général des impôts est complété par un c…",
+      "author": "assemblee-nationale.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3210A/AN/1358",
+      "has_note": false,
+      "discovery_order": 2,
+      "role": "origin"
+    },
+    {
+      "id": "web:fa5037241e620665",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-30T00:00:00Z",
+      "created_ms": 1793318400000,
+      "title": "L’Assemblée nationale adopte la taxe au gigaoctet du Parti socialiste",
+      "text": "L’Assemblée nationale adopte la taxe au gigaoctet du Parti socialiste\n\n- \n                                    AUTO\nAdopté par seulement 11 voix contre 10, l’amendement du député socialiste Laurent Lhardit prévoit de taxer les volumes de données sur Internet émis vers les internautes français avec une taxe au gigaoctet. Le gouvernement et le rapporteur général de la com…",
+      "author": "kulturegeek.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_fa5037241e620665.jpg",
+      "url": "https://kulturegeek.fr/news-362953/lassemblee-nationale-adopte-taxe-gigaoctet-parti-socialiste",
+      "has_note": false,
+      "discovery_order": 3,
+      "role": "origin"
+    },
+    {
+      "id": "web:debaf9139c60419d",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-09-25T00:00:00Z",
+      "created_ms": 1758758400000,
+      "title": "A l'Assemblée, les ex-macronistes Sacha Houlié et Belkhir Belhaddad vont rejoindre les socialistes | LCP - Assemblée nationale",
+      "text": "A l'Assemblée, les ex-macronistes Sacha Houlié et Belkhir Belhaddad vont rejoindre les socialistes | LCP - Assemblée nationale\n\nLes députés Sacha Houlié et Belkhir Belhaddad, qui siégeaient jusqu'alors parmi les non-inscrits après avoir quitté les rangs du parti présidentiel, vont rejoindre le groupe \"Socialistes et apparentés\" à l'Assemblée nationale. Ces arrivées ont toutefois soulevé quelques interrogations au sein du gro…",
+      "author": "lcp.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_debaf9139c60419d.jpg",
+      "url": "https://lcp.fr/actualites/a-l-assemblee-les-ex-macronistes-sacha-houlie-et-belkhir-belhaddad-vont-rejoindre-les",
+      "has_note": false,
+      "discovery_order": 4,
+      "role": "origin"
+    },
+    {
+      "id": "web:2a55343a483bb40b",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2022-04-01T00:00:00Z",
+      "created_ms": 1648771200000,
+      "title": "La politique et moi - Aurélien Rousseau, député socialiste - Place publique des Yvelines",
+      "text": "La politique et moi - Aurélien Rousseau, député socialiste - Place publique des Yvelines\n\nAurélien Rousseau, député socialiste - Place publique des Yvelines\nIl incarne toute la richesse du mot engagement et le lien parfois complexe qu'il peut y avoir avec ses propres convictions. Ancien militant communiste, il a dirigé le cabinet d'Elisabeth Borne à Matignon, puis est devenu son ministre…",
+      "author": "lcp.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_2a55343a483bb40b.jpg",
+      "url": "https://lcp.fr/programmes/la-politique-et-moi/aurelien-rousseau-depute-socialiste-place-publique-des-yvelines",
+      "has_note": false,
+      "discovery_order": 5,
+      "role": "origin"
+    },
+    {
+      "id": "x:2117521125550723580",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:35:52Z",
+      "created_ms": 1793691352000,
+      "title": "Merci pour la clarification mais il faut aussi prévenir vos députés.",
+      "text": "Merci pour la clarification mais il faut aussi prévenir vos députés.\n\nL’amendement est cosigné par Aurélien Rousseau et Sacha Houlié. https://t.co/klWApSBM3M",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 437,
+        "retweets": 48,
+        "quotes": 3,
+        "replies": 11,
+        "views": 20945
+      },
+      "image": "media/x_2117521125550723580.jpg",
+      "url": "https://x.com/Limatronique/status/2117521125550723580",
+      "has_note": false,
+      "discovery_order": 6,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117594027075809374",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T12:25:33Z",
+      "created_ms": 1793708733000,
+      "title": "🇪🇺 Aurore Lalucq présidente de la commission ECON du Parlement européen like mon post contre la taxe au Go",
+      "text": "🇪🇺 Aurore Lalucq présidente de la commission ECON du Parlement européen like mon post contre la taxe au Go\n\nMerci, mais ça ne sert à rien de venir liker ici. Vous n'êtes pas mieux voire pire !...\n\n- L'amendement I-1358 est cosigné par Aurélien Rousseau et Sacha Houlié, les deux députés de Place publique. Le parti que vous coprésidez\n\n- Ce matin à 7h51, après la levée de boucliers d'OVH et du numérique français vous découvrez que \"cette idée ne correspond pas à la ligne de place publique\"\n\n- Le 29/10, vous saluiez Lagarde pour \"notre souveraineté avec l'euro numérique\"\n\n- En juin, son feu vert dans votre commission était pour vous \"un jour historique\"\n\nJ'en ai souvent parlé les posts sont toujours disponibles !\n\nBref... vous combattez la taxe qui compte mes Go une fois qu'elle a pris un tollé magistral et derrière vous portez la monnaie qui numérise chacun de mes euros 🫠",
+      "author": "KuptoKosmos",
+      "metrics": {
+        "likes": 371,
+        "retweets": 78,
+        "quotes": 1,
+        "replies": 14,
+        "views": 8320
+      },
+      "image": "media/x_2117594027075809374.jpg",
+      "url": "https://x.com/KuptoKosmos/status/2117594027075809374",
+      "has_note": false,
+      "discovery_order": 8,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117594347671605529",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T12:26:50Z",
+      "created_ms": 1793708810000,
+      "title": "Amendement I-1358, liste des cosignataires (Rousseau, Houlié) :",
+      "text": "Amendement I-1358, liste des cosignataires (Rousseau, Houlié) :\nhttps://t.co/xaZqt39dCK\n\nÉlus de Place publique :\nhttps://t.co/3T8YDDL4xr\n\n\"ne correspond pas à la ligne de place publique\" (3/11) :\nhttps://t.co/zTw0X3ldwb\n\n\"notre souveraineté avec l'euro numérique\" (29/10) :\nhttps://t.co/mqrGyZTJli\n\n\"Un jour historique\" vote ECON sur l'euro numérique, 43 pour, 14 contre (Euractiv, 23/06) :\nhttps://t.co/VmSYol6TUD",
+      "author": "KuptoKosmos",
+      "metrics": {
+        "likes": 17,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 0,
+        "views": 611
+      },
+      "image": null,
+      "url": "https://x.com/KuptoKosmos/status/2117594347671605529",
+      "has_note": false,
+      "discovery_order": 9,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2117524350001709207",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:48:41Z",
+      "created_ms": 1793692121000,
+      "title": "Il y a peu de personnalités politiques à être au niveau quand on parle \"cyber\".",
+      "text": "Il y a peu de personnalités politiques à être au niveau quand on parle \"cyber\".\n\nAurore Lalucq en fait partie car elle y est compétente et surtout sait écouter.\n\nEt dîtes vous que je la soutiens à 100%",
+      "author": "GeoTales_",
+      "metrics": {
+        "likes": 81,
+        "retweets": 7,
+        "quotes": 1,
+        "replies": 5,
+        "views": 9458
+      },
+      "image": null,
+      "url": "https://x.com/GeoTales_/status/2117524350001709207",
+      "has_note": false,
+      "discovery_order": 10,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116520857241538595",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T13:21:10Z",
+      "created_ms": 1793452870000,
+      "title": "Il est particulièrement inquiétant d'avoir un aussi grand nombre de parlementaires portant un amendement d'une tel niveau d'inconsistance.…",
+      "text": "Il est particulièrement inquiétant d'avoir un aussi grand nombre de parlementaires portant un amendement d'une tel niveau d'inconsistance. C'est même littéralement un brevet d'incompétence. Or, le monde qui vient nécessite plus que jamais d'avoir une compréhension fine des enjeux technologiques qui nous font face. La maitrise des grands principes technologiques par le corps politique n'est plus optionnelle : elle est même probablement déterminante pour l'évolution des nations. Dans des pays comme Taiwan ou la Corée, une telle action serait jugée à sa juste échelle. En France c'est malheureusement secondaire.",
+      "author": "babgi",
+      "metrics": {
+        "likes": 565,
+        "retweets": 206,
+        "quotes": 14,
+        "replies": 41,
+        "views": 23452
+      },
+      "image": null,
+      "url": "https://x.com/babgi/status/2116520857241538595",
+      "has_note": false,
+      "discovery_order": 11,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116477272496488951",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T10:27:58Z",
+      "created_ms": 1793442478000,
+      "title": "\"Taxer les GAFAM\"... mais : @OVHcloud  \"Sur un an, la taxe brute atteindrait 70 M€. Le texte la plafonne à 15 % du CA réalisé en France ou…",
+      "text": "\"Taxer les GAFAM\"... mais : @OVHcloud  \"Sur un an, la taxe brute atteindrait 70 M€. Le texte la plafonne à 15 % du CA réalisé en France ou à 2 % du CA mondial, soit entre environ 23 et 70 M€ par an que nous devrions collecter pour l'État, et donc répercuter sur nos clients.\"",
+      "author": "reesmarc",
+      "metrics": {
+        "likes": 161,
+        "retweets": 73,
+        "quotes": 3,
+        "replies": 6,
+        "views": 16709
+      },
+      "image": null,
+      "url": "https://x.com/reesmarc/status/2116477272496488951",
+      "has_note": false,
+      "discovery_order": 13,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116467328431091841",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:48:27Z",
+      "created_ms": 1793440107000,
+      "title": "Comment 11 personnes déconnectées de la réalité et conduites par @LaurentLhardit ont décidé d'un truc totalement absurde, qui va se retourn…",
+      "text": "Comment 11 personnes déconnectées de la réalité et conduites par @LaurentLhardit ont décidé d'un truc totalement absurde, qui va se retourner contre le peuple, dans un moment déjà particulièrement tendu...",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 64,
+        "retweets": 10,
+        "quotes": 0,
+        "replies": 5,
+        "views": 3032
+      },
+      "image": null,
+      "url": "https://x.com/davrous/status/2116467328431091841",
+      "has_note": false,
+      "discovery_order": 14,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116590830916092387",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T17:59:13Z",
+      "created_ms": 1793469553000,
+      "title": "La France vient d’enterrer ses hébergeurs et FAI nationaux… face à la hausse inévitable des tarifs, les clients se barreront chez leurs con…",
+      "text": "La France vient d’enterrer ses hébergeurs et FAI nationaux… face à la hausse inévitable des tarifs, les clients se barreront chez leurs concurrents américains qui [spoiler alert] se torchent le fion avec ce genre de lois.",
+      "author": "siliconcarnesf",
+      "metrics": {
+        "likes": 127,
+        "retweets": 31,
+        "quotes": 0,
+        "replies": 12,
+        "views": 6143
+      },
+      "image": null,
+      "url": "https://x.com/siliconcarnesf/status/2116590830916092387",
+      "has_note": false,
+      "discovery_order": 15,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116660826191069490",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T22:37:21Z",
+      "created_ms": 1793486241000,
+      "title": "Une folie française. Une de plus.",
+      "text": "Une folie française. Une de plus.",
+      "author": "flavienneuvy",
+      "metrics": {
+        "likes": 55,
+        "retweets": 18,
+        "quotes": 1,
+        "replies": 7,
+        "views": 1532
+      },
+      "image": null,
+      "url": "https://x.com/flavienneuvy/status/2116660826191069490",
+      "has_note": false,
+      "discovery_order": 18,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116811668298539194",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-01T08:36:44Z",
+      "created_ms": 1793522204000,
+      "title": "Ce qui m'énerve c'est que les députés ont l'air de balancer des textes sans rien biter un broc du sujet !",
+      "text": "Ce qui m'énerve c'est que les députés ont l'air de balancer des textes sans rien biter un broc du sujet !\n\nEt c'est systématique.\n\nComment voulons nous que le pays avance alors que ces incompétents continuent à tout faire pour nous empêcher d'avancer vers l'avenir.",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 33,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 6,
+        "views": 584
+      },
+      "image": null,
+      "url": "https://x.com/FredLamboray/status/2116811668298539194",
+      "has_note": false,
+      "discovery_order": 20,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116604200377258063",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T18:52:20Z",
+      "created_ms": 1793472740000,
+      "title": "Argumentaire double ceinture + triples bretelles qui atomise la taxe au Go.",
+      "text": "Argumentaire double ceinture + triples bretelles qui atomise la taxe au Go.",
+      "author": "pbeyssac",
+      "metrics": {
+        "likes": 42,
+        "retweets": 10,
+        "quotes": 0,
+        "replies": 2,
+        "views": 2269
+      },
+      "image": null,
+      "url": "https://x.com/pbeyssac/status/2116604200377258063",
+      "has_note": false,
+      "discovery_order": 21,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116489831031157134",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T11:17:52Z",
+      "created_ms": 1793445472000,
+      "title": "Vous êtes pour ou contre d’afficher les députés qui votent des choses aussi débiles ?",
+      "text": "Vous êtes pour ou contre d’afficher les députés qui votent des choses aussi débiles ?\n(Même si il paraît que ça n’a aucune chance de passer)",
+      "author": "e_petit",
+      "metrics": {
+        "likes": 33,
+        "retweets": 1,
+        "quotes": 1,
+        "replies": 12,
+        "views": 2941
+      },
+      "image": null,
+      "url": "https://x.com/e_petit/status/2116489831031157134",
+      "has_note": false,
+      "discovery_order": 23,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116191918879334722",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-30T15:34:05Z",
+      "created_ms": 1793374445000,
+      "title": "L'Assemblée nationale française vient d'adopter une taxe sur le trafic internet. Les socialistes estiment qu'au taux de 0,055 € par giga, u…",
+      "text": "L'Assemblée nationale française vient d'adopter une taxe sur le trafic internet. Les socialistes estiment qu'au taux de 0,055 € par giga, un rendement de 10 milliards d'euros est attendu. Ce pays est foutu.",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 41,
+        "retweets": 16,
+        "quotes": 1,
+        "replies": 6,
+        "views": 2137
+      },
+      "image": null,
+      "url": "https://x.com/ACBM_COM/status/2116191918879334722",
+      "has_note": false,
+      "discovery_order": 25,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116601421902868754",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T18:41:18Z",
+      "created_ms": 1793472078000,
+      "title": "Je pense qu’avec cette histoire d’amendement le PS s’est littéralement discrédité sur le volet de l’économie et du pouvoir d’achat.",
+      "text": "Je pense qu’avec cette histoire d’amendement le PS s’est littéralement discrédité sur le volet de l’économie et du pouvoir d’achat. \nPrécisions que RN et LFI ont tenté des choses similaires dans le budget précédent. On n’est pas aidés.",
+      "author": "VirgoWhallala",
+      "metrics": {
+        "likes": 120,
+        "retweets": 27,
+        "quotes": 0,
+        "replies": 6,
+        "views": 1954
+      },
+      "image": null,
+      "url": "https://x.com/VirgoWhallala/status/2116601421902868754",
+      "has_note": false,
+      "discovery_order": 29,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117275410073260119",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T15:19:29Z",
+      "created_ms": 1793632769000,
+      "title": "Soyons honnêtes : cette taxe ne passera pas.",
+      "text": "Soyons honnêtes : cette taxe ne passera pas.\nLe gouvernement est contre. Le Sénat la rayera. Demain, elle peut même tomber avec le budget.\n\nAlors pourquoi en parler ?\nParce qu'une loi morte peut dire la vérité sur ceux qui l'ont écrite.\n\nVendredi soir. 35 députés sur 577. Onze voix pour, dont celle du président de la commission des Finances. Il voulait s'abstenir. Il a voté pour. Par erreur.\n\nLe fondateur d'OVHcloud a fait le calcul.\nEntre 23 et 70 millions d'euros par an pour son entreprise. À répercuter sur ses clients.\nUne taxe qui vaut plus de trente fois le prix du transit qu'elle frappe.\n\nEt le pire est ailleurs.\nLes géants étrangers sans présence en France livreront le même trafic, aux mêmes abonnés, sans payer en pratique.\nLa taxe frappe celui qui a construit ses data centers ici.\nElle épargne celui qui n'a rien construit ici.\n\nVoilà ce que ça révèle.\nOn voulait faire payer les géants américains. On taxe le champion français.\nOn voulait protéger la souveraineté. On punit ceux qui l'incarnent.\n\nUn député coûte plus de 26 000 euros par mois, collaborateurs et frais compris. Un sénateur, environ 23 000.\nLe Parlement entier : près d'un milliard d'euros par an.\nCe milliard, ce sont ceux qui bâtissent qui le paient.\nVendredi soir, pour ce prix, 35 présents. Et une facture envoyée à ceux qui les paient.\n\nUne taxe peut mourir au Sénat.\nUn réflexe, lui, revient au prochain budget.",
+      "author": "CultureLivre",
+      "metrics": {
+        "likes": 48,
+        "retweets": 10,
+        "quotes": 1,
+        "replies": 2,
+        "views": 3115
+      },
+      "image": null,
+      "url": "https://x.com/CultureLivre/status/2117275410073260119",
+      "has_note": false,
+      "discovery_order": 30,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2116431461871964551",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T07:25:56Z",
+      "created_ms": 1793431556000,
+      "title": "ramach ustawy budżetowej na 2027 rok.",
+      "text": "ramach ustawy budżetowej na 2027 rok.\n2/2\n\nhttps://t.co/IWl608DwFr",
+      "author": "CzeKuku2",
+      "metrics": {
+        "likes": 5,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 556
+      },
+      "image": null,
+      "url": "https://x.com/CzeKuku2/status/2116431461871964551",
+      "has_note": false,
+      "discovery_order": 40,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2117631024360542406",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T14:52:34Z",
+      "created_ms": 1793717554000,
+      "title": "@AuroreLalucq Les paroles ---&gt; La réalité https://t.co/xRD6GXDW2u",
+      "text": "@AuroreLalucq Les paroles ---&gt; La réalité https://t.co/xRD6GXDW2u",
+      "author": "Ced_haurus",
+      "metrics": {
+        "likes": 60,
+        "retweets": 12,
+        "quotes": 1,
+        "replies": 1,
+        "views": 2927
+      },
+      "image": "media/x_2117631024360542406.jpg",
+      "url": "https://x.com/Ced_haurus/status/2117631024360542406",
+      "has_note": false,
+      "discovery_order": 43,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117515361276830113",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:12:58Z",
+      "created_ms": 1793689978000,
+      "title": "@AuroreLalucq Ce n'est pas à la ligne Place Publique qu'elle ne va pas, c'est dans l'entièreté du paysage politique, dans l'entièreté de la…",
+      "text": "@AuroreLalucq Ce n'est pas à la ligne Place Publique qu'elle ne va pas, c'est dans l'entièreté du paysage politique, dans l'entièreté de la France et même de l'univers quand on y pense tellement c'est con.",
+      "author": "GeoTales_",
+      "metrics": {
+        "likes": 36,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2685
+      },
+      "image": null,
+      "url": "https://x.com/GeoTales_/status/2117515361276830113",
+      "has_note": false,
+      "discovery_order": 44,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117522769856418064",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:42:24Z",
+      "created_ms": 1793691744000,
+      "title": "@AuroreLalucq Mme @AuroreLalucq , pourquoi dans ce cas cet amendement a donc été codeposé par 2 députés PP : @SachaHoulie et @aur_rousseau ?",
+      "text": "@AuroreLalucq Mme @AuroreLalucq , pourquoi dans ce cas cet amendement a donc été codeposé par 2 députés PP : @SachaHoulie et @aur_rousseau ?",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 88,
+        "retweets": 4,
+        "quotes": 2,
+        "replies": 8,
+        "views": 3099
+      },
+      "image": null,
+      "url": "https://x.com/AveFlauros_/status/2117522769856418064",
+      "has_note": false,
+      "discovery_order": 46,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116459667920412802",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:18:01Z",
+      "created_ms": 1793438281000,
+      "title": "@olesovhcom La taxe la plus stupide et la plus destructrice de valeur de la décennie. @LaurentLhardit est incompétent",
+      "text": "@olesovhcom La taxe la plus stupide et la plus destructrice de valeur de la décennie. @LaurentLhardit est incompétent",
+      "author": "j_bg",
+      "metrics": {
+        "likes": 279,
+        "retweets": 20,
+        "quotes": 1,
+        "replies": 9,
+        "views": 9766
+      },
+      "image": null,
+      "url": "https://x.com/j_bg/status/2116459667920412802",
+      "has_note": false,
+      "discovery_order": 66,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116455573252120836",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:01:45Z",
+      "created_ms": 1793437305000,
+      "title": "@olesovhcom Le député a dit que Facebook était gratuit. C’est dire qu’il comprendra rien à votre excellente analyse, merci 🙏",
+      "text": "@olesovhcom Le député a dit que Facebook était gratuit. C’est dire qu’il comprendra rien à votre excellente analyse, merci 🙏",
+      "author": "SbastienHubert",
+      "metrics": {
+        "likes": 296,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 5,
+        "views": 11250
+      },
+      "image": null,
+      "url": "https://x.com/SbastienHubert/status/2116455573252120836",
+      "has_note": false,
+      "discovery_order": 67,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116479124554301498",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T10:35:20Z",
+      "created_ms": 1793442920000,
+      "title": "@olesovhcom C'est possiblement la proposition de taxe la plus conne de l'histoire de la France",
+      "text": "@olesovhcom C'est possiblement la proposition de taxe la plus conne de l'histoire de la France\nLa retraite par répartition reste tout de même probablement #1",
+      "author": "RomainHedouin",
+      "metrics": {
+        "likes": 72,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 3633
+      },
+      "image": null,
+      "url": "https://x.com/RomainHedouin/status/2116479124554301498",
+      "has_note": false,
+      "discovery_order": 68,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116461053018055038",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:23:31Z",
+      "created_ms": 1793438611000,
+      "title": "@olesovhcom Malheureusement dans ce cas je serai obligé de résilier mes contrats chez OVH une entreprise que j'apprécie pour aller chez de…",
+      "text": "@olesovhcom Malheureusement dans ce cas je serai obligé de résilier mes contrats chez OVH une entreprise que j'apprécie pour aller chez de nouveaux hébergeurs qui se torchent le cul avec la loi française hors de question que je mange genre +1000% sur mes factures de serveurs.",
+      "author": "GreedyApe420",
+      "metrics": {
+        "likes": 125,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 4,
+        "views": 7907
+      },
+      "image": null,
+      "url": "https://x.com/GreedyApe420/status/2116461053018055038",
+      "has_note": false,
+      "discovery_order": 73,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116463211881107939",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:32:06Z",
+      "created_ms": 1793439126000,
+      "title": "@olesovhcom Le processus de sélection des députés, sénateurs et des politiques en général est défaillant.",
+      "text": "@olesovhcom Le processus de sélection des députés, sénateurs et des politiques en général est défaillant.\nOn élit des gens qui sont incultes, incompétents, sans expérience aucune de l’entreprise, idéologues et souvent limités intellectuellement.\n\nCette mesure idiote doit disparaître.",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 86,
+        "retweets": 6,
+        "quotes": 2,
+        "replies": 6,
+        "views": 5881
+      },
+      "image": null,
+      "url": "https://x.com/Grise_Escadre/status/2116463211881107939",
+      "has_note": false,
+      "discovery_order": 74,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116457995076767925",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:11:22Z",
+      "created_ms": 1793437882000,
+      "title": "@olesovhcom https://t.co/t6izcPZnzA",
+      "text": "@olesovhcom https://t.co/t6izcPZnzA",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 26,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 0,
+        "views": 2982
+      },
+      "image": "media/x_2116457995076767925.jpg",
+      "url": "https://x.com/CarbonelPa9235/status/2116457995076767925",
+      "has_note": false,
+      "discovery_order": 75,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116516050674036984",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T13:02:04Z",
+      "created_ms": 1793451724000,
+      "title": "@olesovhcom @LaurentLhardit j’espère que vous vous rendez-compte à quel point votre amendement est stupide. Je suis atterré que vous n’ayez…",
+      "text": "@olesovhcom @LaurentLhardit j’espère que vous vous rendez-compte à quel point votre amendement est stupide. Je suis atterré que vous n’ayez pas consulté les acteurs du secteur. Vous vous honoreriez en retirant votre torchon.",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 31,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1938
+      },
+      "image": null,
+      "url": "https://x.com/Pomme99Pomme/status/2116516050674036984",
+      "has_note": false,
+      "discovery_order": 76,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116460379081494730",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T09:20:50Z",
+      "created_ms": 1793438450000,
+      "title": "@olesovhcom Votre explication est excellente @olesovhcom",
+      "text": "@olesovhcom Votre explication est excellente @olesovhcom \nLe problème, c'est que nous parlons ici de députés socialistes qui ne comprennent rien à l'économie, et encore moins à l'économie numérique.\nEn tout cas bravo pour l'effort et la clarté du propos.",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 32,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2451
+      },
+      "image": null,
+      "url": "https://x.com/Samuel332477/status/2116460379081494730",
+      "has_note": false,
+      "discovery_order": 77,
+      "role": "reply"
+    },
+    {
+      "id": "x:2116496920650903809",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-31T11:46:03Z",
+      "created_ms": 1793447163000,
+      "title": "@olesovhcom Le problème, c’est que les gens qui comprennent ce post, n’ont pas voté cette chose. Et les gens qui ont voté cette chose, ne c…",
+      "text": "@olesovhcom Le problème, c’est que les gens qui comprennent ce post, n’ont pas voté cette chose. Et les gens qui ont voté cette chose, ne comprennent pas ce post. \n\nFaudrait donc soit laisser les gens capables voter, soit infantiliser l’explication. \n\n🤡",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 34,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 3470
+      },
+      "image": null,
+      "url": "https://x.com/bleublancbayern/status/2116496920650903809",
+      "has_note": false,
+      "discovery_order": 78,
+      "role": "reply"
+    },
+    {
+      "id": "web:ef43c0746a3b8553",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "euractiv.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://euractiv.com/news/a-historic-day-european-parliament-backs-digital-euro",
+      "has_note": false,
+      "discovery_order": 81,
+      "role": "origin"
+    },
+    {
+      "id": "web:c1927a5485a5f400",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-03-23T00:00:00Z",
+      "created_ms": 1774224000000,
+      "title": "Nos élus | Place publique",
+      "text": "Nos élus | Place publique\n\nNos élus\n\t\t\t\t\t\t\tDescription\n\t\t\t\t\t\t\tÉlu·es du Parlement européen aux communes françaises : c’est avec la même conviction que nous servons l’intérêt général.\n\t\t\t\t\t\t\nNos parlementaires\n— Parlement européen :\n- Glucksmann Raphaël\n- Lalucq Aurore\n- Pellerin-Carlin Thomas\n— Sénat :\n- Jomier Bernard - circ…",
+      "author": "place-publique.eu",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_c1927a5485a5f400.jpg",
+      "url": "https://place-publique.eu/pages/3jXB7eODOrjUl2x99Q7azY/nos-elus",
+      "has_note": false,
+      "discovery_order": 82,
+      "role": "origin"
+    },
+    {
+      "id": "echo:x:2117509892575821965:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T08:26:53Z",
+      "created_ms": 1793694413000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2116452969793151347:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-01T21:09:36Z",
+      "created_ms": 1793567376000,
+      "title": "+18 shares",
+      "text": "+18 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 18,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2116191918879334722:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-01T05:44:29Z",
+      "created_ms": 1793511869000,
+      "title": "+1 replies",
+      "text": "+1 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2117509892575821965:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T17:15:00Z",
+      "created_ms": 1793726100000,
+      "title": "+22 replies",
+      "text": "+22 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 22,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2117521125550723580:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T12:15:38Z",
+      "created_ms": 1793708138000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2116452969793151347:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-01T21:31:38Z",
+      "created_ms": 1793568698000,
+      "title": "+6 replies",
+      "text": "+6 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2117509892575821965",
+      "source": "x:2116452969793151347",
+      "target": "x:2117509892575821965",
+      "type": "QUOTES",
+      "delta_t_ms": 251990000,
+      "confidence": 1.0,
+      "weight": 7.538
+    },
+    {
+      "id": "QUOTES:x:2117509892575821965->x:2117521125550723580",
+      "source": "x:2117509892575821965",
+      "target": "x:2117521125550723580",
+      "type": "QUOTES",
+      "delta_t_ms": 2678000,
+      "confidence": 1.0,
+      "weight": 8.427
+    },
+    {
+      "id": "QUOTES:x:2117509892575821965->x:2117594347671605529",
+      "source": "x:2117509892575821965",
+      "target": "x:2117594347671605529",
+      "type": "QUOTES",
+      "delta_t_ms": 20136000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "REPLIES_TO:x:2117594027075809374->x:2117594347671605529",
+      "source": "x:2117594027075809374",
+      "target": "x:2117594347671605529",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 77000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "CITES_SOURCE:web:f321c6a766804123->x:2117594347671605529",
+      "source": "web:f321c6a766804123",
+      "target": "x:2117594347671605529",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 390410000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "CITES_SOURCE:web:c1927a5485a5f400->x:2117594347671605529",
+      "source": "web:c1927a5485a5f400",
+      "target": "x:2117594347671605529",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 19484810000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "CITES_SOURCE:web:ef43c0746a3b8553->x:2117594347671605529",
+      "source": "web:ef43c0746a3b8553",
+      "target": "x:2117594347671605529",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "QUOTES:x:2117509892575821965->x:2117524350001709207",
+      "source": "x:2117509892575821965",
+      "target": "x:2117524350001709207",
+      "type": "QUOTES",
+      "delta_t_ms": 3447000,
+      "confidence": 1.0,
+      "weight": 6.555
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116520857241538595",
+      "source": "x:2116452969793151347",
+      "target": "x:2116520857241538595",
+      "type": "QUOTES",
+      "delta_t_ms": 16186000,
+      "confidence": 1.0,
+      "weight": 9.12
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116477272496488951",
+      "source": "x:2116452969793151347",
+      "target": "x:2116477272496488951",
+      "type": "QUOTES",
+      "delta_t_ms": 5794000,
+      "confidence": 1.0,
+      "weight": 7.835
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116467328431091841",
+      "source": "x:2116452969793151347",
+      "target": "x:2116467328431091841",
+      "type": "QUOTES",
+      "delta_t_ms": 3423000,
+      "confidence": 1.0,
+      "weight": 6.387
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116590830916092387",
+      "source": "x:2116452969793151347",
+      "target": "x:2116590830916092387",
+      "type": "QUOTES",
+      "delta_t_ms": 32869000,
+      "confidence": 1.0,
+      "weight": 7.272
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116660826191069490",
+      "source": "x:2116452969793151347",
+      "target": "x:2116660826191069490",
+      "type": "QUOTES",
+      "delta_t_ms": 49557000,
+      "confidence": 1.0,
+      "weight": 6.509
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116811668298539194",
+      "source": "x:2116452969793151347",
+      "target": "x:2116811668298539194",
+      "type": "QUOTES",
+      "delta_t_ms": 85520000,
+      "confidence": 1.0,
+      "weight": 5.501
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116604200377258063",
+      "source": "x:2116452969793151347",
+      "target": "x:2116604200377258063",
+      "type": "QUOTES",
+      "delta_t_ms": 36056000,
+      "confidence": 1.0,
+      "weight": 6.057
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116489831031157134",
+      "source": "x:2116452969793151347",
+      "target": "x:2116489831031157134",
+      "type": "QUOTES",
+      "delta_t_ms": 8788000,
+      "confidence": 1.0,
+      "weight": 5.53
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2116601421902868754",
+      "source": "x:2116452969793151347",
+      "target": "x:2116601421902868754",
+      "type": "QUOTES",
+      "delta_t_ms": 35394000,
+      "confidence": 1.0,
+      "weight": 7.181
+    },
+    {
+      "id": "QUOTES:x:2116452969793151347->x:2117275410073260119",
+      "source": "x:2116452969793151347",
+      "target": "x:2117275410073260119",
+      "type": "QUOTES",
+      "delta_t_ms": 196085000,
+      "confidence": 1.0,
+      "weight": 6.204
+    },
+    {
+      "id": "CITES_SOURCE:web:fa5037241e620665->x:2116431461871964551",
+      "source": "web:fa5037241e620665",
+      "target": "x:2116431461871964551",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 113156000,
+      "confidence": 1.0,
+      "weight": 3.787
+    },
+    {
+      "id": "REPLIES_TO:x:2117509892575821965->x:2117631024360542406",
+      "source": "x:2117509892575821965",
+      "target": "x:2117631024360542406",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 28880000,
+      "confidence": 1.0,
+      "weight": 6.425
+    },
+    {
+      "id": "REPLIES_TO:x:2117509892575821965->x:2117515361276830113",
+      "source": "x:2117509892575821965",
+      "target": "x:2117515361276830113",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1304000,
+      "confidence": 1.0,
+      "weight": 5.472
+    },
+    {
+      "id": "REPLIES_TO:x:2117509892575821965->x:2117522769856418064",
+      "source": "x:2117509892575821965",
+      "target": "x:2117522769856418064",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3070000,
+      "confidence": 1.0,
+      "weight": 6.598
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116459667920412802",
+      "source": "x:2116452969793151347",
+      "target": "x:2116459667920412802",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1597000,
+      "confidence": 1.0,
+      "weight": 7.855
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116455573252120836",
+      "source": "x:2116452969793151347",
+      "target": "x:2116455573252120836",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 621000,
+      "confidence": 1.0,
+      "weight": 7.814
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116479124554301498",
+      "source": "x:2116452969793151347",
+      "target": "x:2116479124554301498",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6236000,
+      "confidence": 1.0,
+      "weight": 6.306
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116461053018055038",
+      "source": "x:2116452969793151347",
+      "target": "x:2116461053018055038",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1927000,
+      "confidence": 1.0,
+      "weight": 6.904
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116463211881107939",
+      "source": "x:2116452969793151347",
+      "target": "x:2116463211881107939",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2442000,
+      "confidence": 1.0,
+      "weight": 6.619
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116457995076767925",
+      "source": "x:2116452969793151347",
+      "target": "x:2116457995076767925",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1198000,
+      "confidence": 1.0,
+      "weight": 5.411
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116516050674036984",
+      "source": "x:2116452969793151347",
+      "target": "x:2116516050674036984",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 15040000,
+      "confidence": 1.0,
+      "weight": 5.442
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116460379081494730",
+      "source": "x:2116452969793151347",
+      "target": "x:2116460379081494730",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1766000,
+      "confidence": 1.0,
+      "weight": 5.472
+    },
+    {
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116496920650903809",
+      "source": "x:2116452969793151347",
+      "target": "x:2116496920650903809",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10479000,
+      "confidence": 1.0,
+      "weight": 5.53
+    },
+    {
+      "id": "NOTE_CITES:web:f321c6a766804123->x:2117509892575821965",
+      "source": "web:f321c6a766804123",
+      "target": "x:2117509892575821965",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 370274000,
+      "confidence": 1.0,
+      "weight": 7.538
+    },
+    {
+      "id": "NOTE_CITES:web:2a55343a483bb40b->x:2117509892575821965",
+      "source": "web:2a55343a483bb40b",
+      "target": "x:2117509892575821965",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 144917474000,
+      "confidence": 1.0,
+      "weight": 7.538
+    },
+    {
+      "id": "NOTE_CITES:web:fa5037241e620665->x:2117509892575821965",
+      "source": "web:fa5037241e620665",
+      "target": "x:2117509892575821965",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 370274000,
+      "confidence": 1.0,
+      "weight": 7.538
+    },
+    {
+      "id": "NOTE_CITES:web:debaf9139c60419d->x:2117509892575821965",
+      "source": "web:debaf9139c60419d",
+      "target": "x:2117509892575821965",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 34930274000,
+      "confidence": 1.0,
+      "weight": 7.538
+    },
+    {
+      "id": "ECHO:x:2117509892575821965->echo:x:2117509892575821965:shares",
+      "source": "x:2117509892575821965",
+      "target": "echo:x:2117509892575821965:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 5739000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2116452969793151347->echo:x:2116452969793151347:shares",
+      "source": "x:2116452969793151347",
+      "target": "echo:x:2116452969793151347:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 130692000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2116191918879334722->echo:x:2116191918879334722:replies",
+      "source": "x:2116191918879334722",
+      "target": "echo:x:2116191918879334722:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 137424000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2117509892575821965->echo:x:2117509892575821965:replies",
+      "source": "x:2117509892575821965",
+      "target": "echo:x:2117509892575821965:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 37426000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2117521125550723580->echo:x:2117521125550723580:shares",
+      "source": "x:2117521125550723580",
+      "target": "echo:x:2117521125550723580:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 16786000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2116452969793151347->echo:x:2116452969793151347:replies",
+      "source": "x:2116452969793151347",
+      "target": "echo:x:2116452969793151347:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 132014000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2117509892575821965"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2116452969793151347"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2117509892575821965"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:2a55343a483bb40b"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:2a55343a483bb40b->x:2117509892575821965"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:debaf9139c60419d"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:debaf9139c60419d->x:2117509892575821965"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:c1927a5485a5f400"
+    },
+    {
+      "t": 8,
+      "op": "add_node",
+      "id": "web:f321c6a766804123"
+    },
+    {
+      "t": 9,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:f321c6a766804123->x:2117509892575821965"
+    },
+    {
+      "t": 10,
+      "op": "add_node",
+      "id": "web:fa5037241e620665"
+    },
+    {
+      "t": 11,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:fa5037241e620665->x:2117509892575821965"
+    },
+    {
+      "t": 12,
+      "op": "add_node",
+      "id": "web:ef43c0746a3b8553"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2116191918879334722"
+    },
+    {
+      "t": 14,
+      "op": "add_node",
+      "id": "x:2116431461871964551"
+    },
+    {
+      "t": 15,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:fa5037241e620665->x:2116431461871964551"
+    },
+    {
+      "t": 16,
+      "op": "add_node",
+      "id": "x:2116455573252120836"
+    },
+    {
+      "t": 17,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116455573252120836"
+    },
+    {
+      "t": 18,
+      "op": "add_node",
+      "id": "x:2116457995076767925"
+    },
+    {
+      "t": 19,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116457995076767925"
+    },
+    {
+      "t": 20,
+      "op": "add_node",
+      "id": "x:2116459667920412802"
+    },
+    {
+      "t": 21,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116459667920412802"
+    },
+    {
+      "t": 22,
+      "op": "add_node",
+      "id": "x:2116460379081494730"
+    },
+    {
+      "t": 23,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116460379081494730"
+    },
+    {
+      "t": 24,
+      "op": "add_node",
+      "id": "x:2116461053018055038"
+    },
+    {
+      "t": 25,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116461053018055038"
+    },
+    {
+      "t": 26,
+      "op": "add_node",
+      "id": "x:2116463211881107939"
+    },
+    {
+      "t": 27,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116463211881107939"
+    },
+    {
+      "t": 28,
+      "op": "add_node",
+      "id": "x:2116467328431091841"
+    },
+    {
+      "t": 29,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116467328431091841"
+    },
+    {
+      "t": 30,
+      "op": "add_node",
+      "id": "x:2116477272496488951"
+    },
+    {
+      "t": 31,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116477272496488951"
+    },
+    {
+      "t": 32,
+      "op": "add_node",
+      "id": "x:2116479124554301498"
+    },
+    {
+      "t": 33,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116479124554301498"
+    },
+    {
+      "t": 34,
+      "op": "add_node",
+      "id": "x:2116489831031157134"
+    },
+    {
+      "t": 35,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116489831031157134"
+    },
+    {
+      "t": 36,
+      "op": "add_node",
+      "id": "x:2116496920650903809"
+    },
+    {
+      "t": 37,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116496920650903809"
+    },
+    {
+      "t": 38,
+      "op": "add_node",
+      "id": "x:2116516050674036984"
+    },
+    {
+      "t": 39,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2116452969793151347->x:2116516050674036984"
+    },
+    {
+      "t": 40,
+      "op": "add_node",
+      "id": "x:2116520857241538595"
+    },
+    {
+      "t": 41,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116520857241538595"
+    },
+    {
+      "t": 42,
+      "op": "add_node",
+      "id": "x:2116590830916092387"
+    },
+    {
+      "t": 43,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116590830916092387"
+    },
+    {
+      "t": 44,
+      "op": "add_node",
+      "id": "x:2116601421902868754"
+    },
+    {
+      "t": 45,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116601421902868754"
+    },
+    {
+      "t": 46,
+      "op": "add_node",
+      "id": "x:2116604200377258063"
+    },
+    {
+      "t": 47,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116604200377258063"
+    },
+    {
+      "t": 48,
+      "op": "add_node",
+      "id": "x:2116660826191069490"
+    },
+    {
+      "t": 49,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116660826191069490"
+    },
+    {
+      "t": 50,
+      "op": "add_node",
+      "id": "echo:x:2116191918879334722:replies"
+    },
+    {
+      "t": 51,
+      "op": "add_edge",
+      "id": "ECHO:x:2116191918879334722->echo:x:2116191918879334722:replies"
+    },
+    {
+      "t": 52,
+      "op": "add_node",
+      "id": "x:2116811668298539194"
+    },
+    {
+      "t": 53,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2116811668298539194"
+    },
+    {
+      "t": 54,
+      "op": "add_node",
+      "id": "echo:x:2116452969793151347:shares"
+    },
+    {
+      "t": 55,
+      "op": "add_edge",
+      "id": "ECHO:x:2116452969793151347->echo:x:2116452969793151347:shares"
+    },
+    {
+      "t": 56,
+      "op": "add_node",
+      "id": "echo:x:2116452969793151347:replies"
+    },
+    {
+      "t": 57,
+      "op": "add_edge",
+      "id": "ECHO:x:2116452969793151347->echo:x:2116452969793151347:replies"
+    },
+    {
+      "t": 58,
+      "op": "add_node",
+      "id": "x:2117275410073260119"
+    },
+    {
+      "t": 59,
+      "op": "add_edge",
+      "id": "QUOTES:x:2116452969793151347->x:2117275410073260119"
+    },
+    {
+      "t": 60,
+      "op": "add_node",
+      "id": "x:2117515361276830113"
+    },
+    {
+      "t": 61,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117509892575821965->x:2117515361276830113"
+    },
+    {
+      "t": 62,
+      "op": "add_node",
+      "id": "x:2117521125550723580"
+    },
+    {
+      "t": 63,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117509892575821965->x:2117521125550723580"
+    },
+    {
+      "t": 64,
+      "op": "add_node",
+      "id": "x:2117522769856418064"
+    },
+    {
+      "t": 65,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117509892575821965->x:2117522769856418064"
+    },
+    {
+      "t": 66,
+      "op": "add_node",
+      "id": "x:2117524350001709207"
+    },
+    {
+      "t": 67,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117509892575821965->x:2117524350001709207"
+    },
+    {
+      "t": 68,
+      "op": "add_node",
+      "id": "echo:x:2117509892575821965:shares"
+    },
+    {
+      "t": 69,
+      "op": "add_edge",
+      "id": "ECHO:x:2117509892575821965->echo:x:2117509892575821965:shares"
+    },
+    {
+      "t": 70,
+      "op": "add_node",
+      "id": "echo:x:2117521125550723580:shares"
+    },
+    {
+      "t": 71,
+      "op": "add_edge",
+      "id": "ECHO:x:2117521125550723580->echo:x:2117521125550723580:shares"
+    },
+    {
+      "t": 72,
+      "op": "add_node",
+      "id": "x:2117594027075809374"
+    },
+    {
+      "t": 73,
+      "op": "add_node",
+      "id": "x:2117594347671605529"
+    },
+    {
+      "t": 74,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117509892575821965->x:2117594347671605529"
+    },
+    {
+      "t": 75,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117594027075809374->x:2117594347671605529"
+    },
+    {
+      "t": 76,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:f321c6a766804123->x:2117594347671605529"
+    },
+    {
+      "t": 77,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:c1927a5485a5f400->x:2117594347671605529"
+    },
+    {
+      "t": 78,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:ef43c0746a3b8553->x:2117594347671605529"
+    },
+    {
+      "t": 79,
+      "op": "add_node",
+      "id": "x:2117631024360542406"
+    },
+    {
+      "t": 80,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117509892575821965->x:2117631024360542406"
+    },
+    {
+      "t": 81,
+      "op": "add_node",
+      "id": "echo:x:2117509892575821965:replies"
+    },
+    {
+      "t": 82,
+      "op": "add_edge",
+      "id": "ECHO:x:2117509892575821965->echo:x:2117509892575821965:replies"
+    }
+  ]
+}

@@ -1,0 +1,2201 @@
+{
+  "case": {
+    "id": "fr-005",
+    "title": "Ukraine et guerre hybride russe",
+    "note": {
+      "text": "Poutine et son gouvernement menacent régulièrement d’utiliser son arsenal nucléaire sur différents pays européens    https://vatniksoup.com/en/nuclear-threats    https://www.lexpress.fr/monde/europe/guerre-en-ukraine-dmitri-medvedev-propose-de-lancer-des-frappes-preventives-contre-loccident    https://www.rtl.be/actu/monde/international/guerre-en-ukraine/la-violente-menace-de-vladimir-poutine-envers-leurope-nimporte-quelle-force/2025-09-05/article/762405    https://x.com/volodimirzelen1/status/1967561825702326315    La Russie a menée au moins 60 opérations de guerre hybride contre l’Europe depuis 2022    https://opexnews.fr/burkhard-menaces-strategiques-russie-chine-iran/    https://legrandcontinent.eu/fr/2025/01/08/la-russie-de-poutine-est-deja-en-train-dattaquer-leurope-cartographier-les-60-operations-de-guerre-hybride-menees-depuis-2022    https://www.numerama.com/cyberguerre/1922527-les-hackers-pro-russes-harcelent-encore-la-france-avec-des-cyberattaques-low-cost.html    https://www.numerama.com/cyberguerre/1923631-les-cyberattaques-russes-contre-la-france-sont-completement-desinhibees-alerte-lanssi-le-cyber-pompier-francais.html    https://www.newsguardtech.com/fr/special-reports/campagne-russe-cible-france    https://www.francetvinfo.fr/monde/russie/enquete-fake-news-memes-et-videos-bidonnees-plongee-dans-les-documents-internes-d-une-agence-russe-de-desinformation_7127796.html    https://www.sgdsn.gouv.fr/files/files/Publications/20250507_TLP-CLEAR_NP_SGDSN_VIGINUM_Rapport%20technique_Storm-1516.pdf    https://larevuedesmedias.ina.fr/etoiles-david-bleues-mains-rouges-medias-desinformation-manipulation-russie-ingerence    https://www.francetvinfo.fr/monde/europe/manifestations-en-ukraine/mais-que-cache-emmanuel-macron-comment-un-mouchoir-sale-a-agite-les-conspirationnistes-et-force-l-elysee-a-reagir_7242435.html    https://www.france24.com/fr/éco-tech/20250309-portal-kombat-pravda-désinformation-russie-chatgpt-intelligence-artificielle    https://theconversation.com/ukraine-la-guerre-cognitive-russe-258506    https://legrandcontinent.eu/fr/2025/08/18/le-kremlin-vient-de-declarer-que-meme-en-cas-daccord-de-paix-avec-lukraine-la-guerre-informationnelle-avec-loccident-ne-se-terminera-jamais/    https://www.courrierinternational.com/article/conflit-la-russie-aurait-quadruple-ses-operations-de-sabotage-en-europe-depuis-2023_234275    https://www.defensenews.com/global/europe/2025/07/02/researchers-home-in-on-origins-of-russias-baltic-gps-jamming/    https://www.defense.gouv.fr/actualites/desinformation-pro-russe-decryptage-dune-fausse-citation    https://www.franceinfo.fr/societe/l-ingerence-informationnelle-est-devenue-un-business-a-moscou-derriere-la-strategie-de-destabilisation-russe-une-constellation-d-acteurs_7506907.html    https://www.lesechos.fr/tech-medias/hightech/les-reseaux-dinfluence-russe-intoxiquent-desormais-lopinion-en-ligne-en-temps-reel-2193539    https://www.zdnet.fr/actualites/la-russie-ladversaire-numero-un-des-militaires-du-comcyber-485095.htm    https://maps.cassini.group/map/strategie-russe-destabilisation-europe-v2    https://m.youtube.com/watch?v=zKHT2If73oc    https://x.com/cartesdumonde/status/1939334537252860177    https://x.com/armees_gouv/status/1939702705137795147",
+      "created_iso": "2025-11-25T19:35:25Z",
+      "first_shown_iso": "2025-11-26T07:09:46Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:1993029855936757826",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T18:52:01Z",
+      "created_ms": 1764010321000,
+      "title": "Des milliards pour l'Ukraine et pendant ce temps là on crève en France !",
+      "text": "Des milliards pour l'Ukraine et pendant ce temps là on crève en France ! \n\nOui nous devons nous donner les moyens de nous défendre mais pas à n'importe quel prix.\n\nMenons déjà la guerre au narco-trafic en renforçant nos services publics ! https://t.co/ciRg7xk5iF",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 488,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 703,
+        "views": 0
+      },
+      "image": "media/x_1993029855936757826.jpg",
+      "url": "https://x.com/Fabien_Roussel/status/1993029855936757826",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:d7cbacbc6134a925",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-08-22T00:00:00Z",
+      "created_ms": 1755820800000,
+      "title": "La Russie aurait quadruplé ses opérations de “sabotage” en Europe depuis 2023",
+      "text": "La Russie aurait quadruplé ses opérations de “sabotage” en Europe depuis 2023\n\nEn deux ans, la Russie a considérablement intensifié ses opérations de sabotage et d’infiltration sur le Vieux Continent, selon un rapport publié ce mardi 19 août par l’Institut international d’études stratégiques (IISS), un think tank spécialisé dans les questions de défense installé à Londres.\n“Le…",
+      "author": "courrierinternational.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_d7cbacbc6134a925.jpg",
+      "url": "https://www.courrierinternational.com/article/conflit-la-russie-aurait-quadruple-ses-operations-de-sabotage-en-europe-depuis-2023_234275",
+      "has_note": false,
+      "discovery_order": 278,
+      "role": "origin"
+    },
+    {
+      "id": "web:10d5b78bba132cd4",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-09-10T00:00:00Z",
+      "created_ms": 1757462400000,
+      "title": "Désinformation pro-russe : décryptage d’une fausse citation",
+      "text": "Désinformation pro-russe : décryptage d’une fausse citation\n\nDésinformation pro-russe : décryptage d’une fausse citation\nUne vidéo virale attribuant une fausse citation au chef d’état-major de l’armée de Terre illustre une mécanique récurrente de la désinformation pro-russe : créer une diversion pour fragiliser la perception de l’action diplomatique en faveur…",
+      "author": "defense.gouv.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_10d5b78bba132cd4.jpg",
+      "url": "https://www.defense.gouv.fr/actualites/desinformation-pro-russe-decryptage-dune-fausse-citation",
+      "has_note": false,
+      "discovery_order": 279,
+      "role": "origin"
+    },
+    {
+      "id": "web:a56353bd738a85e2",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-07-02T00:00:00Z",
+      "created_ms": 1751414400000,
+      "title": "Researchers home in on origins of Russia’s Baltic GPS jamming",
+      "text": "Researchers home in on origins of Russia’s Baltic GPS jamming\n\nTHE HAGUE, Netherlands — Polish researchers have collected detailed information on Russia’s Baltic Sea GPS jamming operations, a mysterious nuisance for aviators and mariners in the region that began when Russia attacked Ukraine.\nThe airwaves over the Baltic Sea have been compromised ever since the…",
+      "author": "defensenews.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_a56353bd738a85e2.jpg",
+      "url": "https://www.defensenews.com/global/europe/2025/07/02/researchers-home-in-on-origins-of-russias-baltic-gps-jamming/",
+      "has_note": false,
+      "discovery_order": 280,
+      "role": "origin"
+    },
+    {
+      "id": "web:3df5057e8bc70f36",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "france24.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.france24.com/fr/éco-tech/20250309-portal-kombat-pravda-désinformation-russie-chatgpt-intelligence-artificielle",
+      "has_note": false,
+      "discovery_order": 281,
+      "role": "origin"
+    },
+    {
+      "id": "web:2b2527f95261e532",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-09-30T00:00:00Z",
+      "created_ms": 1759190400000,
+      "title": "\"L'ingérence informationnelle est devenue un business à Moscou\" : derrière la stratégie de déstabilisation russe, une constellation d'acteu…",
+      "text": "\"L'ingérence informationnelle est devenue un business à Moscou\" : derrière la stratégie de déstabilisation russe, une constellation d'acteurs\n\nCet article date de plus d'un an.\n\"L'ingérence informationnelle est devenue un business à Moscou\" : derrière la stratégie de déstabilisation russe, une constellation d'acteurs\nFace à la multiplication des opérations de guerre hybride menées par des commanditaires russes, une équipe de chercheurs s'e…",
+      "author": "franceinfo.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_2b2527f95261e532.jpg",
+      "url": "https://www.franceinfo.fr/societe/l-ingerence-informationnelle-est-devenue-un-business-a-moscou-derriere-la-strategie-de-destabilisation-russe-une-constellation-d-acteurs_7506907.html",
+      "has_note": false,
+      "discovery_order": 282,
+      "role": "origin"
+    },
+    {
+      "id": "web:aad4c639ade5c3a2",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-05-12T00:00:00Z",
+      "created_ms": 1747008000000,
+      "title": "\"Mais que cache Emmanuel Macron ?\" : comment un mouchoir sale a agité les conspirationnistes et forcé l'Elysée à réagir",
+      "text": "\"Mais que cache Emmanuel Macron ?\" : comment un mouchoir sale a agité les conspirationnistes et forcé l'Elysée à réagir\n\nCet article date de plus d'un an.\n\"Mais que cache Emmanuel Macron ?\" : comment un mouchoir sale a agité les conspirationnistes et forcé l'Elysée à réagir\nAlors que l'Ukraine et ses alliés sont fréquemment visés par des attaques prorusses, une vidéo d'une réunion entre dirigeants européens a suscité…",
+      "author": "francetvinfo.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_aad4c639ade5c3a2.jpg",
+      "url": "https://www.francetvinfo.fr/monde/europe/manifestations-en-ukraine/mais-que-cache-emmanuel-macron-comment-un-mouchoir-sale-a-agite-les-conspirationnistes-et-force-l-elysee-a-reagir_7242435.html",
+      "has_note": false,
+      "discovery_order": 283,
+      "role": "origin"
+    },
+    {
+      "id": "web:762defae2e71633b",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-04-17T00:00:00Z",
+      "created_ms": 1744848000000,
+      "title": "ENQUETE. Fake news, mèmes et vidéos bidonnées... Plongée dans les documents internes d'une agence de désinformation russe",
+      "text": "ENQUETE. Fake news, mèmes et vidéos bidonnées... Plongée dans les documents internes d'une agence de désinformation russe\n\nCet article date de plus d'un an.\n: Enquête Fake news, mèmes et vidéos bidonnées... Plongée dans les documents internes d'une agence de désinformation russe\nEn collaboration avec \"Complément d'enquête\", franceinfo a consulté des milliers de documents issus d'une entreprise de propagande russe. Ils o…",
+      "author": "francetvinfo.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_762defae2e71633b.jpg",
+      "url": "https://www.francetvinfo.fr/monde/russie/enquete-fake-news-memes-et-videos-bidonnees-plongee-dans-les-documents-internes-d-une-agence-russe-de-desinformation_7127796.html",
+      "has_note": false,
+      "discovery_order": 284,
+      "role": "origin"
+    },
+    {
+      "id": "web:a2726809a5dbfe21",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-05-12T00:00:00Z",
+      "created_ms": 1747008000000,
+      "title": "Étoiles bleues, mains rouges : les télévisions et radios françaises instrumentalisées par la Russie",
+      "text": "Étoiles bleues, mains rouges : les télévisions et radios françaises instrumentalisées par la Russie\n\nMardi 31 octobre 2023. Au petit matin, les Français découvrent, incrédules et inquiets, des centaines d’étoiles de David bleues peintes au pochoir sur des murs de Paris et de la petite couronne.\nLa veille, vers 17 heures, la députée Caroline Yadan évoque sur CNews des « tags » à Issy-les-Moulineaux…",
+      "author": "larevuedesmedias.ina.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_a2726809a5dbfe21.jpg",
+      "url": "https://larevuedesmedias.ina.fr/etoiles-david-bleues-mains-rouges-medias-desinformation-manipulation-russie-ingerence",
+      "has_note": false,
+      "discovery_order": 285,
+      "role": "origin"
+    },
+    {
+      "id": "web:b3d343ae60c99adf",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-01-08T00:00:00Z",
+      "created_ms": 1736294400000,
+      "title": "La Russie de Poutine est déjà en train d’attaquer l’Europe : cartographier les 60 opérations de guerre hybride menées depuis 2022 | Le Gran…",
+      "text": "La Russie de Poutine est déjà en train d’attaquer l’Europe : cartographier les 60 opérations de guerre hybride menées depuis 2022 | Le Grand Continent\n\nSelon le recensement réalisé par l’hebdomadaire allemand Die Zeit, près de 60 opérations de guerre hybride menées par les services secrets russes (GRU et FSB principalement) auraient touché l’Europe entre 2022 et fin 2024 1.\n- Plus de 40 % des opérations recensées ont visé l’Allemagne : ses infrastr…",
+      "author": "legrandcontinent.eu",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_b3d343ae60c99adf.jpg",
+      "url": "https://legrandcontinent.eu/fr/2025/01/08/la-russie-de-poutine-est-deja-en-train-dattaquer-leurope-cartographier-les-60-operations-de-guerre-hybride-menees-depuis-2022",
+      "has_note": false,
+      "discovery_order": 286,
+      "role": "origin"
+    },
+    {
+      "id": "web:d0c5aa1904b9a9e6",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-08-18T00:00:00Z",
+      "created_ms": 1755475200000,
+      "title": "Le Kremlin vient de déclarer que, même en cas d'accord de paix avec l'Ukraine, «la guerre informationnelle avec l'Occident ne se terminera…",
+      "text": "Le Kremlin vient de déclarer que, même en cas d'accord de paix avec l'Ukraine, «la guerre informationnelle avec l'Occident ne se terminera jamais»\n\nSergueï Kirienko — premier adjoint du chef de l’administration présidentielle russe et bras droit de l’influent Anton Vaïno — est un collaborateur direct de Vladimir Poutine.\nC’est donc l’une des rares figures autorisées à prendre la parole pour exprimer la position du président russe.\n- De retour d…",
+      "author": "legrandcontinent.eu",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_d0c5aa1904b9a9e6.jpg",
+      "url": "https://legrandcontinent.eu/fr/2025/08/18/le-kremlin-vient-de-declarer-que-meme-en-cas-daccord-de-paix-avec-lukraine-la-guerre-informationnelle-avec-loccident-ne-se-terminera-jamais/",
+      "has_note": false,
+      "discovery_order": 287,
+      "role": "origin"
+    },
+    {
+      "id": "web:bd9bc02dce5cb6bf",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "lesechos.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.lesechos.fr/tech-medias/hightech/les-reseaux-dinfluence-russe-intoxiquent-desormais-lopinion-en-ligne-en-temps-reel-2193539",
+      "has_note": false,
+      "discovery_order": 288,
+      "role": "origin"
+    },
+    {
+      "id": "web:b79f0bedc7ae50f0",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "lexpress.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.lexpress.fr/monde/europe/guerre-en-ukraine-dmitri-medvedev-propose-de-lancer-des-frappes-preventives-contre-loccident",
+      "has_note": false,
+      "discovery_order": 289,
+      "role": "origin"
+    },
+    {
+      "id": "web:911b7096dc7c105a",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Giovanni Domenico Cassini a découvert quatre lunes de Saturne et a cartographié ses anneaux en 1675.",
+      "text": "Giovanni Domenico Cassini a découvert quatre lunes de Saturne et a cartographié ses anneaux en 1675.",
+      "author": "maps.cassini.group",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://maps.cassini.group/map/strategie-russe-destabilisation-europe-v2",
+      "has_note": false,
+      "discovery_order": 290,
+      "role": "origin"
+    },
+    {
+      "id": "web:3d94a6f95bc9e7d8",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-04-17T00:00:00Z",
+      "created_ms": 1744848000000,
+      "title": "Une campagne de propagande russe cible la France avec des scandales générés par IA, cumulant 55 millions de vues sur les réseaux sociaux",
+      "text": "Une campagne de propagande russe cible la France avec des scandales générés par IA, cumulant 55 millions de vues sur les réseaux sociaux\n\nUne campagne de propagande russe cible la France avec des scandales générés par IA, générant 55 millions de vues sur les réseaux sociaux\nAlors que Paris s’impose comme l’un des principaux soutiens de l’Ukraine en Occident, la célèbre opération de désinformation russe Storm-1516, dont l’un des rouage…",
+      "author": "newsguardtech.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_3d94a6f95bc9e7d8.jpg",
+      "url": "https://www.newsguardtech.com/fr/special-reports/campagne-russe-cible-france",
+      "has_note": false,
+      "discovery_order": 291,
+      "role": "origin"
+    },
+    {
+      "id": "web:f429f4e7258ade0a",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-03-10T00:00:00Z",
+      "created_ms": 1741564800000,
+      "title": "Les hackers russes ciblent encore la France avec des cyberattaques low cost",
+      "text": "Les hackers russes ciblent encore la France avec des cyberattaques low cost\n\nPlusieurs régions et départements français ont été ciblés ce 10 mars 2025 par un groupe bien connu d’hacktivistes – des hackers militants – ultra-nationalistes et pro-russes. Le collectif russe NoName067(16), déjà connu pour avoir mis en panne les sites de l’Assemblée Nationale ou celui des impôts,…",
+      "author": "numerama.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_f429f4e7258ade0a.jpg",
+      "url": "https://www.numerama.com/cyberguerre/1922527-les-hackers-pro-russes-harcelent-encore-la-france-avec-des-cyberattaques-low-cost.html",
+      "has_note": false,
+      "discovery_order": 292,
+      "role": "origin"
+    },
+    {
+      "id": "web:81ee0483caccb739",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-03-13T00:00:00Z",
+      "created_ms": 1741824000000,
+      "title": "Les cyberattaques russes contre la France sont complètement « désinhibées », alerte l'ANSSI, le cyber-pompier français",
+      "text": "Les cyberattaques russes contre la France sont complètement « désinhibées », alerte l'ANSSI, le cyber-pompier français\n\nDes bonnes, et des mauvaises nouvelles. L’ANSSI, l’agence en charge des alertes de cybersécurité en France, a dévoilé le 11 mars 2025 son dernier panorama de la cybermenace, dressant le bilan de l’année écoulée. En 2024, l’ANSSI a géré 4 386 incidents de sécurité avec des niveaux d’engagement variés…",
+      "author": "numerama.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_81ee0483caccb739.jpg",
+      "url": "https://www.numerama.com/cyberguerre/1923631-les-cyberattaques-russes-contre-la-france-sont-completement-desinhibees-alerte-lanssi-le-cyber-pompier-francais.html",
+      "has_note": false,
+      "discovery_order": 293,
+      "role": "origin"
+    },
+    {
+      "id": "web:f568ad1a5dfd42a2",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-07-11T00:00:00Z",
+      "created_ms": 1752192000000,
+      "title": "Le général Thierry Burkhard alerte sur la Russie, la Chine et l’Iran",
+      "text": "Le général Thierry Burkhard alerte sur la Russie, la Chine et l’Iran\n\nÀ trois jours du 14 juillet, le chef d’état-major des Armées (CEMA), le général Thierry Burkhard, a livré une analyse nette et sans détour des défis sécuritaires qui attendent la France. Face à une recomposition rapide des rapports de force à l’échelle mondiale, il a affirmé que « l’environnement st…",
+      "author": "opexnews.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_f568ad1a5dfd42a2.jpg",
+      "url": "https://opexnews.fr/burkhard-menaces-strategiques-russie-chine-iran/",
+      "has_note": false,
+      "discovery_order": 294,
+      "role": "origin"
+    },
+    {
+      "id": "web:c84cb245ead5b3bc",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-09-05T00:00:00Z",
+      "created_ms": 1757030400000,
+      "title": "La violente menace de Vladimir Poutine envers l’Europe : n’importe quelle force occidentale sera une « cible légitime » pour l’armée russe",
+      "text": "La violente menace de Vladimir Poutine envers l’Europe : n’importe quelle force occidentale sera une « cible légitime » pour l’armée russe\n\nPartager:\nN’importe quelle force occidentale en Ukraine sera une « cible légitime » pour l’armée russe, a prévenu vendredi le président russe Vladimir Poutine, au lendemain d’une réunion des alliés européens de Kiev consacrée aux garanties de sécurité.\n« Si des forces quelles qu’elles soient y mette…",
+      "author": "rtl.be",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_c84cb245ead5b3bc.jpg",
+      "url": "https://www.rtl.be/actu/monde/international/guerre-en-ukraine/la-violente-menace-de-vladimir-poutine-envers-leurope-nimporte-quelle-force/2025-09-05/article/762405",
+      "has_note": false,
+      "discovery_order": 295,
+      "role": "origin"
+    },
+    {
+      "id": "web:f22c705b4cb96100",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-01-01T00:00:00Z",
+      "created_ms": 1767225600000,
+      "title": "Gcore",
+      "text": "Gcore\n\nPlease enable cookies\nThis website uses a security service to protect itself from online attacks. The service requires full cookie support to view the website. Enable cookies on your browser and try again.\nwww.sgdsn.gouv.fr is using security service for protection against online attacks. This proces…",
+      "author": "sgdsn.gouv.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/20250507_TLP-CLEAR_NP_SGDSN_VIGINUM_Rapport%20technique_Storm-1516.pdf",
+      "has_note": false,
+      "discovery_order": 296,
+      "role": "origin"
+    },
+    {
+      "id": "web:e333eb0854a7a028",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-07-16T00:00:00Z",
+      "created_ms": 1752624000000,
+      "title": "Ukraine : la guerre cognitive russe",
+      "text": "Ukraine : la guerre cognitive russe\n\nAu-delà de la confrontation militaire, la guerre en Ukraine se déploie dans le domaine numérique et dans l’espace informationnel. Une véritable guerre cognitive est en cours.\nLe 10 mai 2025, suite à la mise en place de la « coalition des volontaires », Emmanuel Macron, Keir Starmer et Friedrich Merz…",
+      "author": "theconversation.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_e333eb0854a7a028.jpg",
+      "url": "https://theconversation.com/ukraine-la-guerre-cognitive-russe-258506",
+      "has_note": false,
+      "discovery_order": 297,
+      "role": "origin"
+    },
+    {
+      "id": "web:d9c453e53b93f7eb",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2014-05-10T00:00:00Z",
+      "created_ms": 1399680000000,
+      "title": "Russian Nuclear Threats Timeline | Vatnik Soup",
+      "text": "Russian Nuclear Threats Timeline | Vatnik Soup\n\nSupport our work\nSoups & side dishes\nWhy we soup 💡\nWhere should I start?\nThe Soups 🍜\nDebunk of the Day 🔍\nThe Book 📕\nPodcasts 🎙️\nArticles 🗞️\nPapers 📝\nNuclear Crackers\nGuest Soups\nVatnik Baseball Cards 🃏\nVatnik Dictionary\nFollow & support\nSupport our work\nPatreon\nKo-fi\nTwitter/X\nBluesky\nMastodon\nMasto…",
+      "author": "vatniksoup.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_d9c453e53b93f7eb.jpg",
+      "url": "https://vatniksoup.com/en/nuclear-threats",
+      "has_note": false,
+      "discovery_order": 298,
+      "role": "origin"
+    },
+    {
+      "id": "web:e28e9fb08eedc751",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-11-19T00:00:00Z",
+      "created_ms": 1763510400000,
+      "title": "La Russie, l’adversaire numéro un des militaires du Comcyber - ZDNET",
+      "text": "La Russie, l’adversaire numéro un des militaires du Comcyber - ZDNET\n\nEuropean Cyber Week (Rennes) - La menace cyber qui vient du froid. La Russie est aujourd’hui clairement l’adversaire numéro un des cybercombattants français. Certes, ce n'est pas une surprise, mais ce discours plus franc montre que les militaires n'hésitent plus à mettre les pieds dans le plat.\nCett…",
+      "author": "zdnet.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_e28e9fb08eedc751.jpg",
+      "url": "https://www.zdnet.fr/actualites/la-russie-ladversaire-numero-un-des-militaires-du-comcyber-485095.htm",
+      "has_note": false,
+      "discovery_order": 299,
+      "role": "origin"
+    },
+    {
+      "id": "x:1993273146707783932",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T10:58:46Z",
+      "created_ms": 1764068326000,
+      "title": "A gauche front de mer à Biarritz",
+      "text": "A gauche front de mer à Biarritz\nA droite front de mer à Marioupol\nVous êtes un immonde personnage Roussel. Il ne suffit pas d'aimer les entrecôtes et le pinard pour être un type bien. https://t.co/TgHasX0OEH",
+      "author": "hdomb56",
+      "metrics": {
+        "likes": 499,
+        "retweets": 127,
+        "quotes": 11,
+        "replies": 40,
+        "views": 19169
+      },
+      "image": "media/x_1993273146707783932.jpg",
+      "url": "https://x.com/hdomb56/status/1993273146707783932",
+      "has_note": false,
+      "discovery_order": 300,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1993088096116863392",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T22:43:26Z",
+      "created_ms": 1764024206000,
+      "title": "Ce post est indigne.",
+      "text": "Ce post est indigne.",
+      "author": "pbriday",
+      "metrics": {
+        "likes": 269,
+        "retweets": 69,
+        "quotes": 10,
+        "replies": 71,
+        "views": 5995
+      },
+      "image": null,
+      "url": "https://x.com/pbriday/status/1993088096116863392",
+      "has_note": false,
+      "discovery_order": 306,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1993296579181384127",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T12:31:52Z",
+      "created_ms": 1764073912000,
+      "title": "L'élimination par les Soviétiques des intellectuels ukrainiens a eu lieu de 1930 à 1940, devenant systématique à partir de 1933.",
+      "text": "L'élimination par les Soviétiques des intellectuels ukrainiens a eu lieu de 1930 à 1940, devenant systématique à partir de 1933. \nPendant que les communistes Barbusse, Nizan, Le Corbusier, Rolland célébraient le paradis stalinien.\n\nLe PCF. Toujours du côté d'un dictateur russe.",
+      "author": "virginie1landry",
+      "metrics": {
+        "likes": 350,
+        "retweets": 115,
+        "quotes": 3,
+        "replies": 36,
+        "views": 8295
+      },
+      "image": null,
+      "url": "https://x.com/virginie1landry/status/1993296579181384127",
+      "has_note": false,
+      "discovery_order": 310,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1993200208231137655",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T06:08:56Z",
+      "created_ms": 1764050936000,
+      "title": "C'est beau comme du RN.",
+      "text": "C'est beau comme du RN.",
+      "author": "alexiskarklins",
+      "metrics": {
+        "likes": 616,
+        "retweets": 109,
+        "quotes": 5,
+        "replies": 52,
+        "views": 16852
+      },
+      "image": null,
+      "url": "https://x.com/alexiskarklins/status/1993200208231137655",
+      "has_note": false,
+      "discovery_order": 313,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1993296155296309400",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T12:30:11Z",
+      "created_ms": 1764073811000,
+      "title": "« Des milliards pour l'Ukraine et pendant ce temps là on crève en France ». Quel est le degré de lâcheté et de soumission pour oser sortir…",
+      "text": "« Des milliards pour l'Ukraine et pendant ce temps là on crève en France ». Quel est le degré de lâcheté et de soumission pour oser sortir une telle saloperie ? Ce sont les ukrainiens qui crèvent sous les bombes de Poutine @Fabien_Roussel. En France  personne ne crève avec  le RSA, l’Allocation de solidarité spécifique (ASS), l’Allocation aux adultes handicapés (AAH), l’Allocation de solidarité aux personnes âgées (ASPA), l’Allocation pour demandeur d’asile (ADA), l’Aide personnalisée au logement (APL), l’Allocation de logement sociale (ALS), l’Allocation de logement familiale (ALF), le Fonds de solidarité logement (FSL), la Complémentaire santé solidaire (CSS), l’Aide médicale de l’État (AME), le chèque énergie, les aides d’urgence des centres communaux d’action sociale (CCAS), les aides d’urgence départementales, l’aide à la mobilité de France Travail, l’aide au permis de conduire de France Travail, la Garantie jeunes (GJ) dans le cadre du Contrat d’engagement jeune (CEJ), l’Allocation de soutien familial (ASF), le chèque de Noël, le chèque de rentrée scolaire, et j’en passe.",
+      "author": "EricKLein_",
+      "metrics": {
+        "likes": 82,
+        "retweets": 19,
+        "quotes": 0,
+        "replies": 4,
+        "views": 3354
+      },
+      "image": null,
+      "url": "https://x.com/EricKLein_/status/1993296155296309400",
+      "has_note": false,
+      "discovery_order": 317,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1994062083621532019",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-27T15:13:43Z",
+      "created_ms": 1764256423000,
+      "title": "Mandieu je n’ai jamais vu une note avec autant de références.",
+      "text": "Mandieu je n’ai jamais vu une note avec autant de références.  \n\nIl y a plus de liens que d’électeurs communistes. 😅",
+      "author": "Cthulhu4Prez",
+      "metrics": {
+        "likes": 41,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1194
+      },
+      "image": null,
+      "url": "https://x.com/Cthulhu4Prez/status/1994062083621532019",
+      "has_note": false,
+      "discovery_order": 320,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1993935862657372504",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-27T06:52:09Z",
+      "created_ms": 1764226329000,
+      "title": "\"Dans les années 1930, les « pacifistes » étaient en réalité des « germanophiles », et c’est pour cette raison qu’ils ont fait perdre à la…",
+      "text": "\"Dans les années 1930, les « pacifistes » étaient en réalité des « germanophiles », et c’est pour cette raison qu’ils ont fait perdre à la France trois années précieuses pour son réarmement.\"\n\nCharles de Gaulle à l'Assemblée nationale le 1er août 1950",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 28,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 5,
+        "views": 637
+      },
+      "image": null,
+      "url": "https://x.com/QI_181/status/1993935862657372504",
+      "has_note": false,
+      "discovery_order": 321,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:1993033437545218237",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T19:06:14Z",
+      "created_ms": 1764011174000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Ces mots sont à vomir, ils sentent l’odeur de la soumission et sont de couleur brune.",
+      "text": "@Fabien_Roussel @BFMTV @PCF Ces mots sont à vomir, ils sentent l’odeur de la soumission et sont de couleur brune.",
+      "author": "TheoLaubry",
+      "metrics": {
+        "likes": 864,
+        "retweets": 45,
+        "quotes": 0,
+        "replies": 17,
+        "views": 10160
+      },
+      "image": null,
+      "url": "https://x.com/TheoLaubry/status/1993033437545218237",
+      "has_note": false,
+      "discovery_order": 332,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993043564167606537",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T19:46:29Z",
+      "created_ms": 1764013589000,
+      "title": "@Fabien_Roussel @BFMTV @PCF https://t.co/1wr5abaJKh",
+      "text": "@Fabien_Roussel @BFMTV @PCF https://t.co/1wr5abaJKh",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 139,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1198
+      },
+      "image": "media/x_1993043564167606537.jpg",
+      "url": "https://x.com/cartusia115145/status/1993043564167606537",
+      "has_note": false,
+      "discovery_order": 333,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993202392343756898",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T06:17:36Z",
+      "created_ms": 1764051456000,
+      "title": "@Fabien_Roussel @BFMTV @PCF le seul pays où l'on \"crève\" c'est l'Ukraine : les civils bombardés, les femmes et enfants violées, les enfants…",
+      "text": "@Fabien_Roussel @BFMTV @PCF le seul pays où l'on \"crève\" c'est l'Ukraine : les civils bombardés, les femmes et enfants violées, les enfants volés\nHonte à ce communisme qui suce encore la \"grande Russie\" et qui ne changera JAMAIS",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 102,
+        "retweets": 11,
+        "quotes": 0,
+        "replies": 3,
+        "views": 724
+      },
+      "image": null,
+      "url": "https://x.com/Alb34991995/status/1993202392343756898",
+      "has_note": false,
+      "discovery_order": 334,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993051801596445085",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T20:19:13Z",
+      "created_ms": 1764015553000,
+      "title": "@Fabien_Roussel @BFMTV @PCF https://t.co/kURhWxh0eV",
+      "text": "@Fabien_Roussel @BFMTV @PCF https://t.co/kURhWxh0eV",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 121,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2721
+      },
+      "image": "media/x_1993051801596445085.jpg",
+      "url": "https://x.com/Minacz/status/1993051801596445085",
+      "has_note": false,
+      "discovery_order": 335,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993046058813759585",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T19:56:24Z",
+      "created_ms": 1764014184000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Vous préférez qu'on dépense soudainement 40% de notre PIB dans l'armée parce que Poutine aura envahi un pays d'…",
+      "text": "@Fabien_Roussel @BFMTV @PCF Vous préférez qu'on dépense soudainement 40% de notre PIB dans l'armée parce que Poutine aura envahi un pays d'Europe dans quelques années ?",
+      "author": "__tommyFR__",
+      "metrics": {
+        "likes": 109,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 2,
+        "views": 2125
+      },
+      "image": null,
+      "url": "https://x.com/__tommyFR__/status/1993046058813759585",
+      "has_note": false,
+      "discovery_order": 336,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993226379022741849",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T07:52:55Z",
+      "created_ms": 1764057175000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Le gagnant du sweat-shirt du jour 🤣🤣🤣 https://t.co/OEydydDZRV",
+      "text": "@Fabien_Roussel @BFMTV @PCF Le gagnant du sweat-shirt du jour 🤣🤣🤣 https://t.co/OEydydDZRV",
+      "author": "MARCLANDES40",
+      "metrics": {
+        "likes": 81,
+        "retweets": 12,
+        "quotes": 0,
+        "replies": 4,
+        "views": 804
+      },
+      "image": "media/x_1993226379022741849.jpg",
+      "url": "https://x.com/MARCLANDES40/status/1993226379022741849",
+      "has_note": false,
+      "discovery_order": 337,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993052925388624145",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T20:23:41Z",
+      "created_ms": 1764015821000,
+      "title": "@Fabien_Roussel @BFMTV @PCF On dirait du Bardella ou du Mélenchon ton début de tweet. Tu me déçoit très fortement Fabien. Ressaisis-toi. Tu…",
+      "text": "@Fabien_Roussel @BFMTV @PCF On dirait du Bardella ou du Mélenchon ton début de tweet. Tu me déçoit très fortement Fabien. Ressaisis-toi. Tu sais très bien que défendre le peuple ukrainien c’est défendre notre population. Tu ne peux pas faire comme si Poutine n’était pas une vraie menace pour la liberté",
+      "author": "PMoal29",
+      "metrics": {
+        "likes": 82,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 4,
+        "views": 1116
+      },
+      "image": null,
+      "url": "https://x.com/PMoal29/status/1993052925388624145",
+      "has_note": false,
+      "discovery_order": 338,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993044277048623416",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T19:49:19Z",
+      "created_ms": 1764013759000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Honteux !c'est en ukraine que les gens meurent sous les bombes russe par milliers et faire croire qu'on ne peut…",
+      "text": "@Fabien_Roussel @BFMTV @PCF Honteux !c'est en ukraine que les gens meurent sous les bombes russe par milliers et faire croire qu'on ne peut pas lutter contre le narco trafic et aider les ukrainiens en même temps c'est de la démagogie pure",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 93,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1131
+      },
+      "image": null,
+      "url": "https://x.com/Alakaz14/status/1993044277048623416",
+      "has_note": false,
+      "discovery_order": 339,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993055745005453509",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T20:34:53Z",
+      "created_ms": 1764016493000,
+      "title": "@Fabien_Roussel @BFMTV @PCF https://t.co/nuZj0CVYO1",
+      "text": "@Fabien_Roussel @BFMTV @PCF https://t.co/nuZj0CVYO1",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 54,
+        "retweets": 9,
+        "quotes": 0,
+        "replies": 0,
+        "views": 416
+      },
+      "image": "media/x_1993055745005453509.jpg",
+      "url": "https://x.com/mch1309/status/1993055745005453509",
+      "has_note": false,
+      "discovery_order": 340,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993249629455237620",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T09:25:19Z",
+      "created_ms": 1764062719000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Aide à l’Ukraine qui protège l’Europe : 0,29 % du PIB. Beaucoup moins que de ne pas l’aider.",
+      "text": "@Fabien_Roussel @BFMTV @PCF Aide à l’Ukraine qui protège l’Europe : 0,29 % du PIB. Beaucoup moins que de ne pas l’aider.",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 50,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 2,
+        "views": 471
+      },
+      "image": null,
+      "url": "https://x.com/ALBK/status/1993249629455237620",
+      "has_note": false,
+      "discovery_order": 341,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993221019403010157",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T07:31:37Z",
+      "created_ms": 1764055897000,
+      "title": "@Fabien_Roussel @BFMTV @PCF La paix n’a pas de prix Roussel",
+      "text": "@Fabien_Roussel @BFMTV @PCF La paix n’a pas de prix Roussel\n\nLe  misérabilisme, ça suffit !\n\nCe qui se passe en Ukraine est un enjeu crucial pour la survie de l’Europe, c’est à ça,  les politiques, que vous devez vous attacher  à défendre \n\nÇa s’appelle la cohésion nationale.",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 54,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 791
+      },
+      "image": null,
+      "url": "https://x.com/AnneMar83996184/status/1993221019403010157",
+      "has_note": false,
+      "discovery_order": 342,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993044026812252222",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T19:48:19Z",
+      "created_ms": 1764013699000,
+      "title": "@Fabien_Roussel @BFMTV @PCF On crève aussi en Ukraine. Et pas de la faim. Mais bon, vous vous en foutez @Fabien_Roussel ...",
+      "text": "@Fabien_Roussel @BFMTV @PCF On crève aussi en Ukraine. Et pas de la faim. Mais bon, vous vous en foutez @Fabien_Roussel ...",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 60,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 760
+      },
+      "image": null,
+      "url": "https://x.com/SylvioL8315/status/1993044026812252222",
+      "has_note": false,
+      "discovery_order": 343,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993273853481804017",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T11:01:34Z",
+      "created_ms": 1764068494000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Qui \"crève de faim\"???",
+      "text": "@Fabien_Roussel @BFMTV @PCF Qui \"crève de faim\"???\nPas vous en tous cas !\nQuelle HONTE 🤮 ces propos !\nVous préférez ramper devant #putin c'est honteux 🤮",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 46,
+        "retweets": 4,
+        "quotes": 1,
+        "replies": 3,
+        "views": 423
+      },
+      "image": null,
+      "url": "https://x.com/DEYCatherine1/status/1993273853481804017",
+      "has_note": false,
+      "discovery_order": 344,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993037269435891765",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-24T19:21:28Z",
+      "created_ms": 1764012088000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Vous vous êtes déjà organisé pour filer à Moscou, comme Thorez ?",
+      "text": "@Fabien_Roussel @BFMTV @PCF Vous vous êtes déjà organisé pour filer à Moscou, comme Thorez ?",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 41,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 669
+      },
+      "image": null,
+      "url": "https://x.com/LhommeTristan/status/1993037269435891765",
+      "has_note": false,
+      "discovery_order": 345,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993302389831688489",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T12:54:58Z",
+      "created_ms": 1764075298000,
+      "title": "@Fabien_Roussel @BFMTV @PCF VOUS DEVRIEZ ALLER FAIRE UN TOUR AU SOUDAN...VOUS VERRIEZ CE QUE C'EST DE CREVER .. https://t.co/sOZT0qjPwV",
+      "text": "@Fabien_Roussel @BFMTV @PCF VOUS DEVRIEZ ALLER FAIRE UN TOUR AU SOUDAN...VOUS VERRIEZ CE QUE C'EST DE CREVER .. https://t.co/sOZT0qjPwV",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 23,
+        "retweets": 9,
+        "quotes": 0,
+        "replies": 1,
+        "views": 200
+      },
+      "image": "media/x_1993302389831688489.jpg",
+      "url": "https://x.com/plasmatics77/status/1993302389831688489",
+      "has_note": false,
+      "discovery_order": 346,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993194205041377788",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T05:45:04Z",
+      "created_ms": 1764049504000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Petite modif. https://t.co/rRBAOcPE6e",
+      "text": "@Fabien_Roussel @BFMTV @PCF Petite modif. https://t.co/rRBAOcPE6e",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 27,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 0,
+        "views": 200
+      },
+      "image": "media/x_1993194205041377788.jpg",
+      "url": "https://x.com/MoiRoro59/status/1993194205041377788",
+      "has_note": false,
+      "discovery_order": 347,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993251067111591955",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T09:31:01Z",
+      "created_ms": 1764063061000,
+      "title": "@Fabien_Roussel @BFMTV @PCF Mr Roussel vous êtes une honte pour notre pays 😡",
+      "text": "@Fabien_Roussel @BFMTV @PCF Mr Roussel vous êtes une honte pour notre pays 😡\nVos fesses vous les avez au chaud, Pendant ce temps là sous les balles d'un dictateur. Le peuple ukrainien est en train de mourir.😡😡",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 27,
+        "retweets": 6,
+        "quotes": 1,
+        "replies": 5,
+        "views": 500
+      },
+      "image": null,
+      "url": "https://x.com/MoucheSchaeffer/status/1993251067111591955",
+      "has_note": false,
+      "discovery_order": 348,
+      "role": "reply"
+    },
+    {
+      "id": "x:1993240421795758303",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T08:48:43Z",
+      "created_ms": 1764060523000,
+      "title": "@Fabien_Roussel @BFMTV @PCF On le savait déjà... https://t.co/349W2keB2C",
+      "text": "@Fabien_Roussel @BFMTV @PCF On le savait déjà... https://t.co/349W2keB2C",
+      "author": "Compte X #16",
+      "metrics": {
+        "likes": 23,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 2,
+        "views": 129
+      },
+      "image": "media/x_1993240421795758303.jpg",
+      "url": "https://x.com/JonPetyr/status/1993240421795758303",
+      "has_note": false,
+      "discovery_order": 352,
+      "role": "reply"
+    },
+    {
+      "id": "tg:stratpol/2315",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2025-06-07T11:30:03Z",
+      "created_ms": 1749295803000,
+      "title": "https://rumble.com/v6ufixf-ici-moscou-ultima-ratio-regnum.html",
+      "text": "https://rumble.com/v6ufixf-ici-moscou-ultima-ratio-regnum.html",
+      "author": "stratpol",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 29100
+      },
+      "image": null,
+      "url": "https://t.me/stratpol/2315",
+      "has_note": false,
+      "discovery_order": 359,
+      "role": "amplifier"
+    },
+    {
+      "id": "tg:stratpol/2258",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2025-05-16T13:06:10Z",
+      "created_ms": 1747400770000,
+      "title": "Cyber-attaque? Sabotage ? Mauvais coup des pays voisins? Dysfonctionnement des énergies renouvelables? Voici l'étude la plus complète sur l…",
+      "text": "Cyber-attaque? Sabotage ? Mauvais coup des pays voisins? Dysfonctionnement des énergies renouvelables? Voici l'étude la plus complète sur le sujet: https://stratpol.com/comprendre-le-black-out-en-espagne-et-portugal-du-28-avril-2025/",
+      "author": "stratpol",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 33800
+      },
+      "image": null,
+      "url": "https://t.me/stratpol/2258",
+      "has_note": false,
+      "discovery_order": 360,
+      "role": "amplifier"
+    },
+    {
+      "id": "tg:stratpol/2611",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2025-11-09T17:04:05Z",
+      "created_ms": 1762707845000,
+      "title": "⚡️ 🚨 📺 UK, POLOGNE : LA WILLING ARMY POUR SAUVER L’UKRAINE ! 🇺🇦 🇬🇧 🇵🇱 🎙️ 55e épisode de Divergence avec Xavier Moreau, Fabrice Sorlin et Al…",
+      "text": "⚡️ 🚨 📺 UK, POLOGNE : LA WILLING ARMY POUR SAUVER L’UKRAINE ! 🇺🇦 🇬🇧 🇵🇱 🎙️ 55e épisode de Divergence avec Xavier Moreau, Fabrice Sorlin et Alexis Tarrade ! Au programme aujourd’hui : Friedrich Merz appelle à la création d’une grande armée allemande, évoquant même la possibilité de l’arme nucléaire . Pendant ce temps, du côté ukrainien, alors que la ville de Pokrovsk semble sur le point de tomber aux mains de l’armée russe, une « Willing Coalition » menée par Keir Starmer et Donald Tusk se prépare à un affrontement frontal ! https://youtu.be/a35CzYxGl2g?si=gTFV_r3aNbBUkyA1",
+      "author": "stratpol",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 26900
+      },
+      "image": "media/tg_stratpol_2611.jpg",
+      "url": "https://t.me/stratpol/2611",
+      "has_note": false,
+      "discovery_order": 361,
+      "role": "amplifier"
+    },
+    {
+      "id": "tg:stratpol/2609",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2025-11-09T13:04:08Z",
+      "created_ms": 1762693448000,
+      "title": "https://odysee.com/@EchiquierMondial:2/IC071125_SITE+SN:d",
+      "text": "https://odysee.com/@EchiquierMondial:2/IC071125_SITE+SN:d",
+      "author": "stratpol",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 25200
+      },
+      "image": null,
+      "url": "https://t.me/stratpol/2609",
+      "has_note": false,
+      "discovery_order": 362,
+      "role": "amplifier"
+    },
+    {
+      "id": "echo:x:1993029855936757826:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-27T06:14:51Z",
+      "created_ms": 1764224091000,
+      "title": "+25 shares",
+      "text": "+25 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 25,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:1993029855936757826:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2025-11-25T10:32:51Z",
+      "created_ms": 1764066771000,
+      "title": "+7 replies",
+      "text": "+7 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 7,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1993273146707783932",
+      "source": "x:1993029855936757826",
+      "target": "x:1993273146707783932",
+      "type": "QUOTES",
+      "delta_t_ms": 58005000,
+      "confidence": 1.0,
+      "weight": 8.835
+    },
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1993088096116863392",
+      "source": "x:1993029855936757826",
+      "target": "x:1993088096116863392",
+      "type": "QUOTES",
+      "delta_t_ms": 13885000,
+      "confidence": 1.0,
+      "weight": 8.19
+    },
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1993296579181384127",
+      "source": "x:1993029855936757826",
+      "target": "x:1993296579181384127",
+      "type": "QUOTES",
+      "delta_t_ms": 63591000,
+      "confidence": 1.0,
+      "weight": 8.518
+    },
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1993200208231137655",
+      "source": "x:1993029855936757826",
+      "target": "x:1993200208231137655",
+      "type": "QUOTES",
+      "delta_t_ms": 40615000,
+      "confidence": 1.0,
+      "weight": 8.92
+    },
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1993296155296309400",
+      "source": "x:1993029855936757826",
+      "target": "x:1993296155296309400",
+      "type": "QUOTES",
+      "delta_t_ms": 63490000,
+      "confidence": 1.0,
+      "weight": 6.775
+    },
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1994062083621532019",
+      "source": "x:1993029855936757826",
+      "target": "x:1994062083621532019",
+      "type": "QUOTES",
+      "delta_t_ms": 246102000,
+      "confidence": 1.0,
+      "weight": 5.846
+    },
+    {
+      "id": "QUOTES:x:1993029855936757826->x:1993935862657372504",
+      "source": "x:1993029855936757826",
+      "target": "x:1993935862657372504",
+      "type": "QUOTES",
+      "delta_t_ms": 216008000,
+      "confidence": 1.0,
+      "weight": 5.53
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993033437545218237",
+      "source": "x:1993029855936757826",
+      "target": "x:1993033437545218237",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 853000,
+      "confidence": 1.0,
+      "weight": 9.048
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993043564167606537",
+      "source": "x:1993029855936757826",
+      "target": "x:1993043564167606537",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3268000,
+      "confidence": 1.0,
+      "weight": 6.951
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993202392343756898",
+      "source": "x:1993029855936757826",
+      "target": "x:1993202392343756898",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 41135000,
+      "confidence": 1.0,
+      "weight": 6.811
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993051801596445085",
+      "source": "x:1993029855936757826",
+      "target": "x:1993051801596445085",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5232000,
+      "confidence": 1.0,
+      "weight": 6.784
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993046058813759585",
+      "source": "x:1993029855936757826",
+      "target": "x:1993046058813759585",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3863000,
+      "confidence": 1.0,
+      "weight": 6.69
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993226379022741849",
+      "source": "x:1993029855936757826",
+      "target": "x:1993226379022741849",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 46854000,
+      "confidence": 1.0,
+      "weight": 6.63
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993052925388624145",
+      "source": "x:1993029855936757826",
+      "target": "x:1993052925388624145",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5500000,
+      "confidence": 1.0,
+      "weight": 6.509
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993044277048623416",
+      "source": "x:1993029855936757826",
+      "target": "x:1993044277048623416",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3438000,
+      "confidence": 1.0,
+      "weight": 6.498
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993055745005453509",
+      "source": "x:1993029855936757826",
+      "target": "x:1993055745005453509",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6172000,
+      "confidence": 1.0,
+      "weight": 6.22
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993249629455237620",
+      "source": "x:1993029855936757826",
+      "target": "x:1993249629455237620",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 52398000,
+      "confidence": 1.0,
+      "weight": 6.057
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993221019403010157",
+      "source": "x:1993029855936757826",
+      "target": "x:1993221019403010157",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 45576000,
+      "confidence": 1.0,
+      "weight": 6.022
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993044026812252222",
+      "source": "x:1993029855936757826",
+      "target": "x:1993044026812252222",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3378000,
+      "confidence": 1.0,
+      "weight": 6.022
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993273853481804017",
+      "source": "x:1993029855936757826",
+      "target": "x:1993273853481804017",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 58173000,
+      "confidence": 1.0,
+      "weight": 5.966
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993037269435891765",
+      "source": "x:1993029855936757826",
+      "target": "x:1993037269435891765",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1767000,
+      "confidence": 1.0,
+      "weight": 5.611
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993302389831688489",
+      "source": "x:1993029855936757826",
+      "target": "x:1993302389831688489",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 64977000,
+      "confidence": 1.0,
+      "weight": 5.611
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993194205041377788",
+      "source": "x:1993029855936757826",
+      "target": "x:1993194205041377788",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 39183000,
+      "confidence": 1.0,
+      "weight": 5.501
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993251067111591955",
+      "source": "x:1993029855936757826",
+      "target": "x:1993251067111591955",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 52740000,
+      "confidence": 1.0,
+      "weight": 5.637
+    },
+    {
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993240421795758303",
+      "source": "x:1993029855936757826",
+      "target": "x:1993240421795758303",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 50202000,
+      "confidence": 1.0,
+      "weight": 5.501
+    },
+    {
+      "id": "NOTE_CITES:web:d9c453e53b93f7eb->x:1993029855936757826",
+      "source": "web:d9c453e53b93f7eb",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 364330321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:b79f0bedc7ae50f0->x:1993029855936757826",
+      "source": "web:b79f0bedc7ae50f0",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:c84cb245ead5b3bc->x:1993029855936757826",
+      "source": "web:c84cb245ead5b3bc",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 6979921000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:f568ad1a5dfd42a2->x:1993029855936757826",
+      "source": "web:f568ad1a5dfd42a2",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 11818321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:b3d343ae60c99adf->x:1993029855936757826",
+      "source": "web:b3d343ae60c99adf",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 27715921000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:f429f4e7258ade0a->x:1993029855936757826",
+      "source": "web:f429f4e7258ade0a",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 22445521000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:81ee0483caccb739->x:1993029855936757826",
+      "source": "web:81ee0483caccb739",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 22186321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:3d94a6f95bc9e7d8->x:1993029855936757826",
+      "source": "web:3d94a6f95bc9e7d8",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 19162321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:762defae2e71633b->x:1993029855936757826",
+      "source": "web:762defae2e71633b",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 19162321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:a2726809a5dbfe21->x:1993029855936757826",
+      "source": "web:a2726809a5dbfe21",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 17002321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:aad4c639ade5c3a2->x:1993029855936757826",
+      "source": "web:aad4c639ade5c3a2",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 17002321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:3df5057e8bc70f36->x:1993029855936757826",
+      "source": "web:3df5057e8bc70f36",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:e333eb0854a7a028->x:1993029855936757826",
+      "source": "web:e333eb0854a7a028",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 11386321000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:d0c5aa1904b9a9e6->x:1993029855936757826",
+      "source": "web:d0c5aa1904b9a9e6",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 8535121000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:d7cbacbc6134a925->x:1993029855936757826",
+      "source": "web:d7cbacbc6134a925",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 8189521000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:a56353bd738a85e2->x:1993029855936757826",
+      "source": "web:a56353bd738a85e2",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 12595921000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:10d5b78bba132cd4->x:1993029855936757826",
+      "source": "web:10d5b78bba132cd4",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 6547921000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:2b2527f95261e532->x:1993029855936757826",
+      "source": "web:2b2527f95261e532",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 4819921000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:bd9bc02dce5cb6bf->x:1993029855936757826",
+      "source": "web:bd9bc02dce5cb6bf",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:e28e9fb08eedc751->x:1993029855936757826",
+      "source": "web:e28e9fb08eedc751",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 499921000,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "NOTE_CITES:web:911b7096dc7c105a->x:1993029855936757826",
+      "source": "web:911b7096dc7c105a",
+      "target": "x:1993029855936757826",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 8.312
+    },
+    {
+      "id": "ECHO:x:1993029855936757826->echo:x:1993029855936757826:shares",
+      "source": "x:1993029855936757826",
+      "target": "echo:x:1993029855936757826:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 213770000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:1993029855936757826->echo:x:1993029855936757826:replies",
+      "source": "x:1993029855936757826",
+      "target": "echo:x:1993029855936757826:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 56450000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:1993029855936757826"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:d9c453e53b93f7eb"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:d9c453e53b93f7eb->x:1993029855936757826"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:b3d343ae60c99adf"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:b3d343ae60c99adf->x:1993029855936757826"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:f429f4e7258ade0a"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:f429f4e7258ade0a->x:1993029855936757826"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:81ee0483caccb739"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:81ee0483caccb739->x:1993029855936757826"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "web:762defae2e71633b"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:762defae2e71633b->x:1993029855936757826"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "web:3d94a6f95bc9e7d8"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:3d94a6f95bc9e7d8->x:1993029855936757826"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "web:aad4c639ade5c3a2"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:aad4c639ade5c3a2->x:1993029855936757826"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "web:a2726809a5dbfe21"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:a2726809a5dbfe21->x:1993029855936757826"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "web:a56353bd738a85e2"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:a56353bd738a85e2->x:1993029855936757826"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "web:f568ad1a5dfd42a2"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:f568ad1a5dfd42a2->x:1993029855936757826"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "web:e333eb0854a7a028"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:e333eb0854a7a028->x:1993029855936757826"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "web:d0c5aa1904b9a9e6"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:d0c5aa1904b9a9e6->x:1993029855936757826"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "web:d7cbacbc6134a925"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:d7cbacbc6134a925->x:1993029855936757826"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "web:c84cb245ead5b3bc"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:c84cb245ead5b3bc->x:1993029855936757826"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "web:10d5b78bba132cd4"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:10d5b78bba132cd4->x:1993029855936757826"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "web:2b2527f95261e532"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:2b2527f95261e532->x:1993029855936757826"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "web:e28e9fb08eedc751"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:e28e9fb08eedc751->x:1993029855936757826"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "web:f22c705b4cb96100"
+    },
+    {
+      "t": 36,
+      "op": "add_node",
+      "id": "web:3df5057e8bc70f36"
+    },
+    {
+      "t": 37,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:3df5057e8bc70f36->x:1993029855936757826"
+    },
+    {
+      "t": 38,
+      "op": "add_node",
+      "id": "web:bd9bc02dce5cb6bf"
+    },
+    {
+      "t": 39,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:bd9bc02dce5cb6bf->x:1993029855936757826"
+    },
+    {
+      "t": 40,
+      "op": "add_node",
+      "id": "web:b79f0bedc7ae50f0"
+    },
+    {
+      "t": 41,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:b79f0bedc7ae50f0->x:1993029855936757826"
+    },
+    {
+      "t": 42,
+      "op": "add_node",
+      "id": "web:911b7096dc7c105a"
+    },
+    {
+      "t": 43,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:911b7096dc7c105a->x:1993029855936757826"
+    },
+    {
+      "t": 44,
+      "op": "add_node",
+      "id": "tg:stratpol/2258"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "tg:stratpol/2315"
+    },
+    {
+      "t": 46,
+      "op": "add_node",
+      "id": "tg:stratpol/2609"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "tg:stratpol/2611"
+    },
+    {
+      "t": 48,
+      "op": "add_node",
+      "id": "x:1993033437545218237"
+    },
+    {
+      "t": 49,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993033437545218237"
+    },
+    {
+      "t": 50,
+      "op": "add_node",
+      "id": "x:1993037269435891765"
+    },
+    {
+      "t": 51,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993037269435891765"
+    },
+    {
+      "t": 52,
+      "op": "add_node",
+      "id": "x:1993043564167606537"
+    },
+    {
+      "t": 53,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993043564167606537"
+    },
+    {
+      "t": 54,
+      "op": "add_node",
+      "id": "x:1993044026812252222"
+    },
+    {
+      "t": 55,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993044026812252222"
+    },
+    {
+      "t": 56,
+      "op": "add_node",
+      "id": "x:1993044277048623416"
+    },
+    {
+      "t": 57,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993044277048623416"
+    },
+    {
+      "t": 58,
+      "op": "add_node",
+      "id": "x:1993046058813759585"
+    },
+    {
+      "t": 59,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993046058813759585"
+    },
+    {
+      "t": 60,
+      "op": "add_node",
+      "id": "x:1993051801596445085"
+    },
+    {
+      "t": 61,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993051801596445085"
+    },
+    {
+      "t": 62,
+      "op": "add_node",
+      "id": "x:1993052925388624145"
+    },
+    {
+      "t": 63,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993052925388624145"
+    },
+    {
+      "t": 64,
+      "op": "add_node",
+      "id": "x:1993055745005453509"
+    },
+    {
+      "t": 65,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993055745005453509"
+    },
+    {
+      "t": 66,
+      "op": "add_node",
+      "id": "x:1993088096116863392"
+    },
+    {
+      "t": 67,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1993088096116863392"
+    },
+    {
+      "t": 68,
+      "op": "add_node",
+      "id": "x:1993194205041377788"
+    },
+    {
+      "t": 69,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993194205041377788"
+    },
+    {
+      "t": 70,
+      "op": "add_node",
+      "id": "x:1993200208231137655"
+    },
+    {
+      "t": 71,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1993200208231137655"
+    },
+    {
+      "t": 72,
+      "op": "add_node",
+      "id": "x:1993202392343756898"
+    },
+    {
+      "t": 73,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993202392343756898"
+    },
+    {
+      "t": 74,
+      "op": "add_node",
+      "id": "x:1993221019403010157"
+    },
+    {
+      "t": 75,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993221019403010157"
+    },
+    {
+      "t": 76,
+      "op": "add_node",
+      "id": "x:1993226379022741849"
+    },
+    {
+      "t": 77,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993226379022741849"
+    },
+    {
+      "t": 78,
+      "op": "add_node",
+      "id": "x:1993240421795758303"
+    },
+    {
+      "t": 79,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993240421795758303"
+    },
+    {
+      "t": 80,
+      "op": "add_node",
+      "id": "x:1993249629455237620"
+    },
+    {
+      "t": 81,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993249629455237620"
+    },
+    {
+      "t": 82,
+      "op": "add_node",
+      "id": "x:1993251067111591955"
+    },
+    {
+      "t": 83,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993251067111591955"
+    },
+    {
+      "t": 84,
+      "op": "add_node",
+      "id": "echo:x:1993029855936757826:replies"
+    },
+    {
+      "t": 85,
+      "op": "add_edge",
+      "id": "ECHO:x:1993029855936757826->echo:x:1993029855936757826:replies"
+    },
+    {
+      "t": 86,
+      "op": "add_node",
+      "id": "x:1993273146707783932"
+    },
+    {
+      "t": 87,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1993273146707783932"
+    },
+    {
+      "t": 88,
+      "op": "add_node",
+      "id": "x:1993273853481804017"
+    },
+    {
+      "t": 89,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993273853481804017"
+    },
+    {
+      "t": 90,
+      "op": "add_node",
+      "id": "x:1993296155296309400"
+    },
+    {
+      "t": 91,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1993296155296309400"
+    },
+    {
+      "t": 92,
+      "op": "add_node",
+      "id": "x:1993296579181384127"
+    },
+    {
+      "t": 93,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1993296579181384127"
+    },
+    {
+      "t": 94,
+      "op": "add_node",
+      "id": "x:1993302389831688489"
+    },
+    {
+      "t": 95,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:1993029855936757826->x:1993302389831688489"
+    },
+    {
+      "t": 96,
+      "op": "add_node",
+      "id": "echo:x:1993029855936757826:shares"
+    },
+    {
+      "t": 97,
+      "op": "add_edge",
+      "id": "ECHO:x:1993029855936757826->echo:x:1993029855936757826:shares"
+    },
+    {
+      "t": 98,
+      "op": "add_node",
+      "id": "x:1993935862657372504"
+    },
+    {
+      "t": 99,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1993935862657372504"
+    },
+    {
+      "t": 100,
+      "op": "add_node",
+      "id": "x:1994062083621532019"
+    },
+    {
+      "t": 101,
+      "op": "add_edge",
+      "id": "QUOTES:x:1993029855936757826->x:1994062083621532019"
+    }
+  ]
+}

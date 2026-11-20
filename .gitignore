@@ -1,0 +1,18 @@
+# Phase 1 spec ignores (anchored to repo root so viewer/public/exports stays tracked for Option A)
+/data/
+/exports/
+/reports/
+accounts.db
+cookies*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Viewer
+viewer/node_modules/
+viewer/dist/
+.DS_Store

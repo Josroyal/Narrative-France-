@@ -1,0 +1,1473 @@
+{
+  "case": {
+    "id": "fr-003",
+    "title": "DPI-A : embryons et trisomie 21",
+    "note": {
+      "text": "Le DPI-A détecte les aneuploïdies chromosomiques générales (trisomies ou monosomies variées), dont la grande majorité empêche l'implantation ou provoque des fausses couches précoces et non spécifiquement les trisomies 21.    https://www.fertilite.net/parcours-de-soins/traitements/fiv/dpi-a  https://www.fivfrance.com/le-diagnostic-pre-implantatoire-dpi/  https://theconversation.com/diagnostic-preimplantatoire-et-anomalies-chromosomiques-les-enjeux-scientifiques-et-ethiques-du-dpi-a-273039  https://www.huffingtonpost.fr/sante/article/ce-qu-est-le-dpi-a-ce-test-illegal-en-france-auquel-marine-tondelier-revele-avoir-eu-recours_278192.html",
+      "created_iso": "2026-11-03T09:06:19Z",
+      "first_shown_iso": "2026-11-03T12:02:00Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2117426245654790171",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T01:18:51Z",
+      "created_ms": 1793668731000,
+      "title": "Par « embryons non-viables » ils entendent évidemment les trisomiques.",
+      "text": "Par « embryons non-viables » ils entendent évidemment les trisomiques.\n\nC’est le monde merveilleux des eugénistes qui pensent qu’ils sont dans les Sims.",
+      "author": "thibautchourre",
+      "metrics": {
+        "likes": 263,
+        "retweets": 27,
+        "quotes": 31,
+        "replies": 99,
+        "views": 59057
+      },
+      "image": null,
+      "url": "https://x.com/thibautchourre/status/2117426245654790171",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "x:2117309127470825508",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T17:33:28Z",
+      "created_ms": 1793640808000,
+      "title": "En cette journée mondiale de la fertilité, j’ai décidé de parler d'un sujet qui me tient à cœur.",
+      "text": "En cette journée mondiale de la fertilité, j’ai décidé de parler d'un sujet qui me tient à cœur.\n\nÀ la fin de mon parcours PMA, j'ai eu recours à un examen interdit en France.\n\nEt si je prends la parole sur ce sujet aujourd'hui, c'est pour qu'il soit enfin autorisé.\n\nQu’on évite",
+      "author": "marinetondelier",
+      "metrics": {
+        "likes": 4074,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 564,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://x.com/marinetondelier/status/2117309127470825508",
+      "has_note": false,
+      "discovery_order": 155,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "web:79b19738a30c16c9",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-02-24T00:00:00Z",
+      "created_ms": 1771891200000,
+      "title": "DPI-A à Paris | Diagnostic préimplantatoire des aneuploïdies | IMF",
+      "text": "DPI-A à Paris | Diagnostic préimplantatoire des aneuploïdies | IMF\n\nDr Soizic Le Parco\nGynécologue obstétricienne\nLe DPI-A signifie diagnostic préimplantatoire des aneuploïdies. Il est aussi connu sous le nom anglais PGT-A, pour preimplantation genetic testing for aneuploidy. Son objectif est d'analyser le nombre de chromosomes d'un embryon obtenu par fécondation in…",
+      "author": "fertilite.net",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_79b19738a30c16c9.jpg",
+      "url": "https://www.fertilite.net/parcours-de-soins/traitements/fiv/dpi-a",
+      "has_note": false,
+      "discovery_order": 156,
+      "role": "origin"
+    },
+    {
+      "id": "web:102d5b3ca38d7284",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-07-05T00:00:00Z",
+      "created_ms": 1783209600000,
+      "title": "Diagnostic préimplantatoire (DPI) : cadre légal, déroulement et DPI-A",
+      "text": "Diagnostic préimplantatoire (DPI) : cadre légal, déroulement et DPI-A\n\nLe diagnostic préimplantatoire (DPI) permet à des couples porteurs d’une maladie génétique grave de concevoir un enfant sans lui transmettre cette maladie. Réalisé sur des embryons issus d’une fécondation in vitro, avant tout transfert dans l’utérus, le diagnostic préimplantatoire est une technique…",
+      "author": "fivfrance.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_102d5b3ca38d7284.jpg",
+      "url": "https://www.fivfrance.com/le-diagnostic-pre-implantatoire-dpi/",
+      "has_note": false,
+      "discovery_order": 157,
+      "role": "origin"
+    },
+    {
+      "id": "web:01ab4578203f9ab6",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-03T00:00:00Z",
+      "created_ms": 1793664000000,
+      "title": "Ce qu’est le DPI-A, ce test illégal en France auquel Tondelier révèle avoir eu recours",
+      "text": "Ce qu’est le DPI-A, ce test illégal en France auquel Tondelier révèle avoir eu recours\n\n• Le DPI-A permet de détecter les anomalies chromosomiques des embryons, mais est controversé en France en raison de craintes d’eugénisme.\n• Un débat sur la bioéthique est en cours, avec un avis attendu du CCNE sur l’éventuelle légalisation du DPI-A.\nCe résumé, suggéré par une intelligence artificie…",
+      "author": "huffingtonpost.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_01ab4578203f9ab6.jpg",
+      "url": "https://www.huffingtonpost.fr/sante/article/ce-qu-est-le-dpi-a-ce-test-illegal-en-france-auquel-marine-tondelier-revele-avoir-eu-recours_278192.html",
+      "has_note": false,
+      "discovery_order": 158,
+      "role": "origin"
+    },
+    {
+      "id": "web:adeea4dbaa307bd0",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-04-29T00:00:00Z",
+      "created_ms": 1777420800000,
+      "title": "Diagnostic préimplantatoire et anomalies chromosomiques : les enjeux scientifiques et éthiques du DPI-A",
+      "text": "Diagnostic préimplantatoire et anomalies chromosomiques : les enjeux scientifiques et éthiques du DPI-A\n\nEn France, contrairement à d’autres pays, les conditions d’utilisation du diagnostic préimplantatoire sont très encadrées. Il ne peut pas être utilisé en tant que dépistage génétique global, et doit cibler uniquement un risque connu. Une situation que certains aimeraient voir évoluer.\nSi l’infertili…",
+      "author": "theconversation.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_adeea4dbaa307bd0.jpg",
+      "url": "https://theconversation.com/diagnostic-preimplantatoire-et-anomalies-chromosomiques-les-enjeux-scientifiques-et-ethiques-du-dpi-a-273039",
+      "has_note": false,
+      "discovery_order": 159,
+      "role": "origin"
+    },
+    {
+      "id": "x:2117670796743291007",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T17:30:37Z",
+      "created_ms": 1793727037000,
+      "title": "Ta gueule Thibaut. Quand tu auras fait plein de fausses couches comme M Tondelier, moi ou des millions d’autres femmes tu pourras l’ouvrir.…",
+      "text": "Ta gueule Thibaut. Quand tu auras fait plein de fausses couches comme M Tondelier, moi ou des millions d’autres femmes tu pourras l’ouvrir. En attendant ferme la. Car oui « , pour les ignares comme toi, les aneuploides (comme les trisomies) finissent le plus souvent en FC.",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 107,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2423
+      },
+      "image": null,
+      "url": "https://x.com/zouzoubchka/status/2117670796743291007",
+      "has_note": false,
+      "discovery_order": 166,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117501206109037043",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T06:16:43Z",
+      "created_ms": 1793686603000,
+      "title": "Oui une immense partie des FC est due à des embryons non viables à cause de défauts génétiques. C’est la nature (ou Dieu ?) qui est eugénis…",
+      "text": "Oui une immense partie des FC est due à des embryons non viables à cause de défauts génétiques. C’est la nature (ou Dieu ?) qui est eugéniste.",
+      "author": "solrenette",
+      "metrics": {
+        "likes": 102,
+        "retweets": 3,
+        "quotes": 2,
+        "replies": 6,
+        "views": 5798
+      },
+      "image": null,
+      "url": "https://x.com/solrenette/status/2117501206109037043",
+      "has_note": false,
+      "discovery_order": 167,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117623548587962854",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T14:22:52Z",
+      "created_ms": 1793715772000,
+      "title": "En temps normal je serais réticent à écrire sur le parcours intime d'un couple vers la parentalité, chaque cas est unique et cela se prête…",
+      "text": "En temps normal je serais réticent à écrire sur le parcours intime d'un couple vers la parentalité, chaque cas est unique et cela se prête mal au généralités qui peuvent souvent être blessantes",
+      "author": "ClemBarre",
+      "metrics": {
+        "likes": 111,
+        "retweets": 29,
+        "quotes": 5,
+        "replies": 3,
+        "views": 12540
+      },
+      "image": null,
+      "url": "https://x.com/ClemBarre/status/2117623548587962854",
+      "has_note": false,
+      "discovery_order": 169,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117343812809027738",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T19:51:17Z",
+      "created_ms": 1793649077000,
+      "title": "Y'a des gens qui expliquent en commentaires qu'écarter des embryons NON VIABLES c'est de l'eugénisme donc du nazisme 🫠",
+      "text": "Y'a des gens qui expliquent en commentaires qu'écarter des embryons NON VIABLES c'est de l'eugénisme donc du nazisme 🫠",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 301,
+        "retweets": 23,
+        "quotes": 4,
+        "replies": 22,
+        "views": 13202
+      },
+      "image": null,
+      "url": "https://x.com/Toyec_PE/status/2117343812809027738",
+      "has_note": false,
+      "discovery_order": 170,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117693602646167796",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T19:01:14Z",
+      "created_ms": 1793732474000,
+      "title": "C’est assez rare, mais sur ce point je suis d’accord avec @marinetondelier : son témoignage en faveur du DPI-A, diagnostic pré implantatoir…",
+      "text": "C’est assez rare, mais sur ce point je suis d’accord avec @marinetondelier : son témoignage en faveur du DPI-A, diagnostic pré implantatoire en cas de PMA, mérite d’être entendu.\n\nIl faut rappeler que lors de la dernière révision des lois de bioéthique, en 2021, nous avons été un certain nombre de députés à vouloir légaliser le DPI-A : on nous a opposé le refus de « l’eugénisme » alors même que ce diagnostic est évidemment possible lors d’une grossesse sans PMA et que ce diagnostic est possible a posteriori après l’implantation d’un embryon… autrement dit, la législation française est absurde. Et elle fait payer aux femmes qui ont recours à la PMA un aveuglement idéologique.\n\nEspérons que dans la prochaine législature, il se trouvera une majorité transpartisane pour modifier la loi dans le sens de la légalisation du DPI-A.\n\nEt on ne peut que saluer la position de la leader d’ @EELV qui habituellement est assez hostile à tout ce qui relève de l’innovation scientifique et technologique, notamment sur ce qui touche aux progrès de la connaissance sur la génétique.\nL’étiquette d’OGM est promptement utilisée pour refuser et disqualifier tout ce qui relève des progrès de la génétique.",
+      "author": "FdeRugy",
+      "metrics": {
+        "likes": 47,
+        "retweets": 5,
+        "quotes": 1,
+        "replies": 6,
+        "views": 3974
+      },
+      "image": null,
+      "url": "https://x.com/FdeRugy/status/2117693602646167796",
+      "has_note": false,
+      "discovery_order": 171,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117557642985975912",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T10:00:59Z",
+      "created_ms": 1793700059000,
+      "title": "Quand, à 40 ans, la PMA est évidemment peu fructueuse, au lieu d’envisager l’adoption car l’on en aurait le cœur et les moyens, l’on se dit…",
+      "text": "Quand, à 40 ans, la PMA est évidemment peu fructueuse, au lieu d’envisager l’adoption car l’on en aurait le cœur et les moyens, l’on se dit « Je vais payer un examen interdit dans le pays où je suis élue afin de trier les embryons génétiquement selon leur anomalie chromosomique »",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 204,
+        "retweets": 18,
+        "quotes": 7,
+        "replies": 53,
+        "views": 37069
+      },
+      "image": null,
+      "url": "https://x.com/buscape64/status/2117557642985975912",
+      "has_note": false,
+      "discovery_order": 173,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117356399437271159",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T20:41:18Z",
+      "created_ms": 1793652078000,
+      "title": "Se présenter comme écologiste (et catholique) tout en faisant l’apologie d’une pratique (le DPI-A) profondément eugéniste.",
+      "text": "Se présenter comme écologiste (et catholique) tout en faisant l’apologie d’une pratique (le DPI-A) profondément eugéniste.\n\nIncompréhensible 😳",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 113,
+        "retweets": 12,
+        "quotes": 3,
+        "replies": 29,
+        "views": 9305
+      },
+      "image": null,
+      "url": "https://x.com/BastienUH/status/2117356399437271159",
+      "has_note": false,
+      "discovery_order": 179,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117514627995082892",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:10:03Z",
+      "created_ms": 1793689803000,
+      "title": "C'est interdit en France par crainte de dérive eugéniste et incertitude sur la réalité des bénéfices médicaux, mais Madame Tondelier parce…",
+      "text": "C'est interdit en France par crainte de dérive eugéniste et incertitude sur la réalité des bénéfices médicaux, mais Madame Tondelier parce que ça a marché sur elle (cause ou corrélation, on ne sait pas, mais c'est un détail) veut l'autoriser.",
+      "author": "Plumedaliocha",
+      "metrics": {
+        "likes": 61,
+        "retweets": 10,
+        "quotes": 2,
+        "replies": 19,
+        "views": 5857
+      },
+      "image": null,
+      "url": "https://x.com/Plumedaliocha/status/2117514627995082892",
+      "has_note": false,
+      "discovery_order": 182,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117625760122822722",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T14:31:39Z",
+      "created_ms": 1793716299000,
+      "title": "1 000 % raison. La France est un pays qui ne fait rien pour faciliter la natalité, la naissance ou la petite enfance. Et visiblement j'ai e…",
+      "text": "1 000 % raison. La France est un pays qui ne fait rien pour faciliter la natalité, la naissance ou la petite enfance. Et visiblement j'ai entendu dire que c'était pas génial à l'école et au lycée non plus.\n\nToute l'énergie de ce pays est tourné vers les boomers et les retraités et aucun candidat ne propose de changer quoi que ce soit pour les jeunes, les parents et les actifs. \n\nCe genre de prises de position est salutaire.",
+      "author": "juliencdt",
+      "metrics": {
+        "likes": 320,
+        "retweets": 40,
+        "quotes": 0,
+        "replies": 8,
+        "views": 14421
+      },
+      "image": null,
+      "url": "https://x.com/juliencdt/status/2117625760122822722",
+      "has_note": false,
+      "discovery_order": 186,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117561134370685180",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T10:14:51Z",
+      "created_ms": 1793700891000,
+      "title": "Quelqu'un peut expliquer à Bécassine que l'étalage de sa vie privée à des fins électoralistes est aussi indécent que lorsqu'elle vient sout…",
+      "text": "Quelqu'un peut expliquer à Bécassine que l'étalage de sa vie privée à des fins électoralistes est aussi indécent que lorsqu'elle vient soutenir les manifestants avec son nouveau-né... mais moins que son câlin public au terroriste du FPLP Salah Hamouri qui entend rafler les juifs.",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 295,
+        "retweets": 76,
+        "quotes": 2,
+        "replies": 7,
+        "views": 2797
+      },
+      "image": null,
+      "url": "https://x.com/Marc_Lev96_new/status/2117561134370685180",
+      "has_note": false,
+      "discovery_order": 190,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117436286189642081",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T01:58:45Z",
+      "created_ms": 1793671125000,
+      "title": "AJA qu'en France on n'a pas le droit de tester si les embryons sont viables avant de les implanter dans un cycle de PMA 😭😭😭 C'est complètem…",
+      "text": "AJA qu'en France on n'a pas le droit de tester si les embryons sont viables avant de les implanter dans un cycle de PMA 😭😭😭 C'est complètement absurde, les embryons aneuploides finiront en fausse couche. C'est vraiment pr le plaisir de faire endurer ça aux femmes??!!",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 75,
+        "retweets": 4,
+        "quotes": 1,
+        "replies": 8,
+        "views": 3326
+      },
+      "image": null,
+      "url": "https://x.com/BeaLeydier/status/2117436286189642081",
+      "has_note": false,
+      "discovery_order": 195,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117414034056352077",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T00:30:20Z",
+      "created_ms": 1793665820000,
+      "title": "Elle a raison",
+      "text": "Elle a raison",
+      "author": "ZeClint",
+      "metrics": {
+        "likes": 267,
+        "retweets": 8,
+        "quotes": 0,
+        "replies": 26,
+        "views": 32371
+      },
+      "image": null,
+      "url": "https://x.com/ZeClint/status/2117414034056352077",
+      "has_note": false,
+      "discovery_order": 196,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2117519274382119422",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:28:31Z",
+      "created_ms": 1793690911000,
+      "title": "@thibautchourre Non viable concerne les aneuploïdies qui vont terminer en FC précoce ou mort fœtale tardive. Dites nous donc quel est l'int…",
+      "text": "@thibautchourre Non viable concerne les aneuploïdies qui vont terminer en FC précoce ou mort fœtale tardive. Dites nous donc quel est l'intérêt d'implanter un embryon qui ne viendra jamais au monde ?",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 211,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 2,
+        "views": 5765
+      },
+      "image": null,
+      "url": "https://x.com/Elie_Scientist/status/2117519274382119422",
+      "has_note": false,
+      "discovery_order": 199,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117512222020612139",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T07:00:29Z",
+      "created_ms": 1793689229000,
+      "title": "@thibautchourre Une élue, candidate à la presidentielle, avoue effectuer une démarche eugeniste interdite en France et tout le monde trouve…",
+      "text": "@thibautchourre Une élue, candidate à la presidentielle, avoue effectuer une démarche eugeniste interdite en France et tout le monde trouve cela normal...",
+      "author": "ClemBarre",
+      "metrics": {
+        "likes": 135,
+        "retweets": 19,
+        "quotes": 0,
+        "replies": 9,
+        "views": 4792
+      },
+      "image": null,
+      "url": "https://x.com/ClemBarre/status/2117512222020612139",
+      "has_note": false,
+      "discovery_order": 203,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117527525182132287",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T08:01:18Z",
+      "created_ms": 1793692878000,
+      "title": "@thibautchourre Faut vraiment rien connaître au sujet pour parler d'eugenisme. On parle d'aneuploïdie non viable en immense majorité, des e…",
+      "text": "@thibautchourre Faut vraiment rien connaître au sujet pour parler d'eugenisme. On parle d'aneuploïdie non viable en immense majorité, des embryons qui passent pas les 7 SA quoiqu'il arrive. Le nombre d'ignards sur ce réseau, tu m'étonnes qu'on soit déclassés avec autant de teubés qui pullulent",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 130,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 4394
+      },
+      "image": null,
+      "url": "https://x.com/El_brabissimo/status/2117527525182132287",
+      "has_note": false,
+      "discovery_order": 204,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117330803344732642",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T18:59:36Z",
+      "created_ms": 1793645976000,
+      "title": "@marinetondelier L'instrumentalisation de votre enfant est extrêmement malaisante. Vous vous en rendez compte ?",
+      "text": "@marinetondelier L'instrumentalisation de votre enfant est extrêmement malaisante. Vous vous en rendez compte ?",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 346,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 14,
+        "views": 12496
+      },
+      "image": null,
+      "url": "https://x.com/Eguzkitan64/status/2117330803344732642",
+      "has_note": false,
+      "discovery_order": 223,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117336619749376208",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T19:22:43Z",
+      "created_ms": 1793647363000,
+      "title": "@marinetondelier Merci de partager cela. Et vous avez raison que les lois bioéthiques en France méritent plus d'attention.",
+      "text": "@marinetondelier Merci de partager cela. Et vous avez raison que les lois bioéthiques en France méritent plus d'attention.",
+      "author": "GabLattanzio",
+      "metrics": {
+        "likes": 149,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 12206
+      },
+      "image": null,
+      "url": "https://x.com/GabLattanzio/status/2117336619749376208",
+      "has_note": false,
+      "discovery_order": 224,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117547412885561478",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T09:20:20Z",
+      "created_ms": 1793697620000,
+      "title": "@marinetondelier On passe tout de même bien vite de non-viable à trisomique...",
+      "text": "@marinetondelier On passe tout de même bien vite de non-viable à trisomique...",
+      "author": "koztoujours",
+      "metrics": {
+        "likes": 75,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 4,
+        "views": 3446
+      },
+      "image": null,
+      "url": "https://x.com/koztoujours/status/2117547412885561478",
+      "has_note": false,
+      "discovery_order": 225,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117314648990994763",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T17:55:24Z",
+      "created_ms": 1793642124000,
+      "title": "@marinetondelier Plein soutien pour ton combat humain et juste. Très admiratif de votre parcours et de cette foi qui devraient inspirer mêm…",
+      "text": "@marinetondelier Plein soutien pour ton combat humain et juste. Très admiratif de votre parcours et de cette foi qui devraient inspirer même les plus grincheux des rézosocio. 🙏☺️",
+      "author": "Mikaa_BM",
+      "metrics": {
+        "likes": 58,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 9387
+      },
+      "image": null,
+      "url": "https://x.com/Mikaa_BM/status/2117314648990994763",
+      "has_note": false,
+      "discovery_order": 226,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117311277504598236",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T17:42:00Z",
+      "created_ms": 1793641320000,
+      "title": "@marinetondelier Sur le fond, éviter aux couples français des fausses couches à répétition et un exil médical à 10 000 euros en Belgique es…",
+      "text": "@marinetondelier Sur le fond, éviter aux couples français des fausses couches à répétition et un exil médical à 10 000 euros en Belgique est une mesure juste et humaine qu'il faut soutenir. Mais pourquoi tirer la couverture à vous en oubliant l'auteure principale du texte Constance de Pélichy, et surtout pourquoi avoir interdit aux députés du RN, de l'UDR et de LFI de cosigner cette proposition de loi. La souffrance des couples infertiles mérite mieux que votre sectarisme politicien.",
+      "author": "Ifrityd",
+      "metrics": {
+        "likes": 156,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 4,
+        "views": 14310
+      },
+      "image": null,
+      "url": "https://x.com/Ifrityd/status/2117311277504598236",
+      "has_note": false,
+      "discovery_order": 231,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117337116166209856",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T19:24:41Z",
+      "created_ms": 1793647481000,
+      "title": "@marinetondelier Il est HEUREUSEMENT  interdit en France. Non à l'eugénisme.",
+      "text": "@marinetondelier Il est HEUREUSEMENT  interdit en France. Non à l'eugénisme.",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 122,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 8,
+        "views": 6439
+      },
+      "image": null,
+      "url": "https://x.com/ma_noury/status/2117337116166209856",
+      "has_note": false,
+      "discovery_order": 232,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117327231051497568",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T18:45:24Z",
+      "created_ms": 1793645124000,
+      "title": "@marinetondelier Madame, votre vie privée doit rester  privée. Ce qui n’empêche pas d’agir en faveur des femmes et de la lutte contre la st…",
+      "text": "@marinetondelier Madame, votre vie privée doit rester  privée. Ce qui n’empêche pas d’agir en faveur des femmes et de la lutte contre la stérilité. La discrétion et la réserve seraient ainsi en accord avec la classe et l’élégance indispensables à votre fonction.",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 69,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 5,
+        "views": 5334
+      },
+      "image": null,
+      "url": "https://x.com/Eleonore2Groulx/status/2117327231051497568",
+      "has_note": false,
+      "discovery_order": 233,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117323841613512810",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T18:31:56Z",
+      "created_ms": 1793644316000,
+      "title": "@marinetondelier Il faudrait surtout informer les femmes que passé un certain âge (30ans+) les ovocytes deviennent moins nombreux et de bie…",
+      "text": "@marinetondelier Il faudrait surtout informer les femmes que passé un certain âge (30ans+) les ovocytes deviennent moins nombreux et de bien moindre qualité. \n\nÀ 30ans 30% des ovocytes ont des anomalies chromosomiques et plus de 70% à 40ans. \n\nIl faut faire avec ce que la nature nous donne 1/x",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 66,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 11,
+        "views": 7423
+      },
+      "image": null,
+      "url": "https://x.com/AigretteR/status/2117323841613512810",
+      "has_note": false,
+      "discovery_order": 234,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117358137615466807",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T20:48:13Z",
+      "created_ms": 1793652493000,
+      "title": "@marinetondelier Sur ce sujet précis, je suis totalement en accord avec vous.",
+      "text": "@marinetondelier Sur ce sujet précis, je suis totalement en accord avec vous.\nSauf que vous oubliez de dire au nom de quels arguments le DPI-A est interdit en 🇨🇵.\nEt l'un de ces arguments est typiquement gauchiste : le refus de toute possibilité d'eugénisme, refus poussé ici jusqu'à l'absurde. https://t.co/5c2bgyNxi6",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 68,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 3,
+        "views": 4475
+      },
+      "image": "media/x_2117358137615466807.jpg",
+      "url": "https://x.com/Souv_Id/status/2117358137615466807",
+      "has_note": false,
+      "discovery_order": 235,
+      "role": "reply"
+    },
+    {
+      "id": "x:2117350544142692445",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-02T20:18:02Z",
+      "created_ms": 1793650682000,
+      "title": "@marinetondelier La nature, la nature, toujours la nature…",
+      "text": "@marinetondelier La nature, la nature, toujours la nature…\nJusqu’au jour où elle ne va plus dans le sens de vos projets. Là, soudain, la science et ses laboratoires deviennent beaucoup plus séduisants.\nComme quoi, le \"tout naturel\" a ses limites, vers la frontière belge.",
+      "author": "ctof",
+      "metrics": {
+        "likes": 50,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 3,
+        "views": 4385
+      },
+      "image": null,
+      "url": "https://x.com/ctof/status/2117350544142692445",
+      "has_note": false,
+      "discovery_order": 236,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2117426245654790171:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T17:13:48Z",
+      "created_ms": 1793726028000,
+      "title": "+7 shares",
+      "text": "+7 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 7,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2117309127470825508:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-04T02:50:33Z",
+      "created_ms": 1793760633000,
+      "title": "+19 shares",
+      "text": "+19 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 19,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2117426245654790171:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T22:41:14Z",
+      "created_ms": 1793745674000,
+      "title": "+22 replies",
+      "text": "+22 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 22,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2117309127470825508:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-03T16:42:25Z",
+      "created_ms": 1793724145000,
+      "title": "+5 replies",
+      "text": "+5 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 5,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117426245654790171",
+      "source": "x:2117309127470825508",
+      "target": "x:2117426245654790171",
+      "type": "QUOTES",
+      "delta_t_ms": 27923000,
+      "confidence": 1.0,
+      "weight": 8.12
+    },
+    {
+      "id": "QUOTES:x:2117426245654790171->x:2117670796743291007",
+      "source": "x:2117426245654790171",
+      "target": "x:2117670796743291007",
+      "type": "QUOTES",
+      "delta_t_ms": 58306000,
+      "confidence": 1.0,
+      "weight": 6.766
+    },
+    {
+      "id": "QUOTES:x:2117426245654790171->x:2117501206109037043",
+      "source": "x:2117426245654790171",
+      "target": "x:2117501206109037043",
+      "type": "QUOTES",
+      "delta_t_ms": 17872000,
+      "confidence": 1.0,
+      "weight": 6.719
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117623548587962854",
+      "source": "x:2117309127470825508",
+      "target": "x:2117623548587962854",
+      "type": "QUOTES",
+      "delta_t_ms": 74964000,
+      "confidence": 1.0,
+      "weight": 7.242
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117343812809027738",
+      "source": "x:2117309127470825508",
+      "target": "x:2117343812809027738",
+      "type": "QUOTES",
+      "delta_t_ms": 8269000,
+      "confidence": 1.0,
+      "weight": 7.975
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117693602646167796",
+      "source": "x:2117309127470825508",
+      "target": "x:2117693602646167796",
+      "type": "QUOTES",
+      "delta_t_ms": 91666000,
+      "confidence": 1.0,
+      "weight": 6.022
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117557642985975912",
+      "source": "x:2117309127470825508",
+      "target": "x:2117557642985975912",
+      "type": "QUOTES",
+      "delta_t_ms": 59251000,
+      "confidence": 1.0,
+      "weight": 7.625
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117356399437271159",
+      "source": "x:2117309127470825508",
+      "target": "x:2117356399437271159",
+      "type": "QUOTES",
+      "delta_t_ms": 11270000,
+      "confidence": 1.0,
+      "weight": 6.989
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117514627995082892",
+      "source": "x:2117309127470825508",
+      "target": "x:2117514627995082892",
+      "type": "QUOTES",
+      "delta_t_ms": 48995000,
+      "confidence": 1.0,
+      "weight": 6.425
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117625760122822722",
+      "source": "x:2117309127470825508",
+      "target": "x:2117625760122822722",
+      "type": "QUOTES",
+      "delta_t_ms": 75491000,
+      "confidence": 1.0,
+      "weight": 8.093
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117561134370685180",
+      "source": "x:2117309127470825508",
+      "target": "x:2117561134370685180",
+      "type": "QUOTES",
+      "delta_t_ms": 60083000,
+      "confidence": 1.0,
+      "weight": 8.23
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117436286189642081",
+      "source": "x:2117309127470825508",
+      "target": "x:2117436286189642081",
+      "type": "QUOTES",
+      "delta_t_ms": 30317000,
+      "confidence": 1.0,
+      "weight": 6.412
+    },
+    {
+      "id": "QUOTES:x:2117309127470825508->x:2117414034056352077",
+      "source": "x:2117309127470825508",
+      "target": "x:2117414034056352077",
+      "type": "QUOTES",
+      "delta_t_ms": 25012000,
+      "confidence": 1.0,
+      "weight": 7.714
+    },
+    {
+      "id": "REPLIES_TO:x:2117426245654790171->x:2117519274382119422",
+      "source": "x:2117426245654790171",
+      "target": "x:2117519274382119422",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 22180000,
+      "confidence": 1.0,
+      "weight": 7.403
+    },
+    {
+      "id": "REPLIES_TO:x:2117426245654790171->x:2117512222020612139",
+      "source": "x:2117426245654790171",
+      "target": "x:2117512222020612139",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 20498000,
+      "confidence": 1.0,
+      "weight": 7.175
+    },
+    {
+      "id": "REPLIES_TO:x:2117426245654790171->x:2117527525182132287",
+      "source": "x:2117426245654790171",
+      "target": "x:2117527525182132287",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 24147000,
+      "confidence": 1.0,
+      "weight": 6.863
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117330803344732642",
+      "source": "x:2117309127470825508",
+      "target": "x:2117330803344732642",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5168000,
+      "confidence": 1.0,
+      "weight": 7.972
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117336619749376208",
+      "source": "x:2117309127470825508",
+      "target": "x:2117336619749376208",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6555000,
+      "confidence": 1.0,
+      "weight": 7.055
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117547412885561478",
+      "source": "x:2117309127470825508",
+      "target": "x:2117547412885561478",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 56812000,
+      "confidence": 1.0,
+      "weight": 6.45
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117314648990994763",
+      "source": "x:2117309127470825508",
+      "target": "x:2117314648990994763",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1316000,
+      "confidence": 1.0,
+      "weight": 6.092
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117311277504598236",
+      "source": "x:2117309127470825508",
+      "target": "x:2117311277504598236",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 512000,
+      "confidence": 1.0,
+      "weight": 7.156
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117337116166209856",
+      "source": "x:2117309127470825508",
+      "target": "x:2117337116166209856",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6673000,
+      "confidence": 1.0,
+      "weight": 6.82
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117327231051497568",
+      "source": "x:2117309127470825508",
+      "target": "x:2117327231051497568",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4316000,
+      "confidence": 1.0,
+      "weight": 6.204
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117323841613512810",
+      "source": "x:2117309127470825508",
+      "target": "x:2117323841613512810",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3508000,
+      "confidence": 1.0,
+      "weight": 6.189
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117358137615466807",
+      "source": "x:2117309127470825508",
+      "target": "x:2117358137615466807",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 11685000,
+      "confidence": 1.0,
+      "weight": 6.22
+    },
+    {
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117350544142692445",
+      "source": "x:2117309127470825508",
+      "target": "x:2117350544142692445",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9874000,
+      "confidence": 1.0,
+      "weight": 6.022
+    },
+    {
+      "id": "NOTE_CITES:web:79b19738a30c16c9->x:2117426245654790171",
+      "source": "web:79b19738a30c16c9",
+      "target": "x:2117426245654790171",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 21777531000,
+      "confidence": 1.0,
+      "weight": 8.12
+    },
+    {
+      "id": "NOTE_CITES:web:102d5b3ca38d7284->x:2117426245654790171",
+      "source": "web:102d5b3ca38d7284",
+      "target": "x:2117426245654790171",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 10459131000,
+      "confidence": 1.0,
+      "weight": 8.12
+    },
+    {
+      "id": "NOTE_CITES:web:adeea4dbaa307bd0->x:2117426245654790171",
+      "source": "web:adeea4dbaa307bd0",
+      "target": "x:2117426245654790171",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 16247931000,
+      "confidence": 1.0,
+      "weight": 8.12
+    },
+    {
+      "id": "NOTE_CITES:web:01ab4578203f9ab6->x:2117426245654790171",
+      "source": "web:01ab4578203f9ab6",
+      "target": "x:2117426245654790171",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 4731000,
+      "confidence": 1.0,
+      "weight": 8.12
+    },
+    {
+      "id": "ECHO:x:2117426245654790171->echo:x:2117426245654790171:shares",
+      "source": "x:2117426245654790171",
+      "target": "echo:x:2117426245654790171:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 57297000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2117309127470825508->echo:x:2117309127470825508:shares",
+      "source": "x:2117309127470825508",
+      "target": "echo:x:2117309127470825508:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 119825000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2117426245654790171->echo:x:2117426245654790171:replies",
+      "source": "x:2117426245654790171",
+      "target": "echo:x:2117426245654790171:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 76943000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2117309127470825508->echo:x:2117309127470825508:replies",
+      "source": "x:2117309127470825508",
+      "target": "echo:x:2117309127470825508:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 83337000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2117426245654790171"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2117309127470825508"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117426245654790171"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:79b19738a30c16c9"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:79b19738a30c16c9->x:2117426245654790171"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:adeea4dbaa307bd0"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:adeea4dbaa307bd0->x:2117426245654790171"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:102d5b3ca38d7284"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:102d5b3ca38d7284->x:2117426245654790171"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "web:01ab4578203f9ab6"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:01ab4578203f9ab6->x:2117426245654790171"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2117311277504598236"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117311277504598236"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2117314648990994763"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117314648990994763"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2117323841613512810"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117323841613512810"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2117327231051497568"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117327231051497568"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2117330803344732642"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117330803344732642"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2117336619749376208"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117336619749376208"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2117337116166209856"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117337116166209856"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2117343812809027738"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117343812809027738"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2117350544142692445"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117350544142692445"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2117356399437271159"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117356399437271159"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2117358137615466807"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117358137615466807"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2117414034056352077"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117414034056352077"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2117436286189642081"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117436286189642081"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2117501206109037043"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117426245654790171->x:2117501206109037043"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2117512222020612139"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117426245654790171->x:2117512222020612139"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2117514627995082892"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117514627995082892"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2117519274382119422"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117426245654790171->x:2117519274382119422"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2117527525182132287"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117426245654790171->x:2117527525182132287"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2117547412885561478"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2117309127470825508->x:2117547412885561478"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2117557642985975912"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117557642985975912"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2117561134370685180"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117561134370685180"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2117623548587962854"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117623548587962854"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2117625760122822722"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117625760122822722"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "echo:x:2117309127470825508:replies"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "ECHO:x:2117309127470825508->echo:x:2117309127470825508:replies"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "echo:x:2117426245654790171:shares"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "ECHO:x:2117426245654790171->echo:x:2117426245654790171:shares"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "x:2117670796743291007"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117426245654790171->x:2117670796743291007"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "x:2117693602646167796"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "QUOTES:x:2117309127470825508->x:2117693602646167796"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "echo:x:2117426245654790171:replies"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "ECHO:x:2117426245654790171->echo:x:2117426245654790171:replies"
+    },
+    {
+      "t": 67,
+      "op": "add_node",
+      "id": "echo:x:2117309127470825508:shares"
+    },
+    {
+      "t": 68,
+      "op": "add_edge",
+      "id": "ECHO:x:2117309127470825508->echo:x:2117309127470825508:shares"
+    }
+  ]
+}

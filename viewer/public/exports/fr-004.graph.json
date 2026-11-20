@@ -1,0 +1,1529 @@
+{
+  "case": {
+    "id": "fr-004",
+    "title": "Ivermectine : Covid-19 et cancer",
+    "note": {
+      "text": "L’ivermectine est surtout utilisé comme vermifuge en médecine vétérinaire et n’a pas démontré la moindre efficacité contre le virus du Covid, ni contre le cancer.  https://www.who.int/fr/news-room/feature-stories/detail/who-advises-that-ivermectin-only-be-used-to-treat-covid-19-within-clinical-trials    https://sfpt-fr.org/covid19-foire-aux-questions/1373-168-l-ivermectine-antiparasitaire-est-elle-efficace-pour-prévenir-ou-traiter-une-infection-à-la-covid-19    https://factuel.afp.com/doc.afp.com.37UD7T2    https://www.sciencepresse.qc.ca/actualite/2025/01/14/ivermectine-12    https://factuel.afp.com/doc.afp.com.47929ZP    https://sfpt-fr.org/covid19-foire-aux-questions/1373-168-l-ivermectine-antiparasitaire-est-elle-efficace-pour-prévenir-ou-traiter-une-infection-à-la-covid-19    Un surdosage présente des risques.  https://www.lequotidiendumedecin.fr/actus-medicales/medicament/dangereuse-voire-mortelle-livermectine-en-automedication-dans-le-covid-inquiete-les-autorites    https://www.20minutes.fr/monde/etats-unis/4174987-20250925-etats-unis-non-ivermectine-toujours-autorisee-recommandee-contre-covid-19",
+      "created_iso": "2026-11-07T19:12:35Z",
+      "first_shown_iso": "2026-11-07T23:20:26Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2118606814355026066",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T07:30:01Z",
+      "created_ms": 1793950201000,
+      "title": "FAITS CONCERNANT L’IVERMECTINE",
+      "text": "FAITS CONCERNANT L’IVERMECTINE\n\n1 – L’ivermectine prévient les dommages causés par les vaccins à ARNm.\n\n2 – L’ivermectine bloque la pénétration de la protéine Spike dans les cellules.\nDonc, si une personne est vaccinée, il y a de l’espoir ; il est possible de traiter cela avec https://t.co/9DOUPfLWYx",
+      "author": "SanteNutriFR",
+      "metrics": {
+        "likes": 3561,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 154,
+        "views": 0
+      },
+      "image": "media/x_2118606814355026066.jpg",
+      "url": "https://x.com/SanteNutriFR/status/2118606814355026066",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:28c0bcd3ba773d2a",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-09-25T00:00:00Z",
+      "created_ms": 1758758400000,
+      "title": "Non, l’ivermectine n’est toujours pas autorisée aux Etats-Unis contre le Covid-19",
+      "text": "Non, l’ivermectine n’est toujours pas autorisée aux Etats-Unis contre le Covid-19\n\nEtats-Unis : Non, l’ivermectine n’est toujours pas autorisée ou recommandée contre le Covid-19\nFake off•Le Texas est le 5e Etat américain à autoriser l’accès à l’ivermectine sans ordonnance. Toutefois, il s’agit toujours d’un médicament pour traiter les parasites, et n’est toujours pas recommandé co…",
+      "author": "20minutes.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_28c0bcd3ba773d2a.jpg",
+      "url": "https://www.20minutes.fr/monde/etats-unis/4174987-20250925-etats-unis-non-ivermectine-toujours-autorisee-recommandee-contre-covid-19",
+      "has_note": false,
+      "discovery_order": 238,
+      "role": "origin"
+    },
+    {
+      "id": "web:a48a86cdac4232a1",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "factuel.afp.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://factuel.afp.com/doc.afp.com.37UD7T2",
+      "has_note": false,
+      "discovery_order": 239,
+      "role": "origin"
+    },
+    {
+      "id": "web:73b00df3350b14a3",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "factuel.afp.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://factuel.afp.com/doc.afp.com.47929ZP",
+      "has_note": false,
+      "discovery_order": 240,
+      "role": "origin"
+    },
+    {
+      "id": "web:9647e64b686b51b7",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2021-08-24T00:00:00Z",
+      "created_ms": 1629763200000,
+      "title": "« Dangereuse, voire mortelle » : l’ivermectine en automédication dans le Covid inquiète les autorités américaines",
+      "text": "« Dangereuse, voire mortelle » : l’ivermectine en automédication dans le Covid inquiète les autorités américaines\n\nLa popularité croissante de l’ivermectine auprès des Américains est devenue une source d’inquiétude pour la FDA (food and drug administration), l'agence en charge de la sécurité des médicaments aux États-Unis. Ce traitement parasitaire serait de plus en plus utilisé en automédication pour prévenir l…",
+      "author": "lequotidiendumedecin.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_9647e64b686b51b7.jpg",
+      "url": "https://www.lequotidiendumedecin.fr/actus-medicales/medicament/dangereuse-voire-mortelle-livermectine-en-automedication-dans-le-covid-inquiete-les-autorites",
+      "has_note": false,
+      "discovery_order": 241,
+      "role": "origin"
+    },
+    {
+      "id": "web:4afa451596024979",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2025-01-14T00:00:00Z",
+      "created_ms": 1736812800000,
+      "title": "Ivermectine: et de 12",
+      "text": "Ivermectine: et de 12\n\nUne 12e recherche prétendant à une efficacité de l’ivermectine contre la COVID a dû être retirée. Ces 12 recherches rétractées s’ajoutent ainsi à une longue liste d’études douteuses qui n’avaient été que prépubliées et qui n’ont, depuis, jamais été validées.\nÀ lire également\nLa dernière rétractation…",
+      "author": "sciencepresse.qc.ca",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_4afa451596024979.jpg",
+      "url": "https://www.sciencepresse.qc.ca/actualite/2025/01/14/ivermectine-12",
+      "has_note": false,
+      "discovery_order": 242,
+      "role": "origin"
+    },
+    {
+      "id": "web:1c8207a03cb7c6df",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2020-03-18T00:00:00Z",
+      "created_ms": 1584489600000,
+      "title": "#168 L'ivermectine (antiparasitaire) est-elle efficace pour prévenir ou traiter une infection à la COVID-19 ?",
+      "text": "#168 L'ivermectine (antiparasitaire) est-elle efficace pour prévenir ou traiter une infection à la COVID-19 ?\n\n#168 L'ivermectine (antiparasitaire) est-elle efficace pour prévenir ou traiter une infection à la COVID-19 ?\nLa réponse à cette question a fait l'objet d'un consensus d'experts.\nL’ivermectine est un médicament antiparasitaire (comme la chloroquine) possédant des propriétés anti-inflammatoires, elle…",
+      "author": "sfpt-fr.org",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://sfpt-fr.org/covid19-foire-aux-questions/1373-168-l-ivermectine-antiparasitaire-est-elle-efficace-pour-prévenir-ou-traiter-une-infection-à-la-covid-19",
+      "has_note": false,
+      "discovery_order": 243,
+      "role": "origin"
+    },
+    {
+      "id": "web:bc20fa7ebfdd5c2d",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2021-03-31T00:00:00Z",
+      "created_ms": 1617148800000,
+      "title": "L’OMS déconseille d’utiliser l’ivermectine pour traiter la COVID-19 en dehors des essais cliniques",
+      "text": "L’OMS déconseille d’utiliser l’ivermectine pour traiter la COVID-19 en dehors des essais cliniques\n\nLes données actuelles sur l’utilisation de l’ivermectine pour traiter les patients atteints de COVID-19 ne sont pas probantes. En attendant que davantage de données soient disponibles, l’OMS recommande de n’administrer ce médicament que dans le cadre d’essais cliniques.\nCette recommandation, qui s’a…",
+      "author": "who.int",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_bc20fa7ebfdd5c2d.jpg",
+      "url": "https://www.who.int/fr/news-room/feature-stories/detail/who-advises-that-ivermectin-only-be-used-to-treat-covid-19-within-clinical-trials",
+      "has_note": false,
+      "discovery_order": 244,
+      "role": "origin"
+    },
+    {
+      "id": "x:2119504255656583279",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T18:56:07Z",
+      "created_ms": 1794164167000,
+      "title": "L’ivermectine fait aussi revenir l’être aimé (surtout s’il t’a quitté parce que tu avais la gale)",
+      "text": "L’ivermectine fait aussi revenir l’être aimé (surtout s’il t’a quitté parce que tu avais la gale)",
+      "author": "wargonm",
+      "metrics": {
+        "likes": 221,
+        "retweets": 53,
+        "quotes": 0,
+        "replies": 9,
+        "views": 3241
+      },
+      "image": null,
+      "url": "https://x.com/wargonm/status/2119504255656583279",
+      "has_note": false,
+      "discovery_order": 245,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119510519271002235",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T19:21:01Z",
+      "created_ms": 1794165661000,
+      "title": "Ce genre de connard devrait juste aller en prison. ils sont responsables de décès évitable.",
+      "text": "Ce genre de connard devrait juste aller en prison. ils sont responsables de décès évitable.",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 4,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 66
+      },
+      "image": null,
+      "url": "https://x.com/Calnos1/status/2119510519271002235",
+      "has_note": false,
+      "discovery_order": 246,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119243899877118104",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T01:41:34Z",
+      "created_ms": 1794102094000,
+      "title": "Moi j'ai une astuce réelle pour éviter la spike du covid, mais vous voulez pas le faire. (Masquez-vous)",
+      "text": "Moi j'ai une astuce réelle pour éviter la spike du covid, mais vous voulez pas le faire. (Masquez-vous)",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 8,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 154
+      },
+      "image": null,
+      "url": "https://x.com/BiologyAwesome/status/2119243899877118104",
+      "has_note": false,
+      "discovery_order": 248,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119133175293374702",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T18:21:35Z",
+      "created_ms": 1794075695000,
+      "title": "Tout est faux. C’est juste un antiparasitaire (marche aussi sur les poux )",
+      "text": "Tout est faux. C’est juste un antiparasitaire (marche aussi sur les poux )\nArrêtez votre désinformation \nVous n’y connaissez rien.",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 116,
+        "retweets": 13,
+        "quotes": 0,
+        "replies": 10,
+        "views": 2345
+      },
+      "image": null,
+      "url": "https://x.com/drmayo_theone/status/2119133175293374702",
+      "has_note": false,
+      "discovery_order": 249,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2118778767535727076",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T18:53:17Z",
+      "created_ms": 1793991197000,
+      "title": "C'est bien beau tout ça.",
+      "text": "C'est bien beau tout ça.\nMais où peut on en acheter ? Les médecins refusent d'en prescrire et les pharmacies qui en ont sont rares.🙄",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 7,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 3,
+        "views": 145
+      },
+      "image": null,
+      "url": "https://x.com/Ange57480/status/2118778767535727076",
+      "has_note": false,
+      "discovery_order": 250,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119699425102582209",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-09T07:51:39Z",
+      "created_ms": 1794210699000,
+      "title": "Vous êtes des criminels voilà ce que j’en pense.",
+      "text": "Vous êtes des criminels voilà ce que j’en pense. \nToute désinformation médicale devrait faire l’objet de poursuites et de sanctions sévères. \n\nQuand un produit vous promet de tout vous soigner méfiez vous de ce produit comme la peste. \n\nCharlatans !",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 8,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 361
+      },
+      "image": null,
+      "url": "https://x.com/El0dyAntitheist/status/2119699425102582209",
+      "has_note": false,
+      "discovery_order": 251,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2118761926712803334",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T17:46:22Z",
+      "created_ms": 1793987182000,
+      "title": "Alternatives végétales concernant l'activité antiparasitaire :",
+      "text": "Alternatives végétales concernant l'activité antiparasitaire :\n\n1. Cannelle (cinnamaldéhyde) : très forte activité contre l'éclosion des œufs de certains nématodes, notamment Haemonchus contortus, en laboratoire.\n\n2. Anis vert (anéthol) : l'une des molécules les plus actives contre les œufs d'Haemonchus contortus dans une étude comparative.\n\n3. Fenouil (anéthol) : contient de l'anéthol, une molécule dont l'activité contre les œufs de certains nématodes a été démontrée en laboratoire.\n\n4. Carvi (carvone) : la carvone a montré une forte activité inhibitrice sur l'éclosion des œufs de nématodes.\n\n5. Menthe verte (carvone) : contient de la carvone, une substance prometteuse contre certains nématodes, principalement étudiée en laboratoire.\n\n6. Origan (carvacrol, thymol) : activité antiparasitaire sur les œufs, les larves et les adultes de certains nématodes. Des résultats intéressants ont également été obtenus sur des souches résistantes à l'ivermectine.\n\n7. Sarriette (carvacrol, thymol) : contient des molécules aux propriétés antiparasitaires démontrées en laboratoire, notamment contre les nématodes.\n\n8. Thym (thymol, carvacrol) : forte activité sur les œufs et les larves de certains vers intestinaux. Le thymol agit également sur des récepteurs nerveux des parasites et conserve une activité expérimentale sur certaines souches résistantes à l'ivermectine.\n\n9. Nigelle (thymoquinone et autres composés) : réduction de 88,09 % des œufs de parasites intestinaux chez des poulets, contre 93,58 % avec l'ivermectine dans une petite étude comparative. L'effet ne peut cependant pas être attribué à la seule thymoquinone.\n\n10. Clou de girofle (eugénol) : activité sur les œufs, les larves et les adultes de certains nématodes. L'eugénol peut endommager leur cuticule et perturber leur fonctionnement. Certains dérivés chimiques montrent une activité supérieure à celle de l'eugénol.\n\n11. Graines de papaye (isothiocyanate de benzyle et autres composés) : une petite étude clinique menée sur 60 enfants a montré une disparition des parasites détectables dans les selles chez 76,7 % des enfants traités avec une préparation de graines de papaye et de miel, contre 16,7 % avec le miel seul.\n\n12. Armoise absinthe (terpènes et autres composés) : activité vermifuge expérimentale contre certains nématodes intestinaux. Des études animales rapportent une réduction significative de la charge parasitaire, mais les résultats varient selon les extraits.\n\n13. Grenadier, écorce du fruit (tanins, polyphénols) : activité antiparasitaire expérimentale, notamment contre certains vers intestinaux. Les tanins pourraient perturber la cuticule, la mobilité et la reproduction des parasites.\n\n14. Graines de courge (divers composés bioactifs) : activité contre certains vers intestinaux, notamment les ténias. Une petite étude humaine a rapporté l'expulsion complète de ténias chez 75 % des participants ayant reçu des graines de courge seules.\n\n15. Brou de noix noire (juglone et autres composés) : la juglone présente une activité contre certains nématodes en laboratoire, notamment en perturbant leur survie et leur reproduction.",
+      "author": "SanteNutriFR",
+      "metrics": {
+        "likes": 68,
+        "retweets": 23,
+        "quotes": 2,
+        "replies": 2,
+        "views": 3710
+      },
+      "image": null,
+      "url": "https://x.com/SanteNutriFR/status/2118761926712803334",
+      "has_note": false,
+      "discovery_order": 253,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118766397803123095",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T18:04:08Z",
+      "created_ms": 1793988248000,
+      "title": "L’ivermectine est un antiparasitaire d’origine naturelle, dérivé des avermectines produites par une bactérie du sol appelée Streptomyces av…",
+      "text": "L’ivermectine est un antiparasitaire d’origine naturelle, dérivé des avermectines produites par une bactérie du sol appelée Streptomyces avermitilis, découverte au Japon dans les années 1970. Ces molécules sont obtenues par fermentation bactérienne, puis modifiées chimiquement pour produire l’ivermectine.\n\nCertains aliments fermentés présentent également un intérêt pour leurs propriétés antiparasitaires potentielles.\n\nLe kimchi contient des bactéries lactiques dont certaines souches ont montré une forte activité contre des nématodes parasites des plantes, avec jusqu’à 100 % de mortalité des larves en laboratoire.\n\nLa choucroute crue non pasteurisée contient des bactéries lactiques intéressantes pour le microbiote intestinal, mais son efficacité antiparasitaire n’est pas démontrée.\n\nLes légumes lactofermentés apportent diverses bactéries et substances issues de la fermentation. Certaines souches de lactobacilles ont montré des propriétés antiparasitaires expérimentales.\n\nUne souche particulière de Lactobacillus johnsonii a permis de réduire jusqu’à 64,4 % la charge du parasite intestinal Giardia intestinalis chez des souris infectées, notamment grâce à sa capacité à transformer certains acides biliaires en substances défavorables au parasite.\n\nEn résumé, aucun aliment fermenté courant n’est connu pour contenir des quantités significatives d’avermectines, les molécules à l’origine de l’ivermectine. En revanche, certaines bactéries issues de fermentations alimentaires produisent des substances ayant une activité antiparasitaire.\n\nLe kimchi, la choucroute crue et les légumes lactofermentés sont donc intéressants à intégrer à une alimentation variée, notamment pour leur apport en micro-organismes vivants lorsqu’ils ne sont pas pasteurisés.",
+      "author": "SanteNutriFR",
+      "metrics": {
+        "likes": 39,
+        "retweets": 11,
+        "quotes": 1,
+        "replies": 4,
+        "views": 2754
+      },
+      "image": null,
+      "url": "https://x.com/SanteNutriFR/status/2118766397803123095",
+      "has_note": false,
+      "discovery_order": 254,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118633603231776840",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T09:16:27Z",
+      "created_ms": 1793956587000,
+      "title": "@SanteNutriFR @YvesPDB J’en suis convaincue",
+      "text": "@SanteNutriFR @YvesPDB J’en suis convaincue\nMais où s’en procurer quand ton médecin refuse de te le prescrire et quand la pharmacie même en payant de ta poche refuse de t’en délivrer ?",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 59,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 22,
+        "views": 3097
+      },
+      "image": null,
+      "url": "https://x.com/Adapillepapa/status/2118633603231776840",
+      "has_note": false,
+      "discovery_order": 255,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118648664264679669",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T10:16:18Z",
+      "created_ms": 1793960178000,
+      "title": "@SanteNutriFR que sur ordonnance en France, alors que vendue en distributeurs automatiques au Mexique",
+      "text": "@SanteNutriFR que sur ordonnance en France, alors que vendue en distributeurs automatiques au Mexique",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 31,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 14,
+        "views": 2263
+      },
+      "image": null,
+      "url": "https://x.com/ThibaudClaudin1/status/2118648664264679669",
+      "has_note": false,
+      "discovery_order": 256,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118664709125685524",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T11:20:04Z",
+      "created_ms": 1793964004000,
+      "title": "@SanteNutriFR Comme ce super médicament ne coûte pas cher, ils ne veulent pas le prescrire...",
+      "text": "@SanteNutriFR Comme ce super médicament ne coûte pas cher, ils ne veulent pas le prescrire...",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 15,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 7,
+        "views": 1610
+      },
+      "image": null,
+      "url": "https://x.com/valerie7456/status/2118664709125685524",
+      "has_note": false,
+      "discovery_order": 257,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118754950914142631",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T17:18:39Z",
+      "created_ms": 1793985519000,
+      "title": "@SanteNutriFR comment obtenir l'ivermctine (12 mg) alors qu'en pharmacie d'officine on ne peut avoir que de misérables comprimés dosés à se…",
+      "text": "@SanteNutriFR comment obtenir l'ivermctine (12 mg) alors qu'en pharmacie d'officine on ne peut avoir que de misérables comprimés dosés à seult 3 mg, et encore - avec une ordonnance à cause de cette sal@pe de triple-Buze ? Plus de médecin \"traitant\", plus d'IVM !\n#Macrondégage #nNuremberg2",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 10,
+        "retweets": 2,
+        "quotes": 1,
+        "replies": 9,
+        "views": 1509
+      },
+      "image": null,
+      "url": "https://x.com/Nimbux_1/status/2118754950914142631",
+      "has_note": false,
+      "discovery_order": 258,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118751759451709503",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T17:05:58Z",
+      "created_ms": 1793984758000,
+      "title": "@SanteNutriFR Prenez du BM. Le principe actif chimique de base est le même. Interresez vous a cette molécule créé en 1895 d'abord comme col…",
+      "text": "@SanteNutriFR Prenez du BM. Le principe actif chimique de base est le même. Interresez vous a cette molécule créé en 1895 d'abord comme colorant pour textile, ensuite comme agent révélateur pour les scientifiques et le visionnage au microscope, et enfin comme produit médical.",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 9,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 2,
+        "views": 1821
+      },
+      "image": null,
+      "url": "https://x.com/mineurisole/status/2118751759451709503",
+      "has_note": false,
+      "discovery_order": 259,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118828308028850305",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T22:10:09Z",
+      "created_ms": 1794003009000,
+      "title": "@SanteNutriFR Can you get ivermectin and febedazol and mebendazole in Canada? Link if so please.",
+      "text": "@SanteNutriFR Can you get ivermectin and febedazol and mebendazole in Canada? Link if so please.",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 9,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 20,
+        "views": 1158
+      },
+      "image": null,
+      "url": "https://x.com/wacecase/status/2118828308028850305",
+      "has_note": false,
+      "discovery_order": 260,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118696473823158711",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T13:26:17Z",
+      "created_ms": 1793971577000,
+      "title": "@SanteNutriFR impossible de trouver de l'ivermectine... dans quels pays peut on se faire soigner à l'ivermectine?",
+      "text": "@SanteNutriFR impossible de trouver de l'ivermectine... dans quels pays peut on se faire soigner à l'ivermectine?",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 8,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 14,
+        "views": 1706
+      },
+      "image": null,
+      "url": "https://x.com/myriam_doux/status/2118696473823158711",
+      "has_note": false,
+      "discovery_order": 261,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118674210826432936",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T11:57:49Z",
+      "created_ms": 1793966269000,
+      "title": "@SanteNutriFR Peut-on prendre de l'ivermectine par prévention si l'on souffre d'aucune maladie et non vacciné ?",
+      "text": "@SanteNutriFR Peut-on prendre de l'ivermectine par prévention si l'on souffre d'aucune maladie et non vacciné ?",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 6,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 13,
+        "views": 2097
+      },
+      "image": null,
+      "url": "https://x.com/Jonas421926/status/2118674210826432936",
+      "has_note": false,
+      "discovery_order": 262,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118699523270910435",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T13:38:24Z",
+      "created_ms": 1793972304000,
+      "title": "@SanteNutriFR Ouù en trouve-t-on ?!?!",
+      "text": "@SanteNutriFR Ouù en trouve-t-on ?!?!",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 5,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 11,
+        "views": 1088
+      },
+      "image": null,
+      "url": "https://x.com/sylvieepe/status/2118699523270910435",
+      "has_note": false,
+      "discovery_order": 263,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118728677252886747",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T15:34:15Z",
+      "created_ms": 1793979255000,
+      "title": "@SanteNutriFR C'est bien mais où se le procurer ?? Car interdit en France il me semble🤔",
+      "text": "@SanteNutriFR C'est bien mais où se le procurer ?? Car interdit en France il me semble🤔",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 5,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 8,
+        "views": 1200
+      },
+      "image": null,
+      "url": "https://x.com/Golif1967/status/2118728677252886747",
+      "has_note": false,
+      "discovery_order": 264,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118940017691128278",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T05:34:02Z",
+      "created_ms": 1794029642000,
+      "title": "@SanteNutriFR En Suisse les pharmacies qui en produisait on reçu l’ordre d’arrêter, les douanes vous confisquent vos commandes à l’étranger…",
+      "text": "@SanteNutriFR En Suisse les pharmacies qui en produisait on reçu l’ordre d’arrêter, les douanes vous confisquent vos commandes à l’étranger et vous menacent. Donc il reste le jeûne et les antiparasitaires naturels. Pour les herbes d’artémisia elle sont interdites à l’importation !!!",
+      "author": "DiegoPerezGM",
+      "metrics": {
+        "likes": 4,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 5,
+        "views": 476
+      },
+      "image": null,
+      "url": "https://x.com/DiegoPerezGM/status/2118940017691128278",
+      "has_note": false,
+      "discovery_order": 265,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118994530754265549",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T09:10:39Z",
+      "created_ms": 1794042639000,
+      "title": "@SanteNutriFR Ou peut-on trouver l’ivermectine ?",
+      "text": "@SanteNutriFR Ou peut-on trouver l’ivermectine ?\nMon pharmacien me dit de ne pas connaître ce produit.\nMerci",
+      "author": "Compte X #16",
+      "metrics": {
+        "likes": 3,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 9,
+        "views": 577
+      },
+      "image": null,
+      "url": "https://x.com/PicotAnnie/status/2118994530754265549",
+      "has_note": false,
+      "discovery_order": 267,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118850640562774209",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T23:38:53Z",
+      "created_ms": 1794008333000,
+      "title": "@SanteNutriFR Le point 2 est crucial: empêcher la spike de rentrer dans les cellules résout le problème à la source",
+      "text": "@SanteNutriFR Le point 2 est crucial: empêcher la spike de rentrer dans les cellules résout le problème à la source",
+      "author": "Compte X #17",
+      "metrics": {
+        "likes": 5,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 3,
+        "views": 732
+      },
+      "image": null,
+      "url": "https://x.com/RobertCuen/status/2118850640562774209",
+      "has_note": false,
+      "discovery_order": 268,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118737558213447949",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T16:09:32Z",
+      "created_ms": 1793981372000,
+      "title": "@SanteNutriFR Et en France tu te le procures comment ? 🤔🤔",
+      "text": "@SanteNutriFR Et en France tu te le procures comment ? 🤔🤔",
+      "author": "Compte X #18",
+      "metrics": {
+        "likes": 5,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 10,
+        "views": 1394
+      },
+      "image": null,
+      "url": "https://x.com/TipyDom/status/2118737558213447949",
+      "has_note": false,
+      "discovery_order": 269,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118782553230569730",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T19:08:20Z",
+      "created_ms": 1793992100000,
+      "title": "@SanteNutriFR Ok mais où l'acheter en France sans une ordonnance d'un médecin qu'on aura pas?",
+      "text": "@SanteNutriFR Ok mais où l'acheter en France sans une ordonnance d'un médecin qu'on aura pas?\nOù, bien beau toutes ces informations, sans possibilité d'action derrière, ça sert à rien.",
+      "author": "Compte X #19",
+      "metrics": {
+        "likes": 4,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 10,
+        "views": 903
+      },
+      "image": null,
+      "url": "https://x.com/ilatiere7/status/2118782553230569730",
+      "has_note": false,
+      "discovery_order": 272,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118771796786692526",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T18:25:35Z",
+      "created_ms": 1793989535000,
+      "title": "@SanteNutriFR And you can show us links and references to studies that prove all of these varied benefits, many of which I have never heard…",
+      "text": "@SanteNutriFR And you can show us links and references to studies that prove all of these varied benefits, many of which I have never heard of in my extensive research? Thanks",
+      "author": "Compte X #20",
+      "metrics": {
+        "likes": 3,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 4,
+        "views": 1063
+      },
+      "image": null,
+      "url": "https://x.com/Charles30705578/status/2118771796786692526",
+      "has_note": false,
+      "discovery_order": 273,
+      "role": "reply"
+    },
+    {
+      "id": "x:2118832512067596366",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-06T22:26:51Z",
+      "created_ms": 1794004011000,
+      "title": "@SanteNutriFR Malheureusement quasi impossible de le retrouver au Canada.",
+      "text": "@SanteNutriFR Malheureusement quasi impossible de le retrouver au Canada.",
+      "author": "Compte X #21",
+      "metrics": {
+        "likes": 4,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 5,
+        "views": 527
+      },
+      "image": null,
+      "url": "https://x.com/VillemaireRach1/status/2118832512067596366",
+      "has_note": false,
+      "discovery_order": 274,
+      "role": "reply"
+    },
+    {
+      "id": "tg:trottasilvano/40328",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2025-01-04T06:18:46Z",
+      "created_ms": 1735971526000,
+      "title": "Ce médecin traite ses patients atteints de cancer avec de de l' ivermectine , du mébendazole et du fenbendazole. Et ils commencent à lui fa…",
+      "text": "Ce médecin traite ses patients atteints de cancer avec de de l' ivermectine , du mébendazole et du fenbendazole. Et ils commencent à lui faire part des résultats de leurs tests et les témoignages sont à couper le souffle ! Les trolls de Big Pharma suffoquent.... https://x.com/makismd/status/1875265828842590279?s=46&t=el6_DPv2BxD85K-hXjASWw",
+      "author": "trottasilvano",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 69500
+      },
+      "image": null,
+      "url": "https://t.me/trottasilvano/40328",
+      "has_note": false,
+      "discovery_order": 357,
+      "role": "amplifier"
+    },
+    {
+      "id": "tg:trottasilvano/39897",
+      "kind": "post",
+      "platform": "telegram",
+      "lane": "telegram",
+      "time_iso": "2024-12-17T17:51:09Z",
+      "created_ms": 1734457869000,
+      "title": "Plusieurs études l'ont démontré, mais cela ne plait pas à Big Pharma. Une patiente de 70 ans atteinte d’un cancer du sein de stade 4 avec m…",
+      "text": "Plusieurs études l'ont démontré, mais cela ne plait pas à Big Pharma. Une patiente de 70 ans atteinte d’un cancer du sein de stade 4 avec métastases osseuses et cérébrales constate une amélioration spectaculaire de sa qualité de vie ! https://pgibertie.com/2024/12/16/une-patiente-de-70-ans-atteinte-dun-cancer-du-sein-de-stade-4-avec-metastases-osseuses-et-cerebrales-constate-une-amelioration-spectaculaire-de-sa-qualite-de-vie/",
+      "author": "trottasilvano",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 64800
+      },
+      "image": null,
+      "url": "https://t.me/trottasilvano/39897",
+      "has_note": false,
+      "discovery_order": 358,
+      "role": "amplifier"
+    },
+    {
+      "id": "echo:x:2118606814355026066:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T21:19:34Z",
+      "created_ms": 1794086374000,
+      "title": "+2 shares",
+      "text": "+2 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2118606814355026066:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T15:06:05Z",
+      "created_ms": 1794063965000,
+      "title": "+6 replies",
+      "text": "+6 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2118606814355026066->x:2119504255656583279",
+      "source": "x:2118606814355026066",
+      "target": "x:2119504255656583279",
+      "type": "QUOTES",
+      "delta_t_ms": 213966000,
+      "confidence": 1.0,
+      "weight": 7.872
+    },
+    {
+      "id": "QUOTES:x:2118606814355026066->x:2119510519271002235",
+      "source": "x:2118606814355026066",
+      "target": "x:2119510519271002235",
+      "type": "QUOTES",
+      "delta_t_ms": 215460000,
+      "confidence": 1.0,
+      "weight": 3.27
+    },
+    {
+      "id": "QUOTES:x:2118606814355026066->x:2119243899877118104",
+      "source": "x:2118606814355026066",
+      "target": "x:2119243899877118104",
+      "type": "QUOTES",
+      "delta_t_ms": 151893000,
+      "confidence": 1.0,
+      "weight": 4.138
+    },
+    {
+      "id": "QUOTES:x:2118606814355026066->x:2119133175293374702",
+      "source": "x:2118606814355026066",
+      "target": "x:2119133175293374702",
+      "type": "QUOTES",
+      "delta_t_ms": 125494000,
+      "confidence": 1.0,
+      "weight": 6.959
+    },
+    {
+      "id": "QUOTES:x:2118606814355026066->x:2118778767535727076",
+      "source": "x:2118606814355026066",
+      "target": "x:2118778767535727076",
+      "type": "QUOTES",
+      "delta_t_ms": 40996000,
+      "confidence": 1.0,
+      "weight": 4.55
+    },
+    {
+      "id": "QUOTES:x:2118606814355026066->x:2119699425102582209",
+      "source": "x:2118606814355026066",
+      "target": "x:2119699425102582209",
+      "type": "QUOTES",
+      "delta_t_ms": 260498000,
+      "confidence": 1.0,
+      "weight": 3.917
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118761926712803334",
+      "source": "x:2118606814355026066",
+      "target": "x:2118761926712803334",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 36981000,
+      "confidence": 1.0,
+      "weight": 6.775
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118766397803123095",
+      "source": "x:2118606814355026066",
+      "target": "x:2118766397803123095",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 38047000,
+      "confidence": 1.0,
+      "weight": 6.092
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118633603231776840",
+      "source": "x:2118606814355026066",
+      "target": "x:2118633603231776840",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6386000,
+      "confidence": 1.0,
+      "weight": 6.141
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118648664264679669",
+      "source": "x:2118606814355026066",
+      "target": "x:2118648664264679669",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9977000,
+      "confidence": 1.0,
+      "weight": 5.442
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118664709125685524",
+      "source": "x:2118606814355026066",
+      "target": "x:2118664709125685524",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 13803000,
+      "confidence": 1.0,
+      "weight": 4.679
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118754950914142631",
+      "source": "x:2118606814355026066",
+      "target": "x:2118754950914142631",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 35318000,
+      "confidence": 1.0,
+      "weight": 4.679
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118751759451709503",
+      "source": "x:2118606814355026066",
+      "target": "x:2118751759451709503",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 34557000,
+      "confidence": 1.0,
+      "weight": 4.233
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118828308028850305",
+      "source": "x:2118606814355026066",
+      "target": "x:2118828308028850305",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 52808000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118696473823158711",
+      "source": "x:2118606814355026066",
+      "target": "x:2118696473823158711",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 21376000,
+      "confidence": 1.0,
+      "weight": 4.233
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118674210826432936",
+      "source": "x:2118606814355026066",
+      "target": "x:2118674210826432936",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 16068000,
+      "confidence": 1.0,
+      "weight": 4.033
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118699523270910435",
+      "source": "x:2118606814355026066",
+      "target": "x:2118699523270910435",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 22103000,
+      "confidence": 1.0,
+      "weight": 3.471
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118728677252886747",
+      "source": "x:2118606814355026066",
+      "target": "x:2118728677252886747",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 29054000,
+      "confidence": 1.0,
+      "weight": 3.917
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118940017691128278",
+      "source": "x:2118606814355026066",
+      "target": "x:2118940017691128278",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 79441000,
+      "confidence": 1.0,
+      "weight": 3.27
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118994530754265549",
+      "source": "x:2118606814355026066",
+      "target": "x:2118994530754265549",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 92438000,
+      "confidence": 1.0,
+      "weight": 3.641
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118850640562774209",
+      "source": "x:2118606814355026066",
+      "target": "x:2118850640562774209",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 58132000,
+      "confidence": 1.0,
+      "weight": 3.471
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118737558213447949",
+      "source": "x:2118606814355026066",
+      "target": "x:2118737558213447949",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 31171000,
+      "confidence": 1.0,
+      "weight": 3.917
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118782553230569730",
+      "source": "x:2118606814355026066",
+      "target": "x:2118782553230569730",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 41899000,
+      "confidence": 1.0,
+      "weight": 3.787
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118771796786692526",
+      "source": "x:2118606814355026066",
+      "target": "x:2118771796786692526",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 39334000,
+      "confidence": 1.0,
+      "weight": 3.471
+    },
+    {
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118832512067596366",
+      "source": "x:2118606814355026066",
+      "target": "x:2118832512067596366",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 53810000,
+      "confidence": 1.0,
+      "weight": 3.27
+    },
+    {
+      "id": "NOTE_CITES:web:bc20fa7ebfdd5c2d->x:2118606814355026066",
+      "source": "web:bc20fa7ebfdd5c2d",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 176801401000,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "NOTE_CITES:web:1c8207a03cb7c6df->x:2118606814355026066",
+      "source": "web:1c8207a03cb7c6df",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 209460601000,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "NOTE_CITES:web:a48a86cdac4232a1->x:2118606814355026066",
+      "source": "web:a48a86cdac4232a1",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "NOTE_CITES:web:4afa451596024979->x:2118606814355026066",
+      "source": "web:4afa451596024979",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 57137401000,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "NOTE_CITES:web:73b00df3350b14a3->x:2118606814355026066",
+      "source": "web:73b00df3350b14a3",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "NOTE_CITES:web:9647e64b686b51b7->x:2118606814355026066",
+      "source": "web:9647e64b686b51b7",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 164187001000,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "NOTE_CITES:web:28c0bcd3ba773d2a->x:2118606814355026066",
+      "source": "web:28c0bcd3ba773d2a",
+      "target": "x:2118606814355026066",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 35191801000,
+      "confidence": 1.0,
+      "weight": 10.496
+    },
+    {
+      "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:shares",
+      "source": "x:2118606814355026066",
+      "target": "echo:x:2118606814355026066:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 136173000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:replies",
+      "source": "x:2118606814355026066",
+      "target": "echo:x:2118606814355026066:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 113764000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2118606814355026066"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:1c8207a03cb7c6df"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:1c8207a03cb7c6df->x:2118606814355026066"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:bc20fa7ebfdd5c2d"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:bc20fa7ebfdd5c2d->x:2118606814355026066"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:9647e64b686b51b7"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:9647e64b686b51b7->x:2118606814355026066"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:4afa451596024979"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:4afa451596024979->x:2118606814355026066"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "web:28c0bcd3ba773d2a"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:28c0bcd3ba773d2a->x:2118606814355026066"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "web:a48a86cdac4232a1"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:a48a86cdac4232a1->x:2118606814355026066"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "web:73b00df3350b14a3"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:73b00df3350b14a3->x:2118606814355026066"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "tg:trottasilvano/39897"
+    },
+    {
+      "t": 16,
+      "op": "add_node",
+      "id": "tg:trottasilvano/40328"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2118633603231776840"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118633603231776840"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2118648664264679669"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118648664264679669"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2118664709125685524"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118664709125685524"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2118674210826432936"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118674210826432936"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2118696473823158711"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118696473823158711"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2118699523270910435"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118699523270910435"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2118728677252886747"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118728677252886747"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2118737558213447949"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118737558213447949"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2118751759451709503"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118751759451709503"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2118754950914142631"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118754950914142631"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2118761926712803334"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118761926712803334"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2118766397803123095"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118766397803123095"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2118771796786692526"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118771796786692526"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2118778767535727076"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "QUOTES:x:2118606814355026066->x:2118778767535727076"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2118782553230569730"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118782553230569730"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2118828308028850305"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118828308028850305"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2118832512067596366"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118832512067596366"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2118850640562774209"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118850640562774209"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2118940017691128278"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118940017691128278"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2118994530754265549"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2118606814355026066->x:2118994530754265549"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "echo:x:2118606814355026066:replies"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:replies"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2119133175293374702"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "QUOTES:x:2118606814355026066->x:2119133175293374702"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "echo:x:2118606814355026066:shares"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:shares"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "x:2119243899877118104"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "QUOTES:x:2118606814355026066->x:2119243899877118104"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "x:2119504255656583279"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "QUOTES:x:2118606814355026066->x:2119504255656583279"
+    },
+    {
+      "t": 67,
+      "op": "add_node",
+      "id": "x:2119510519271002235"
+    },
+    {
+      "t": 68,
+      "op": "add_edge",
+      "id": "QUOTES:x:2118606814355026066->x:2119510519271002235"
+    },
+    {
+      "t": 69,
+      "op": "add_node",
+      "id": "x:2119699425102582209"
+    },
+    {
+      "t": 70,
+      "op": "add_edge",
+      "id": "QUOTES:x:2118606814355026066->x:2119699425102582209"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Hand-picked French cases (Phase 1 MVP)
+cases:
+  - case_id: fr-001
+    title: "Amendement I-1358 : taxe au Go"
+    seed_tweet_id: "2117509892575821965"
+    note_id: "2117581858607165753"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-002
+    title: "Mélenchon, Crimée et Russie"
+    seed_tweet_id: "2119123615774040072"
+    note_id: "2119211972608635296"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-003
+    title: "DPI-A : embryons et trisomie 21"
+    seed_tweet_id: "2117426245654790171"
+    note_id: "2117543886797013202"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: fr-004
+    title: "Ivermectine : Covid-19 et cancer"
+    seed_tweet_id: "2118606814355026066"
+    note_id: "2119146011524567367"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: ["trottasilvano"]
+    telegram_queries: ["ivermectine"]
+
+  - case_id: fr-005
+    title: "Ukraine et guerre hybride russe"
+    seed_tweet_id: "1993029855936757826"
+    note_id: "1993403165786468828"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: ["stratpol"]
+    telegram_queries: ["sabotage", "nucléaire"]

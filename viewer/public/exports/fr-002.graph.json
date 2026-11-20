@@ -1,0 +1,1501 @@
+{
+  "case": {
+    "id": "fr-002",
+    "title": "Mélenchon, Crimée et Russie",
+    "note": {
+      "text": "M. Mélenchon a célébré comme une &quot;bonne nouvelle&quot; l'annexion de la Crimée par la Russie.  https://melenchon.fr/2015/05/04/contributions-sur-lukraine-et-la-russie/#art10  Il s'est opposé à sanctionner la Russie.   https://melenchon.fr/2015/05/04/contributions-sur-lukraine-et-la-russie/#art43  A voté pour interrompre les partenariats avec l'Ukraine pour &quot;ne pas provoquer&quot; la Russie.   https://melenchon.fr/2015/05/04/contributions-sur-lukraine-et-la-russie/#art37  A félicité M. Poutine pour son action en Syrie.  https://www.franceinfo.fr/monde/proche-orient/offensive-jihadiste-en-irak/video-melenchon-felicite-poutine-pource-que-fait-la-russie-en-syrie_1324879.html",
+      "created_iso": "2026-11-07T23:34:41Z",
+      "first_shown_iso": "2026-11-08T06:48:38Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2119123615774040072",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T17:43:36Z",
+      "created_ms": 1794073416000,
+      "title": "Le prochain qui me sort que le vieux est pro Poutine sera placé dans la case des désinformateurs (et bloqué en conséquence)",
+      "text": "Le prochain qui me sort que le vieux est pro Poutine sera placé dans la case des désinformateurs (et bloqué en conséquence)",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 64,
+        "retweets": 10,
+        "quotes": 130,
+        "replies": 50,
+        "views": 140242
+      },
+      "image": null,
+      "url": "https://x.com/Fernael0/status/2119123615774040072",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "x:2119112894671622494",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T17:00:59Z",
+      "created_ms": 1794070859000,
+      "title": "Mélenchon on Ukraine and Russia in his Bourget speech and biggest political rally so far - 20 000 peoples - :",
+      "text": "Mélenchon on Ukraine and Russia in his Bourget speech and biggest political rally so far - 20 000 peoples - : \n\n- \" We will enter frankly in the settlement of the Russian invasion of Ukraine because us french who has been invaded four times by our neighbor will never accept https://t.co/J0oq01a5F5",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 176,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 14,
+        "views": 0
+      },
+      "image": "media/x_2119112894671622494.jpg",
+      "url": "https://x.com/ZeodrakeV/status/2119112894671622494",
+      "has_note": false,
+      "discovery_order": 83,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "web:b059a00ca9d4fb18",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2016-02-21T00:00:00Z",
+      "created_ms": 1456012800000,
+      "title": "VIDEO. Mélenchon \"félicite\" Poutine pour ce que fait la Russie en Syrie",
+      "text": "VIDEO. Mélenchon \"félicite\" Poutine pour ce que fait la Russie en Syrie\n\nMélenchon \"félicite\" Poutine pour ce que fait la Russie en Syrie\nCet article date de plus de dix ans.\nLe coprésident du Parti de gauche était l'invité de \"On n'est pas couché\", samedi soir sur France 2.\nIl ne l'avait jamais dit aussi directement. Invité de l'émission \"On n'est pas couché\", samedi 20…",
+      "author": "franceinfo.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_b059a00ca9d4fb18.jpg",
+      "url": "https://www.franceinfo.fr/monde/proche-orient/offensive-jihadiste-en-irak/video-melenchon-felicite-poutine-pource-que-fait-la-russie-en-syrie_1324879.html",
+      "has_note": false,
+      "discovery_order": 84,
+      "role": "origin"
+    },
+    {
+      "id": "web:907dc9eb51f8ce35",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2015-05-04T00:00:00Z",
+      "created_ms": 1430697600000,
+      "title": "Contributions sur l'Ukraine et la Russie",
+      "text": "Contributions sur l'Ukraine et la Russie\n\nContributions sur l’Ukraine et la Russie\n- « François Hollande est euro-servile » – Invité de RTL le 25 février 2014\n- L’Ukraine, nouvelle frontière américaine – Extrait de note de blog du 25 février 2014\n- L’UE soutien l’extrême droite ukrainienne – Session du 24 au 27 février 2014\n- Avis aux Micke…",
+      "author": "melenchon.fr",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://melenchon.fr/2015/05/04/contributions-sur-lukraine-et-la-russie/#art10",
+      "has_note": false,
+      "discovery_order": 85,
+      "role": "origin"
+    },
+    {
+      "id": "x:2119420817855369672",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T13:24:34Z",
+      "created_ms": 1794144274000,
+      "title": "Vu la note de communauté que vous vous prenez, vous allez y passer la journée",
+      "text": "Vu la note de communauté que vous vous prenez, vous allez y passer la journée",
+      "author": "BrunoTertrais",
+      "metrics": {
+        "likes": 2329,
+        "retweets": 274,
+        "quotes": 1,
+        "replies": 26,
+        "views": 37237
+      },
+      "image": null,
+      "url": "https://x.com/BrunoTertrais/status/2119420817855369672",
+      "has_note": false,
+      "discovery_order": 86,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119183332894482655",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T21:40:53Z",
+      "created_ms": 1794087653000,
+      "title": "Aller.",
+      "text": "Aller.\nJuste un petit texte pondu par Méluche après l’annexion de la Crimée.\nDe rien. https://t.co/uJdrMHAN4D",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 1674,
+        "retweets": 383,
+        "quotes": 15,
+        "replies": 29,
+        "views": 38959
+      },
+      "image": "media/x_2119183332894482655.jpg",
+      "url": "https://x.com/pampakIng/status/2119183332894482655",
+      "has_note": false,
+      "discovery_order": 87,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119179437300420731",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T21:25:24Z",
+      "created_ms": 1794086724000,
+      "title": "Mélenchon a TOUJOURS été du côté de Poutine et des dictateurs. Voter Mélenchon, c’est voter pour un mec qui soutient des monstres. https://…",
+      "text": "Mélenchon a TOUJOURS été du côté de Poutine et des dictateurs. Voter Mélenchon, c’est voter pour un mec qui soutient des monstres. https://t.co/SXzb3PwULg",
+      "author": "VolodimirZelen1",
+      "metrics": {
+        "likes": 782,
+        "retweets": 190,
+        "quotes": 4,
+        "replies": 10,
+        "views": 5287
+      },
+      "image": "media/x_2119179437300420731.jpg",
+      "url": "https://x.com/VolodimirZelen1/status/2119179437300420731",
+      "has_note": false,
+      "discovery_order": 88,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119176748256383140",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T21:14:43Z",
+      "created_ms": 1794086083000,
+      "title": "Le vieux est pro Poutine et son parti et tous ses adhérents/militants/élus font le jeu de la Russie.",
+      "text": "Le vieux est pro Poutine et son parti et tous ses adhérents/militants/élus font le jeu de la Russie.",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 61,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 3,
+        "views": 1017
+      },
+      "image": null,
+      "url": "https://x.com/JeromePio/status/2119176748256383140",
+      "has_note": false,
+      "discovery_order": 89,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119819823114833945",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-09T15:50:04Z",
+      "created_ms": 1794239404000,
+      "title": "Mélenchon a célébré comme une \"bonne nouvelle\" l'annexion de la Crimée par la Russie. https://t.co/f7khT2KDaL",
+      "text": "Mélenchon a célébré comme une \"bonne nouvelle\" l'annexion de la Crimée par la Russie. https://t.co/f7khT2KDaL \nIl s'est opposé à sanctionner la Russie.  https://t.co/JvGc8zdYwW  \nIla a voté pour interrompre les partenariats avec l'Ukraine pour \"ne pas provoquer\" la Russie.  https://t.co/Lkz3Lx6Kif \nIl a félicité Poutine pour son action en Syrie. https://t.co/YHLVv6fTj0\nC'est objectivement un allié - ou un idiot utile - du Kremlin.",
+      "author": "moreauchevrolet",
+      "metrics": {
+        "likes": 38,
+        "retweets": 14,
+        "quotes": 1,
+        "replies": 3,
+        "views": 1630
+      },
+      "image": null,
+      "url": "https://x.com/moreauchevrolet/status/2119819823114833945",
+      "has_note": false,
+      "discovery_order": 90,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2119302525849354705",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T05:34:31Z",
+      "created_ms": 1794116071000,
+      "title": "Le vieux est pro Poutine.",
+      "text": "Le vieux est pro Poutine.",
+      "author": "SLT_Torrens",
+      "metrics": {
+        "likes": 134,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2163
+      },
+      "image": null,
+      "url": "https://x.com/SLT_Torrens/status/2119302525849354705",
+      "has_note": false,
+      "discovery_order": 94,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119494882238599176",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T18:18:52Z",
+      "created_ms": 1794161932000,
+      "title": "Bah, oui, le vieux est pro-#Poutine 🤷‍♀️",
+      "text": "Bah, oui, le vieux est pro-#Poutine 🤷‍♀️\nVoir la note 👇",
+      "author": "Margotte57000",
+      "metrics": {
+        "likes": 9,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 0,
+        "views": 426
+      },
+      "image": null,
+      "url": "https://x.com/Margotte57000/status/2119494882238599176",
+      "has_note": false,
+      "discovery_order": 95,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119180723185656079",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T21:30:31Z",
+      "created_ms": 1794087031000,
+      "title": "Il ferme quand même les commentaires histoire que ça se voit pas trop.",
+      "text": "Il ferme quand même les commentaires histoire que ça se voit pas trop.",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 14,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 331
+      },
+      "image": null,
+      "url": "https://x.com/MutMutandis/status/2119180723185656079",
+      "has_note": false,
+      "discovery_order": 97,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119147618211168546",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T19:18:58Z",
+      "created_ms": 1794079138000,
+      "title": "Il n'est pas pro-Poutine, juste contre tout ce qui peut l'ennuyer vraiment (c'est à dire aider financièrement et militairement le pays qu'i…",
+      "text": "Il n'est pas pro-Poutine, juste contre tout ce qui peut l'ennuyer vraiment (c'est à dire aider financièrement et militairement le pays qu'il agresse), c'est évidemment totalement différent 🥸",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 174,
+        "retweets": 14,
+        "quotes": 0,
+        "replies": 5,
+        "views": 2740
+      },
+      "image": null,
+      "url": "https://x.com/Toyec_PE/status/2119147618211168546",
+      "has_note": false,
+      "discovery_order": 99,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119194254384009242",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T22:24:17Z",
+      "created_ms": 1794090257000,
+      "title": "Combien de fois vais-je devoir sortir le billet de blog personnel de Mélenchon légitimant l'annexion de la Crimée et s'en félicitant par ha…",
+      "text": "Combien de fois vais-je devoir sortir le billet de blog personnel de Mélenchon légitimant l'annexion de la Crimée et s'en félicitant par haine de l'OTAN ?",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 330,
+        "retweets": 32,
+        "quotes": 0,
+        "replies": 9,
+        "views": 4303
+      },
+      "image": null,
+      "url": "https://x.com/FranceLumieres/status/2119194254384009242",
+      "has_note": false,
+      "discovery_order": 102,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119323208713408886",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T06:56:42Z",
+      "created_ms": 1794121002000,
+      "title": "Le vieux Janluk est poutinophile.",
+      "text": "Le vieux Janluk est poutinophile.",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 116,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 5,
+        "views": 1238
+      },
+      "image": null,
+      "url": "https://x.com/Podgorny3/status/2119323208713408886",
+      "has_note": false,
+      "discovery_order": 103,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119489591057256808",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T17:57:51Z",
+      "created_ms": 1794160671000,
+      "title": "Bichette…",
+      "text": "Bichette…\nIl voulait bloquer tous ceux qui ont plus de deux semaines de mémoire mais bloque les réponses au bout de cinquante rappels à la réalité.",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 52,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 2,
+        "views": 791
+      },
+      "image": null,
+      "url": "https://x.com/Nicolas_Jacob_/status/2119489591057256808",
+      "has_note": false,
+      "discovery_order": 108,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119447780145975633",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T15:11:42Z",
+      "created_ms": 1794150702000,
+      "title": "Il va falloir bloquer les notes de la communauté des lecteurs",
+      "text": "Il va falloir bloquer les notes de la communauté des lecteurs",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 39,
+        "retweets": 8,
+        "quotes": 0,
+        "replies": 2,
+        "views": 558
+      },
+      "image": null,
+      "url": "https://x.com/Christi31810088/status/2119447780145975633",
+      "has_note": false,
+      "discovery_order": 112,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119403501113458949",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T12:15:45Z",
+      "created_ms": 1794140145000,
+      "title": "Ce n'est pas parce que la vérité ne te plait pas qu'elle cesse d'être vraie. JLM (parce qu'on va arrêter avec les surnoms comme si c'était…",
+      "text": "Ce n'est pas parce que la vérité ne te plait pas qu'elle cesse d'être vraie. JLM (parce qu'on va arrêter avec les surnoms comme si c'était un membre de la famille) n'a de problèmes avec l'impérialisme uniquement quand occidental. Sur la Chine et la russie, il est aussi critique que De Villiers sur l'inceste.\n\nBloque moi, vas-y. Ça ne changera pas les faits, même quand ils ne te plaisent  pas.",
+      "author": "NAFOfrumzl",
+      "metrics": {
+        "likes": 31,
+        "retweets": 2,
+        "quotes": 1,
+        "replies": 1,
+        "views": 908
+      },
+      "image": null,
+      "url": "https://x.com/NAFOfrumzl/status/2119403501113458949",
+      "has_note": false,
+      "discovery_order": 113,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119344193239691735",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T08:20:05Z",
+      "created_ms": 1794126005000,
+      "title": "Le vieux est pro Poutine.",
+      "text": "Le vieux est pro Poutine.\n\nEt le fait de l'appeler le vieux est un problème. Le guide, ce serait mieux et plus clair 🥸",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 41,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 3,
+        "views": 943
+      },
+      "image": null,
+      "url": "https://x.com/ClarkstoryGim/status/2119344193239691735",
+      "has_note": false,
+      "discovery_order": 117,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119164793391083883",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T20:27:13Z",
+      "created_ms": 1794083233000,
+      "title": "For the record my thoughts about it : I'm just a bit tired tbh, feels like those politicians live in a parralel universe, of course it's ge…",
+      "text": "For the record my thoughts about it : I'm just a bit tired tbh, feels like those politicians live in a parralel universe, of course it's getting better i guess and this is the minimum for that i vote against Lepen who's 10 magnitude worse on this",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 50,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 3,
+        "views": 1739
+      },
+      "image": null,
+      "url": "https://x.com/ZeodrakeV/status/2119164793391083883",
+      "has_note": false,
+      "discovery_order": 119,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119149206728229020",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T19:25:17Z",
+      "created_ms": 1794079517000,
+      "title": "@Fernael0 Mélenchon et LFI se sont systématiquement opposés aux aides à l'Ukraine et ont toujours épousé le narratif russe.",
+      "text": "@Fernael0 Mélenchon et LFI se sont systématiquement opposés aux aides à l'Ukraine et ont toujours épousé le narratif russe.\n\nDonc oui il est pro Poutine. Bloque moi si la vérité te dérange.",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 941,
+        "retweets": 23,
+        "quotes": 1,
+        "replies": 2,
+        "views": 9674
+      },
+      "image": null,
+      "url": "https://x.com/FerdiFoch/status/2119149206728229020",
+      "has_note": false,
+      "discovery_order": 132,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119148259708932268",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T19:21:31Z",
+      "created_ms": 1794079291000,
+      "title": "@Fernael0 Il fait le jeu de Poutine et tu ne pourras pas me prouver le contraire.",
+      "text": "@Fernael0 Il fait le jeu de Poutine et tu ne pourras pas me prouver le contraire.\n\nhttps://t.co/rm1O53X21I",
+      "author": "thetoitoi",
+      "metrics": {
+        "likes": 521,
+        "retweets": 29,
+        "quotes": 0,
+        "replies": 2,
+        "views": 7333
+      },
+      "image": null,
+      "url": "https://x.com/thetoitoi/status/2119148259708932268",
+      "has_note": false,
+      "discovery_order": 133,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119159758363951596",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T20:07:13Z",
+      "created_ms": 1794082033000,
+      "title": "@Fernael0 Euh @Fernael0 , Melenchon a bien pourtant affirmé que la menace russe était a cause des frappes en profondeur de l’Ukraine",
+      "text": "@Fernael0 Euh @Fernael0 , Melenchon a bien pourtant affirmé que la menace russe était a cause des frappes en profondeur de l’Ukraine\n\nIl reprend souvent un narratif qu’ont entend chez les pro 🇷🇺 désolé",
+      "author": "LemotCambronne",
+      "metrics": {
+        "likes": 539,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 1,
+        "views": 7542
+      },
+      "image": null,
+      "url": "https://x.com/LemotCambronne/status/2119159758363951596",
+      "has_note": false,
+      "discovery_order": 134,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119167475308757375",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T20:37:52Z",
+      "created_ms": 1794083872000,
+      "title": "@Fernael0 Mélenchon est complètement incompétent sur la question ukrainienne. C’est pour ca que LFI vote toujours contre l’aide à l’Ukraine…",
+      "text": "@Fernael0 Mélenchon est complètement incompétent sur la question ukrainienne. C’est pour ca que LFI vote toujours contre l’aide à l’Ukraine et que les pro-LFI agressent les Ukrainiens.\n\nSans parler de son programme ou MELENCHON veut  SOUMETTRE LA FRANCE à la russie.",
+      "author": "djavelinafr",
+      "metrics": {
+        "likes": 269,
+        "retweets": 12,
+        "quotes": 4,
+        "replies": 1,
+        "views": 5526
+      },
+      "image": null,
+      "url": "https://x.com/djavelinafr/status/2119167475308757375",
+      "has_note": false,
+      "discovery_order": 135,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119155819858309489",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T19:51:34Z",
+      "created_ms": 1794081094000,
+      "title": "@Fernael0 LFI a refusé de soutenir l'Ukraine militairement à l'assemblée nationale.",
+      "text": "@Fernael0 LFI a refusé de soutenir l'Ukraine militairement à l'assemblée nationale.\nEt Mélenchon estime que c'est la faute de l'OTAN pour le déclenchement de conflit à grande échelle.",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 191,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2715
+      },
+      "image": null,
+      "url": "https://x.com/CromLoupe/status/2119155819858309489",
+      "has_note": false,
+      "discovery_order": 136,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119134159666860501",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T18:25:29Z",
+      "created_ms": 1794075929000,
+      "title": "@Fernael0 ça lui arrive quand même de dire de la merde sur le sujet. Quand il explique que Zelensky serait illégitime car pas d'élection, i…",
+      "text": "@Fernael0 ça lui arrive quand même de dire de la merde sur le sujet. Quand il explique que Zelensky serait illégitime car pas d'élection, il reprend juste le narratif de moscou",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 194,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 3389
+      },
+      "image": null,
+      "url": "https://x.com/hub_tonton/status/2119134159666860501",
+      "has_note": false,
+      "discovery_order": 137,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119146081124749767",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T19:12:52Z",
+      "created_ms": 1794078772000,
+      "title": "@Fernael0 (Il veut négocier la \"paix\" en forçant l'Ukraine à céder une partie de son territoire à la Russie)",
+      "text": "@Fernael0 (Il veut négocier la \"paix\" en forçant l'Ukraine à céder une partie de son territoire à la Russie)",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 151,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2085
+      },
+      "image": null,
+      "url": "https://x.com/BnvenutoGesufal/status/2119146081124749767",
+      "has_note": false,
+      "discovery_order": 138,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119158743367835900",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T20:03:11Z",
+      "created_ms": 1794081791000,
+      "title": "Poutine se contrefiche que Mélenchon parle de négociations, de diplomatie, d'OTAN ou de référendum en Ukraine. C'est du bla-bla de campagne.",
+      "text": "Poutine se contrefiche que Mélenchon parle de négociations, de diplomatie, d'OTAN ou de référendum en Ukraine. C'est du bla-bla de campagne.\nPoutine se frotte les mains sur un point du programme LFI, et un surtout:\nSortir la France du nucléaire.\nC'est la garantie pour la Russie d'avoir le plus formidable levier de pression sur les futures confrontations russo-européennes. Une Union Européenne durablement paralysée par ses besoins en gaz russe.\nIl ne s'agit pas seulement de l'électricité nucléaire que la France ne produira plus pour elle-même, mais en plus, de celle qu'elle n'exportera plus. Notamment en Allemagne, qui s'est déjà automutilée.\nComprenez que les énergies renouvelables ne SONT PAS autosuffisantes et ne le seront pas avant de longues décennies.\nLes dégâts en terme de souveraineté énergétique seraient considérables et durables car une alternance politique ne pourrait pas rapidement réparer le mal fait.",
+      "author": "PainscreekRover",
+      "metrics": {
+        "likes": 100,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 1,
+        "views": 3343
+      },
+      "image": null,
+      "url": "https://x.com/PainscreekRover/status/2119158743367835900",
+      "has_note": false,
+      "discovery_order": 139,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119126114711040491",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T17:53:31Z",
+      "created_ms": 1794074011000,
+      "title": "@Fernael0 Exigences de sécurités MUTUELLES.",
+      "text": "@Fernael0 Exigences de sécurités MUTUELLES. \nDonc la Russie doit donner des garanties de sécurité pour l’Ukraine et les Européens. (Bien)\nMais en retour l’Ukraine et Européens doivent donner des garanties de sécurités à l’ENVAHISSEUR ?\n\nCe n’est pas « pro Poutine. C’est juste immoral. https://t.co/17awBbOdCa",
+      "author": "Compte X #16",
+      "metrics": {
+        "likes": 88,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 2,
+        "views": 2166
+      },
+      "image": "media/x_2119126114711040491.jpg",
+      "url": "https://x.com/AAudelas/status/2119126114711040491",
+      "has_note": false,
+      "discovery_order": 140,
+      "role": "reply"
+    },
+    {
+      "id": "x:2119112899331555497",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-07T17:01:01Z",
+      "created_ms": 1794070861000,
+      "title": "that anybody invade anybody for whatever political reasons\"",
+      "text": "that anybody invade anybody for whatever political reasons\"\n\n-\" We do not accept that our ( current ) leadership let begin the discussion on peace without the representatives of Europeans nations\"\n\n-\" we do not accept that we abandoned the requirement of mutual securities",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 42,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 8443
+      },
+      "image": null,
+      "url": "https://x.com/ZeodrakeV/status/2119112899331555497",
+      "has_note": false,
+      "discovery_order": 141,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2119123615774040072:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-09T20:37:48Z",
+      "created_ms": 1794256668000,
+      "title": "+17 shares",
+      "text": "+17 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 17,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2119112894671622494:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T15:30:29Z",
+      "created_ms": 1794151829000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:web:b059a00ca9d4fb18:shares",
+      "kind": "echo",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-18T16:45:05Z",
+      "created_ms": 1795020305000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:web:907dc9eb51f8ce35:shares",
+      "kind": "echo",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-19T17:37:55Z",
+      "created_ms": 1795109875000,
+      "title": "+9 shares",
+      "text": "+9 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 9,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2119112894671622494:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-08T18:58:37Z",
+      "created_ms": 1794164317000,
+      "title": "+13 replies",
+      "text": "+13 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 13,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2119112894671622494->x:2119123615774040072",
+      "source": "x:2119112894671622494",
+      "target": "x:2119123615774040072",
+      "type": "QUOTES",
+      "delta_t_ms": 2557000,
+      "confidence": 1.0,
+      "weight": 8.28
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119420817855369672",
+      "source": "x:2119123615774040072",
+      "target": "x:2119420817855369672",
+      "type": "QUOTES",
+      "delta_t_ms": 70858000,
+      "confidence": 1.0,
+      "weight": 10.262
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119183332894482655",
+      "source": "x:2119123615774040072",
+      "target": "x:2119183332894482655",
+      "type": "QUOTES",
+      "delta_t_ms": 14237000,
+      "confidence": 1.0,
+      "weight": 10.1
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119179437300420731",
+      "source": "x:2119123615774040072",
+      "target": "x:2119179437300420731",
+      "type": "QUOTES",
+      "delta_t_ms": 13308000,
+      "confidence": 1.0,
+      "weight": 9.276
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119176748256383140",
+      "source": "x:2119123615774040072",
+      "target": "x:2119176748256383140",
+      "type": "QUOTES",
+      "delta_t_ms": 12667000,
+      "confidence": 1.0,
+      "weight": 6.234
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119819823114833945",
+      "source": "x:2119123615774040072",
+      "target": "x:2119819823114833945",
+      "type": "QUOTES",
+      "delta_t_ms": 165988000,
+      "confidence": 1.0,
+      "weight": 6.173
+    },
+    {
+      "id": "CITES_SOURCE:web:907dc9eb51f8ce35->x:2119819823114833945",
+      "source": "web:907dc9eb51f8ce35",
+      "target": "x:2119819823114833945",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 363541804000,
+      "confidence": 1.0,
+      "weight": 6.173
+    },
+    {
+      "id": "CITES_SOURCE:web:b059a00ca9d4fb18->x:2119819823114833945",
+      "source": "web:b059a00ca9d4fb18",
+      "target": "x:2119819823114833945",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 338226604000,
+      "confidence": 1.0,
+      "weight": 6.173
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119302525849354705",
+      "source": "x:2119123615774040072",
+      "target": "x:2119302525849354705",
+      "type": "QUOTES",
+      "delta_t_ms": 42655000,
+      "confidence": 1.0,
+      "weight": 6.944
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119494882238599176",
+      "source": "x:2119123615774040072",
+      "target": "x:2119494882238599176",
+      "type": "QUOTES",
+      "delta_t_ms": 88516000,
+      "confidence": 1.0,
+      "weight": 4.679
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119180723185656079",
+      "source": "x:2119123615774040072",
+      "target": "x:2119180723185656079",
+      "type": "QUOTES",
+      "delta_t_ms": 13615000,
+      "confidence": 1.0,
+      "weight": 4.849
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119147618211168546",
+      "source": "x:2119123615774040072",
+      "target": "x:2119147618211168546",
+      "type": "QUOTES",
+      "delta_t_ms": 5722000,
+      "confidence": 1.0,
+      "weight": 7.345
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119194254384009242",
+      "source": "x:2119123615774040072",
+      "target": "x:2119194254384009242",
+      "type": "QUOTES",
+      "delta_t_ms": 16841000,
+      "confidence": 1.0,
+      "weight": 8.077
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119323208713408886",
+      "source": "x:2119123615774040072",
+      "target": "x:2119323208713408886",
+      "type": "QUOTES",
+      "delta_t_ms": 47586000,
+      "confidence": 1.0,
+      "weight": 6.846
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119489591057256808",
+      "source": "x:2119123615774040072",
+      "target": "x:2119489591057256808",
+      "type": "QUOTES",
+      "delta_t_ms": 87255000,
+      "confidence": 1.0,
+      "weight": 6.022
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119447780145975633",
+      "source": "x:2119123615774040072",
+      "target": "x:2119447780145975633",
+      "type": "QUOTES",
+      "delta_t_ms": 77286000,
+      "confidence": 1.0,
+      "weight": 5.928
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119403501113458949",
+      "source": "x:2119123615774040072",
+      "target": "x:2119403501113458949",
+      "type": "QUOTES",
+      "delta_t_ms": 66729000,
+      "confidence": 1.0,
+      "weight": 5.53
+    },
+    {
+      "id": "QUOTES:x:2119123615774040072->x:2119344193239691735",
+      "source": "x:2119123615774040072",
+      "target": "x:2119344193239691735",
+      "type": "QUOTES",
+      "delta_t_ms": 52589000,
+      "confidence": 1.0,
+      "weight": 5.712
+    },
+    {
+      "id": "QUOTES:x:2119112894671622494->x:2119164793391083883",
+      "source": "x:2119112894671622494",
+      "target": "x:2119164793391083883",
+      "type": "QUOTES",
+      "delta_t_ms": 12374000,
+      "confidence": 1.0,
+      "weight": 5.867
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119149206728229020",
+      "source": "x:2119123615774040072",
+      "target": "x:2119149206728229020",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6101000,
+      "confidence": 1.0,
+      "weight": 9.089
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119148259708932268",
+      "source": "x:2119123615774040072",
+      "target": "x:2119148259708932268",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5875000,
+      "confidence": 1.0,
+      "weight": 8.499
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119159758363951596",
+      "source": "x:2119123615774040072",
+      "target": "x:2119159758363951596",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 8617000,
+      "confidence": 1.0,
+      "weight": 8.449
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119167475308757375",
+      "source": "x:2119123615774040072",
+      "target": "x:2119167475308757375",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10456000,
+      "confidence": 1.0,
+      "weight": 7.796
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119155819858309489",
+      "source": "x:2119123615774040072",
+      "target": "x:2119155819858309489",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7678000,
+      "confidence": 1.0,
+      "weight": 7.317
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119134159666860501",
+      "source": "x:2119123615774040072",
+      "target": "x:2119134159666860501",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2513000,
+      "confidence": 1.0,
+      "weight": 7.3
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119146081124749767",
+      "source": "x:2119123615774040072",
+      "target": "x:2119146081124749767",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5356000,
+      "confidence": 1.0,
+      "weight": 7.055
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119158743367835900",
+      "source": "x:2119123615774040072",
+      "target": "x:2119158743367835900",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 8375000,
+      "confidence": 1.0,
+      "weight": 6.68
+    },
+    {
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119126114711040491",
+      "source": "x:2119123615774040072",
+      "target": "x:2119126114711040491",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 595000,
+      "confidence": 1.0,
+      "weight": 6.509
+    },
+    {
+      "id": "REPLIES_TO:x:2119112894671622494->x:2119112899331555497",
+      "source": "x:2119112894671622494",
+      "target": "x:2119112899331555497",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2000,
+      "confidence": 1.0,
+      "weight": 5.637
+    },
+    {
+      "id": "NOTE_CITES:web:907dc9eb51f8ce35->x:2119123615774040072",
+      "source": "web:907dc9eb51f8ce35",
+      "target": "x:2119123615774040072",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 363375816000,
+      "confidence": 1.0,
+      "weight": 8.28
+    },
+    {
+      "id": "NOTE_CITES:web:b059a00ca9d4fb18->x:2119123615774040072",
+      "source": "web:b059a00ca9d4fb18",
+      "target": "x:2119123615774040072",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 338060616000,
+      "confidence": 1.0,
+      "weight": 8.28
+    },
+    {
+      "id": "ECHO:x:2119123615774040072->echo:x:2119123615774040072:shares",
+      "source": "x:2119123615774040072",
+      "target": "echo:x:2119123615774040072:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 183252000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2119112894671622494->echo:x:2119112894671622494:shares",
+      "source": "x:2119112894671622494",
+      "target": "echo:x:2119112894671622494:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 80970000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:web:b059a00ca9d4fb18->echo:web:b059a00ca9d4fb18:shares",
+      "source": "web:b059a00ca9d4fb18",
+      "target": "echo:web:b059a00ca9d4fb18:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 339007505000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:web:907dc9eb51f8ce35->echo:web:907dc9eb51f8ce35:shares",
+      "source": "web:907dc9eb51f8ce35",
+      "target": "echo:web:907dc9eb51f8ce35:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 364412275000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2119112894671622494->echo:x:2119112894671622494:replies",
+      "source": "x:2119112894671622494",
+      "target": "echo:x:2119112894671622494:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 93458000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2119123615774040072"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2119112894671622494"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119112894671622494->x:2119123615774040072"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:907dc9eb51f8ce35"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:907dc9eb51f8ce35->x:2119123615774040072"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:b059a00ca9d4fb18"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:b059a00ca9d4fb18->x:2119123615774040072"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2119112899331555497"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119112894671622494->x:2119112899331555497"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2119126114711040491"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119126114711040491"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2119134159666860501"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119134159666860501"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2119146081124749767"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119146081124749767"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2119147618211168546"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119147618211168546"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2119148259708932268"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119148259708932268"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2119149206728229020"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119149206728229020"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2119155819858309489"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119155819858309489"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2119158743367835900"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119158743367835900"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2119159758363951596"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119159758363951596"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2119164793391083883"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119112894671622494->x:2119164793391083883"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2119167475308757375"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2119123615774040072->x:2119167475308757375"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2119176748256383140"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119176748256383140"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2119179437300420731"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119179437300420731"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2119180723185656079"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119180723185656079"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2119183332894482655"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119183332894482655"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2119194254384009242"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119194254384009242"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2119302525849354705"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119302525849354705"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2119323208713408886"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119323208713408886"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2119344193239691735"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119344193239691735"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2119403501113458949"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119403501113458949"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2119420817855369672"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119420817855369672"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2119447780145975633"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119447780145975633"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "echo:x:2119112894671622494:shares"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "ECHO:x:2119112894671622494->echo:x:2119112894671622494:shares"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2119489591057256808"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119489591057256808"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "x:2119494882238599176"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119494882238599176"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "echo:x:2119112894671622494:replies"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "ECHO:x:2119112894671622494->echo:x:2119112894671622494:replies"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "x:2119819823114833945"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "QUOTES:x:2119123615774040072->x:2119819823114833945"
+    },
+    {
+      "t": 63,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:907dc9eb51f8ce35->x:2119819823114833945"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:b059a00ca9d4fb18->x:2119819823114833945"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "echo:x:2119123615774040072:shares"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "ECHO:x:2119123615774040072->echo:x:2119123615774040072:shares"
+    },
+    {
+      "t": 67,
+      "op": "add_node",
+      "id": "echo:web:b059a00ca9d4fb18:shares"
+    },
+    {
+      "t": 68,
+      "op": "add_edge",
+      "id": "ECHO:web:b059a00ca9d4fb18->echo:web:b059a00ca9d4fb18:shares"
+    },
+    {
+      "t": 69,
+      "op": "add_node",
+      "id": "echo:web:907dc9eb51f8ce35:shares"
+    },
+    {
+      "t": 70,
+      "op": "add_edge",
+      "id": "ECHO:web:907dc9eb51f8ce35->echo:web:907dc9eb51f8ce35:shares"
+    }
+  ]
+}
