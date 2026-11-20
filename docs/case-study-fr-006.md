@@ -58,7 +58,23 @@ Every step ran through [collector/run_case.py](../collector/run_case.py) with di
 
 ---
 
-## 4. How to Audit Our Visualization Tool for Accuracy
+## 4. Institutional Methodologies Behind Our Cross-Platform Connections (VIGINUM, EEAS FIMI, DISARM)
+
+Rather than guessing links with loose keyword searches (which produce false positives like matching a 2025 Telegram post to a 2026 tweet), our collector and audit design directly adapt the open-source investigation methodologies published by **VIGINUM (SGDSN)**, the **European External Action Service (EEAS)**, and the **DISARM Foundation**:
+
+| Institutional Technique | How Agencies Use It | How Narrative Observatory Implements It | Status |
+|---|---|---|---|
+| **1. Strict Temporal Window (*Primo-diffusion* → Laundering → Amplification)** | VIGINUM's *Storm-1516* (May 2025) and *Matriochka* (June 2024) reports show cross-platform jumps from Telegram/portals onto X occur within **hours to a few days**, not months apart. | `s6_telegram.py` hard-enforces `[seed_time - window_days_before, seed_time + window_days_after]`. In `fr-006`, `tg:mod_russia/59869` precedes `@dupontaignan` by **+29.2 h** (and `@AlertesInfos` by **+10.6 h**). | **Active (Phase 1)** |
+| **2. Direct Structural & URL Provenance** | Linking Telegram, web portals, and X through exact canonical URLs, direct `t.me/<channel>/<msg_id>` citations, and shared laundering infrastructure (*Portal Kombat* / `pravda-fr.com` mirrors, WHOIS/hosting clusters). | `urls.py` canonicalizes and unwraps shorteners (`t.co`, `bit.ly`); `s6_telegram.py` + `s7_edges.py` verify direct `t.me/<ch>/<id>` citations (`match_signal: "direct_citation"`, `confidence: 1.0`). | **Active (Phase 1)** |
+| **3. Visual Asset Provenance (`dHash` / Watermark Tracking)** | In *Matriochka* and *Storm-1516*, identical images, cropped screenshots, or spoofed news watermarks are the primary smoking gun proving an asset crossed from Telegram to X. | `media.py` computes 64-bit perceptual difference hashes (`compute_dhash`, Hamming distance `<= 8`) on local `data/media/` images so re-compressed duplicates are detected across platforms without paid APIs. | **Active (Phase 1)** |
+| **4. High-Specificity Fingerprint Gating (No Single-Word Matching)** | Avoiding generic topic words (`"ivermectine"`, `"sabotage"`) in favor of rare identifiers (bill codes like `"I-1358"`, exact 4+ word phrases, or copy-pasted *Matriochka* reply templates). | `s6_telegram.py` requires an exact URL match, a 4-word source-title phrase match inside the time window, or a `dHash` match — rejecting loose topical hits. | **Active (Phase 1)** |
+| **5. Behavioral & TTP Taxonomy (DISARM / STIX / OpenCTI)** | EEAS FIMI reports combine the **DISARM Framework** (Tactics, Techniques, and Procedures — e.g., cross-posting, reply-section saturation, narrative laundering) with structured STIX indicators to characterize *behavior and content*, never guessing personal intent. | Reserved in `edges.edge_type = 'INFERRED'`, `edges.confidence`, and local `data/raw/` caches so Phase 2 can add DISARM technique tags, VIGINUM IOC domain watchlists, and synchronized-reply burst detection without re-scraping. | **Ready (Phase 2 hook)** |
+
+> **Why this matters for `fr-006`:** Applying these exact gates eliminated false-positive 2024/2025 Telegram hits on `fr-004` and `fr-005` (`0` false positives) while surfacing `tg:mod_russia/59869` → `x:2005940689008263596` with **100% structural provenance**.
+
+---
+
+## 5. How to Audit Our Visualization Tool for Accuracy
 
 To verify that what appears on screen in **`http://localhost:5173/`** faithfully reflects ground-truth data (and introduces no fabricated links or distortions), run this **5-point audit protocol**:
 
@@ -112,3 +128,21 @@ for row in conn.execute('SELECT edge_type, COUNT(*) FROM edges WHERE case_id=\"f
 ### Audit 5 — Privacy & Neutrality Guardrails
 - **Pseudonymisation check:** Confirm no private account (`followers < 10,000` or unknown follower count from syndication) has its handle exposed in `viewer/public/exports/fr-006.graph.json`. Note that `x:2005660173562716404` is conservatively shown as **`Compte X #1`** because X's syndication endpoint omits `followers_count` — privacy-by-default works even when metadata is incomplete.
 - **No person-level labels:** Confirm that badges (`NOTED`, `ORIGIN`, `TELEGRAM`) describe **content / structural roles**, never accusing an individual account of intent or foreign interference.
+
+---
+
+## 6. Primary & Institutional References
+
+### Case `fr-006` Primary Sources
+1. **Russian Ministry of Defense (Telegram communiqué, 29 Dec 2025, 04:44 UTC):** `https://t.me/mod_russia/59869` (`246K` views)
+2. **Quoted Upstream X Post (29 Dec 2025, 15:20 UTC):** `https://x.com/AlertesInfos/status/2005660173562716404`
+3. **The Moscow Times (30 Dec 2025):** *"Valdai Residents Report No Signs of Claimed Ukrainian Drone Attack on Putin Residence"* — `https://www.themoscowtimes.com/2025/12/30/valdai-residents-report-no-signs-of-claimed-ukrainian-drone-attack-on-putin-residence-a91581`
+4. **Noted Seed Tweet (`@dupontaignan`, 30 Dec 2025, 09:55 UTC):** `https://x.com/dupontaignan/status/2005940689008263596` (Community Note ID `2006050888318582914`)
+
+### Government & FIMI Methodological References
+5. **SGDSN / VIGINUM (May 2025):** *Analyse du mode opératoire informationnel russe Storm-1516* (Technical Report, TLP:CLEAR) — `https://www.sgdsn.gouv.fr/files/files/Publications/20250507_TLP-CLEAR_NP_SGDSN_VIGINUM_Rapport%20technique_Storm-1516.pdf`
+6. **SGDSN / VIGINUM (June 2024):** *Matriochka : une campagne prorusse ciblant les médias et la communauté des fact-checkers* (Technical Report, SGDSN Publications) — `https://www.sgdsn.gouv.fr/`
+7. **SGDSN / VIGINUM (Feb–Apr 2024):** *Portal Kombat : un réseau structuré et coordonné de propagande prorusse* (Technical Reports, SGDSN Publications) — `https://www.sgdsn.gouv.fr/`
+8. **European External Action Service (EEAS):** *FIMI (Foreign Information Manipulation and Interference) Threat Reports & Methodology* — `https://www.eeas.europa.eu/`
+9. **DISARM Foundation:** *DISARM Framework (Disinformation Analysis and Risk Management — TTP Taxonomy)* — `https://www.disarm.foundation/framework` · `https://github.com/DISARMFoundation/DISARMframeworks`
+
