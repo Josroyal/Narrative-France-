@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie lockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bleu: #000091; --ink: #1C1C1C; --mute: #5E5E5E; --line: #DEDED9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header.top { padding: 28px 40px 4px; }
+  h1 { margin: 0; font: 700 32px 'Barlow Condensed', sans-serif; }
+  .top p { margin: 8px 0 0; color: var(--mute); max-width: 72ch; line-height: 1.45; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 22px 40px 40px; }
+  .c { border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .c h2 { margin: 0; padding: 16px 20px 0; font: 700 24px 'Barlow Condensed', sans-serif; }
+  .c > p { margin: 4px 20px 0; color: #333; line-height: 1.45; font-size: 15px; }
+  .lock { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 34px 0 26px; }
+  .moods { display: flex; justify-content: center; gap: 26px; padding: 0 0 22px; }
+  .mood { display: grid; justify-items: center; gap: 6px; font: 600 12px Barlow, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  /* in context: the landing header and the bottom pill */
+  .ctx { border-top: 1px solid var(--line); background: #FAFAF7; padding: 16px 20px 20px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .brand { display: flex; align-items: center; gap: 8px; font: 700 16px Barlow, sans-serif; }
+  .btn { padding: 7px 12px; border-radius: 6px; background: var(--ink); color: #fff; font: 700 13px Barlow, sans-serif; }
+  .pillrow { display: flex; justify-content: center; margin-top: 14px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px 3px 6px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; font: 700 15px 'Barlow Condensed', sans-serif; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Vigie · Retold, kept simple</h1>
+  <p>Back to plain B: one bubble and its retelling, the same bubble pointing the same way, just slightly out of line. No new gimmick. What makes it ours is the pairing with a wordmark that does the same thing (the word sits slightly out of line with itself), so the idea reads as a system, not a one-off icon. Left keeps your round bubble; right tries a squarer bubble with a sharper tail, which is less “chat app”.</p>
+</header>
+<div class="cols" id="cols"></div>
+
+<script>
+const B = '#000091', R = '#E1000F', G = '#0E7C55';
+const ROUND = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
+// Squarer bubble: 44×40 box, 15px corners, the tail cut as one sharp wedge off the bottom-left corner.
+const SQUARE = 'M 25 10 H 47 Q 62 10 62 25 V 35 Q 62 50 47 50 H 24 L 10 59 L 13 47.5 Q 10 44 10 35 V 25 Q 10 10 25 10 Z';
+const tick = (x, y) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${G}" stroke="#fff" stroke-width="2.5"/><path d="M ${x-3.4} ${y} l 2.4 2.5 l 4.6 -5" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const OFF = { record: [5, 4], twisted: [9, 7], noted: [0, 0], mapped: [5, 4] };
+function mark(shape, m, cx) {
+  const [dx, dy] = OFF[m];
+  const ghost = m === 'noted' ? '' : `<path d="${shape}" transform="translate(${dx} ${dy})${m === 'twisted' ? ' rotate(7 36 30)' : ''}" fill="none" stroke="${m === 'twisted' ? R : B}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  const eyes = m === 'mapped'
+    ? `<circle cx="${cx - 6.5}" cy="30" r="4" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="${cx + 6.5}" cy="30" r="4" fill="none" stroke="#fff" stroke-width="2.6"/>`
+    : `<rect x="${cx - 9}" y="24.5" width="5" height="11" rx="2.5" fill="#fff"/><rect x="${cx + 4}" y="24.5" width="5" height="11" rx="2.5" fill="#fff"/>`;
+  return ghost + `<path d="${shape}" fill="${B}"/>` + eyes + (m === 'noted' ? tick(56, 50) : '');
+}
+const svg = (inner, size) => `<svg width="${size}" height="${size}" viewBox="0 0 72 66" aria-hidden="true">${inner}</svg>`;
+// Wordmark: the word, and its retelling as an outline nudged by the same offset.
+const word = (size) => `<svg height="${size}" viewBox="0 0 150 60" aria-label="Vigie"><text x="6" y="48" font-family="Barlow Condensed" font-weight="800" font-size="56" fill="none" stroke="${B}" stroke-width="1.6" transform="translate(4 3.5)">Vigie</text><text x="6" y="48" font-family="Barlow Condensed" font-weight="800" font-size="56" fill="${B}">Vigie</text></svg>`;
+const COLS = [
+  { shape: ROUND, cx: 32, name: 'Round bubble (as before)', text: 'Your current silhouette, unchanged. Friendly and instantly a speech bubble.' },
+  { shape: SQUARE, cx: 36, name: 'Squarer bubble', text: 'Same idea with straighter sides and a sharper tail. Feels more like a signal or a sign than a chat app, and sits better next to the condensed type.' },
+];
+document.getElementById('cols').innerHTML = COLS.map(c => `
+  <section class="c">
+    <h2>${c.name}</h2><p>${c.text}</p>
+    <div class="lock">${svg(mark(c.shape, 'record', c.cx), 110)}${word(84)}</div>
+    <div class="moods">${['record','twisted','noted','mapped'].map(m => `<div class="mood">${svg(mark(c.shape, m, c.cx), 70)}${m}</div>`).join('')}</div>
+    <div class="ctx">
+      <div class="bar"><span class="brand">${svg(mark(c.shape, 'record', c.cx), 26)}Narrative Observatory</span><span class="btn">Open the map ›</span></div>
+      <div class="pillrow"><span class="pill">${svg(mark(c.shape, 'record', c.cx), 32)}Hi! Follow me</span></div>
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Route map prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --ground: #FFFFFF; --rail: #F4F4F2; --ink: #1C1C1C; --mute: #5E5E5E; --rule: #DEDED9; --band: #F6F6F3; --spread: #9C9C97;
+    --note: #12925F; --note-text: #0E7C55; --cut: #D7261E; --kept: #FFE58A; --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: Barlow, sans-serif; }
+  button { font: inherit; color: inherit; }
+  .app { display: grid; grid-template-rows: 56px minmax(0, 1fr); height: 100vh; min-width: 1000px; }
+  header { display: flex; align-items: center; gap: 22px; padding: 0 20px; border-bottom: 1px solid var(--rule); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .brand i { width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--ink); }
+  nav { display: flex; gap: 6px; }
+  nav a { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 16px; padding: 6px 12px; border-radius: 4px; color: var(--mute); text-decoration: none; }
+  nav a.on { background: var(--ink); color: #fff; }
+  .casepick { margin-left: auto; height: 34px; border: 1px solid var(--rule); border-radius: 4px; padding: 0 10px; font: 600 15px Barlow, sans-serif; background: var(--rail); color: var(--ink); }
+
+  .canvas { padding: 14px 20px 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .casehead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .casehead h1 { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 30px; margin: 0; line-height: 1.05; }
+  .casehead .sub { color: var(--mute); font-size: 15px; margin-top: 3px; }
+  .total { text-align: right; font-family: 'Barlow Condensed'; font-size: 15px; color: var(--mute); white-space: nowrap; }
+  .total strong { display: block; font-size: 26px; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .tb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; font: 600 14px Barlow, sans-serif; cursor: pointer; transition: transform 160ms var(--ease), background-color 150ms ease; }
+  .tb:active { transform: scale(0.97); }
+  @media (hover: hover) { .tb:hover { background: var(--rail); } .tb.primary:hover { background: #000; } }
+  .tb.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .scrub { flex: 1; accent-color: var(--ink); min-width: 120px; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--mute); white-space: nowrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .ln { width: 22px; height: 5px; border-radius: 3px; background: var(--ink); display: inline-block; }
+
+  /* the stage is drawn at 1160×770 and scaled to fit */
+  .mapwrap { position: relative; flex: 1; min-height: 0; margin-top: 6px; }
+  .stage { position: absolute; left: 0; top: 0; width: 1160px; height: 770px; transform-origin: 0 0; }
+  svg.map { position: absolute; inset: 0; width: 1160px; height: 770px; overflow: visible; }
+
+  .card { position: absolute; background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; cursor: pointer; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.25); transition: box-shadow 180ms ease, filter 200ms ease; transform-origin: 50% 100%; }
+  @media (hover: hover) { .card:hover { box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 14px 30px -12px rgba(0,0,0,.35); } }
+  .card .thumb { overflow: hidden; background: var(--rail); }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .cb { padding: 9px 11px 10px; }
+  .card .who { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; line-height: 1.1; }
+  .card .who .t { margin-left: auto; font: 600 14px 'Barlow Condensed'; color: var(--mute); }
+  .av { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 11px 'Barlow Condensed'; background: var(--rail); border: 1.5px solid var(--ink); color: var(--ink); }
+  .av.dark { background: var(--ink); color: #fff; }
+  .card p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .m { margin-top: 7px; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .card .m b { color: var(--ink); }
+  .plat { font: 600 12px 'Barlow Condensed'; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); padding: 6px 11px 0; }
+  .tag { display: inline-block; font: 700 12px 'Barlow Condensed'; letter-spacing: .04em; padding: 1px 6px; border-radius: 3px; background: var(--ink); color: #fff; margin-left: 4px; vertical-align: 1px; }
+  .card.tg .bubble { margin: 6px 10px 10px; padding: 8px 10px; background: var(--rail); border-radius: 10px 10px 10px 2px; font-size: 14.5px; line-height: 1.3; }
+  .card.note { border-color: var(--note); }
+  .card.note .nh { background: var(--note); color: #fff; font: 700 14px 'Barlow Condensed'; letter-spacing: .03em; padding: 6px 11px; display: flex; justify-content: space-between; }
+  .card.shown { border-color: var(--note); background: var(--note); color: #fff; }
+  .card.shown .cb { padding: 10px 12px; }
+  .card.shown big { display: block; font: 700 22px 'Barlow Condensed'; line-height: 1; }
+  .card.shown span { font-size: 13.5px; opacity: .92; }
+
+  .dim { filter: opacity(.2); transition: filter 200ms ease; }
+  .st, .spread { cursor: pointer; }
+  .spread rect { transition: fill 150ms ease; }
+  @media (hover: hover) { .spread:hover rect.btnbg { fill: var(--rail); } #cut:hover #cutsign rect { fill: #B81F18; } }
+
+  .chip { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 700 14px 'Barlow Condensed'; letter-spacing: .02em; }
+  .chip span { position: absolute; left: 0; top: 0; padding: 3px 8px; border-radius: 4px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); }
+  .chip .c2 { background: var(--cut); border-color: var(--cut); color: #fff; opacity: 0; }
+  .chip .c3 { background: var(--note); border-color: var(--note); color: #fff; opacity: 0; }
+
+  /* ── the station sheet: a card lifts off the map and opens in place ── */
+  .scrim { position: absolute; inset: -40px; background: rgba(255,255,255,.84); opacity: 0; pointer-events: none; }
+  .scrim.open { pointer-events: auto; cursor: zoom-out; }
+  .sheet { position: absolute; left: 0; top: 0; background: #fff; border: 2px solid var(--ink); border-radius: 10px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.45); visibility: hidden; transform-origin: 0 0; overflow: hidden; }
+  .sheet.cut { border-color: var(--cut); } .sheet.note { border-color: var(--note); }
+  .sheet-in { padding: 0 0 4px; }
+  .sh-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px 0 16px; }
+  .sign { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 4px; background: var(--ink); color: #fff; font: 600 15px 'Barlow Condensed'; letter-spacing: .02em; }
+  .sign.note { background: var(--note); } .sign.cut { background: var(--cut); } .sign.spread { background: var(--mute); }
+  .sh-time { font: 600 16px 'Barlow Condensed'; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .x { margin-left: auto; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; font-size: 18px; display: grid; place-items: center; transition: background-color 150ms ease, transform 160ms var(--ease); }
+  .x:active { transform: scale(0.94); }
+  @media (hover: hover) { .x:hover { background: var(--rail); } }
+  .sh-body { display: grid; gap: 18px; padding: 12px 16px 4px; }
+  .sh-body.img { grid-template-columns: 250px 1fr; }
+  .sh-body img { width: 250px; height: 200px; object-fit: cover; border-radius: 6px; display: block; }
+  .sh-who { display: flex; align-items: center; gap: 9px; }
+  .sh-who h2 { margin: 0; font: 700 26px 'Barlow Condensed'; line-height: 1; }
+  .sh-who .av { width: 32px; height: 32px; font-size: 13px; }
+  .sh-sub { color: var(--mute); font-size: 14px; margin-top: 3px; }
+  .sh-text { font-size: 17px; line-height: 1.42; margin: 10px 0 0; }
+  .sh-trans { margin: 10px 0 0; padding: 9px 0 0; border-top: 1px dashed var(--rule); font-size: 15px; line-height: 1.4; color: #333; }
+  .sh-trans b:first-child { font: 600 12px 'Barlow Condensed'; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); display: block; margin-bottom: 2px; }
+  .sh-metrics { display: flex; gap: 28px; padding: 12px 16px 2px; }
+  .sh-metrics div { display: grid; }
+  .sh-metrics b { font: 700 30px 'Barlow Condensed'; line-height: 1; font-variant-numeric: tabular-nums; }
+  .sh-metrics span { font-size: 13px; color: var(--mute); }
+  .sh-link { padding: 8px 16px 0; font-size: 14px; color: var(--mute); }
+  .sh-link a { color: var(--ink); font-weight: 600; }
+
+  /* route strip: move stop to stop like reading a line diagram */
+  .sh-route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 14px 0 0; padding: 12px 16px 10px; border-top: 1px solid var(--rule); background: var(--rail); }
+  .rt { border: 0; background: none; cursor: pointer; display: grid; text-align: left; padding: 4px 6px; border-radius: 4px; transition: background-color 150ms ease, transform 160ms var(--ease); }
+  .rt:active:not(:disabled) { transform: scale(0.97); }
+  @media (hover: hover) { .rt:hover:not(:disabled) { background: #fff; } }
+  .rt:disabled { opacity: .35; cursor: default; }
+  .rt.next { text-align: right; justify-self: end; }
+  .rt small { font: 600 12px 'Barlow Condensed'; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+  .rt span { font-weight: 700; font-size: 15px; }
+  .rt-line { position: relative; display: flex; align-items: center; gap: 22px; padding: 0 4px; }
+  .rt-line::before { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: linear-gradient(90deg, var(--cut) 0 16%, var(--ink) 16% 64%, var(--note) 64%); }
+  .dot { position: relative; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; padding: 0; cursor: pointer; transition: transform 160ms var(--ease); }
+  .dot.cut { border-color: var(--cut); border-radius: 3px; } .dot.note { border-color: var(--note); }
+  .dot.on { transform: scale(1.45); background: var(--ink); } .dot.cut.on { background: var(--cut); } .dot.note.on { background: var(--note); }
+  @media (hover: hover) { .dot:hover:not(.on) { transform: scale(1.2); } }
+
+  /* the transfer view: what survived the cut */
+  .tv { display: grid; grid-template-columns: 1fr 110px 1fr; padding: 10px 16px 0; position: relative; }
+  .tv-col h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 600 15px Barlow; }
+  .tv-col h3 small { color: var(--mute); font-weight: 500; }
+  .tv-col p { margin: 0; font-size: 17px; line-height: 1.6; }
+  .tv-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .k, .drop, .add { background-repeat: no-repeat; padding: 0 2px; border-radius: 2px; }
+  .k { background-image: linear-gradient(var(--kept), var(--kept)); background-size: 100% 100%; }
+  .drop { color: var(--mute); background-image: linear-gradient(var(--mute), var(--mute)); background-size: 100% 2px; background-position: 0 55%; }
+  .add { background-image: linear-gradient(var(--cut), var(--cut)); background-size: 100% 3px; background-position: 0 100%; font-weight: 600; }
+  .tv-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 16px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 15px; }
+  .tv-sum b { font: 700 22px 'Barlow Condensed'; margin-right: 4px; }
+  .tv-sum span { display: inline-flex; align-items: baseline; gap: 6px; }
+  .sw { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+  .tv-foot { display: flex; align-items: center; gap: 12px; margin: 10px 16px 0; color: var(--mute); font-size: 14px; }
+  .sbtn { margin-left: auto; border: 1.5px solid var(--ink); background: #fff; border-radius: 4px; height: 32px; padding: 0 12px; font: 600 14px Barlow; cursor: pointer; transition: transform 160ms var(--ease), background-color 150ms ease; white-space: nowrap; }
+  .sbtn:active { transform: scale(0.97); }
+  @media (hover: hover) { .sbtn:hover { background: var(--rail); } }
+
+  /* replies */
+  .replies { padding: 12px 16px 0; display: grid; gap: 10px; }
+  .rp { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
+  .rp .av { width: 32px; height: 32px; border-color: var(--spread); color: var(--mute); }
+  .rp .bub { background: var(--rail); border-radius: 12px 12px 12px 3px; padding: 8px 11px; font-size: 16px; line-height: 1.35; }
+  .rp .bub small { display: block; color: var(--mute); font-size: 13px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><i aria-hidden="true"></i>Narrative Observatory</div>
+    <nav><a href="#">Universe</a><a class="on" href="#">Case View</a><a href="#">Switchboard</a><a href="#">Vigie</a></nav>
+    <select class="casepick" aria-label="Case">
+      <option>01 · Amendement I-1358 : taxe au Go</option><option>02 · Mélenchon, Crimée et Russie</option><option>03 · DPI-A : embryons et trisomie 21</option>
+      <option>04 · Ivermectine : Covid-19 et cancer</option><option>05 · Ukraine et guerre hybride russe</option><option selected>06 · Valdaï : communiqué Telegram MoD → X</option>
+      <option>07 · Déclaration de Macron à Trappes</option><option>08 · Circulaire sur les prestations sociales</option><option>09 · PLF 2027 : Gouvernement vs Medef</option>
+      <option>10 · Faux élu PS d'Occitanie</option><option>11 · Dette française et spread</option>
+    </select>
+  </header>
+  <main class="canvas">
+    <div class="casehead">
+      <div><h1>Valdaï : communiqué Telegram MoD → X</h1><div class="sub">Follow the story from a ministry report on Telegram to a Community Note on X. Click any stop to open it.</div></div>
+      <div class="total">Journey time<strong>45.5 h</strong>3 platforms · 1 context cut</div>
+    </div>
+    <div class="toolbar">
+      <button class="tb primary" id="play">▶ Replay journey</button>
+      <button class="tb" id="pause" aria-label="Pause or resume">❚❚</button>
+      <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" aria-label="Journey progress" />
+      <div class="legend" aria-label="Legend">
+        <span><i class="ln"></i>Platform line</span>
+        <span><i class="ln" style="background:var(--spread);height:3px"></i>Reactions</span>
+        <span><i class="ln" style="background:var(--note)"></i>Community Note</span>
+        <span><i class="ln" style="background:repeating-linear-gradient(90deg,var(--note) 0 3px,transparent 3px 8px)"></i>Cited, not reposted</span>
+        <span><i class="ln" style="background:var(--cut)"></i>Context cut</span>
+      </div>
+    </div>
+
+    <div class="mapwrap" id="mapwrap">
+      <div class="stage" id="stage">
+        <!-- x = 70 + hours since 29 Dec 00:00 × 20.5 · lanes: Telegram 190, X 420, Note 590, Press 700 -->
+        <svg class="map" id="map" viewBox="0 0 1160 770" aria-hidden="true">
+          <rect x="562" y="14" width="492" height="716" fill="var(--band)"/>
+          <g font-family="Barlow Condensed" font-weight="600" font-size="15" fill="#5E5E5E">
+            <text x="470" y="34" text-anchor="middle">MON 29 DEC</text><text x="808" y="34" text-anchor="middle">TUE 30 DEC</text><text x="1104" y="34" text-anchor="middle">WED 31</text>
+          </g>
+          <g font-family="Barlow" font-size="13" fill="#5E5E5E">
+            <text x="316" y="762" text-anchor="middle">12:00</text><text x="562" y="762" text-anchor="middle">00:00</text><text x="808" y="762" text-anchor="middle">12:00</text><text x="1054" y="762" text-anchor="middle">00:00</text>
+          </g>
+          <g stroke="#ECECE8" stroke-width="2"><line x1="92" y1="190" x2="1150" y2="190"/><line x1="92" y1="420" x2="1150" y2="420"/><line x1="92" y1="590" x2="1150" y2="590"/><line x1="92" y1="700" x2="1150" y2="700"/></g>
+          <g font-family="Barlow Condensed" font-weight="600" font-size="15" fill="#fff">
+            <rect x="6" y="178" width="80" height="24" rx="4" fill="#1C1C1C"/><text x="46" y="195" text-anchor="middle">TELEGRAM</text>
+            <rect x="6" y="408" width="80" height="24" rx="4" fill="#1C1C1C"/><text x="46" y="425" text-anchor="middle">X</text>
+            <rect x="6" y="578" width="80" height="24" rx="4" fill="#12925F"/><text x="46" y="595" text-anchor="middle">NOTE</text>
+            <rect x="6" y="688" width="80" height="24" rx="4" fill="#1C1C1C"/><text x="46" y="705" text-anchor="middle">PRESS</text>
+          </g>
+
+          <g id="cites" fill="none" stroke="#12925F" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round">
+            <path data-link="tg note" d="M 185 190 L 885 190 Q 905 190 905 210 L 905 428"/>
+            <path data-link="mt note" d="M 580 700 L 885 700 Q 905 700 905 680 L 905 608"/>
+          </g>
+          <text id="citelbl" x="640" y="180" font-family="Barlow" font-size="14" fill="#0E7C55" text-anchor="middle" font-weight="600">The Community Note cites the ministry report</text>
+
+          <g id="stems" stroke="#1C1C1C" stroke-width="1.5">
+            <line data-stem="x1" x1="384" y1="398" x2="384" y2="406"/>
+            <line data-stem="seed" x1="765" y1="398" x2="765" y2="406"/>
+            <line data-stem="mt" x1="562" y1="680" x2="562" y2="686"/>
+            <line data-stem="note" x1="905" y1="568" x2="905" y2="576" stroke="#12925F"/>
+            <line data-stem="shown" x1="1100" y1="568" x2="1100" y2="576" stroke="#12925F"/>
+          </g>
+
+          <path id="l-x" data-link="x1 seed" d="M 398 420 L 751 420" stroke="#1C1C1C" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path id="l-attach" data-link="seed note" d="M 765 434 L 765 566 Q 765 590 789 590 L 891 590" stroke="#12925F" stroke-width="6" fill="none"/>
+          <path id="l-note" data-link="note shown" d="M 919 590 L 1086 590" stroke="#12925F" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+          <g id="cut" class="st" data-id="cut" tabindex="0" role="button" aria-label="Context cut between Telegram and X, 10.6 hours. Open the comparison">
+            <path id="l-cutA" d="M 167 204 L 167 282" stroke="#D7261E" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path id="l-cutB" d="M 167 318 L 167 396 Q 167 420 191 420 L 370 420" stroke="#D7261E" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g id="cutsign" transform="translate(167,300)">
+              <rect x="-80" y="-15" width="160" height="30" rx="4" fill="#D7261E" style="transition: fill 150ms ease"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="16" fill="#fff">✂ CONTEXT CUT · 10.6 h</text>
+              <text id="cuthint" x="88" y="5" font-family="Barlow" font-weight="600" font-size="14" fill="#D7261E">Compare ›</text>
+            </g>
+          </g>
+
+          <g font-family="Barlow Condensed" font-weight="600" font-size="14">
+            <g data-after="seed"><rect x="550" y="409" width="50" height="22" rx="11" fill="#fff" stroke="#1C1C1C" stroke-width="1.5"/><text x="575" y="425" text-anchor="middle" fill="#1C1C1C">18.6 h</text></g>
+            <g data-after="note"><rect x="814" y="579" width="50" height="22" rx="11" fill="#fff" stroke="#12925F" stroke-width="1.5"/><text x="839" y="595" text-anchor="middle" fill="#0E7C55">7.3 h</text></g>
+            <g data-after="shown"><rect x="978" y="579" width="50" height="22" rx="11" fill="#fff" stroke="#12925F" stroke-width="1.5"/><text x="1003" y="595" text-anchor="middle" fill="#0E7C55">9.0 h</text></g>
+          </g>
+
+          <g class="spread" data-spread="x1" tabindex="0" role="button" aria-label="Show the 41 reactions to Compte X #1"></g>
+          <g class="spread" data-spread="seed" tabindex="0" role="button" aria-label="Show the 29 reactions to the noted claim"></g>
+
+          <g class="st" data-id="tg" tabindex="0" role="button" aria-label="mod_russia, Telegram ministry report, 29 Dec 04:44"><circle cx="167" cy="190" r="14" fill="#fff" stroke="#1C1C1C" stroke-width="4"/></g>
+          <g class="st" data-id="x1" tabindex="0" role="button" aria-label="Compte X #1, origin post on X, 29 Dec 15:20"><circle cx="384" cy="420" r="14" fill="#fff" stroke="#1C1C1C" stroke-width="4"/></g>
+          <g class="st" data-id="mt" tabindex="0" role="button" aria-label="The Moscow Times article, 30 Dec"><circle cx="562" cy="700" r="14" fill="#fff" stroke="#1C1C1C" stroke-width="4"/></g>
+          <g class="st" data-id="seed" tabindex="0" role="button" aria-label="@dupontaignan, noted claim, 30 Dec 09:55"><circle cx="765" cy="420" r="14" fill="#1C1C1C"/></g>
+          <g class="st" data-id="note" tabindex="0" role="button" aria-label="Community Note written, 30 Dec 17:12"><circle cx="905" cy="590" r="12" fill="#fff" stroke="#12925F" stroke-width="4"/></g>
+          <g class="st" data-id="shown" tabindex="0" role="button" aria-label="Community Note shown, 31 Dec 02:14"><circle cx="1100" cy="590" r="14" fill="#12925F"/><path d="M 1093 590 l 5 5 l 9 -10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+          <g id="now"><line x1="0" y1="14" x2="0" y2="730" stroke="#1C1C1C" stroke-width="1" stroke-dasharray="3 4" opacity=".5"/><rect x="-46" y="724" width="92" height="22" rx="4" fill="#1C1C1C"/><text id="clock" x="0" y="740" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="14" fill="#fff">29 Dec 04:44</text></g>
+          <g id="token"><circle r="11" fill="#1C1C1C" stroke="#fff" stroke-width="3"/></g>
+        </svg>
+
+        <div class="card tg" data-id="tg" tabindex="0" role="button" style="left:32px;bottom:calc(770px - 172px);width:270px" aria-label="Open the Telegram ministry report">
+          <div class="cb" style="padding-bottom:0"><div class="who"><span class="av dark">МО</span>mod_russia<span class="t">29 Dec 04:44</span></div></div>
+          <div class="bubble" lang="ru">…перехвачены и уничтожены 89 украинских БПЛА: <b>18 – над Новгородской областью</b>…</div>
+        </div>
+        <div class="card" data-id="x1" tabindex="0" role="button" style="left:284px;bottom:calc(770px - 398px);width:200px" aria-label="Open the origin post on X">
+          <div class="thumb" style="height:88px"><img src="/media/x_2005660173562716404.jpg" alt="Image attached to the X post" /></div>
+          <div class="cb"><div class="who"><span class="av">#1</span>Compte X #1<span class="t">15:20</span></div>
+            <p lang="fr" style="-webkit-line-clamp:2">L’Ukraine aurait tenté d’ASSASSINER Vladimir Poutine…</p>
+            <div class="m">♥ <b data-count="12164">12,164</b> · 743 replies</div></div>
+        </div>
+        <div class="card" data-id="seed" tabindex="0" role="button" style="left:640px;bottom:calc(770px - 398px);width:250px" aria-label="Open the noted claim">
+          <div class="cb"><div class="who"><span class="av dark">𝕏</span>@dupontaignan<span class="tag">NOTED</span><span class="t">09:55</span></div>
+            <p lang="fr" style="-webkit-line-clamp:3">« Si cette attaque est avérée, cela sera l’ultime preuve que Zelensky… ne veulent pas de la paix »</p>
+            <div class="m"><b data-count="56383">56,383</b> views · quotes Compte X #1</div></div>
+        </div>
+        <div class="card" data-id="mt" tabindex="0" role="button" style="left:462px;bottom:calc(770px - 680px);width:200px" aria-label="Open The Moscow Times article">
+          <div class="plat">Press · The Moscow Times · 30 Dec</div>
+          <div class="cb" style="display:grid;grid-template-columns:64px 1fr;gap:9px;align-items:start;padding-top:6px">
+            <div class="thumb" style="height:64px;border-radius:4px"><img src="/media/web_e4ad4d142c66ec5a.jpg" alt="" /></div>
+            <p style="margin:0;font-weight:600;-webkit-line-clamp:4">Valdai residents report no signs of claimed drone attack</p></div>
+        </div>
+        <div class="card note" data-id="note" tabindex="0" role="button" style="left:805px;bottom:calc(770px - 568px);width:200px" aria-label="Open the Community Note">
+          <div class="nh"><span>COMMUNITY NOTE</span><span>17:12</span></div>
+          <div class="cb"><p lang="fr" style="margin:0;-webkit-line-clamp:3">« Le ministère n’a communiqué que sur 18 drones dans la région. »</p>
+            <div class="m">Cites 2 sources</div></div>
+        </div>
+        <div class="card shown" data-id="shown" tabindex="0" role="button" style="left:1012px;bottom:calc(770px - 568px);width:148px" aria-label="Open: Note shown to readers">
+          <div class="cb"><big>✓ Shown</big><span>31 Dec 02:14 · 16.3 h after the claim</span></div>
+        </div>
+
+        <div class="chip" id="chip"><span class="c1">18 drones · Novgorod</span><span class="c2">“Attack on Putin’s home”</span><span class="c3">Note: 18 drones reported</span></div>
+
+        <div class="scrim" id="scrim"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"><div class="sheet-in" id="sheet-in"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const S = {
+  tg: { lane: 'TELEGRAM', time: '29 Dec 04:44', av: 'МО', dark: 1, name: 'mod_russia', sub: 'Russian Ministry of Defence · Telegram channel',
+    text: 'В течение прошедшей ночи в период с 23.00 мск 28 декабря до 7.00 мск 29 декабря дежурными средствами ПВО перехвачены и уничтожены 89 украинских беспилотных летательных аппаратов самолетного типа: 49 – над территорией Брянской области, <b>18 – над территорией Новгородской области</b>, 11 – над территорией Республики Адыгея, 7 – над территорией Краснодарского края…', lang: 'ru',
+    trans: 'Overnight, from 23:00 on 28 Dec to 07:00 on 29 Dec (Moscow time), air defences intercepted and destroyed 89 Ukrainian fixed-wing drones: 49 over the Bryansk region, <b>18 over the Novgorod region</b>, 11 over Adygea, 7 over Krasnodar…',
+    metrics: [['246k', 'views'], [89, 'drones in the report'], [0, 'mentions of a residence']], url: 't.me/mod_russia/59869' },
+  x1: { lane: 'X', time: '29 Dec 15:20', av: '#1', name: 'Compte X #1', sub: 'Origin post on X · alias, under 10k followers', img: '/media/x_2005660173562716404.jpg',
+    text: '🚨🇺🇦🇷🇺 ALERTE INFO | L’Ukraine aurait tenté d’ASSASSINER Vladimir Poutine en visant sa résidence dans la région de Novgorod. La Russie va RIPOSTER, annonce son ministre des Affaires étrangères. (média d’État)', lang: 'fr',
+    metrics: [[12164, 'likes'], [743, 'replies'], ['10.6 h', 'after the report']], url: 'x.com/i/web/status/2005660173562716404' },
+  mt: { lane: 'PRESS', time: '30 Dec', av: 'MT', name: 'The Moscow Times', sub: 'Independent outlet · article', img: '/media/web_e4ad4d142c66ec5a.jpg',
+    text: '<b>Valdai Residents Report No Signs of Claimed Ukrainian Drone Attack on Putin Residence</b>',
+    trans: 'Fourteen residents of Valdai, in the Novgorod region, told an independent outlet they heard and saw no sign of a large drone attack that night.', transLabel: 'Summary',
+    metrics: [[14, 'residents asked'], [1, 'Note cites it']], url: 'themoscowtimes.com/2025/12/30/valdai-…' },
+  seed: { lane: 'X', time: '30 Dec 09:55', av: '𝕏', dark: 1, name: '@dupontaignan', sub: 'Noted claim · quotes Compte X #1 · public figure',
+    text: 'Si cette attaque est avérée, cela sera l’ultime preuve que Zelensky et le système qui l’entoure ne veulent pas de la paix afin de se maintenir au pouvoir.<br><br>Espérons, malgré le bellicisme des européistes forcenés, qu’une paix juste et durable puisse advenir entre la Russie et l’Ukraine, pour la sécurité de notre continent.', lang: 'fr',
+    metrics: [[56383, 'views'], [645, 'likes'], [247, 'reposts'], [428, 'replies']], url: 'x.com/dupontaignan/status/2005940689008263596' },
+  note: { lane: 'NOTE', note: 1, time: '30 Dec 17:12', av: 'CN', name: 'Community Note', sub: 'Written under the noted claim',
+    text: 'Le ministère de la défense russe n’a communiqué que sur 18 drones dans la région. Les habitants n’ont signalé ni alerte ni explosion.', lang: 'fr',
+    trans: 'The Russian defence ministry only reported 18 drones in the region. Residents reported neither an alert nor an explosion.',
+    metrics: [[2, 'sources cited'], ['7.3 h', 'after the claim']], url: 'Sources: t.me/mod_russia/59869 · themoscowtimes.com' },
+  shown: { lane: 'NOTE', note: 1, time: '31 Dec 02:14', av: '✓', name: 'Note shown to readers', sub: 'Rated helpful by contributors who usually disagree',
+    text: 'The Note now appears under the noted claim for everyone who sees it.',
+    metrics: [['16.3 h', 'after the claim'], ['45.5 h', 'after the ministry report']] },
+};
+const SPREADS = {
+  x1: { cx: 384, cy: 420, n: 41, of: 'Compte X #1', sum: [[2, 'quotes'], [24, 'shares'], [15, 'replies']], av: ['#8', '#9', '#11', '#12', '#14'], replies: [['#8', 'Zelensky cache toi dans un bunker rapidement'], ['#9', 'Pile quand Trump annonce un “cessez-le-feu imminent” mdrr'], ['#11', 'C’est vrai 😯😡']] },
+  seed: { cx: 765, cy: 420, n: 29, of: 'the noted claim', sum: [[1, 'quote'], [3, 'shares'], [25, 'replies']], av: ['#2', '#3', '#4', '#5', '#6'], replies: [['#2', '📡 Radio Moscou !'], ['#4', 'Pourquoi croyez-vous tout ce que dit la Russie alors qu’elle ne fournit aucune preuve ?'], ['#3', '(image reply)']] },
+};
+const ROUTE = ['tg', 'cut', 'x1', 'mt', 'seed', 'note', 'shown'];
+const NAMES = { tg: 'mod_russia', cut: 'Context cut', x1: 'Compte X #1', mt: 'The Moscow Times', seed: '@dupontaignan', note: 'Community Note', shown: 'Note shown' };
+const LINKS = { tg: ['cut', 'note'], x1: ['cut', 'seed'], seed: ['x1', 'note'], mt: ['note'], note: ['seed', 'tg', 'mt', 'shown'], shown: ['note'], cut: ['tg', 'x1'] };
+const NS = 'http://www.w3.org/2000/svg';
+const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtN = (v) => typeof v === 'number' ? v.toLocaleString('en-US') : v;
+
+/* spreads: a fan of reply avatars hanging under the station */
+for (const [id, sp] of Object.entries(SPREADS)) {
+  const g = q(`[data-spread="${id}"]`);
+  sp.av.forEach((a, i) => {
+    const x = sp.cx - (i - 0.5) * 24, y = sp.cy + 46 + (i % 2) * 14;
+    const l = document.createElementNS(NS, 'line');
+    Object.entries({ x1: sp.cx, y1: sp.cy + 14, x2: x, y2: y - 11, stroke: '#9C9C97', 'stroke-width': 1.5, class: 'fan-l' }).forEach(([k, v]) => l.setAttribute(k, v));
+    const c = document.createElementNS(NS, 'g'); c.setAttribute('class', 'fan-a');
+    c.innerHTML = `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#9C9C97" stroke-width="1.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="11" fill="#5E5E5E">${a}</text>`;
+    g.append(l, c);
+  });
+  const bx = sp.cx - 206, by = sp.cy + 46;
+  const b = document.createElementNS(NS, 'g'); b.setAttribute('class', 'fan-b');
+  b.innerHTML = `<rect class="btnbg" x="${bx}" y="${by - 15}" width="104" height="30" rx="15" fill="#fff" stroke="#1C1C1C" stroke-width="1.5"/><text x="${bx + 52}" y="${by + 5}" text-anchor="middle" font-family="Barlow" font-size="14" fill="#1C1C1C"><tspan font-weight="700" font-size="15">+${sp.n}</tspan> reactions</text>`;
+  g.append(b);
+}
+
+/* fit the 1160×770 stage into the map area */
+const stage = q('#stage'), wrap = q('#mapwrap');
+let scale = 1;
+function fit() {
+  const w = wrap.clientWidth, h = wrap.clientHeight; scale = Math.min(w / 1160, h / 770, 1.25);
+  stage.style.transform = `translate(${(w - 1160 * scale) / 2}px, 0) scale(${scale})`;
+}
+new ResizeObserver(fit).observe(wrap); fit();
+/* an element's box in stage coordinates */
+function box(el) {
+  const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
+}
+
+/* hover: keep what this stop connects to, dim the rest */
+const hits = qa('.st, .card');
+let sheetOpen = null;
+function focusOn(id) {
+  if (sheetOpen) return;
+  const keep = new Set([id, ...(LINKS[id] || [])]);
+  hits.forEach((g) => g.classList.toggle('dim', !keep.has(g.dataset.id)));
+  qa('[data-stem]').forEach((s) => s.classList.toggle('dim', !keep.has(s.dataset.stem)));
+  qa('[data-link]').forEach((l) => l.classList.toggle('dim', !l.dataset.link.split(' ').includes(id)));
+}
+function unfocus() { qa('.dim').forEach((e) => e.classList.remove('dim')); }
+const press = (el, fn) => {
+  el.addEventListener('click', fn);
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+};
+
+/* ── sheets ── */
+const sheet = q('#sheet'), inner = q('#sheet-in'), scrim = q('#scrim');
+const source = (key) => key.startsWith('spread:') ? q(`[data-spread="${key.slice(7)}"]`) : key === 'cut' ? q('#cutsign') : q(`.card[data-id="${key}"]`);
+const closeBtn = `<button class="x" aria-label="Close" data-close>✕</button>`;
+
+function routeStrip(id) {
+  const i = ROUTE.indexOf(id), prev = ROUTE[i - 1], next = ROUTE[i + 1];
+  return `<div class="sh-route">
+    <button class="rt" data-go="${prev || ''}" ${prev ? '' : 'disabled'}><small>← Previous stop</small><span>${prev ? NAMES[prev] : 'Start of the line'}</span></button>
+    <div class="rt-line">${ROUTE.map((r) => `<button class="dot ${r === 'cut' ? 'cut' : ''} ${r === 'note' || r === 'shown' ? 'note' : ''} ${r === id ? 'on' : ''}" data-go="${r}" aria-label="${NAMES[r]}" ${r === id ? 'aria-current="step"' : ''}></button>`).join('')}</div>
+    <button class="rt next" data-go="${next || ''}" ${next ? '' : 'disabled'}><small>Next stop →</small><span>${next ? NAMES[next] : 'End of the line'}</span></button>
+  </div>`;
+}
+const metricsHTML = (m) => `<div class="sh-metrics">${m.map(([v, l]) => `<div><b ${typeof v === 'number' ? `data-to="${v}"` : ''}>${fmtN(v)}</b><span>${l}</span></div>`).join('')}</div>`;
+
+function stationHTML(id) {
+  const s = S[id];
+  return `<div class="sh-top"><span class="sign ${s.note ? 'note' : ''}">${s.lane}</span><span class="sh-time">${s.time}</span>${closeBtn}</div>
+    <div class="sh-body ${s.img ? 'img' : ''}">
+      ${s.img ? `<img src="${s.img}" alt="" />` : ''}
+      <div>
+        <div class="sh-who"><span class="av ${s.dark ? 'dark' : ''}" ${s.note ? 'style="background:var(--note);border-color:var(--note);color:#fff"' : ''}>${s.av}</span><div><h2 id="sheet-title">${s.name}</h2><div class="sh-sub">${s.sub}</div></div></div>
+        <p class="sh-text" ${s.lang ? `lang="${s.lang}"` : ''}>${s.text}</p>
+        ${s.trans ? `<p class="sh-trans"><b>${s.transLabel || 'Translation'}</b>${s.trans}</p>` : ''}
+      </div>
+    </div>
+    ${metricsHTML(s.metrics)}
+    ${s.url ? `<div class="sh-link">${s.url.startsWith('Sources') ? s.url : `Original: <a href="#">${s.url} ↗</a>`}</div>` : ''}
+    ${routeStrip(id)}`;
+}
+
+function cutHTML() {
+  return `<div class="sh-top"><span class="sign cut">✂ CONTEXT CUT</span><span class="sh-time">Telegram → X · 10.6 h apart</span>${closeBtn}</div>
+    <div class="tv">
+      <div class="tv-col"><h3><span class="sign">TELEGRAM</span>mod_russia · 04:44 <small>translated</small></h3>
+        <p>Overnight, air defences intercepted and destroyed 89 <span class="k" data-k="a">Ukrainian</span> drones: 49 over Bryansk, <span class="drop">18</span> over the <span class="k" data-k="b">Novgorod region</span>, 11 over Adygea, 7 over Krasnodar…</p></div>
+      <div></div>
+      <div class="tv-col"><h3><span class="sign">X</span>Compte X #1 · 15:20</h3>
+        <p lang="fr"><span class="k" data-k="a">L’Ukraine</span> aurait tenté d’<span class="add">ASSASSINER Vladimir Poutine</span> en visant sa <span class="add">résidence</span> dans la <span class="k" data-k="b">région de Novgorod</span>. La Russie va <span class="add">RIPOSTER</span>, annonce son ministre des Affaires étrangères. (média d’État)</p></div>
+      <svg class="tv-links" id="tvlinks"></svg>
+    </div>
+    <div class="tv-sum">
+      <span><i class="sw" style="background:var(--kept)"></i><b>2</b>ideas kept</span>
+      <span><i class="sw" style="background:var(--mute);height:3px"></i><b>1</b>detail dropped: the count, 18 drones</span>
+      <span><i class="sw" style="background:var(--cut);height:4px"></i><b>3</b>claims not in the ministry report</span>
+    </div>
+    <div class="tv-foot"><span id="sheet-title">Linked by the Community Note, which cites the Telegram post. Not a repost.</span><button class="sbtn">Send this link to Switchboard →</button></div>
+    ${routeStrip('cut')}`;
+}
+
+function spreadHTML(id) {
+  const sp = SPREADS[id];
+  return `<div class="sh-top"><span class="sign spread">REACTIONS</span><span class="sh-time">to ${sp.of}</span>${closeBtn}</div>
+    ${metricsHTML([[sp.n, 'reactions'], ...sp.sum])}
+    <h2 id="sheet-title" style="position:absolute;width:1px;height:1px;overflow:hidden">${sp.n} reactions to ${sp.of}</h2>
+    <div class="replies">${sp.replies.map(([a, t]) => `<div class="rp"><span class="av">${a}</span><div class="bub" lang="fr">${t}<small>Compte X ${a}</small></div></div>`).join('')}</div>
+    <div class="sh-link" style="padding-bottom:12px">Showing 3 of ${sp.n}. Accounts under 10k followers are shown as aliases.</div>`;
+}
+
+function placeFor(key) {
+  const w = key === 'cut' ? 940 : key.startsWith('spread:') ? 460 : 680;
+  const src = box(source(key));
+  const left = Math.max(16, Math.min(1160 - w - 16, src.x + src.w / 2 - w / 2));
+  return { w, left, top: 64 };
+}
+function fill(key) {
+  sheet.classList.toggle('cut', key === 'cut');
+  sheet.classList.toggle('note', key === 'note' || key === 'shown');
+  inner.innerHTML = key === 'cut' ? cutHTML() : key.startsWith('spread:') ? spreadHTML(key.slice(7)) : stationHTML(key);
+}
+/* what happens inside once the sheet has landed */
+function settle(key) {
+  const t = gsap.timeline();
+  qa('[data-to]', inner).forEach((b) => {
+    const o = { v: 0 };
+    t.to(o, { v: +b.dataset.to, duration: reduce ? 0 : 0.7, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US'); } }, 0);
+  });
+  if (key === 'cut') {
+    drawLinks();
+    if (!reduce) {
+      t.from(qa('.k', inner), { backgroundSize: '0% 100%', duration: 0.35, ease: 'power2.out', stagger: 0.08 }, 0.05)
+        .from('#tvlinks path', { strokeDashoffset: (i, el) => el.getTotalLength(), duration: 0.45, ease: 'power2.inOut', stagger: 0.08 }, 0.2)
+        .from('#tvlinks circle', { scale: 0, transformOrigin: '50% 50%', duration: 0.2, stagger: 0.04 }, 0.2)
+        .from(qa('.drop', inner), { backgroundSize: '0% 2px', duration: 0.3, ease: 'power2.out' }, 0.45)
+        .from(qa('.add', inner), { backgroundSize: '0% 3px', duration: 0.35, ease: 'power2.out', stagger: 0.12 }, 0.55);
+    }
+  }
+  if (key.startsWith('spread:') && !reduce) t.from(qa('.rp', inner), { opacity: 0, y: 8, duration: 0.3, ease: 'power3.out', stagger: { each: 0.06, ease: 'power1.in' } }, 0.05);
+}
+function drawLinks() {
+  const svg = q('#tvlinks'), tv = svg.parentElement, t = tv.getBoundingClientRect();
+  const cols = qa('.tv-col', tv), lr = cols[0].getBoundingClientRect(), rr = cols[1].getBoundingClientRect();
+  const loc = (r) => ({ l: (r.left - t.left) / scale, r: (r.right - t.left) / scale, y: (r.top + r.height / 2 - t.top) / scale });
+  const x1 = (lr.right - t.left) / scale + 8, x2 = (rr.left - t.left) / scale - 8;
+  let d = '';
+  ['a', 'b'].forEach((k) => {
+    const a = loc([...cols[0].querySelector(`[data-k="${k}"]`).getClientRects()].pop());
+    const b = loc(cols[1].querySelector(`[data-k="${k}"]`).getClientRects()[0]);
+    d += `<path d="M ${x1} ${a.y} C ${x1 + 55} ${a.y}, ${x2 - 55} ${b.y}, ${x2} ${b.y}" fill="none" stroke="#1C1C1C" stroke-width="1.5"/>
+      <circle cx="${x1}" cy="${a.y}" r="3.5" fill="#1C1C1C"/><circle cx="${x2}" cy="${b.y}" r="3.5" fill="#1C1C1C"/>`;
+  });
+  svg.innerHTML = d;
+  qa('path', svg).forEach((p) => { p.style.strokeDasharray = p.getTotalLength(); });
+}
+
+let sheetTl = null;
+function openSheet(key) {
+  if (sheetOpen) return goTo(key);
+  if (!tl.paused() && tl.progress() < 1) tl.pause();
+  unfocus();
+  sheetOpen = key;
+  fill(key);
+  const p = placeFor(key);
+  gsap.set(sheet, { left: p.left, top: p.top, width: p.w, visibility: 'visible', x: 0, y: 0, scale: 1, opacity: 1 });
+  const dst = box(sheet), src = box(source(key));
+  scrim.classList.add('open');
+  sheetTl?.kill();
+  sheetTl = gsap.timeline();
+  if (reduce) {
+    sheetTl.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.15 }).to(scrim, { opacity: 1, duration: 0.15 }, 0);
+  } else {
+    /* FLIP: start where the card sits on the map, land as the open sheet */
+    sheetTl.fromTo(sheet, { x: src.x - dst.x, y: src.y - dst.y, scaleX: src.w / dst.w, scaleY: src.h / dst.h, opacity: 0.6 },
+                          { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: 0.42, ease: 'power3.out' })
+      .to(scrim, { opacity: 1, duration: 0.3, ease: 'power1.out' }, 0)
+      .fromTo(inner, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.16);
+  }
+  sheetTl.call(() => settle(key), null, reduce ? 0.15 : 0.3);
+  sheet.focus({ preventScroll: true });
+}
+function closeSheet() {
+  if (!sheetOpen) return;
+  const key = sheetOpen, srcEl = source(key);
+  sheetOpen = null;
+  scrim.classList.remove('open');
+  const dst = box(sheet), src = box(srcEl);
+  sheetTl?.kill();
+  sheetTl = gsap.timeline({ onComplete: () => { gsap.set(sheet, { visibility: 'hidden' }); } });
+  if (reduce) sheetTl.to([sheet, scrim], { opacity: 0, duration: 0.12 });
+  else sheetTl.to(inner, { opacity: 0, duration: 0.1 })
+    .to(sheet, { x: src.x - dst.x, y: src.y - dst.y, scaleX: src.w / dst.w, scaleY: src.h / dst.h, opacity: 0, duration: 0.3, ease: 'power2.inOut' }, 0.04)
+    .to(scrim, { opacity: 0, duration: 0.25 }, 0.04);
+  srcEl.closest('[tabindex]')?.focus({ preventScroll: true });
+}
+/* stepping along the line: content slides the way you travel, the sheet glides toward the new stop */
+function goTo(key) {
+  if (!key || key === sheetOpen) return;
+  const dir = ROUTE.indexOf(key) >= ROUTE.indexOf(sheetOpen) ? 1 : -1;
+  sheetOpen = key;
+  const p = placeFor(key);
+  sheetTl?.kill();
+  if (reduce) { fill(key); gsap.set(sheet, { left: p.left, width: p.w }); settle(key); q('.dot.on', inner)?.focus({ preventScroll: true }); return; }
+  sheetTl = gsap.timeline()
+    .to(inner, { opacity: 0, x: -24 * dir, filter: 'blur(2px)', duration: 0.14, ease: 'power1.in' })
+    .call(() => fill(key))
+    .to(sheet, { left: p.left, width: p.w, duration: 0.32, ease: 'power3.inOut' }, 0.06)
+    .fromTo(inner, { opacity: 0, x: 24 * dir, filter: 'blur(2px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.26, ease: 'power3.out' }, 0.2)
+    .call(() => { settle(key); q('.dot.on', inner)?.focus({ preventScroll: true }); }, null, 0.4);
+}
+sheet.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]'); if (go) { if (!go.disabled) goTo(go.dataset.go); return; }
+  if (e.target.closest('[data-close]')) closeSheet();
+});
+scrim.addEventListener('click', closeSheet);
+document.addEventListener('keydown', (e) => {
+  if (!sheetOpen) return;
+  if (e.key === 'Escape') return closeSheet();
+  if (sheetOpen.startsWith('spread:')) return;
+  const i = ROUTE.indexOf(sheetOpen);
+  if (e.key === 'ArrowRight' && ROUTE[i + 1]) goTo(ROUTE[i + 1]);
+  if (e.key === 'ArrowLeft' && ROUTE[i - 1]) goTo(ROUTE[i - 1]);
+});
+hits.forEach((g) => {
+  g.addEventListener('mouseenter', () => focusOn(g.dataset.id));
+  g.addEventListener('mouseleave', () => { if (!sheetOpen) unfocus(); });
+  press(g, () => openSheet(g.dataset.id));
+});
+qa('.spread').forEach((b) => press(b, () => openSheet('spread:' + b.dataset.spread)));
+
+/* ── the journey: one path the story travels, a GSAP timeline labelled by stop ── */
+const route = document.createElementNS(NS, 'path');
+route.setAttribute('d', 'M 167 190 L 167 396 Q 167 420 191 420 L 765 420 L 765 566 Q 765 590 789 590 L 1100 590');
+const RL = route.getTotalLength();
+const at = (x, y) => { let best = 0, bd = 1e9; for (let l = 0; l <= RL; l += 2) { const p = route.getPointAtLength(l); const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = l; } } return best; };
+const STOP = { cut: at(167, 266), x1: at(384, 420), seed: at(765, 420), note: at(905, 590), shown: RL };
+const fmt = (x) => { const t = Math.round((x - 70) / 20.5 * 60), d = Math.floor(t / 1440), m = t - d * 1440; return `${29 + d} Dec ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const story = { d: 0, tx: 167 };
+const token = q('#token'), chip = q('#chip'), now = q('#now'), clock = q('#clock');
+function render() {
+  const p = route.getPointAtLength(story.d);
+  token.setAttribute('transform', `translate(${p.x},${p.y})`);
+  gsap.set(chip, { x: p.x + 16, y: p.y - 34 });
+  now.setAttribute('transform', `translate(${story.tx},0)`);
+  const exact = [[167, '29 Dec 04:44'], [384, '29 Dec 15:20'], [562, '30 Dec 00:00'], [765, '30 Dec 09:55'], [915, '30 Dec 17:12'], [1100, '31 Dec 02:14']].find(([x]) => Math.abs(x - story.tx) < 1.5);
+  clock.textContent = exact ? exact[1] : fmt(story.tx);
+}
+function prep(el) { const L = el.getTotalLength(); gsap.set(el, { strokeDasharray: L, strokeDashoffset: L }); }
+['#l-cutA', '#l-cutB', '#l-x', '#l-attach', '#l-note'].forEach((s) => prep(q(s)));
+
+const card = (id) => `.card[data-id="${id}"]`;
+const rise = { opacity: 0, y: 14, scale: 0.96, duration: 0.45, ease: 'power3.out' };
+function arrive(tl, id, pos) {
+  tl.from(`.st[data-id="${id}"] circle`, { scale: 0.4, opacity: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(2)' }, pos)
+    .from(`[data-stem="${id}"]`, { opacity: 0, duration: 0.15 }, '<0.05')
+    .from(card(id), rise, '<0.05');
+  if (q(`${card(id)} img`)) tl.from(`${card(id)} .thumb`, { clipPath: 'inset(0 0 100% 0)', duration: 0.5, ease: 'power3.out' }, '<0.1');
+  qa(`${card(id)} [data-count]`).forEach((b) => {
+    const o = { v: 0 };
+    tl.fromTo(o, { v: 0 }, { v: +b.dataset.count, duration: 0.9, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US'); } }, '<0.1');
+  });
+}
+function fan(tl, id, pos) {
+  tl.from(`[data-spread="${id}"] .fan-l`, { opacity: 0, duration: 0.2, stagger: { each: 0.04 } }, pos)
+    .from(`[data-spread="${id}"] .fan-a`, { opacity: 0, scale: 0.5, y: -18, transformOrigin: '50% 50%', duration: 0.35, ease: 'back.out(1.8)', stagger: { each: 0.06, ease: 'power2.in' } }, '<')
+    .from(`[data-spread="${id}"] .fan-b`, { opacity: 0, duration: 0.2 }, '>-0.1');
+}
+const leg = (d, tx, dur, ease = 'power2.inOut') => ({ d, tx, duration: dur, ease });
+
+const tl = gsap.timeline({ paused: true, defaults: { duration: 0.45, ease: 'power3.out' } });
+tl.addLabel('tg')
+  .from('#token', { opacity: 0, duration: 0.2 }, 'tg').from('#chip .c1', { opacity: 0, y: 4, duration: 0.25 }, 'tg')
+  .from(card('tg'), rise, 'tg+=0.1')
+  .addLabel('cut', '+=0.35')
+  .to(story, leg(STOP.cut, 167, 0.6), 'cut').to('#l-cutA', { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 'cut')
+  .from('#cutsign', { scale: 0.85, opacity: 0, transformOrigin: '50% 50%', duration: 0.3 }, 'cut+=0.45')
+  .to('#chip .c1', { opacity: 0, filter: 'blur(3px)', duration: 0.25 }, 'cut+=0.7')
+  .fromTo('#chip .c2', { opacity: 0, filter: 'blur(3px)', x: -4 }, { opacity: 1, filter: 'blur(0px)', x: 0, duration: 0.3 }, 'cut+=0.8')
+  .call(() => focusOn('cut'), null, 'cut+=0.8')
+  .addLabel('x1', 'cut+=2.1')
+  .call(unfocus, null, 'x1')
+  .to(story, leg(STOP.x1, 384, 0.8), 'x1').to('#l-cutB', { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 'x1');
+arrive(tl, 'x1', 'x1+=0.65');
+fan(tl, 'x1', '>-0.2');
+tl.addLabel('mt', '+=0.1').to(story, { tx: 562, duration: 0.6, ease: 'power1.inOut' }, 'mt');
+arrive(tl, 'mt', 'mt+=0.35');
+tl.addLabel('seed', '+=0.1')
+  .to(story, leg(STOP.seed, 765, 1.0), 'seed').to('#l-x', { strokeDashoffset: 0, duration: 1.0, ease: 'power2.inOut' }, 'seed')
+  .from('[data-after="seed"]', { opacity: 0, duration: 0.2 }, 'seed+=0.5');
+arrive(tl, 'seed', 'seed+=0.85');
+fan(tl, 'seed', '>-0.2');
+tl.addLabel('note', '+=0.1')
+  .to(story, leg(STOP.note, 915, 0.8), 'note').to('#l-attach', { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 'note')
+  .from('[data-after="note"]', { opacity: 0, duration: 0.2 }, 'note+=0.5')
+  .from('#cites path', { opacity: 0, duration: 0.4, stagger: 0.1 }, 'note+=0.6').from('#citelbl', { opacity: 0, duration: 0.4 }, '<');
+arrive(tl, 'note', 'note+=0.7');
+tl.to('#chip .c2', { opacity: 0, filter: 'blur(3px)', duration: 0.25 }, 'note+=0.8')
+  .fromTo('#chip .c3', { opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.3 }, 'note+=0.9')
+  .addLabel('shown', '+=0.2')
+  .to(story, leg(STOP.shown, 1100, 0.7), 'shown').to('#l-note', { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 'shown')
+  .from('[data-after="shown"]', { opacity: 0, duration: 0.2 }, 'shown+=0.4');
+arrive(tl, 'shown', 'shown+=0.6');
+tl.to('#chip', { opacity: 0, duration: 0.3 }, '+=0.6').to('#token', { opacity: 0, duration: 0.3 }, '<')
+  .from('#cuthint', { opacity: 0, x: -6, duration: 0.3 }, '<');
+
+const scrub = q('#scrub');
+tl.eventCallback('onUpdate', () => { render(); scrub.value = Math.round(tl.progress() * 1000); });
+scrub.addEventListener('input', () => { tl.pause(); tl.progress(scrub.value / 1000); });
+q('#play').addEventListener('click', () => { closeSheet(); unfocus(); if (reduce) { tl.progress(1); return; } tl.restart(); });
+q('#pause').addEventListener('click', () => { tl.paused() ? tl.play() : tl.pause(); });
+
+render();
+if (reduce) tl.progress(1); else tl.play(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIGIE SWITCHBOARD — 8-Bit Signal Desk & Operator ID</title>
+
+  <!-- Google Fonts: Press Start 2P (Arcade Console/Headers) + Pixelify Sans (Crisp Readable 8-Bit Paper Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --desk-bg: #111622;
+      --console-bg: #1c2333;
+      --console-border: #3a4660;
+      --paper-bg: #F7F4EB;
+      --paper-ink: #161922;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--desk-bg);
+      color: #e5e7eb;
+      font-family: 'Pixelify Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, #161c2c 0%, #0d111b 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.09) 0px,
+        rgba(0, 0, 0, 0.09) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .font-arcade {
+      font-family: 'Press Start 2P', cursive;
+      letter-spacing: 0.03em;
+    }
+
+    .font-pixel {
+      font-family: 'Pixelify Sans', sans-serif;
+    }
+
+    /* Heavy Steel Switchboard Console Panel */
+    .console-panel {
+      background: var(--console-bg);
+      border: 3px solid var(--console-border);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.07),
+        5px 5px 0px #070a10;
+      border-radius: 10px;
+    }
+
+    /* Recessed Dark CRT Screen Well */
+    .crt-well {
+      background: #090e16;
+      border: 2px solid #04060a;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+      border-radius: 8px;
+    }
+
+    /* Drafting / Corkboard Grid for 2D Rumor Graph */
+    .drafting-board {
+      background-color: #121824;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 3px solid #3a4660;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.75);
+      border-radius: 10px;
+    }
+
+    /* Crisp Off-White Paper Clippings */
+    .paper-slip {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      border: 3px solid #0d1017;
+      box-shadow: 5px 5px 0px #070a10;
+      border-radius: 8px;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .paper-slip.snipped-away {
+      transform: translateY(10px) rotate(1.4deg);
+      opacity: 0.92;
+    }
+
+    /* Laminated Press Pass Card */
+    .press-pass {
+      background: linear-gradient(135deg, #f7f4eb 0%, #ebe5d5 100%);
+      color: #161922;
+      border: 3px solid #0a0d14;
+      box-shadow: 6px 6px 0px #06080d;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .press-pass::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.42) 48%,
+        rgba(56, 189, 248, 0.14) 52%,
+        transparent 62%
+      );
+      pointer-events: none;
+    }
+
+    /* Mechanical Switchboard Keycaps */
+    .mech-key {
+      position: relative;
+      border: 3px solid #070a10;
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.22),
+        0 4px 0 #070a10;
+      border-radius: 8px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mech-key:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .mech-key:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.12),
+        0 1px 0 #070a10;
+    }
+    .mech-key:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Mode Tab Active State */
+    .mode-tab-active {
+      background: #f59e0b !important;
+      color: #0d111b !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 2px 0 #070a10;
+      transform: translateY(2px);
+    }
+
+    /* Metallic Teleprinter Slot */
+    .printer-slot {
+      background: linear-gradient(180deg, #090c12 0%, #242d40 48%, #070a10 100%);
+      border: 2px solid #3a4660;
+      border-radius: 6px;
+      height: 14px;
+      position: relative;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.9);
+    }
+    .printer-slot::after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 5px;
+      height: 4px;
+      background: #020305;
+      border-radius: 2px;
+    }
+
+    /* LED Clarity Segments */
+    .led-seg {
+      height: 11px;
+      border-radius: 2px;
+      background: #182233;
+      border: 1px solid #070a10;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .led-seg.lit-amber { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.7); }
+    .led-seg.lit-green { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.7); }
+    .led-seg.lit-cyan  { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); }
+
+    /* Top Case Board Strip Nodes */
+    .case-node {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .case-node.fogged {
+      background: #0e1420;
+      border-color: #2b354a;
+      color: #556275;
+    }
+    .case-node.active-target {
+      background: #211c10;
+      border-color: #f59e0b;
+      color: #fbbf24;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+    .case-node.revealed {
+      background: #142238;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .case-node.revealed:hover {
+      filter: brightness(1.15);
+      transform: translateY(-1px);
+    }
+    .case-board-scroll {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #3a4660 #0e1420;
+    }
+
+    /* Word Highlighter Tokens */
+    .word-token {
+      display: inline-block;
+      padding: 2px 7px;
+      margin: 3px 2px;
+      border-radius: 5px;
+      border: 2px solid #cbd5e1;
+      background: #ede8dc;
+      color: #161922;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.08s ease;
+    }
+    .word-token:hover {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+    .word-token.selected {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #0d1017;
+      box-shadow: 2px 2px 0 #0d1017;
+      transform: translateY(-1px);
+    }
+
+    /* Physical Switchboard Beat Toggles */
+    .beat-toggle {
+      border: 3px solid #070a10;
+      border-radius: 8px;
+      transition: all 0.12s ease;
+      cursor: pointer;
+    }
+    .beat-toggle.on {
+      background: #142b23;
+      border-color: #22c55e;
+      box-shadow: inset 0 2px 0 rgba(34, 197, 94, 0.25), 0 3px 0 #070a10;
+    }
+    .beat-toggle.off {
+      background: #141926;
+      border-color: #334155;
+      box-shadow: 0 3px 0 #070a10;
+    }
+
+    /* Manila Case Folder */
+    .manila-folder {
+      background: #e5c687;
+      color: #291f0e;
+      border: 3px solid #0a0d14;
+      box-shadow: 4px 4px 0 #06080d;
+      border-radius: 6px;
+      position: relative;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .manila-folder:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+    .manila-folder.locked-folder {
+      background: #252d3d;
+      color: #94a3b8;
+      border-style: dashed;
+      border-color: #475569;
+    }
+
+    /* ==================== KINETIC ANIMATIONS ==================== */
+    @keyframes teleprinterFeed {
+      0%   { opacity: 0; transform: translateY(-42px) scaleY(0.88); }
+      40%  { opacity: 1; transform: translateY(-18px) scaleY(0.95); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    .animate-teleprinter-in {
+      animation: teleprinterFeed 0.34s steps(6, end) forwards;
+    }
+
+    @keyframes paperTossOut {
+      0%   { opacity: 1; transform: translateX(0) rotate(0deg); }
+      20%  { opacity: 1; transform: translateX(10px) rotate(1.2deg); }
+      100% { opacity: 0; transform: translateX(-115%) rotate(-8deg); }
+    }
+    .animate-toss-out {
+      animation: paperTossOut 0.32s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+    }
+
+    @keyframes paperShredOut {
+      0%   { opacity: 1; transform: translateY(10px) rotate(1.4deg); }
+      100% { opacity: 0; transform: translateY(130px) rotate(8deg) scale(0.92); }
+    }
+    .animate-shred-out {
+      animation: paperShredOut 0.32s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+    }
+
+    @keyframes stampArmSlam {
+      0%   { opacity: 0; transform: translate(36px, -110px) scale(1.25) rotate(10deg); }
+      38%  { opacity: 1; transform: translate(0px, 0px) scale(0.96) rotate(-5deg); }
+      58%  { opacity: 1; transform: translate(0px, 4px) scale(1.02) rotate(-7deg); }
+      100% { opacity: 0; transform: translate(26px, -95px) scale(1.1) rotate(8deg); }
+    }
+    .stamp-arm-overlay {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      width: 96px;
+      height: 82px;
+      pointer-events: none;
+      z-index: 30;
+      animation: stampArmSlam 0.44s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0%   { transform: scale(2.4) rotate(-14deg); opacity: 0; }
+      65%  { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-7deg); opacity: 0.96; }
+    }
+    .rubber-stamp {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border: 4px solid currentColor;
+      border-radius: 4px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      background: rgba(247, 244, 235, 0.95);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      animation: stampSlam 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 15;
+    }
+
+    @keyframes boardSlideIn {
+      0%   { opacity: 0; transform: translateY(22px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-board-in {
+      animation: boardSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes graphEdgeDraw {
+      0%   { stroke-dashoffset: 260; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .edge-drawing {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: graphEdgeDraw 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+    }
+
+    @keyframes graphNodePin {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(-5deg); filter: blur(4px); }
+      65%  { opacity: 1; transform: translate(-50%, -50%) scale(0.94) rotate(1deg); filter: blur(0px); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); filter: blur(0px); }
+    }
+    .node-pinning {
+      opacity: 0;
+      animation: graphNodePin 0.52s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+    }
+
+    @keyframes badgePopIn {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+      70%  { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    .badge-popping {
+      opacity: 0;
+      animation: badgePopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+    }
+
+    @keyframes wireFlow { to { stroke-dashoffset: -24; } }
+    .wire-dashed { stroke-dasharray: 8 6; animation: wireFlow 0.7s linear infinite; }
+    .wire-fading { opacity: 0; transition: opacity 0.2s ease; }
+
+    @keyframes scissorsCutAcross {
+      0%   { opacity: 0; transform: translateX(-85px) scale(0.8) rotate(-18deg); }
+      55%  { opacity: 1; transform: translateX(0px) scale(1.3) rotate(-14deg); }
+      100% { opacity: 0; transform: translateX(95px) scale(0.85) rotate(12deg); }
+    }
+    .animate-scissors-cut { animation: scissorsCutAcross 0.45s ease-in-out forwards; }
+
+    @keyframes sparkShootDown {
+      0%   { opacity: 0; transform: translateY(-24px) scale(0.7); }
+      50%  { opacity: 1; transform: translateY(4px) scale(1.3); }
+      100% { opacity: 0; transform: translateY(32px) scale(0.6); }
+    }
+    .animate-spark-down { animation: sparkShootDown 0.38s ease-out forwards; }
+
+    @keyframes shieldBounceIn {
+      0%   { opacity: 0; transform: translateY(-28px) scale(1.6); }
+      55%  { opacity: 1; transform: translateY(3px) scale(0.92); }
+      100% { opacity: 0; transform: translateY(0) scale(1); }
+    }
+    .animate-shield-bounce { animation: shieldBounceIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes twistWave {
+      0%   { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+      45%  { opacity: 1; transform: scale(1.35) rotate(6deg); }
+      100% { opacity: 0; transform: scale(1.6) rotate(-4deg); }
+    }
+    .animate-twist-wave { animation: twistWave 0.45s ease-out forwards; }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      45% { transform: translate(5px, -3px); }
+      70% { transform: translate(-3px, -2px); }
+    }
+    .shake-active { animation: screenShake 0.24s linear; }
+
+    @keyframes lockedWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    .animate-locked-wiggle { animation: lockedWiggle 0.22s ease-in-out; }
+
+    @keyframes staticFlash {
+      0% { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+    .static-glitch-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(239, 68, 68, 0.32) 0px,
+        rgba(239, 68, 68, 0.32) 2px,
+        rgba(255, 255, 255, 0.16) 2px,
+        rgba(255, 255, 255, 0.16) 4px
+      );
+      animation: staticFlash 0.38s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -52px) scale(1.1); }
+    }
+    .float-popup {
+      position: fixed;
+      pointer-events: none;
+      z-index: 95;
+      animation: floatUp 1.05s ease-out forwards;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    @keyframes comboPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.25) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .animate-combo-pop { animation: comboPop 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes pulseAmber {
+      0%, 100% { box-shadow: inset 0 3px 0 rgba(255,255,255,0.28), 0 4px 0 #070a10, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: inset 0 3px 0 rgba(255,255,255,0.28), 0 4px 0 #070a10, 0 0 18px 4px rgba(245, 158, 11, 0.48); }
+    }
+    .pulse-amber { animation: pulseAmber 1.5s ease-in-out infinite; }
+
+    @keyframes sonarPing {
+      0% { transform: scale(0.7); opacity: 1; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+    .sonar-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: sonarPing 1.4s ease-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pixel Particle FX Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main Container -->
+  <div id="app-root" class="relative z-10 max-w-3xl mx-auto px-3 sm:px-5 py-3 sm:py-4 min-h-screen flex flex-col">
+
+    <!-- ==================== ALWAYS-VISIBLE TOP CONSOLE BAR ==================== -->
+    <nav class="console-panel p-2 sm:p-2.5 mb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="tab-btn-desk" type="button" class="mech-key mode-tab-active bg-[#2b3448] text-white px-3 sm:px-4 py-2 font-arcade text-[9px] sm:text-[10px]">
+          📻 DESK
+        </button>
+        <button id="tab-btn-idcard" type="button" class="mech-key bg-[#2b3448] text-white px-3 sm:px-4 py-2 font-arcade text-[9px] sm:text-[10px] relative">
+          🪪 ID CARD
+          <span id="idcard-badge-dot" class="hidden absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#22c55e] border-2 border-[#070a10] animate-bounce"></span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="top-ink-pill" class="hidden sm:inline-flex items-center gap-1.5 crt-well px-2.5 py-1.5 text-[11px] font-bold text-[#cbd5e1]">
+          <span id="top-ink-dot" class="w-2.5 h-2.5 rounded-full bg-[#dc2626] inline-block"></span>
+          <span id="top-ink-name">Red Ink</span>
+        </span>
+        <button id="sfx-toggle" type="button" class="mech-key bg-[#334155] text-white px-2.5 sm:px-3 py-2 font-arcade text-[8px] sm:text-[9px]">
+          🔊 ON
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================================
+         TAB 1 — 📻 DESK (THE FULL PLAYABLE SWITCHBOARD + CASE BOARD GAME)
+         ======================================================================== -->
+    <div id="tab-desk" class="flex-1 flex flex-col">
+
+      <!-- ACTIVE PLAY HUD -->
+      <header id="hud-console" class="hidden console-panel p-2.5 sm:p-3 mb-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-arcade text-[10px] sm:text-xs text-white">VIGIE <span class="text-[#f59e0b]">SWITCHBOARD</span></span>
+            <span id="hud-shift-badge" class="crt-well px-2 py-1 font-arcade text-[8px] sm:text-[9px] text-[#38bdf8]">
+              SHIFT 1 · CASE #42
+            </span>
+          </div>
+          <div id="hud-fuses" class="flex items-center gap-1" title="Signal Fuses"></div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <div class="col-span-4 sm:col-span-3 crt-well p-1 flex items-center justify-center">
+            <canvas id="scope-canvas" width="110" height="24" class="w-full h-6 block"></canvas>
+          </div>
+
+          <div class="col-span-5 sm:col-span-6 crt-well px-2 py-1">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-arcade text-[7px] sm:text-[8px] text-[#9ca3af]">CLARITY</span>
+              <span id="hud-clarity-pct" class="font-arcade text-[9px] sm:text-[10px] text-[#22c55e]">0%</span>
+            </div>
+            <div id="clarity-leds" class="grid grid-cols-10 gap-1"></div>
+          </div>
+
+          <div id="hud-combo-box" class="col-span-3 crt-well px-2 py-1.5 flex items-center justify-center gap-1.5">
+            <span class="font-arcade text-[7px] sm:text-[8px] text-[#9ca3af]">COMBO</span>
+            <span id="hud-combo" class="font-arcade text-[11px] sm:text-xs text-[#f59e0b]">x1</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- INTERACTIVE AUTO-CENTERING TOP CASE BOARD STRIP -->
+      <section id="case-board-strip" class="hidden console-panel px-2.5 py-2 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="min-w-0">
+            <div id="case-board-title" class="font-arcade text-[8px] sm:text-[9px] text-[#f59e0b] truncate">CASE BOARD</div>
+            <div class="text-[11px] text-[#94a3b8] font-semibold">Tap any unlocked box to inspect its post 🔍</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="case-board-progress" class="font-arcade text-[8px] text-[#38bdf8]">0 / 5</span>
+            <button id="case-scroll-left" type="button" class="mech-key bg-[#2b3448] text-white px-2 py-1 font-arcade text-[8px]" aria-label="Scroll left">◀</button>
+            <button id="case-scroll-right" type="button" class="mech-key bg-[#2b3448] text-white px-2 py-1 font-arcade text-[8px]" aria-label="Scroll right">▶</button>
+          </div>
+        </div>
+        <div id="case-board-nodes" class="case-board-scroll flex items-center gap-1 overflow-x-auto pt-2.5 pb-1.5 px-0.5"></div>
+      </section>
+
+      <!-- 1. START SCREEN -->
+      <main id="screen-start" class="flex-1 flex flex-col justify-center items-center py-2">
+        <div class="console-panel w-full p-5 sm:p-7 text-center">
+          <div class="inline-flex items-center gap-2 crt-well px-3.5 py-1.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+            <span class="font-arcade text-[9px] sm:text-[10px] text-[#4ade80]">DAILY SHIFT · DESK OPEN</span>
+          </div>
+
+          <div class="flex justify-center mb-3">
+            <div id="start-desk-sprite" class="w-24 h-16"></div>
+          </div>
+
+          <h1 class="font-arcade text-xl sm:text-3xl text-white leading-snug mb-3" style="text-shadow: 4px 4px 0 #070a10;">
+            VIGIE <span class="text-[#f59e0b]">SWITCHBOARD</span>
+          </h1>
+          <p class="text-base sm:text-lg text-[#cbd5e1] max-w-lg mx-auto mb-5 leading-relaxed">
+            Two posts arrive on your desk. Stamp how <span class="text-white font-bold">Post 2</span> relates to <span class="text-white font-bold">Post 1</span> to unmask today's rumor chain.
+          </p>
+
+          <!-- 4 Action Preview -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6 text-left">
+            <div class="crt-well p-2.5 border-l-4 border-l-[#3b82f6]">
+              <div class="text-sm font-bold text-[#60a5fa]">🔗 Same story</div>
+              <div class="text-xs text-[#cbd5e1] leading-tight mt-0.5">Repeats the claim faithfully</div>
+            </div>
+            <div class="crt-well p-2.5 border-l-4 border-l-[#ef4444]">
+              <div class="text-sm font-bold text-[#fca5a5]">🖍️ Twisted it</div>
+              <div class="text-xs text-[#cbd5e1] leading-tight mt-0.5">Exaggerates or changes it</div>
+            </div>
+            <div class="crt-well p-2.5 border-l-4 border-l-[#22c55e]">
+              <div class="text-sm font-bold text-[#86efac]">🛡️ Calls it out</div>
+              <div class="text-xs text-[#cbd5e1] leading-tight mt-0.5">Debunks or pushes back</div>
+            </div>
+            <div class="crt-well p-2.5 border-l-4 border-l-[#94a3b8]">
+              <div class="text-sm font-bold text-[#cbd5e1]">✂️ Unrelated</div>
+              <div class="text-xs text-[#cbd5e1] leading-tight mt-0.5">Noise — snip this link</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btn-start-shift1" type="button" class="mech-key pulse-amber bg-[#f59e0b] text-[#0d111b] font-arcade text-xs sm:text-sm px-6 py-4 w-full sm:w-auto">
+              ▶ CLOCK IN · CASE #42
+            </button>
+            <button id="btn-start-shift2" type="button" class="mech-key bg-[#2b3448] text-[#38bdf8] font-arcade text-[10px] sm:text-xs px-5 py-4 w-full sm:w-auto">
+              ▶ SHIFT 2 · CASE #43
+            </button>
+          </div>
+
+          <div class="mt-4 text-xs sm:text-sm text-[#94a3b8] font-semibold">
+            Tip: Check your <span class="text-[#f59e0b]">🪪 ID CARD</span> tab anytime to customize your avatar, station city & Desk Ink!
+          </div>
+        </div>
+      </main>
+
+      <!-- 2. KINETIC SWITCHBOARD DESK -->
+      <main id="screen-game" class="hidden flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-1">
+          <span id="transmission-label" class="font-arcade text-[9px] sm:text-[10px] text-[#f59e0b]">LINK 1 OF 5</span>
+          <span class="text-xs text-[#9ca3af] font-semibold">Stamp how Post 2 relates to Post 1</span>
+        </div>
+        <div class="printer-slot mb-2" title="Teleprinter Paper Feed"></div>
+
+        <!-- PAPER CLIPPING 1 -->
+        <section id="slip-a" class="paper-slip p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5 border-b-2 border-dashed border-[#d6d0c4] pb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase bg-[#1e3a8a] text-white px-2 py-0.5 rounded">1 · EARLIER POST</span>
+              <span id="post-a-icon" class="text-base leading-none"></span>
+              <span id="post-a-source" class="text-sm sm:text-base font-bold text-[#161922]"></span>
+            </div>
+            <span id="post-a-time" class="text-sm font-bold text-[#64748b]"></span>
+          </div>
+          <p id="post-a-text" class="font-pixel text-[16px] sm:text-[18px] text-[#161922] font-medium leading-[1.45]"></p>
+        </section>
+
+        <!-- SIGNAL WIRE -->
+        <div id="wire-zone" class="relative h-14 flex items-center justify-center">
+          <svg class="w-full h-full overflow-visible" viewBox="0 0 320 56" preserveAspectRatio="none">
+            <line id="wire-main" x1="160" y1="0" x2="160" y2="56" stroke="#f59e0b" stroke-width="5" class="wire-dashed" />
+            <line id="wire-cut-top" x1="160" y1="0" x2="160" y2="19" stroke="#9ca3af" stroke-width="5" class="hidden" />
+            <line id="wire-cut-bottom" x1="160" y1="37" x2="160" y2="56" stroke="#9ca3af" stroke-width="5" class="hidden" />
+          </svg>
+          <div id="wire-pill" class="absolute bg-[#0d111b] border-2 border-[#f59e0b] px-3.5 py-1 rounded-full shadow-[3px_3px_0_#000] transition-colors">
+            <span id="wire-pill-text" class="text-xs sm:text-sm font-bold text-[#f59e0b]">↓ How does Post 2 relate to Post 1?</span>
+          </div>
+          <div id="wire-fx-slot" class="absolute inset-0 flex items-center justify-center pointer-events-none z-20"></div>
+        </div>
+
+        <!-- PAPER CLIPPING 2 -->
+        <section id="slip-b" class="paper-slip p-3.5 sm:p-4 mb-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5 border-b-2 border-dashed border-[#d6d0c4] pb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase bg-[#334155] text-white px-2 py-0.5 rounded">2 · LATER POST</span>
+              <span id="post-b-icon" class="text-base leading-none"></span>
+              <span id="post-b-source" class="text-sm sm:text-base font-bold text-[#161922]"></span>
+            </div>
+            <span id="post-b-time" class="text-sm font-bold text-[#64748b]"></span>
+          </div>
+
+          <p id="post-b-text" class="font-pixel text-[16px] sm:text-[18px] text-[#161922] font-medium leading-[1.45]"></p>
+
+          <div id="stamp-slot"></div>
+          <div id="stamp-arm-slot"></div>
+
+          <!-- Interactive Word Highlighter -->
+          <div id="highlight-zone" class="hidden mt-3 pt-2.5 border-t-2 border-dashed border-[#ef4444]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs sm:text-sm font-bold text-[#dc2626]">
+                🖍️ TAP 1–3 WORDS WHERE IT TWISTED (HIT THE #1 WORD FOR 🎯 BULL'S-EYE +5%!)
+              </span>
+              <span id="highlight-count" class="text-xs font-bold bg-[#fee2e2] text-[#b91c1c] px-2 py-0.5 rounded">0 / 3</span>
+            </div>
+            <div id="word-tokens-wrap" class="leading-loose mb-3 text-[16px] sm:text-[17px]"></div>
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-cancel-highlight" type="button" class="mech-key bg-[#e5e7eb] text-[#111827] font-bold text-xs px-3.5 py-2">
+                ← Back
+              </button>
+              <button id="btn-lock-highlight" type="button" disabled class="mech-key bg-[#dc2626] text-white font-arcade text-[10px] px-4 py-2.5">
+                LOCK STAMP ▶
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 MECHANICAL ACTION KEYS -->
+        <section id="action-keys-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
+          <button type="button" data-action="SAME_STORY" class="action-key mech-key bg-[#2563eb] text-white p-3 text-left flex items-center gap-3">
+            <span class="text-2xl shrink-0">🔗</span>
+            <div>
+              <div class="font-arcade text-[11px] leading-snug">SAME STORY</div>
+              <div class="text-xs text-[#dbeafe] leading-tight mt-0.5">Repeats the same claim faithfully</div>
+            </div>
+          </button>
+
+          <button type="button" data-action="TWISTED_IT" class="action-key mech-key bg-[#dc2626] text-white p-3 text-left flex items-center gap-3">
+            <span class="text-2xl shrink-0">🖍️</span>
+            <div>
+              <div class="font-arcade text-[11px] leading-snug">TWISTED IT</div>
+              <div class="text-xs text-[#fee2e2] leading-tight mt-0.5">Exaggerates, crops, or changes the meaning</div>
+            </div>
+          </button>
+
+          <button type="button" data-action="CALLS_IT_OUT" class="action-key mech-key bg-[#16a34a] text-white p-3 text-left flex items-center gap-3">
+            <span class="text-2xl shrink-0">🛡️</span>
+            <div>
+              <div class="font-arcade text-[11px] leading-snug">CALLS IT OUT</div>
+              <div class="text-xs text-[#dcfce7] leading-tight mt-0.5">Debunks or pushes back on Post 1</div>
+            </div>
+          </button>
+
+          <button type="button" data-action="UNRELATED" class="action-key mech-key bg-[#4b5563] text-white p-3 text-left flex items-center gap-3">
+            <span class="text-2xl shrink-0">✂️</span>
+            <div>
+              <div class="font-arcade text-[11px] leading-snug">UNRELATED</div>
+              <div class="text-xs text-[#e5e7eb] leading-tight mt-0.5">Noise — not about the same rumor</div>
+            </div>
+          </button>
+        </section>
+
+        <!-- INSTANT FEEDBACK DRAWER -->
+        <section id="feedback-drawer" class="hidden console-panel p-3.5 sm:p-4 mb-4 animate-teleprinter-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span id="fb-verdict" class="font-arcade text-[10px] sm:text-xs text-[#22c55e]">+18% CLARITY</span>
+              <span id="fb-combo-pill" class="font-arcade text-[9px] bg-[#f59e0b] text-[#0d111b] px-2 py-1 rounded">x2 COMBO</span>
+            </div>
+            <span id="fb-bullseye-pill" class="hidden font-arcade text-[9px] bg-[#dc2626] text-white px-2.5 py-1 rounded border border-black">
+              🎯 BULL'S-EYE +5%
+            </span>
+          </div>
+
+          <div id="fuse-warning" class="hidden mb-2.5 p-2.5 rounded bg-[#2d1215] border-2 border-[#ef4444] text-sm text-[#fecaca]">
+            ⚡ <strong>FUSE BLOWN! -1 FUSE</strong> — Most readers read this link differently. Combo reset!
+          </div>
+
+          <div id="heatmap-box" class="hidden mb-2.5 crt-well p-2.5 border-l-4 border-l-[#ef4444]">
+            <div class="text-xs font-bold text-[#fca5a5] mb-1">🖍️ #1 twisted words spotted by readers:</div>
+            <div id="heatmap-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 mb-3.5 items-center">
+            <div class="sm:col-span-3 crt-well p-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#9ca3af] mb-2">Crowd Pulse</div>
+              <div id="crowd-bars" class="space-y-1.5"></div>
+            </div>
+
+            <div class="sm:col-span-2 crt-well p-2.5 flex flex-col items-center text-center">
+              <svg id="france-radar-svg" viewBox="0 0 120 115" class="w-24 h-20 mb-1"></svg>
+              <div id="radar-caption" class="text-xs font-bold text-[#4ade80] leading-tight"></div>
+            </div>
+          </div>
+
+          <button id="btn-next-slip" type="button" class="mech-key bg-[#22c55e] text-[#070a10] font-arcade text-xs w-full py-3.5">
+            PIN TO CASE BOARD ▶
+          </button>
+        </section>
+      </main>
+
+      <!-- 3. BETWEEN-ROUND "CASE BOARD UPDATE" GRAPH SCREEN -->
+      <main id="screen-graph-beat" class="hidden flex-1 flex flex-col justify-center py-1 animate-board-in">
+        <div class="console-panel p-3.5 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="font-arcade text-[9px] sm:text-[10px] text-[#38bdf8]">📋 CASE BOARD UPDATE</div>
+              <div id="beat-case-title" class="font-arcade text-[10px] sm:text-xs text-[#f59e0b] mt-1">CASE #42</div>
+            </div>
+            <span id="beat-step-pill" class="crt-well px-2.5 py-1 font-arcade text-[8px] sm:text-[9px] text-[#4ade80]">
+              LINK 1 OF 5 PINNED
+            </span>
+          </div>
+
+          <div id="beat-graph-canvas" class="drafting-board relative w-full h-[375px] sm:h-[395px] overflow-hidden mb-3"></div>
+
+          <div class="crt-well px-3 py-2.5 mb-3.5 flex items-center justify-between gap-2">
+            <div id="beat-status-text" class="text-xs sm:text-sm font-bold text-[#e2e8f0] leading-snug">
+              Plotting verified signal wire...
+            </div>
+            <span id="beat-status-dot" class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] animate-ping shrink-0"></span>
+          </div>
+
+          <button id="btn-beat-continue" type="button" disabled class="mech-key bg-[#f59e0b] text-[#0d111b] font-arcade text-xs w-full py-4">
+            PLOTTING GRAPH...
+          </button>
+        </div>
+      </main>
+
+      <!-- 4. END-OF-SHIFT SCREEN -->
+      <main id="screen-finale" class="hidden flex-1 flex flex-col gap-3.5 pb-6 animate-teleprinter-in">
+        <div class="paper-slip p-4 sm:p-5 text-center relative overflow-hidden">
+          <div id="finale-shift-tag" class="font-arcade text-[9px] text-[#64748b] mb-1">SHIFT 1 COMPLETE · CASE #42</div>
+          <h2 class="font-arcade text-base sm:text-xl text-[#161922] mb-3">OPERATOR REPORT</h2>
+
+          <div class="flex flex-wrap items-center justify-center gap-5 my-2">
+            <div id="finale-rank-seal" class="w-20 h-20 rounded-full border-4 border-[#16a34a] flex flex-col items-center justify-center rotate-[-8deg] shadow-[3px_3px_0_rgba(0,0,0,0.22)] bg-[#dcfce7]">
+              <span class="font-arcade text-[8px] text-[#15803d]">RANK</span>
+              <span id="finale-rank-letter" class="font-arcade text-3xl text-[#15803d] leading-none mt-1">S</span>
+            </div>
+
+            <div class="text-left space-y-1 text-sm sm:text-base font-bold text-[#161922]">
+              <div>Clarity Score: <span id="stat-clarity" class="text-[#16a34a]">100%</span></div>
+              <div>Max Combo: <span id="stat-combo" class="text-[#d97706]">x5</span></div>
+              <div>Bull's-Eye Hits: <span id="stat-bullseyes" class="text-[#dc2626]">2</span></div>
+              <div>Fuses Kept: <span id="stat-fuses">⚡⚡⚡</span></div>
+            </div>
+          </div>
+
+          <div class="mt-3 inline-flex items-center gap-2 bg-[#111622] text-[#f59e0b] border-2 border-[#070a10] px-3.5 py-1.5 rounded-full shadow-[2px_2px_0_rgba(0,0,0,0.3)]">
+            <span class="font-arcade text-[9px] sm:text-[10px]" id="finale-archetype">🎯 TWIST SNIPER</span>
+          </div>
+        </div>
+
+        <div class="console-panel p-3.5 sm:p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-arcade text-[9px] sm:text-[10px] text-[#38bdf8]">UNMASKED CASE GRAPH</span>
+            <span id="finale-case-name" class="text-xs font-bold text-[#f59e0b]"></span>
+          </div>
+          <div id="finale-graph-wrap" class="drafting-board relative w-full h-[355px] sm:h-[375px] overflow-hidden"></div>
+        </div>
+
+        <div class="console-panel p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-arcade text-[9px] sm:text-[10px] text-[#f59e0b]">TODAY'S PLAYER DISTRIBUTION</span>
+            <span id="bell-top-pill" class="font-arcade text-[8px] sm:text-[9px] bg-[#22c55e] text-[#070a10] px-2.5 py-1 rounded">
+              YOU · TOP 12% SHARPEST EYE TODAY
+            </span>
+          </div>
+          <div class="crt-well p-2.5">
+            <canvas id="bell-canvas" width="560" height="165" class="w-full h-40 block"></canvas>
+          </div>
+        </div>
+
+        <div class="console-panel p-4 border-l-4 border-l-[#22c55e]">
+          <div class="font-arcade text-[9px] sm:text-[10px] text-[#4ade80] mb-2">★ YOUR SHIFT MATTERED</div>
+          <p class="text-sm sm:text-base text-[#f1f5f9] leading-relaxed mb-2">
+            <strong>3-CITY CHECK COMPLETE:</strong> Your stamps helped this rumor cross the 3-city threshold — its full source trail is now open for journalists and citizens.
+          </p>
+          <p id="finale-impact-reach" class="text-sm sm:text-base text-[#93c5fd] font-semibold leading-relaxed"></p>
+        </div>
+
+        <div class="console-panel p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-arcade text-[9px] text-[#38bdf8]">📋 DAILY RECEIPT</span>
+            <span id="copy-toast" class="hidden font-arcade text-[9px] bg-[#22c55e] text-[#070a10] px-2 py-1 rounded">
+              COPIED!
+            </span>
+          </div>
+          <pre id="share-receipt" class="crt-well p-3 text-xs sm:text-sm text-[#f3f4f6] whitespace-pre-wrap font-mono mb-3.5"></pre>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button id="btn-copy-result" type="button" class="mech-key bg-[#22c55e] text-[#070a10] font-arcade text-[9px] py-3.5 px-2">
+              📋 COPY RECEIPT
+            </button>
+            <button id="btn-finale-idcard" type="button" class="mech-key bg-[#38bdf8] text-[#070a10] font-arcade text-[9px] py-3.5 px-2">
+              🪪 VIEW ID CARD
+            </button>
+            <button id="btn-next-shift" type="button" class="mech-key pulse-amber bg-[#f59e0b] text-[#0d111b] font-arcade text-[9px] py-3.5 px-2">
+              ▶ START SHIFT 2
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========================================================================
+         TAB 2 — 🪪 ID CARD (8-BIT OPERATOR PRESS PASS & CASE DOSSIER)
+         ======================================================================== -->
+    <div id="tab-idcard" class="hidden flex-1 flex flex-col gap-3.5 pb-8 animate-board-in">
+
+      <!-- 1. LAMINATED PIXEL PRESS PASS -->
+      <section class="relative pt-4">
+        <!-- Pixel Lanyard Clip -->
+        <div class="mx-auto w-24 h-6 bg-[#334155] border-3 border-[#070a10] rounded-t-md flex items-center justify-center relative z-10 -mb-2 shadow-[2px_2px_0_#070a10]">
+          <div class="w-12 h-2 bg-[#0b1019] rounded-full"></div>
+        </div>
+
+        <div class="press-pass p-4 sm:p-5">
+          <!-- Press Pass Header Strip -->
+          <div class="flex items-center justify-between border-b-2 border-[#161922] pb-2 mb-3.5">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#dc2626] text-white font-arcade text-[8px] px-2 py-1 rounded">PRESS</span>
+              <span class="font-arcade text-[9px] sm:text-[10px] text-[#161922]">VIGIE SIGNAL CORPS</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-[#475569]">ID #VG-0492</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+            <!-- Clickable 8-Bit Pixel Avatar -->
+            <div class="flex flex-col items-center shrink-0">
+              <button id="btn-cycle-avatar" type="button" class="mech-key bg-[#141c2c] p-2 w-24 h-24 flex items-center justify-center" title="Tap to change avatar look">
+                <div id="id-avatar-svg" class="w-full h-full"></div>
+              </button>
+              <span id="id-avatar-label" class="text-[11px] font-bold text-[#475569] mt-1.5">🎧 Headphones · Tap</span>
+            </div>
+
+            <!-- Operator Identity & Promotion -->
+            <div class="flex-1 w-full text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-2">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">Operator Rank</div>
+                  <div id="id-operator-title" class="font-arcade text-sm sm:text-base text-[#161922] mt-0.5">SIGNAL SCOUT</div>
+                </div>
+                <button id="btn-cycle-city" type="button" class="mech-key bg-[#1e3a8a] text-white px-3 py-1.5 font-arcade text-[9px]" title="Tap to change station city">
+                  📍 LYON
+                </button>
+              </div>
+
+              <!-- Pixel XP Bar -->
+              <div class="mb-3">
+                <div class="flex justify-between text-xs font-bold text-[#475569] mb-1">
+                  <span id="id-xp-label">XP 340 / 500</span>
+                  <span id="id-next-rank">Next: WIRE OPERATOR</span>
+                </div>
+                <div class="w-full h-3.5 bg-[#d6d0c4] border-2 border-[#161922] rounded overflow-hidden">
+                  <div id="id-xp-bar" style="width: 68%;" class="h-full bg-[#f59e0b] transition-all duration-500"></div>
+                </div>
+              </div>
+
+              <!-- Signal Strength / Sharpness Voltage Meter -->
+              <div class="bg-[#111622] text-white rounded-lg p-2.5 border-2 border-[#070a10] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-arcade text-[7px] text-[#94a3b8]">SIGNAL SHARPNESS</div>
+                  <div id="id-sharpness-label" class="font-arcade text-[9px] text-[#22c55e] mt-1">⚡⚡⚡⚡⚡ HIGH CLARITY</div>
+                </div>
+                <div id="id-voltage-bars" class="flex items-end gap-1 h-7"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REAL-WORLD IMPACT TICKER -->
+      <section class="console-panel p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-arcade text-[9px] sm:text-[10px] text-[#4ade80]">★ REAL-WORLD IMPACT TICKER</span>
+          <span class="text-xs font-bold text-[#94a3b8]">Live Civic Receipt</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mb-3.5">
+          <div class="crt-well p-2.5 text-center">
+            <div id="imp-rumors" class="font-arcade text-base sm:text-xl text-[#38bdf8]">10</div>
+            <div class="text-[11px] sm:text-xs font-bold text-[#cbd5e1] mt-1 leading-tight">Rumors Unmasked</div>
+          </div>
+          <div class="crt-well p-2.5 text-center">
+            <div id="imp-reached" class="font-arcade text-base sm:text-xl text-[#4ade80]">124.2k</div>
+            <div class="text-[11px] sm:text-xs font-bold text-[#cbd5e1] mt-1 leading-tight">People Reached</div>
+          </div>
+          <div class="crt-well p-2.5 text-center">
+            <div id="imp-live" class="font-arcade text-base sm:text-xl text-[#f59e0b]">3</div>
+            <div class="text-[11px] sm:text-xs font-bold text-[#cbd5e1] mt-1 leading-tight">Live for Journalists</div>
+          </div>
+        </div>
+
+        <!-- Newsroom Teletype Impact Feed -->
+        <div class="crt-well p-3 border-l-4 border-l-[#22c55e]">
+          <div class="font-arcade text-[7px] text-[#4ade80] mb-2">TELETYPE IMPACT LOG</div>
+          <div id="id-teletype-feed" class="space-y-1.5 font-mono text-xs text-[#86efac]"></div>
+        </div>
+      </section>
+
+      <!-- 3. MONTHLY SHIFT PUNCH-CARD & SEASON BELL CURVE -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+        <!-- 14-Day Timecard -->
+        <div class="md:col-span-7 console-panel p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-arcade text-[9px] text-[#f59e0b]">14-DAY SHIFT PUNCH-CARD</span>
+            <span id="id-streak-pill" class="font-arcade text-[8px] bg-[#f59e0b] text-[#0d111b] px-2 py-1 rounded">🔥 7-DAY STREAK</span>
+          </div>
+
+          <div id="id-punchcard-grid" class="grid grid-cols-7 gap-1.5 mb-3"></div>
+
+          <div class="flex items-center justify-between text-xs font-bold crt-well px-2.5 py-2">
+            <span class="text-[#38bdf8]">⚡ 1 BACKUP FUSE READY</span>
+            <span class="text-[#94a3b8]">Protects 1 missed day</span>
+          </div>
+        </div>
+
+        <!-- Season Bell Curve -->
+        <div class="md:col-span-5 console-panel p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-arcade text-[9px] text-[#38bdf8] mb-1.5">SEASON BELL CURVE</div>
+            <div id="id-season-top" class="font-arcade text-[10px] text-[#4ade80] mb-2">AVG FINISH: TOP 14%</div>
+          </div>
+          <div class="crt-well p-2">
+            <canvas id="season-bell-canvas" width="240" height="105" class="w-full h-24 block"></canvas>
+          </div>
+          <div class="text-[11px] font-bold text-[#94a3b8] mt-2 text-center">Sharpest eye across France this month</div>
+        </div>
+      </section>
+
+      <!-- 4. STAMP TRAY, EQUIPABLE DESK INK & UNMASKED CASE DRAWER -->
+      <section class="console-panel p-4">
+        <div class="font-arcade text-[9px] sm:text-[10px] text-[#f59e0b] mb-2.5">STAMP TRAY & EQUIPABLE DESK INK</div>
+
+        <!-- Equipable Desk Ink Selector -->
+        <div class="crt-well p-3 mb-3.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-arcade text-[8px] text-[#cbd5e1]">EQUIP DESK INK (CHANGES YOUR LIVE STAMP!)</span>
+          </div>
+          <div id="id-ink-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Unlockable Rubber Stamps -->
+        <div class="text-xs font-bold text-[#94a3b8] mb-2">UNLOCKABLE OPERATOR STAMPS</div>
+        <div id="id-stamps-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4"></div>
+
+        <!-- Unmasked Case Drawer -->
+        <div class="border-t-2 border-[#2d384f] pt-3.5">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-arcade text-[9px] text-[#38bdf8]">🗂️ UNMASKED CASE DRAWER</span>
+            <span class="text-xs font-bold text-[#94a3b8]">Tap a folder to view its graph</span>
+          </div>
+          <div id="id-case-drawer" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 5. YOUR DESK BEATS (INTERACTIVE TOGGLE PANEL) -->
+      <section class="console-panel p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="font-arcade text-[9px] sm:text-[10px] text-[#f59e0b]">🎛️ YOUR DESK BEATS</span>
+          <span id="id-beats-count" class="font-arcade text-[8px] text-[#4ade80]">3 ACTIVE</span>
+        </div>
+        <div id="id-beats-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3"></div>
+        <p class="text-xs sm:text-sm text-[#94a3b8] font-semibold crt-well px-3 py-2">
+          Your station city + chosen beats help match each case to diverse readers across France.
+        </p>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- ==================== EVIDENCE INSPECTOR MODAL (FOR CASE BOARD NODES) ==================== -->
+  <div id="modal-evidence" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="console-panel w-full max-w-md p-4 animate-board-in">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <span id="modal-ev-badge" class="font-arcade text-[8px] px-2 py-1 rounded bg-[#1e3a8a] text-white">01 ORIGIN</span>
+        <button id="btn-close-ev-modal" type="button" class="mech-key bg-[#334155] text-white px-2.5 py-1 font-arcade text-[8px]">✕</button>
+      </div>
+      <div class="paper-slip p-3.5 mb-3">
+        <div class="flex items-center justify-between text-xs font-bold text-[#475569] border-b border-dashed border-[#cbd5e1] pb-1.5 mb-2">
+          <span id="modal-ev-source" class="text-[#161922] text-sm"></span>
+          <span id="modal-ev-time"></span>
+        </div>
+        <p id="modal-ev-text" class="font-pixel text-base text-[#161922] leading-snug"></p>
+      </div>
+      <div id="modal-ev-meta" class="crt-well p-2.5 text-xs font-bold text-[#4ade80]"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CASE FOLDER DOSSIER MODAL (FOR ID CARD DRAWER) ==================== -->
+  <div id="modal-folder" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
+    <div class="console-panel w-full max-w-lg p-4 animate-board-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div>
+          <div id="modal-folder-num" class="font-arcade text-[8px] text-[#38bdf8]">CASE DOSSIER</div>
+          <div id="modal-folder-title" class="font-arcade text-[10px] sm:text-xs text-[#f59e0b] mt-0.5"></div>
+        </div>
+        <button id="btn-close-folder-modal" type="button" class="mech-key bg-[#334155] text-white px-2.5 py-1 font-arcade text-[8px]">✕</button>
+      </div>
+      <div id="modal-folder-graph" class="drafting-board relative w-full h-[350px] overflow-hidden mb-3"></div>
+      <div id="modal-folder-impact" class="crt-well p-3 text-xs sm:text-sm text-[#cbd5e1] font-semibold"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PURE WEB AUDIO API 8-BIT CHIPTUNE & MECHANICAL FOLEY SOUND ENGINE
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ac() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) ctx = new C();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function tone(freq, dur, type = 'square', vol = 0.06, delay = 0) {
+        const c = ac();
+        if (!c) return;
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, c.currentTime + delay);
+        g.gain.setValueAtTime(vol, c.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+        o.connect(g);
+        g.connect(c.destination);
+        o.start(c.currentTime + delay);
+        o.stop(c.currentTime + delay + dur);
+      }
+
+      function noise(dur = 0.06, vol = 0.08, delay = 0) {
+        const c = ac();
+        if (!c) return;
+        const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const s = c.createBufferSource();
+        s.buffer = buf;
+        const g = c.createGain();
+        g.gain.setValueAtTime(vol, c.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+        s.connect(g);
+        g.connect(c.destination);
+        s.start(c.currentTime + delay);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() {
+          enabled = !enabled;
+          if (enabled) this.keyClick();
+          return enabled;
+        },
+        keyClick() { tone(540, 0.03, 'square', 0.035); },
+        switchFlip(isOn) {
+          tone(isOn ? 620 : 340, 0.04, 'triangle', 0.055, 0);
+          tone(isOn ? 880 : 240, 0.035, 'square', 0.04, 0.03);
+        },
+        teleprinter() {
+          noise(0.035, 0.06, 0);
+          tone(260, 0.03, 'triangle', 0.05, 0.04);
+          noise(0.035, 0.055, 0.08);
+          tone(310, 0.03, 'triangle', 0.05, 0.12);
+          noise(0.035, 0.05, 0.17);
+        },
+        paperToss() {
+          noise(0.1, 0.07, 0);
+          tone(320, 0.07, 'sine', 0.04, 0);
+          tone(180, 0.08, 'sine', 0.03, 0.05);
+        },
+        plotterDraw() {
+          for (let i = 0; i < 6; i++) {
+            tone(300 + i * 45, 0.04, 'triangle', 0.035, 0.3 + i * 0.13);
+          }
+        },
+        pinThunk() {
+          tone(170, 0.08, 'triangle', 0.1, 0);
+          tone(92, 0.1, 'sawtooth', 0.08, 0.02);
+          noise(0.045, 0.075, 0);
+        },
+        markerSwipe() {
+          tone(760, 0.045, 'triangle', 0.06, 0);
+          tone(1080, 0.04, 'square', 0.04, 0.03);
+        },
+        stampThunk() {
+          tone(130, 0.09, 'sawtooth', 0.09, 0);
+          tone(72, 0.12, 'triangle', 0.11, 0.02);
+          noise(0.06, 0.09, 0);
+        },
+        scissorsSnip() {
+          tone(1260, 0.035, 'square', 0.055, 0);
+          noise(0.045, 0.08, 0.03);
+          tone(920, 0.04, 'square', 0.05, 0.06);
+        },
+        electricZap() {
+          tone(880, 0.04, 'sawtooth', 0.05, 0);
+          tone(1320, 0.06, 'square', 0.05, 0.03);
+        },
+        shieldThud() {
+          tone(190, 0.09, 'triangle', 0.09, 0);
+          tone(280, 0.07, 'sine', 0.06, 0.04);
+        },
+        comboChime(combo) {
+          const base = 440 + (Math.min(combo, 5) - 1) * 95;
+          tone(base, 0.08, 'square', 0.055, 0.08);
+          tone(base * 1.25, 0.12, 'square', 0.06, 0.15);
+        },
+        bullseye() {
+          tone(784, 0.07, 'square', 0.06, 0.12);
+          tone(1046, 0.07, 'square', 0.06, 0.19);
+          tone(1318, 0.08, 'square', 0.065, 0.26);
+          tone(1568, 0.16, 'square', 0.07, 0.33);
+        },
+        fuseBlow() {
+          noise(0.18, 0.11, 0);
+          tone(220, 0.12, 'sawtooth', 0.08, 0.02);
+          tone(140, 0.16, 'sawtooth', 0.08, 0.12);
+          tone(88, 0.2, 'sawtooth', 0.07, 0.24);
+        },
+        victoryFanfare() {
+          [523, 659, 784, 1046, 1318].forEach((n, i) => tone(n, 0.14, 'square', 0.06, i * 0.085));
+        },
+        pinDrop() {
+          tone(988, 0.07, 'triangle', 0.06, 0);
+          tone(1480, 0.16, 'square', 0.055, 0.07);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. PIXEL ART SVG SPRITES (DESK, FUSES, STAMP ARM, 4 OPERATOR AVATARS)
+       ========================================================================= */
+    const SPRITES = {
+      desk: `
+        <svg viewBox="0 0 24 16" shape-rendering="crispEdges" class="w-full h-full">
+          <rect x="2" y="2" width="20" height="12" fill="#374151"/>
+          <rect x="3" y="3" width="18" height="10" fill="#1f2937"/>
+          <rect x="4" y="4" width="9" height="5" fill="#090e16"/>
+          <rect x="5" y="6" width="2" height="1" fill="#22c55e"/>
+          <rect x="7" y="5" width="2" height="2" fill="#22c55e"/>
+          <rect x="9" y="6" width="3" height="1" fill="#22c55e"/>
+          <rect x="15" y="4" width="2" height="2" fill="#f59e0b"/>
+          <rect x="18" y="4" width="2" height="2" fill="#ef4444"/>
+          <rect x="15" y="7" width="2" height="2" fill="#38bdf8"/>
+          <rect x="18" y="7" width="2" height="2" fill="#22c55e"/>
+          <rect x="4" y="10" width="3" height="2" fill="#3b82f6"/>
+          <rect x="8" y="10" width="3" height="2" fill="#ef4444"/>
+          <rect x="12" y="10" width="3" height="2" fill="#22c55e"/>
+          <rect x="16" y="10" width="4" height="2" fill="#f59e0b"/>
+        </svg>`,
+      fuseOn: `
+        <svg viewBox="0 0 12 14" shape-rendering="crispEdges" class="w-5 h-6">
+          <rect x="3" y="1" width="6" height="2" fill="#9ca3af"/>
+          <rect x="2" y="3" width="8" height="8" fill="#111827"/>
+          <rect x="4" y="4" width="4" height="6" fill="#f59e0b"/>
+          <rect x="5" y="5" width="2" height="4" fill="#fef08a"/>
+          <rect x="3" y="11" width="6" height="2" fill="#9ca3af"/>
+        </svg>`,
+      fuseOff: `
+        <svg viewBox="0 0 12 14" shape-rendering="crispEdges" class="w-5 h-6 opacity-40">
+          <rect x="3" y="1" width="6" height="2" fill="#4b5563"/>
+          <rect x="2" y="3" width="8" height="8" fill="#090b0e"/>
+          <rect x="5" y="5" width="2" height="1" fill="#ef4444"/>
+          <rect x="5" y="8" width="2" height="1" fill="#ef4444"/>
+          <rect x="3" y="11" width="6" height="2" fill="#4b5563"/>
+        </svg>`,
+      stampArm: (color) => `
+        <svg viewBox="0 0 24 20" shape-rendering="crispEdges" class="w-full h-full drop-shadow-[3px_4px_0_rgba(0,0,0,0.45)]">
+          <rect x="9" y="1" width="6" height="3" fill="#b45309"/>
+          <rect x="8" y="3" width="8" height="3" fill="#d97706"/>
+          <rect x="10" y="6" width="4" height="5" fill="#92400e"/>
+          <rect x="4" y="11" width="16" height="3" fill="#374151"/>
+          <rect x="3" y="14" width="18" height="3" fill="#1f2937"/>
+          <rect x="4" y="17" width="16" height="2" fill="${color}"/>
+        </svg>`,
+      avatars: [
+        {
+          name: '🎧 Headphones',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-full h-full">
+            <rect x="4" y="2" width="8" height="2" fill="#38bdf8"/>
+            <rect x="3" y="4" width="1" height="5" fill="#38bdf8"/>
+            <rect x="12" y="4" width="1" height="5" fill="#38bdf8"/>
+            <rect x="2" y="6" width="2" height="3" fill="#f59e0b"/>
+            <rect x="12" y="6" width="2" height="3" fill="#f59e0b"/>
+            <rect x="4" y="4" width="8" height="7" fill="#fcd34d"/>
+            <rect x="5" y="6" width="2" height="2" fill="#0f172a"/>
+            <rect x="9" y="6" width="2" height="2" fill="#0f172a"/>
+            <rect x="6" y="9" width="4" height="1" fill="#b45309"/>
+            <rect x="3" y="11" width="10" height="4" fill="#2563eb"/>
+            <rect x="6" y="11" width="4" height="4" fill="#1e3a8a"/>
+          </svg>`
+        },
+        {
+          name: '🗞️ Press Hat',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-full h-full">
+            <rect x="4" y="1" width="8" height="3" fill="#64748b"/>
+            <rect x="2" y="4" width="12" height="1" fill="#475569"/>
+            <rect x="9" y="2" width="3" height="2" fill="#f7f4eb"/>
+            <rect x="4" y="5" width="8" height="6" fill="#fde68a"/>
+            <rect x="5" y="7" width="2" height="1" fill="#0f172a"/>
+            <rect x="9" y="7" width="2" height="1" fill="#0f172a"/>
+            <rect x="6" y="9" width="4" height="1" fill="#92400e"/>
+            <rect x="3" y="11" width="10" height="4" fill="#334155"/>
+            <rect x="7" y="11" width="2" height="4" fill="#dc2626"/>
+          </svg>`
+        },
+        {
+          name: '👓 Retro Glasses',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-full h-full">
+            <rect x="4" y="2" width="8" height="3" fill="#7c2d12"/>
+            <rect x="4" y="5" width="8" height="6" fill="#fed7aa"/>
+            <rect x="4" y="6" width="3" height="2" fill="#38bdf8"/>
+            <rect x="9" y="6" width="3" height="2" fill="#38bdf8"/>
+            <rect x="7" y="6" width="2" height="1" fill="#0f172a"/>
+            <rect x="6" y="9" width="4" height="1" fill="#9a3412"/>
+            <rect x="3" y="11" width="10" height="4" fill="#16a34a"/>
+            <rect x="6" y="11" width="4" height="2" fill="#dcfce7"/>
+          </svg>`
+        },
+        {
+          name: '🦉 Night Owl',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-full h-full">
+            <rect x="3" y="2" width="10" height="3" fill="#312e81"/>
+            <rect x="3" y="5" width="10" height="6" fill="#e2e8f0"/>
+            <rect x="4" y="6" width="3" height="3" fill="#f59e0b"/>
+            <rect x="9" y="6" width="3" height="3" fill="#f59e0b"/>
+            <rect x="5" y="7" width="1" height="1" fill="#0f172a"/>
+            <rect x="10" y="7" width="1" height="1" fill="#0f172a"/>
+            <rect x="7" y="9" width="2" height="1" fill="#f59e0b"/>
+            <rect x="2" y="11" width="12" height="4" fill="#1e1b4b"/>
+            <rect x="6" y="12" width="4" height="2" fill="#38bdf8"/>
+          </svg>`
+        }
+      ]
+    };
+
+    /* =========================================================================
+       3. LIVE ANIMATED CRT OSCILLOSCOPE & PIXEL PARTICLES
+       ========================================================================= */
+    const ScopeFX = (() => {
+      let mode = 'calm';
+      let timer = 0;
+      let phase = 0;
+
+      function loop() {
+        const canvas = document.getElementById('scope-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.fillStyle = '#070b12';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#14202b';
+          ctx.fillRect(0, Math.floor(h / 2), w, 1);
+
+          ctx.beginPath();
+          ctx.strokeStyle = mode === 'static' ? '#ef4444' : mode === 'surge' ? '#f59e0b' : '#22c55e';
+          ctx.lineWidth = 2;
+          for (let x = 0; x < w; x += 2) {
+            let y = h / 2;
+            if (mode === 'static') y += (Math.random() - 0.5) * 18;
+            else if (mode === 'surge') y += Math.sin((x * 0.26) + phase * 2.5) * 8.5;
+            else y += Math.sin((x * 0.14) + phase) * 4;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          phase += 0.16;
+          if (timer > 0) {
+            timer--;
+            if (timer === 0) mode = 'calm';
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      return {
+        trigger(newMode, frames = 60) {
+          mode = newMode;
+          timer = frames;
+        }
+      };
+    })();
+
+    const ParticleFX = (() => {
+      const particles = [];
+      let running = false;
+
+      function resize() {
+        const c = document.getElementById('fx-canvas');
+        if (c) {
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+        }
+      }
+      window.addEventListener('resize', resize);
+
+      function tick() {
+        const c = document.getElementById('fx-canvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.life--;
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+
+        if (particles.length > 0) requestAnimationFrame(tick);
+        else running = false;
+      }
+
+      return {
+        burst(color, count = 24) {
+          resize();
+          const cx = window.innerWidth / 2;
+          const cy = window.innerHeight * 0.45;
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 2.5 + Math.random() * 6.5;
+            particles.push({
+              x: cx + (Math.random() - 0.5) * 40,
+              y: cy + (Math.random() - 0.5) * 20,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 3.5,
+              size: 4 + Math.floor(Math.random() * 4),
+              color,
+              life: 28 + Math.floor(Math.random() * 20),
+              maxLife: 48
+            });
+          }
+          if (!running) {
+            running = true;
+            requestAnimationFrame(tick);
+          }
+        }
+      };
+    })();
+
+    /* =========================================================================
+       4. DATA: CITIES, DESK INKS, BEATS, STAMPS & 2 COMPLETE PLAYABLE CASES
+       ========================================================================= */
+    const CITY_COORDS = {
+      LYON:      { x: 78, y: 66 },
+      PARIS:     { x: 58, y: 34 },
+      MARSEILLE: { x: 82, y: 92 },
+      LILLE:     { x: 64, y: 18 },
+      BORDEAUX:  { x: 34, y: 74 }
+    };
+    const CITIES = Object.keys(CITY_COORDS);
+
+    const DESK_INKS = [
+      { id: 'red',  name: 'Classic Press Red', short: 'Red Ink',  color: '#dc2626', bg: '#fee2e2' },
+      { id: 'cyan', name: 'Neon Cyan Ink',     short: 'Cyan Ink', color: '#06b6d4', bg: '#cffafe' },
+      { id: 'gold', name: 'Gold Chief Ink',    short: 'Gold Ink', color: '#d97706', bg: '#fef3c7' }
+    ];
+
+    const BEATS = [
+      { id: 'transit', icon: '🚆', label: 'TRANSIT' },
+      { id: 'tech',    icon: '💻', label: 'TECH' },
+      { id: 'health',  icon: '🏥', label: 'HEALTH' },
+      { id: 'sports',  icon: '⚽', label: 'SPORTS' },
+      { id: 'campus',  icon: '🎓', label: 'CAMPUS' },
+      { id: 'local',   icon: '🌦️', label: 'LOCAL LIFE' }
+    ];
+
+    const ACTION_META = {
+      SAME_STORY:   { label: 'Same story',   stamp: 'CONNECTED', emoji: '🔗', color: '#3b82f6' },
+      TWISTED_IT:   { label: 'Twisted it',   stamp: 'TWISTED!',  emoji: '🖍️', color: '#ef4444' },
+      CALLS_IT_OUT: { label: 'Calls it out', stamp: 'DEBUNKED',  emoji: '🛡️', color: '#22c55e' },
+      UNRELATED:    { label: 'Unrelated',    stamp: 'NOISE CUT', emoji: '✂️', color: '#94a3b8' }
+    };
+
+    const GRAPH_POSITIONS = [
+      { x: 50, y: 12 }, // 0: Origin
+      { x: 50, y: 31 }, // 1: Link 1
+      { x: 50, y: 50 }, // 2: Link 2
+      { x: 77, y: 69 }, // 3: Link 3 (branches right — noise!)
+      { x: 25, y: 69 }, // 4: Link 4 (branches left — escalation!)
+      { x: 50, y: 88 }  // 5: Link 5 (bottom — debunk!)
+    ];
+
+    const SHIFTS = [
+      {
+        id: 1,
+        caseNum: 42,
+        title: 'THE COMMUTER TRAIN SURCHARGE',
+        originLabel: 'Transit Notice',
+        reachNum: 18.4,
+        reachText: '~18,400 people saw this rumor today. Now they can see where it actually started.',
+        cards: [
+          {
+            parentNodeIdx: 0,
+            nodeLabel: 'Local News',
+            beatNote: 'Verified faithful summary attached to the original Transit Notice.',
+            postA: { icon: '🏛️', source: 'Regional Transit Authority', time: '08:15', text: 'Starting this autumn, 4 pilot regional train stations will test contactless bank-card tap-in at ticket gates. Standard ticket prices remain unchanged.' },
+            postB: { icon: '📰', source: '@LilleTransitNews', time: '09:40', text: 'Four regional stations are testing contactless tap-to-pay bank cards this fall. Officials confirm regular fares are not changing.' },
+            idealAction: 'SAME_STORY',
+            bullseyeWords: [],
+            crowdPulse: { SAME_STORY: 86, TWISTED_IT: 7, CALLS_IT_OUT: 4, UNRELATED: 3 }
+          },
+          {
+            parentNodeIdx: 1,
+            nodeLabel: 'Viral Claim',
+            beatNote: 'Mutation point pinned! Optional card tap-in was twisted into a mandatory surcharge.',
+            postA: { icon: '📰', source: '@LilleTransitNews', time: '09:40', text: 'Four regional stations are testing contactless tap-to-pay bank cards this fall. Officials confirm regular fares are not changing.' },
+            postB: { icon: '🚨', source: '@AlerteUsagers', time: '11:20', text: 'BREAKING: Regional trains are rolling out a mandatory biometric card surcharge on every commuter starting next month!' },
+            idealAction: 'TWISTED_IT',
+            bullseyeWords: ['mandatory', 'surcharge', 'biometric'],
+            crowdPulse: { TWISTED_IT: 91, SAME_STORY: 4, CALLS_IT_OUT: 3, UNRELATED: 2 }
+          },
+          {
+            parentNodeIdx: 2,
+            nodeLabel: 'Weather Noise',
+            beatNote: 'Side branch pruned! Unrelated Lille rain alert kept out of the official rumor chain.',
+            postA: { icon: '🚨', source: '@AlerteUsagers', time: '11:20', text: 'BREAKING: Regional trains are rolling out a mandatory biometric card surcharge on every commuter starting next month!' },
+            postB: { icon: '🌧️', source: '@MeteoNordLive', time: '12:05', text: 'Heavy rain near Lille caused 20-minute delays on two morning commuter lines today. Expect wet platforms until 14:00.' },
+            idealAction: 'UNRELATED',
+            bullseyeWords: [],
+            crowdPulse: { UNRELATED: 89, SAME_STORY: 5, TWISTED_IT: 4, CALLS_IT_OUT: 2 }
+          },
+          {
+            parentNodeIdx: 2,
+            nodeLabel: 'Cash Ban',
+            beatNote: 'Second escalation mapped! The surcharge rumor mutated into a fake nationwide cash ban.',
+            postA: { icon: '🚨', source: '@AlerteUsagers', time: '11:20', text: 'BREAKING: Regional trains are rolling out a mandatory biometric card surcharge on every commuter starting next month!' },
+            postB: { icon: '🔥', source: '@InfoChocFR', time: '13:10', text: 'It gets worse: they are officially banning paper tickets and cash across all French train stations by December!' },
+            idealAction: 'TWISTED_IT',
+            bullseyeWords: ['banning', 'paper', 'cash'],
+            crowdPulse: { TWISTED_IT: 88, SAME_STORY: 6, CALLS_IT_OUT: 3, UNRELATED: 3 }
+          },
+          {
+            parentNodeIdx: 4,
+            nodeLabel: 'Fact-Check',
+            beatNote: 'Full trail unmasked! Official debunk now closes the loop back to the origin.',
+            postA: { icon: '🔥', source: '@InfoChocFR', time: '13:10', text: 'It gets worse: they are officially banning paper tickets and cash across all French train stations by December!' },
+            postB: { icon: '✅', source: '@Claire_Journaliste', time: '14:45', text: 'False. The official notice only adds optional card tap-in at 4 pilot stations. Paper tickets, cash, and fares are completely untouched.' },
+            idealAction: 'CALLS_IT_OUT',
+            bullseyeWords: [],
+            crowdPulse: { CALLS_IT_OUT: 93, TWISTED_IT: 4, SAME_STORY: 2, UNRELATED: 1 }
+          }
+        ]
+      },
+      {
+        id: 2,
+        caseNum: 43,
+        title: 'THE CANCELLED SUMMIT RUMOR',
+        originLabel: 'Press Release',
+        reachNum: 24.2,
+        reachText: '~24,200 people saw this rumor today. Now they can see where it actually started.',
+        cards: [
+          {
+            parentNodeIdx: 0,
+            nodeLabel: 'Regional Wire',
+            beatNote: 'Faithful regional pickup linked back to the original press release.',
+            postA: { icon: '🏛️', source: 'Diplomatic Press Office', time: '07:30', text: "Our delegation has requested a routine scheduling review of tomorrow's bilateral working group agenda." },
+            postB: { icon: '🌐', source: '@EuroWireDesk', time: '08:20', text: "A delegation says it has asked for a routine scheduling review of tomorrow's bilateral working group." },
+            idealAction: 'SAME_STORY',
+            bullseyeWords: [],
+            crowdPulse: { SAME_STORY: 85, TWISTED_IT: 7, CALLS_IT_OUT: 5, UNRELATED: 3 }
+          },
+          {
+            parentNodeIdx: 1,
+            nodeLabel: 'Fake Cancel',
+            beatNote: 'Mutation point pinned! A routine scheduling review was twisted into an abrupt summit collapse.',
+            postA: { icon: '🌐', source: '@EuroWireDesk', time: '08:20', text: "A delegation says it has asked for a routine scheduling review of tomorrow's bilateral working group." },
+            postB: { icon: '🚨', source: '@FlashGeopol', time: '09:55', text: 'CONFIRMED: Emergency summit abruptly cancelled tonight amid total diplomatic collapse!' },
+            idealAction: 'TWISTED_IT',
+            bullseyeWords: ['CONFIRMED:', 'cancelled', 'collapse!'],
+            crowdPulse: { TWISTED_IT: 92, SAME_STORY: 3, CALLS_IT_OUT: 3, UNRELATED: 2 }
+          },
+          {
+            parentNodeIdx: 2,
+            nodeLabel: 'Sports Noise',
+            beatNote: 'Noise branch snipped! Unrelated Lyon football tweet removed from the case graph.',
+            postA: { icon: '🚨', source: '@FlashGeopol', time: '09:55', text: 'CONFIRMED: Emergency summit abruptly cancelled tonight amid total diplomatic collapse!' },
+            postB: { icon: '⚽', source: '@StadeLyonFan', time: '10:30', text: "Tickets for Sunday's derby match in Lyon are officially sold out in under twelve minutes!" },
+            idealAction: 'UNRELATED',
+            bullseyeWords: [],
+            crowdPulse: { UNRELATED: 95, SAME_STORY: 2, TWISTED_IT: 2, CALLS_IT_OUT: 1 }
+          },
+          {
+            parentNodeIdx: 2,
+            nodeLabel: 'Border Closure',
+            beatNote: 'Panic escalation pinned! The fake cancellation spawned an emergency border-closure claim.',
+            postA: { icon: '🚨', source: '@FlashGeopol', time: '09:55', text: 'CONFIRMED: Emergency summit abruptly cancelled tonight amid total diplomatic collapse!' },
+            postB: { icon: '🗺️', source: '@RumeurDirect', time: '11:40', text: 'Emergency border closure order just leaked — cross-border flights could be grounded before midnight!' },
+            idealAction: 'TWISTED_IT',
+            bullseyeWords: ['border', 'closure', 'grounded'],
+            crowdPulse: { TWISTED_IT: 90, SAME_STORY: 5, CALLS_IT_OUT: 3, UNRELATED: 2 }
+          },
+          {
+            parentNodeIdx: 4,
+            nodeLabel: 'Fact-Check',
+            beatNote: 'Case graph complete! The fact-check callout restores the original press release.',
+            postA: { icon: '🗺️', source: '@RumeurDirect', time: '11:40', text: 'Emergency border closure order just leaked — cross-border flights could be grounded before midnight!' },
+            postB: { icon: '✅', source: '@VerifEurope', time: '12:25', text: 'No summit was cancelled and no borders are closing. The rumor began from a routine scheduling press release.' },
+            idealAction: 'CALLS_IT_OUT',
+            bullseyeWords: [],
+            crowdPulse: { CALLS_IT_OUT: 94, TWISTED_IT: 3, SAME_STORY: 2, UNRELATED: 1 }
+          }
+        ]
+      }
+    ];
+
+    // Pre-unlocked archive Case #41 for the ID Card Drawer
+    const ARCHIVE_CASE_41 = {
+      caseNum: 41,
+      title: 'THE HOSPITAL WING CLOSURE',
+      originLabel: 'City Council PDF',
+      reachText: '~14,800 readers saw the verified trail after 3-city consensus.',
+      nodes: [
+        { label: 'City Council PDF', icon: '🏛️', action: 'ORIGIN', parent: -1 },
+        { label: 'Local Paper',      icon: '📰', action: 'SAME_STORY', parent: 0 },
+        { label: 'Viral Panic',      icon: '🚨', action: 'TWISTED_IT', parent: 1 },
+        { label: 'Parking Tweet',    icon: '🚗', action: 'UNRELATED', parent: 2 },
+        { label: 'Closure Hoax',     icon: '🔥', action: 'TWISTED_IT', parent: 2 },
+        { label: 'Doctor Callout',   icon: '✅', action: 'CALLS_IT_OUT', parent: 4 }
+      ]
+    };
+
+    /* =========================================================================
+       5. UNIFIED APP & OPERATOR PROFILE STATE
+       ========================================================================= */
+    const state = {
+      activeTab: 'desk', // 'desk' | 'idcard'
+      shiftIndex: 0,
+      cardIndex: 0,
+      clarity: 0,
+      displayClarity: 0,
+      combo: 1,
+      maxCombo: 1,
+      fuses: 3,
+      bullseyes: 0,
+      selectedWords: [],
+      results: [],
+      locked: false,
+      transitioning: false,
+
+      // Operator Profile (Live-updating ID Card state)
+      profile: {
+        avatarIdx: 0,
+        cityIdx: 0, // LYON
+        inkId: 'red',
+        xp: 340,
+        rumorsUnmasked: 10,
+        peopleReachedK: 124.2,
+        casesLive: 3,
+        streakDays: 7,
+        avgTopPct: 14,
+        completedShifts: {}, // { 42: { rank, score, results }, 43: ... }
+        activeBeats: ['transit', 'tech', 'local'],
+        stamps: {
+          twistSniper: true,
+          noiseCutter: true,
+          zeroFuse: false,
+          transitWatch: false,
+          worldDesk: false
+        },
+        punchDays: [
+          'S', 'A', 'S', 'B', 'A', 'S', 'S',
+          'A', 'S', 'A', 'B', 'S', 'S', 'TODAY'
+        ],
+        teletype: [
+          '✓ Case #41 (Hospital Wing) hit 3-city consensus — live for journalists.',
+          '✓ Your stamp matched 89% of independent readers across France.'
+        ]
+      }
+    };
+
+    let beatUnlockTimer = null;
+
+    function currentShift() { return SHIFTS[state.shiftIndex]; }
+    function currentCard() { return currentShift().cards[state.cardIndex]; }
+    function currentCity() { return CITIES[state.profile.cityIdx]; }
+    function currentInk() { return DESK_INKS.find(i => i.id === state.profile.inkId) || DESK_INKS[0]; }
+
+    function getOperatorRankInfo(xp) {
+      if (xp >= 750) return { title: 'DESK CHIEF',    next: 'MAX RANK',       pct: 100, cap: 750 };
+      if (xp >= 550) return { title: 'TWIST SNIPER',  next: 'DESK CHIEF',     pct: Math.round(((xp - 550) / 200) * 100), cap: 750 };
+      if (xp >= 420) return { title: 'WIRE OPERATOR', next: 'TWIST SNIPER',   pct: Math.round(((xp - 420) / 130) * 100), cap: 550 };
+      return           { title: 'SIGNAL SCOUT',  next: 'WIRE OPERATOR',  pct: Math.round((xp / 420) * 100), cap: 420 };
+    }
+
+    function spawnFloatText(text, color = '#f59e0b') {
+      const el = document.createElement('div');
+      el.className = 'float-popup font-arcade text-xs sm:text-sm';
+      el.style.color = color;
+      el.style.left = '50%';
+      el.style.top = '38%';
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function triggerScreenShake() {
+      const root = document.getElementById('app-root');
+      root.classList.remove('shake-active');
+      void root.offsetWidth;
+      root.classList.add('shake-active');
+    }
+
+    function triggerStaticFlash() {
+      const el = document.createElement('div');
+      el.className = 'static-glitch-flash';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 420);
+    }
+
+    /* =========================================================================
+       6. TOP CONSOLE BAR & TAB SWITCHING
+       ========================================================================= */
+    function switchTab(tab) {
+      SoundFX.keyClick();
+      state.activeTab = tab;
+      const isDesk = tab === 'desk';
+      document.getElementById('tab-desk').classList.toggle('hidden', !isDesk);
+      document.getElementById('tab-idcard').classList.toggle('hidden', isDesk);
+      document.getElementById('tab-btn-desk').classList.toggle('mode-tab-active', isDesk);
+      document.getElementById('tab-btn-idcard').classList.toggle('mode-tab-active', !isDesk);
+
+      if (!isDesk) {
+        document.getElementById('idcard-badge-dot').classList.add('hidden');
+        renderIDCard();
+      }
+    }
+
+    function updateTopInkIndicator() {
+      const ink = currentInk();
+      document.getElementById('top-ink-dot').style.backgroundColor = ink.color;
+      document.getElementById('top-ink-name').textContent = ink.short;
+    }
+
+    function updateSfxButton() {
+      document.getElementById('sfx-toggle').textContent = SoundFX.isEnabled() ? '🔊 ON' : '🔇 OFF';
+    }
+
+    /* =========================================================================
+       7. HUD & INTERACTIVE CASE BOARD STRIP
+       ========================================================================= */
+    function renderFuses() {
+      const wrap = document.getElementById('hud-fuses');
+      let html = '';
+      for (let i = 0; i < 3; i++) html += i < state.fuses ? SPRITES.fuseOn : SPRITES.fuseOff;
+      wrap.innerHTML = html;
+    }
+
+    function renderClarityLeds(val) {
+      const wrap = document.getElementById('clarity-leds');
+      const litCount = Math.round(Math.min(100, val) / 10);
+      let html = '';
+      for (let i = 0; i < 10; i++) {
+        let cls = '';
+        if (i < litCount) cls = i >= 8 ? 'lit-cyan' : i >= 5 ? 'lit-green' : 'lit-amber';
+        html += `<div class="led-seg ${cls}"></div>`;
+      }
+      wrap.innerHTML = html;
+      document.getElementById('hud-clarity-pct').textContent = `${Math.round(val)}%`;
+    }
+
+    function animateClarityTo(target) {
+      const start = state.displayClarity;
+      const diff = target - start;
+      let frame = 0;
+      function step() {
+        frame++;
+        state.displayClarity = start + (diff * frame) / 14;
+        renderClarityLeds(state.displayClarity);
+        if (frame < 14) requestAnimationFrame(step);
+        else {
+          state.displayClarity = target;
+          renderClarityLeds(target);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function updateHud(animateCombo = false) {
+      const shift = currentShift();
+      document.getElementById('hud-shift-badge').textContent = `SHIFT ${shift.id} · CASE #${shift.caseNum}`;
+      renderFuses();
+      animateClarityTo(state.clarity);
+      const comboEl = document.getElementById('hud-combo');
+      comboEl.textContent = `x${state.combo}`;
+      comboEl.style.color = state.combo >= 4 ? '#38bdf8' : state.combo >= 2 ? '#22c55e' : '#f59e0b';
+      if (animateCombo) {
+        const box = document.getElementById('hud-combo-box');
+        box.classList.remove('animate-combo-pop');
+        void box.offsetWidth;
+        box.classList.add('animate-combo-pop');
+      }
+    }
+
+    function openEvidenceModal(nodeIdx) {
+      const shift = currentShift();
+      let badge, color, post, metaText;
+
+      if (nodeIdx === 0) {
+        badge = '01 ORIGIN';
+        color = '#38bdf8';
+        post = shift.cards[0].postA;
+        metaText = 'Starting source of this rumor trail.';
+      } else {
+        const cIdx = nodeIdx - 1;
+        const card = shift.cards[cIdx];
+        const res = state.results[cIdx];
+        const m = ACTION_META[res.action];
+        badge = `${String(nodeIdx + 1).padStart(2, '0')} · ${m.stamp}`;
+        color = m.color;
+        post = card.postB;
+        metaText = `${m.emoji} Stamped: ${m.label.toUpperCase()}`;
+        if (res.highlightedWords && res.highlightedWords.length) {
+          metaText += ` · Twisted words: "${res.highlightedWords.join('", "')}"`;
+        }
+      }
+
+      const bEl = document.getElementById('modal-ev-badge');
+      bEl.textContent = badge;
+      bEl.style.backgroundColor = color;
+      bEl.style.color = (color === '#38bdf8' || color === '#22c55e') ? '#070a10' : '#ffffff';
+      document.getElementById('modal-ev-source').textContent = `${post.icon} ${post.source}`;
+      document.getElementById('modal-ev-time').textContent = post.time;
+      document.getElementById('modal-ev-text').textContent = post.text;
+      const mEl = document.getElementById('modal-ev-meta');
+      mEl.textContent = metaText;
+      mEl.style.color = color;
+
+      document.getElementById('modal-evidence').classList.remove('hidden');
+    }
+
+    function renderCaseBoardStrip(justRevealedIdx = -1) {
+      const shift = currentShift();
+      const wrap = document.getElementById('case-board-nodes');
+      const completed = state.results.filter(Boolean).length;
+      document.getElementById('case-board-title').textContent = `CASE #${shift.caseNum} · ${shift.title}`;
+      document.getElementById('case-board-progress').textContent = `${completed} / 5`;
+
+      const activeCard = currentCard();
+      const post1NodeIdx = activeCard ? activeCard.parentNodeIdx : 0;
+      const post2NodeIdx = state.cardIndex + 1;
+
+      let html = `
+        <button type="button" data-node-idx="0"
+          class="case-node revealed relative shrink-0 px-2.5 py-1.5 rounded border-2 border-[#38bdf8] text-center min-w-[86px]">
+          ${!state.locked && post1NodeIdx === 0 ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 font-arcade text-[6px] bg-[#1e3a8a] text-white px-1.5 py-0.5 rounded border border-[#38bdf8]">POST 1</span>` : ''}
+          <div class="font-arcade text-[7px] text-[#38bdf8]">01 ORIGIN</div>
+          <div class="text-[11px] font-bold text-white leading-tight mt-0.5 truncate">${shift.originLabel}</div>
+        </button>
+      `;
+
+      shift.cards.forEach((card, idx) => {
+        const nodeIdx = idx + 1;
+        const res = state.results[idx];
+        const isCurrent = idx === state.cardIndex && !res;
+        const isPost1 = !state.locked && post1NodeIdx === nodeIdx;
+        const wireColor = res ? ACTION_META[res.action].color : (isCurrent ? '#f59e0b' : '#334155');
+        const isCut = res && res.action === 'UNRELATED';
+        const isTwist = res && res.action === 'TWISTED_IT';
+
+        html += `
+          <div class="shrink-0 w-7 flex items-center justify-center relative h-6">
+            <svg class="w-full h-5 overflow-visible" viewBox="0 0 36 20" preserveAspectRatio="none">
+              ${isCut
+                ? `<line x1="0" y1="10" x2="12" y2="10" stroke="#9ca3af" stroke-width="2.5"/>
+                   <line x1="24" y1="10" x2="36" y2="10" stroke="#9ca3af" stroke-width="2.5"/>
+                   <text x="18" y="14" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="bold">✕</text>`
+                : isTwist
+                  ? `<polyline points="0,10 8,5 14,15 22,5 28,15 36,10" fill="none" stroke="#ef4444" stroke-width="2.5"/>`
+                  : `<line x1="0" y1="10" x2="36" y2="10" stroke="${wireColor}" stroke-width="${res ? 3 : 2}" ${res ? '' : 'stroke-dasharray="4 3"'}/>`
+              }
+            </svg>
+          </div>
+        `;
+
+        const num = String(nodeIdx + 1).padStart(2, '0');
+        let nodeCls = 'fogged', borderStyle = '', topText = `${num} ???`, bottomText = 'LOCKED';
+        if (res) {
+          nodeCls = 'revealed';
+          borderStyle = `style="border-color:${ACTION_META[res.action].color}"`;
+          topText = `${ACTION_META[res.action].emoji} ${num}`;
+          bottomText = card.nodeLabel;
+        } else if (isCurrent) {
+          nodeCls = 'active-target';
+          topText = `${num} LIVE`;
+          bottomText = 'STAMP NOW';
+        }
+
+        html += `
+          <button type="button" data-node-idx="${nodeIdx}"
+            class="case-node ${nodeCls} relative shrink-0 px-2.5 py-1.5 rounded border-2 text-center min-w-[86px]" ${borderStyle}>
+            ${isPost1 ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 font-arcade text-[6px] bg-[#1e3a8a] text-white px-1.5 py-0.5 rounded border border-[#38bdf8]">POST 1</span>` : ''}
+            ${isCurrent ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 font-arcade text-[6px] bg-[#f59e0b] text-[#0d111b] px-1.5 py-0.5 rounded border border-[#070a10]">POST 2</span>` : ''}
+            <div class="font-arcade text-[7px] opacity-85">${topText}</div>
+            <div class="text-[11px] font-bold leading-tight mt-0.5 truncate">${bottomText}</div>
+          </button>
+        `;
+      });
+
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll('button[data-node-idx]').forEach(btn => {
+        btn.onclick = () => {
+          const nIdx = parseInt(btn.getAttribute('data-node-idx'), 10);
+          const unlocked = nIdx === 0 || Boolean(state.results[nIdx - 1]);
+          if (!unlocked) {
+            SoundFX.keyClick();
+            btn.classList.remove('animate-locked-wiggle');
+            void btn.offsetWidth;
+            btn.classList.add('animate-locked-wiggle');
+            spawnFloatText(`STAMP LINK ${nIdx} TO UNLOCK`, '#f59e0b');
+            return;
+          }
+          SoundFX.keyClick();
+          openEvidenceModal(nIdx);
+        };
+      });
+
+      const focusNodeIdx = justRevealedIdx >= 0 ? justRevealedIdx + 1 : post2NodeIdx;
+      const focusEl = wrap.querySelector(`button[data-node-idx="${focusNodeIdx}"]`);
+      if (focusEl) {
+        requestAnimationFrame(() => {
+          focusEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      }
+    }
+
+    /* =========================================================================
+       8. 2D BRANCHING GRAPH RENDERER (BETWEEN-ROUND, FINALE & ID CARD DRAWER)
+       ========================================================================= */
+    function render2DGraphFromData(containerEl, originLabel, originIcon, items, animateNewIdx = -1) {
+      let svgEdges = '';
+      items.forEach((item, i) => {
+        if (!item.unlocked) return;
+        const fromPos = GRAPH_POSITIONS[item.parentNodeIdx];
+        const toPos = GRAPH_POSITIONS[i + 1];
+        const meta = ACTION_META[item.action];
+        const isNew = i === animateNewIdx;
+        const isCut = item.action === 'UNRELATED';
+
+        const x1 = fromPos.x * 4, y1 = fromPos.y * 3.6;
+        const x2 = toPos.x * 4, y2 = toPos.y * 3.6;
+        let pathD = `M ${x1} ${y1} L ${x2} ${y2}`;
+        if (item.action === 'TWISTED_IT') {
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          const dx = (y2 - y1) * 0.1, dy = (x1 - x2) * 0.1;
+          pathD = `M ${x1} ${y1} L ${(x1 + mx) / 2 + dx} ${(y1 + my) / 2 + dy} L ${(x2 + mx) / 2 - dx} ${(y2 + my) / 2 - dy} L ${x2} ${y2}`;
+        }
+
+        svgEdges += `
+          <path d="${pathD}" fill="none" stroke="${meta.color}" stroke-width="${isNew ? 4.5 : 3.5}"
+            stroke-linecap="round" stroke-linejoin="round" ${isCut && !isNew ? 'stroke-dasharray="7 6"' : ''}
+            class="${isNew ? 'edge-drawing' : ''}" style="filter: drop-shadow(0 0 4px ${meta.color}88);" />
+        `;
+      });
+
+      let nodesHtml = '';
+      const p0 = GRAPH_POSITIONS[0];
+      nodesHtml += `
+        <div style="left:${p0.x}%; top:${p0.y}%; transform:translate(-50%,-50%);"
+          class="absolute z-10 w-[132px] sm:w-[150px] bg-[#0f172a] border-2 border-[#38bdf8] rounded-md px-2 py-1.5 text-center shadow-[3px_3px_0_#05070a]">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#38bdf8] border border-black mx-auto -mt-3 mb-0.5"></div>
+          <div class="font-arcade text-[7px] text-[#38bdf8]">01 ORIGIN</div>
+          <div class="text-xs font-bold text-white leading-tight truncate">${originIcon} ${originLabel}</div>
+        </div>
+      `;
+
+      items.forEach((item, i) => {
+        const pos = GRAPH_POSITIONS[i + 1];
+        const num = String(i + 2).padStart(2, '0');
+        if (!item.unlocked) {
+          nodesHtml += `
+            <div style="left:${pos.x}%; top:${pos.y}%; transform:translate(-50%,-50%);"
+              class="absolute z-0 w-[108px] sm:w-[126px] bg-[#090e16]/75 border-2 border-dashed border-[#2b354a] rounded-md px-2 py-1.5 text-center">
+              <div class="font-arcade text-[6.5px] text-[#475569]">${num} · ???</div>
+              <div class="text-[11px] font-bold text-[#475569] leading-tight mt-0.5">UNVERIFIED</div>
+            </div>
+          `;
+          return;
+        }
+
+        const fromPos = GRAPH_POSITIONS[item.parentNodeIdx];
+        const meta = ACTION_META[item.action];
+        const isNew = i === animateNewIdx;
+        const isCut = item.action === 'UNRELATED';
+        const mx = (fromPos.x + pos.x) / 2, my = (fromPos.y + pos.y) / 2;
+
+        nodesHtml += `
+          <div style="left:${mx}%; top:${my}%; transform:translate(-50%,-50%); border-color:${meta.color};"
+            class="absolute z-20 ${isNew ? 'badge-popping' : ''} bg-[#090e16] border-2 rounded-full w-6 h-6 flex items-center justify-center text-[11px] shadow-[2px_2px_0_#000]">
+            ${isCut ? '<span class="text-[#ef4444] font-bold text-xs">✕</span>' : meta.emoji}
+          </div>
+          <div style="left:${pos.x}%; top:${pos.y}%; transform:translate(-50%,-50%); border-color:${meta.color};"
+            class="absolute z-10 ${isNew ? 'node-pinning' : ''} w-[124px] sm:w-[144px] ${isCut ? 'bg-[#1c1f26] opacity-75' : 'bg-[#F7F4EB]'} border-2 rounded-md px-2 py-1.5 text-center shadow-[3px_3px_0_#05070a]">
+            <div style="background:${meta.color};" class="w-2.5 h-2.5 rounded-full border border-black mx-auto -mt-3 mb-0.5"></div>
+            <div style="color:${isCut ? '#94a3b8' : meta.color};" class="font-arcade text-[6.5px] leading-tight">${num} · ${meta.stamp}</div>
+            <div class="text-xs font-bold ${isCut ? 'text-[#94a3b8] line-through' : 'text-[#161922]'} leading-tight truncate mt-0.5">${item.icon} ${item.label}</div>
+          </div>
+        `;
+      });
+
+      containerEl.innerHTML = `
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 360" preserveAspectRatio="none">
+          ${svgEdges}
+        </svg>
+        ${nodesHtml}
+      `;
+    }
+
+    function renderShift2DGraph(containerEl, shift, resultsArr, completedCount, animateNewIdx = -1) {
+      const items = shift.cards.map((c, i) => ({
+        unlocked: i < completedCount && Boolean(resultsArr[i]),
+        parentNodeIdx: c.parentNodeIdx,
+        action: resultsArr[i] ? resultsArr[i].action : 'SAME_STORY',
+        icon: c.postB.icon,
+        label: c.nodeLabel
+      }));
+      render2DGraphFromData(containerEl, shift.originLabel, shift.cards[0].postA.icon, items, animateNewIdx);
+    }
+
+    function showGraphBeatScreen() {
+      const shift = currentShift();
+      const idx = state.cardIndex;
+      const card = shift.cards[idx];
+      const res = state.results[idx];
+      const meta = ACTION_META[res.action];
+      const isLast = idx >= shift.cards.length - 1;
+
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('case-board-strip').classList.add('hidden');
+      document.getElementById('screen-graph-beat').classList.remove('hidden');
+
+      document.getElementById('beat-case-title').textContent = `CASE #${shift.caseNum} · ${shift.title}`;
+      document.getElementById('beat-step-pill').textContent = `LINK ${idx + 1} OF 5 PINNED`;
+
+      const statusText = document.getElementById('beat-status-text');
+      const statusDot = document.getElementById('beat-status-dot');
+      const btnContinue = document.getElementById('btn-beat-continue');
+
+      statusText.textContent = `Plotting ${meta.emoji} ${meta.stamp} wire onto Case Board...`;
+      statusText.style.color = '#fbbf24';
+      statusDot.className = 'w-2.5 h-2.5 rounded-full bg-[#f59e0b] animate-ping shrink-0';
+
+      btnContinue.disabled = true;
+      btnContinue.classList.remove('pulse-amber');
+      btnContinue.textContent = 'PLOTTING GRAPH...';
+
+      renderShift2DGraph(document.getElementById('beat-graph-canvas'), shift, state.results, idx + 1, idx);
+
+      SoundFX.plotterDraw();
+      if (beatUnlockTimer) clearTimeout(beatUnlockTimer);
+
+      setTimeout(() => {
+        SoundFX.pinThunk();
+        ParticleFX.burst(meta.color, 18);
+      }, 1180);
+
+      beatUnlockTimer = setTimeout(() => {
+        statusText.textContent = card.beatNote;
+        statusText.style.color = '#4ade80';
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-[#22c55e] shrink-0';
+
+        btnContinue.disabled = false;
+        btnContinue.classList.add('pulse-amber');
+        btnContinue.textContent = isLast
+          ? '▶ VIEW OPERATOR REPORT & BELL CURVE'
+          : `▶ NEXT TRANSMISSION (${idx + 2} OF 5)`;
+      }, 1650);
+    }
+
+    /* =========================================================================
+       9. FRANCE RADAR, CROWD PULSE & CORE SWITCHBOARD GAMEPLAY
+       ========================================================================= */
+    function renderFranceRadar(activeCities) {
+      const svg = document.getElementById('france-radar-svg');
+      const outline = `<polygon points="58,8 78,18 98,36 94,58 104,78 88,98 66,104 42,98 22,82 18,54 28,34 40,22" fill="#0d1420" stroke="#38bdf8" stroke-width="2" />`;
+      let dots = '';
+      const myCity = currentCity();
+      CITIES.forEach(c => {
+        const pt = CITY_COORDS[c];
+        const isLit = activeCities.includes(c);
+        const isMe = c === myCity;
+        if (isLit) {
+          dots += `<circle cx="${pt.x}" cy="${pt.y}" r="5" fill="none" stroke="${isMe ? '#f59e0b' : '#22c55e'}" stroke-width="1.5" class="sonar-ring" />`;
+          dots += `<circle cx="${pt.x}" cy="${pt.y}" r="3.5" fill="${isMe ? '#f59e0b' : '#22c55e'}" />`;
+        } else {
+          dots += `<circle cx="${pt.x}" cy="${pt.y}" r="2" fill="#475569" />`;
+        }
+      });
+      svg.innerHTML = outline + dots;
+      document.getElementById('radar-caption').textContent = `${activeCities.join(' · ')} confirmed`;
+    }
+
+    function renderCrowdPulse(card, chosenAction) {
+      const wrap = document.getElementById('crowd-bars');
+      const entries = Object.entries(card.crowdPulse).sort((a, b) => b[1] - a[1]);
+      wrap.innerHTML = entries.map(([key, pct]) => {
+        const m = ACTION_META[key];
+        const isMine = key === chosenAction;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-0.5">
+              <span class="${isMine ? 'text-white' : 'text-[#94a3b8]'}">${m.emoji} ${m.label}${isMine ? ' (YOU)' : ''}</span>
+              <span class="${isMine ? 'text-[#f59e0b]' : 'text-[#94a3b8]'}">${pct}%</span>
+            </div>
+            <div class="w-full h-2 bg-[#161e29] rounded overflow-hidden">
+              <div style="width:${pct}%; background:${m.color};" class="h-full rounded transition-all duration-500"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function loadCard(idx) {
+      state.cardIndex = idx;
+      state.locked = false;
+      state.transitioning = false;
+      state.selectedWords = [];
+
+      const shift = currentShift();
+      const card = currentCard();
+
+      document.getElementById('transmission-label').textContent = `LINK ${idx + 1} OF ${shift.cards.length} · CASE #${shift.caseNum}`;
+
+      const slipA = document.getElementById('slip-a');
+      const slipB = document.getElementById('slip-b');
+      slipA.classList.remove('animate-toss-out', 'animate-shred-out', 'animate-teleprinter-in');
+      slipB.classList.remove('animate-toss-out', 'animate-shred-out', 'animate-teleprinter-in', 'snipped-away');
+      void slipA.offsetWidth;
+      slipA.style.animationDelay = '0ms';
+      slipB.style.animationDelay = '85ms';
+      slipA.classList.add('animate-teleprinter-in');
+      slipB.classList.add('animate-teleprinter-in');
+
+      document.getElementById('post-a-icon').textContent = card.postA.icon;
+      document.getElementById('post-a-source').textContent = card.postA.source;
+      document.getElementById('post-a-time').textContent = card.postA.time;
+      document.getElementById('post-a-text').textContent = card.postA.text;
+
+      document.getElementById('post-b-icon').textContent = card.postB.icon;
+      document.getElementById('post-b-source').textContent = card.postB.source;
+      document.getElementById('post-b-time').textContent = card.postB.time;
+      document.getElementById('post-b-text').textContent = card.postB.text;
+      document.getElementById('post-b-text').classList.remove('hidden');
+
+      document.getElementById('stamp-slot').innerHTML = '';
+      document.getElementById('stamp-arm-slot').innerHTML = '';
+      document.getElementById('wire-fx-slot').innerHTML = '';
+
+      document.getElementById('wire-zone').classList.remove('wire-fading');
+      const wireMain = document.getElementById('wire-main');
+      wireMain.classList.remove('hidden');
+      wireMain.classList.add('wire-dashed');
+      wireMain.setAttribute('stroke', '#f59e0b');
+      document.getElementById('wire-cut-top').classList.add('hidden');
+      document.getElementById('wire-cut-bottom').classList.add('hidden');
+
+      const pill = document.getElementById('wire-pill');
+      pill.style.borderColor = '#f59e0b';
+      const pillText = document.getElementById('wire-pill-text');
+      pillText.style.color = '#f59e0b';
+      pillText.textContent = '↓ How does Post 2 relate to Post 1?';
+
+      document.getElementById('highlight-zone').classList.add('hidden');
+      document.getElementById('action-keys-wrap').classList.remove('hidden');
+      document.getElementById('feedback-drawer').classList.add('hidden');
+
+      SoundFX.teleprinter();
+      renderCaseBoardStrip(-1);
+    }
+
+    function openHighlighter() {
+      if (state.locked) return;
+      SoundFX.keyClick();
+      const card = currentCard();
+      state.selectedWords = [];
+
+      document.getElementById('post-b-text').classList.add('hidden');
+      document.getElementById('action-keys-wrap').classList.add('hidden');
+      document.getElementById('highlight-zone').classList.remove('hidden');
+
+      document.getElementById('wire-main').setAttribute('stroke', '#ef4444');
+      document.getElementById('wire-pill').style.borderColor = '#ef4444';
+      document.getElementById('wire-pill-text').style.color = '#fca5a5';
+      document.getElementById('wire-pill-text').textContent = '🖍️ Tap the twisted word(s) below!';
+
+      const tokensWrap = document.getElementById('word-tokens-wrap');
+      const words = card.postB.text.split(/\s+/);
+      tokensWrap.innerHTML = words.map((w, i) => `<button type="button" data-word="${w.replace(/"/g, '&quot;')}" class="word-token">${w}</button>`).join(' ');
+
+      const updateCount = () => {
+        document.getElementById('highlight-count').textContent = `${state.selectedWords.length} / 3`;
+        document.getElementById('btn-lock-highlight').disabled = state.selectedWords.length === 0;
+      };
+      updateCount();
+
+      tokensWrap.querySelectorAll('.word-token').forEach(btn => {
+        btn.onclick = () => {
+          const word = btn.getAttribute('data-word');
+          const idx = state.selectedWords.indexOf(word);
+          if (idx >= 0) {
+            state.selectedWords.splice(idx, 1);
+            btn.classList.remove('selected');
+            SoundFX.keyClick();
+          } else if (state.selectedWords.length < 3) {
+            state.selectedWords.push(word);
+            btn.classList.add('selected');
+            SoundFX.markerSwipe();
+          }
+          updateCount();
+        };
+      });
+    }
+
+    function commitAction(action, highlightedWords) {
+      if (state.locked) return;
+      state.locked = true;
+
+      const card = currentCard();
+      const meta = ACTION_META[action];
+      const ink = currentInk();
+      const isMatch = action === card.idealAction;
+
+      let hitBullseye = false;
+      if (action === 'TWISTED_IT' && card.bullseyeWords.length > 0) {
+        const cleanTargets = card.bullseyeWords.map(w => w.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        hitBullseye = highlightedWords.some(w => cleanTargets.includes(w.toLowerCase().replace(/[^a-z0-9]/g, '')));
+      }
+
+      let gain = 0;
+      let blewFuse = false;
+      if (isMatch) {
+        gain = 18 + (hitBullseye ? 5 : 0);
+        state.clarity = Math.min(100, state.clarity + gain);
+        state.combo = Math.min(5, state.combo + 1);
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        if (hitBullseye) {
+          state.bullseyes++;
+          state.profile.teletype.unshift(`🎯 Bull's-Eye! Your highlight on Case #${currentShift().caseNum} matched the #1 twisted word.`);
+        }
+      } else {
+        blewFuse = true;
+        state.fuses = Math.max(0, state.fuses - 1);
+        state.combo = 1;
+        state.clarity = Math.min(100, state.clarity + 6);
+        gain = 6;
+      }
+
+      state.results[state.cardIndex] = { action, isMatch, hitBullseye, highlightedWords };
+
+      document.getElementById('highlight-zone').classList.add('hidden');
+      document.getElementById('post-b-text').classList.remove('hidden');
+      document.getElementById('action-keys-wrap').classList.add('hidden');
+
+      // Physical Stamp Arm + Rubber Stamp using Player's Equipped Desk Ink!
+      document.getElementById('stamp-arm-slot').innerHTML = `<div class="stamp-arm-overlay">${SPRITES.stampArm(ink.color)}</div>`;
+      setTimeout(() => {
+        document.getElementById('stamp-slot').innerHTML = `
+          <div class="rubber-stamp" style="color:${ink.color};">${meta.stamp}</div>
+        `;
+      }, 170);
+
+      // Action-specific Wire FX & SFX
+      const wireFx = document.getElementById('wire-fx-slot');
+      const wireMain = document.getElementById('wire-main');
+      wireMain.classList.remove('wire-dashed');
+      wireMain.setAttribute('stroke', meta.color);
+
+      if (action === 'UNRELATED') {
+        SoundFX.scissorsSnip();
+        wireMain.classList.add('hidden');
+        document.getElementById('wire-cut-top').classList.remove('hidden');
+        document.getElementById('wire-cut-bottom').classList.remove('hidden');
+        document.getElementById('slip-b').classList.add('snipped-away');
+        wireFx.innerHTML = `<span class="text-3xl animate-scissors-cut">✂️</span>`;
+      } else if (action === 'SAME_STORY') {
+        SoundFX.stampThunk();
+        SoundFX.electricZap();
+        wireFx.innerHTML = `<span class="text-2xl animate-spark-down">⚡</span>`;
+      } else if (action === 'CALLS_IT_OUT') {
+        SoundFX.stampThunk();
+        SoundFX.shieldThud();
+        wireFx.innerHTML = `<span class="text-3xl animate-shield-bounce">🛡️</span>`;
+      } else {
+        SoundFX.stampThunk();
+        wireFx.innerHTML = `<span class="text-3xl animate-twist-wave">🖍️</span>`;
+      }
+
+      document.getElementById('wire-pill').style.borderColor = meta.color;
+      document.getElementById('wire-pill-text').style.color = meta.color;
+      document.getElementById('wire-pill-text').textContent = `${meta.emoji} ${meta.stamp}`;
+
+      if (blewFuse) {
+        SoundFX.fuseBlow();
+        ScopeFX.trigger('static', 65);
+        triggerScreenShake();
+        triggerStaticFlash();
+        spawnFloatText('⚡ FUSE BLOWN!', '#ef4444');
+      } else if (hitBullseye) {
+        SoundFX.bullseye();
+        ScopeFX.trigger('surge', 75);
+        ParticleFX.burst(ink.color, 30);
+        spawnFloatText('🎯 BULL\'S-EYE +23%', '#f59e0b');
+      } else {
+        SoundFX.comboChime(state.combo);
+        ScopeFX.trigger('surge', 50);
+        ParticleFX.burst(ink.color, 20);
+        spawnFloatText(`+${gain}% CLARITY · x${state.combo}`, '#22c55e');
+      }
+
+      updateHud(isMatch);
+      renderCaseBoardStrip(state.cardIndex);
+
+      document.getElementById('fb-verdict').textContent = isMatch ? `+${gain}% CLARITY` : `+${gain}% · OUT OF SYNC`;
+      document.getElementById('fb-verdict').style.color = isMatch ? '#22c55e' : '#ef4444';
+      document.getElementById('fb-combo-pill').textContent = `x${state.combo} COMBO`;
+      document.getElementById('fb-bullseye-pill').classList.toggle('hidden', !hitBullseye);
+      document.getElementById('fuse-warning').classList.toggle('hidden', !blewFuse);
+
+      const heatBox = document.getElementById('heatmap-box');
+      if (card.bullseyeWords.length > 0) {
+        heatBox.classList.remove('hidden');
+        document.getElementById('heatmap-pills').innerHTML = card.bullseyeWords.map(w => `
+          <span class="px-2 py-0.5 rounded bg-[#dc2626] text-white text-xs font-bold border border-black">"${w}"</span>
+        `).join('');
+      } else {
+        heatBox.classList.add('hidden');
+      }
+
+      renderCrowdPulse(card, action);
+      const myCity = currentCity();
+      const otherCities = CITIES.filter(c => c !== myCity);
+      renderFranceRadar([myCity, otherCities[state.cardIndex % otherCities.length], otherCities[(state.cardIndex + 2) % otherCities.length]]);
+
+      document.getElementById('feedback-drawer').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       10. BELL CURVE & FINALE (UPDATES OPERATOR ID CARD LIVE!)
+       ========================================================================= */
+    function calcTopPct(scorePct) {
+      const mean = 66, std = 15;
+      const z = (scorePct - mean) / std;
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp(-z * z / 2);
+      let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      if (z > 0) p = 1 - p;
+      return Math.max(1, Math.min(99, Math.round((1 - p) * 100)));
+    }
+
+    function drawBellCurveCanvas(canvasId, scorePct, animate = true) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const mean = 66, std = 15;
+
+      let animFrame = animate ? 0 : 24;
+      const totalFrames = 24;
+
+      function renderFrame() {
+        animFrame++;
+        const prog = Math.min(1, animFrame / totalFrames);
+        ctx.fillStyle = '#090e16';
+        ctx.fillRect(0, 0, w, h);
+
+        const barCount = w > 300 ? 34 : 20;
+        const padX = w > 300 ? 24 : 12;
+        const baseY = h - (w > 300 ? 26 : 16);
+        const maxBarH = h - (w > 300 ? 60 : 38);
+        const barW = (w - padX * 2) / barCount;
+        const playerIdx = Math.min(barCount - 1, Math.max(0, Math.round((scorePct / 100) * (barCount - 1))));
+
+        for (let i = 0; i < barCount; i++) {
+          const xVal = (i / (barCount - 1)) * 100;
+          const gauss = Math.exp(-0.5 * Math.pow((xVal - mean) / std, 2));
+          const bh = Math.max(3, gauss * maxBarH * prog);
+          const bx = padX + i * barW + 2;
+          const by = baseY - bh;
+
+          ctx.fillStyle = i === playerIdx ? '#f59e0b' : (i < playerIdx ? '#1e3a5f' : '#22c55e');
+          ctx.fillRect(Math.round(bx), Math.round(by), Math.max(3, Math.floor(barW - 4)), Math.round(bh));
+        }
+
+        if (w > 300) {
+          ctx.fillStyle = '#64748b';
+          ctx.font = '9px "Press Start 2P", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('0%', padX, h - 8);
+          ctx.textAlign = 'center';
+          ctx.fillText('AVG 66%', padX + ((w - padX * 2) * 0.66), h - 8);
+          ctx.textAlign = 'right';
+          ctx.fillText('100%', w - padX, h - 8);
+        }
+
+        if (prog >= 1) {
+          const px = padX + playerIdx * barW + barW / 2;
+          const gauss = Math.exp(-0.5 * Math.pow(((playerIdx / (barCount - 1)) * 100 - mean) / std, 2));
+          const py = baseY - gauss * maxBarH;
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(px - 2, py - 18, 4, 16);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(px - 4, py - 22, 8, 6);
+          if (w > 300) {
+            ctx.fillStyle = '#f59e0b';
+            ctx.font = '9px "Press Start 2P", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('YOU', Math.min(w - 34, Math.max(34, px)), Math.max(14, py - 28));
+            if (animate) SoundFX.pinDrop();
+          }
+        } else {
+          requestAnimationFrame(renderFrame);
+        }
+      }
+      requestAnimationFrame(renderFrame);
+    }
+
+    function recordShiftToProfile(shift, rank, score, topPct) {
+      const p = state.profile;
+      const firstTime = !p.completedShifts[shift.caseNum];
+
+      p.completedShifts[shift.caseNum] = {
+        rank,
+        score,
+        topPct,
+        results: state.results.map(r => ({ ...r }))
+      };
+
+      if (firstTime) {
+        p.rumorsUnmasked += 1;
+        p.peopleReachedK = Math.round((p.peopleReachedK + shift.reachNum) * 10) / 10;
+        p.casesLive += 1;
+        p.xp += 140 + (rank === 'S' ? 40 : rank === 'A' ? 20 : 0);
+        if (p.punchDays[13] === 'TODAY') {
+          p.punchDays[13] = rank;
+          p.streakDays += 1;
+        }
+        p.avgTopPct = Math.max(1, Math.round((p.avgTopPct + topPct) / 2));
+        p.teletype.unshift(`✓ Case #${shift.caseNum} (${shift.title}) hit 3-city consensus — live for journalists!`);
+        document.getElementById('idcard-badge-dot').classList.remove('hidden');
+      }
+
+      // Unlock stamps dynamically
+      if (state.fuses === 3) p.stamps.zeroFuse = true;
+      if (shift.caseNum === 42) p.stamps.transitWatch = true;
+      if (shift.caseNum === 43) p.stamps.worldDesk = true;
+    }
+
+    function showFinale() {
+      const shift = currentShift();
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-graph-beat').classList.add('hidden');
+      document.getElementById('case-board-strip').classList.add('hidden');
+      document.getElementById('screen-finale').classList.remove('hidden');
+
+      SoundFX.victoryFanfare();
+      ParticleFX.burst('#22c55e', 34);
+
+      const score = Math.round(state.clarity);
+      const topPct = calcTopPct(score);
+      let rank = 'C', sealColor = '#94a3b8', sealBg = '#f1f5f9';
+      if (score >= 92 && state.fuses >= 2) { rank = 'S'; sealColor = '#16a34a'; sealBg = '#dcfce7'; }
+      else if (score >= 78) { rank = 'A'; sealColor = '#2563eb'; sealBg = '#dbeafe'; }
+      else if (score >= 58) { rank = 'B'; sealColor = '#d97706'; sealBg = '#fef3c7'; }
+
+      let archetype = '📡 SIGNAL SCOUT';
+      if (state.bullseyes >= 2) archetype = '🎯 TWIST SNIPER';
+      else if (state.fuses === 3 && score >= 85) archetype = '⚡ ZERO-FUSE PRO';
+      else if (state.results.some(r => r && r.action === 'UNRELATED' && r.isMatch)) archetype = '✂️ NOISE CUTTER';
+
+      // Update Operator ID Card live!
+      recordShiftToProfile(shift, rank, score, topPct);
+
+      document.getElementById('finale-shift-tag').textContent = `SHIFT ${shift.id} COMPLETE · CASE #${shift.caseNum}`;
+      const seal = document.getElementById('finale-rank-seal');
+      seal.style.borderColor = sealColor;
+      seal.style.backgroundColor = sealBg;
+      document.getElementById('finale-rank-letter').textContent = rank;
+      document.getElementById('finale-rank-letter').style.color = sealColor;
+      document.getElementById('finale-archetype').textContent = archetype;
+
+      document.getElementById('stat-clarity').textContent = `${score}%`;
+      document.getElementById('stat-combo').textContent = `x${state.maxCombo}`;
+      document.getElementById('stat-bullseyes').textContent = `${state.bullseyes}`;
+      document.getElementById('stat-fuses').textContent = state.fuses > 0 ? '⚡'.repeat(state.fuses) : 'NONE';
+
+      document.getElementById('finale-case-name').textContent = shift.title;
+      renderShift2DGraph(document.getElementById('finale-graph-wrap'), shift, state.results, shift.cards.length, -1);
+
+      document.getElementById('bell-top-pill').textContent = `YOU · TOP ${topPct}% SHARPEST EYE TODAY`;
+      drawBellCurveCanvas('bell-canvas', score, true);
+      document.getElementById('finale-impact-reach').textContent = shift.reachText;
+
+      const emojis = state.results.map(r => r ? ACTION_META[r.action].emoji : '⬜').join(' ');
+      document.getElementById('share-receipt').textContent =
+`VIGIE SWITCHBOARD · Case #${shift.caseNum} (${currentCity()})
+Rank ${rank} · ${score}% Clarity · Top ${topPct}% today
+${emojis}
+Max Combo: x${state.maxCombo} · ${archetype}`;
+
+      const nextIdx = (state.shiftIndex + 1) % SHIFTS.length;
+      document.getElementById('btn-next-shift').textContent = `▶ SHIFT ${SHIFTS[nextIdx].id} (CASE #${SHIFTS[nextIdx].caseNum})`;
+    }
+
+    function startShift(shiftIdx) {
+      SoundFX.keyClick();
+      if (state.activeTab !== 'desk') switchTab('desk');
+
+      state.shiftIndex = shiftIdx;
+      state.cardIndex = 0;
+      state.clarity = 0;
+      state.displayClarity = 0;
+      state.combo = 1;
+      state.maxCombo = 1;
+      state.fuses = 3;
+      state.bullseyes = 0;
+      state.results = [];
+      state.locked = false;
+      state.transitioning = false;
+
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-finale').classList.add('hidden');
+      document.getElementById('screen-graph-beat').classList.add('hidden');
+      document.getElementById('hud-console').classList.remove('hidden');
+      document.getElementById('case-board-strip').classList.remove('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      updateHud(false);
+      loadCard(0);
+    }
+
+    /* =========================================================================
+       11. TAB 2 — 🪪 ID CARD (OPERATOR PRESS PASS & CASE DOSSIER RENDERER)
+       ========================================================================= */
+    function openFolderModal(caseNum) {
+      SoundFX.keyClick();
+      const modal = document.getElementById('modal-folder');
+      const graphEl = document.getElementById('modal-folder-graph');
+
+      if (caseNum === 41) {
+        document.getElementById('modal-folder-num').textContent = 'ARCHIVE CASE #41 · UNMASKED';
+        document.getElementById('modal-folder-title').textContent = ARCHIVE_CASE_41.title;
+        const items = ARCHIVE_CASE_41.nodes.slice(1).map(n => ({
+          unlocked: true,
+          parentNodeIdx: n.parent,
+          action: n.action,
+          icon: n.icon,
+          label: n.label
+        }));
+        render2DGraphFromData(graphEl, ARCHIVE_CASE_41.originLabel, ARCHIVE_CASE_41.nodes[0].icon, items, -1);
+        document.getElementById('modal-folder-impact').textContent = ARCHIVE_CASE_41.reachText;
+      } else {
+        const shift = SHIFTS.find(s => s.caseNum === caseNum);
+        const saved = state.profile.completedShifts[caseNum];
+        document.getElementById('modal-folder-num').textContent = `CASE #${caseNum} · RANK ${saved.rank} (${saved.score}% CLARITY)`;
+        document.getElementById('modal-folder-title').textContent = shift.title;
+        renderShift2DGraph(graphEl, shift, saved.results, shift.cards.length, -1);
+        document.getElementById('modal-folder-impact').textContent = shift.reachText;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function renderIDCard() {
+      const p = state.profile;
+      const av = SPRITES.avatars[p.avatarIdx];
+      document.getElementById('id-avatar-svg').innerHTML = av.svg;
+      document.getElementById('id-avatar-label').textContent = `${av.name} · Tap`;
+      document.getElementById('btn-cycle-city').textContent = `📍 ${currentCity()}`;
+
+      // Promotion & XP
+      const rankInfo = getOperatorRankInfo(p.xp);
+      document.getElementById('id-operator-title').textContent = rankInfo.title;
+      document.getElementById('id-xp-label').textContent = `XP ${p.xp} / ${rankInfo.cap}`;
+      document.getElementById('id-next-rank').textContent = `Next: ${rankInfo.next}`;
+      document.getElementById('id-xp-bar').style.width = `${rankInfo.pct}%`;
+
+      // Signal Sharpness Voltage Bars
+      const vWrap = document.getElementById('id-voltage-bars');
+      const heights = [35, 50, 68, 84, 100];
+      vWrap.innerHTML = heights.map((h, i) => `
+        <div style="height:${h}%;" class="w-2.5 rounded-sm ${i >= 3 ? 'bg-[#38bdf8]' : 'bg-[#22c55e]'} shadow-[0_0_6px_rgba(34,197,94,0.6)]"></div>
+      `).join('');
+
+      // Real-World Impact Ticker
+      document.getElementById('imp-rumors').textContent = p.rumorsUnmasked;
+      document.getElementById('imp-reached').textContent = `${p.peopleReachedK.toFixed(1)}k`;
+      document.getElementById('imp-live').textContent = p.casesLive;
+
+      document.getElementById('id-teletype-feed').innerHTML = p.teletype.slice(0, 4).map(line => `
+        <div class="leading-snug">${line}</div>
+      `).join('');
+
+      // 14-Day Punch-Card
+      document.getElementById('id-streak-pill').textContent = `🔥 ${p.streakDays}-DAY STREAK`;
+      const punchWrap = document.getElementById('id-punchcard-grid');
+      punchWrap.innerHTML = p.punchDays.map((val, i) => {
+        if (val === 'TODAY') {
+          return `
+            <div class="h-9 rounded border-2 border-dashed border-[#f59e0b] bg-[#211c10] flex flex-col items-center justify-center animate-pulse">
+              <span class="font-arcade text-[6px] text-[#f59e0b]">TODAY</span>
+            </div>`;
+        }
+        const bg = val === 'S' ? 'bg-[#16a34a] text-white' : val === 'A' ? 'bg-[#2563eb] text-white' : 'bg-[#d97706] text-[#0d111b]';
+        return `
+          <div class="h-9 rounded border-2 border-[#070a10] ${bg} flex flex-col items-center justify-center shadow-[2px_2px_0_#070a10]">
+            <span class="font-arcade text-[9px] leading-none">${val}</span>
+            <span class="text-[9px] opacity-80 leading-none mt-0.5">D${i + 1}</span>
+          </div>`;
+      }).join('');
+
+      // Season Bell Curve
+      document.getElementById('id-season-top').textContent = `AVG FINISH: TOP ${p.avgTopPct}%`;
+      const approxScore = Math.max(50, Math.min(96, 100 - p.avgTopPct));
+      drawBellCurveCanvas('season-bell-canvas', approxScore, false);
+
+      // Equipable Desk Ink Selector
+      const inkWrap = document.getElementById('id-ink-selector');
+      inkWrap.innerHTML = DESK_INKS.map(ink => {
+        const equipped = ink.id === p.inkId;
+        return `
+          <button type="button" data-ink="${ink.id}"
+            class="mech-key p-2.5 flex items-center justify-between gap-2 ${equipped ? 'bg-[#f7f4eb] text-[#161922]' : 'bg-[#1e2638] text-[#cbd5e1]'}">
+            <span class="flex items-center gap-2 text-xs font-bold">
+              <span style="background:${ink.color};" class="w-4 h-4 rounded-full border-2 border-black inline-block"></span>
+              ${ink.name}
+            </span>
+            <span class="font-arcade text-[7px] ${equipped ? 'text-[#16a34a]' : 'text-[#64748b]'}">${equipped ? 'EQUIPPED' : 'USE'}</span>
+          </button>`;
+      }).join('');
+
+      inkWrap.querySelectorAll('button[data-ink]').forEach(btn => {
+        btn.onclick = () => {
+          state.profile.inkId = btn.getAttribute('data-ink');
+          SoundFX.stampThunk();
+          updateTopInkIndicator();
+          renderIDCard();
+          spawnFloatText(`INK: ${currentInk().short.toUpperCase()}!`, currentInk().color);
+        };
+      });
+
+      // Unlockable Stamps
+      const stampDefs = [
+        { key: 'twistSniper',  icon: '🎯', name: 'Twist Sniper' },
+        { key: 'noiseCutter',  icon: '✂️', name: 'Noise Cutter' },
+        { key: 'zeroFuse',     icon: '⚡', name: 'Zero-Fuse Pro' },
+        { key: 'transitWatch', icon: '🚆', name: 'Transit Watch' },
+        { key: 'worldDesk',    icon: '🌍', name: 'World Desk' }
+      ];
+      document.getElementById('id-stamps-grid').innerHTML = stampDefs.map(s => {
+        const unlocked = p.stamps[s.key];
+        return `
+          <div class="crt-well p-2 text-center border-2 ${unlocked ? 'border-[#f59e0b]' : 'border-[#252f45] opacity-45'}">
+            <div class="text-xl mb-1">${unlocked ? s.icon : '🔒'}</div>
+            <div class="text-[11px] font-bold ${unlocked ? 'text-white' : 'text-[#64748b]'} leading-tight">${s.name}</div>
+          </div>`;
+      }).join('');
+
+      // Unmasked Case Drawer
+      const folders = [
+        { caseNum: 41, title: ARCHIVE_CASE_41.title, unlocked: true, rank: 'S', shiftIdx: -1 },
+        { caseNum: 42, title: SHIFTS[0].title, unlocked: Boolean(p.completedShifts[42]), rank: p.completedShifts[42]?.rank, shiftIdx: 0 },
+        { caseNum: 43, title: SHIFTS[1].title, unlocked: Boolean(p.completedShifts[43]), rank: p.completedShifts[43]?.rank, shiftIdx: 1 }
+      ];
+      const drawerWrap = document.getElementById('id-case-drawer');
+      drawerWrap.innerHTML = folders.map(f => {
+        if (f.unlocked) {
+          return `
+            <button type="button" data-folder-case="${f.caseNum}" class="manila-folder p-3 text-left">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-arcade text-[8px] text-[#78350f]">CASE #${f.caseNum}</span>
+                <span class="font-arcade text-[8px] bg-[#16a34a] text-white px-1.5 py-0.5 rounded">RANK ${f.rank}</span>
+              </div>
+              <div class="text-xs font-bold leading-snug mb-1.5">${f.title}</div>
+              <div class="text-[11px] font-bold text-[#78350f] underline">Open 2D Graph →</div>
+            </button>`;
+        }
+        return `
+          <button type="button" data-jump-shift="${f.shiftIdx}" class="manila-folder locked-folder p-3 text-left">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-arcade text-[8px] text-[#94a3b8]">CASE #${f.caseNum}</span>
+              <span class="font-arcade text-[7px] text-[#f59e0b]">🔒 LOCKED</span>
+            </div>
+            <div class="text-xs font-bold leading-snug mb-1.5">${f.title}</div>
+            <div class="text-[11px] font-bold text-[#38bdf8]">▶ Play on Desk →</div>
+          </button>`;
+      }).join('');
+
+      drawerWrap.querySelectorAll('button[data-folder-case]').forEach(btn => {
+        btn.onclick = () => openFolderModal(parseInt(btn.getAttribute('data-folder-case'), 10));
+      });
+      drawerWrap.querySelectorAll('button[data-jump-shift]').forEach(btn => {
+        btn.onclick = () => startShift(parseInt(btn.getAttribute('data-jump-shift'), 10));
+      });
+
+      // Your Desk Beats Toggles
+      document.getElementById('id-beats-count').textContent = `${p.activeBeats.length} ACTIVE`;
+      const beatsWrap = document.getElementById('id-beats-grid');
+      beatsWrap.innerHTML = BEATS.map(b => {
+        const isOn = p.activeBeats.includes(b.id);
+        return `
+          <button type="button" data-beat="${b.id}" class="beat-toggle ${isOn ? 'on' : 'off'} p-2.5 flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold ${isOn ? 'text-white' : 'text-[#94a3b8]'}">${b.icon} ${b.label}</span>
+            <span class="font-arcade text-[7px] px-1.5 py-0.5 rounded ${isOn ? 'bg-[#22c55e] text-[#070a10]' : 'bg-[#334155] text-[#94a3b8]'}">${isOn ? 'ON' : 'OFF'}</span>
+          </button>`;
+      }).join('');
+
+      beatsWrap.querySelectorAll('button[data-beat]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-beat');
+          const idx = state.profile.activeBeats.indexOf(id);
+          const turningOn = idx < 0;
+          if (turningOn) state.profile.activeBeats.push(id);
+          else if (state.profile.activeBeats.length > 1) state.profile.activeBeats.splice(idx, 1);
+          SoundFX.switchFlip(turningOn);
+          renderIDCard();
+        };
+      });
+    }
+
+    /* =========================================================================
+       12. EVENT WIRING & CLEAN DOMContentLoaded INITIALIZATION
+       ========================================================================= */
+    function wireEvents() {
+      document.getElementById('tab-btn-desk').onclick = () => switchTab('desk');
+      document.getElementById('tab-btn-idcard').onclick = () => switchTab('idcard');
+      document.getElementById('sfx-toggle').onclick = () => { SoundFX.toggle(); updateSfxButton(); };
+
+      document.getElementById('btn-start-shift1').onclick = () => startShift(0);
+      document.getElementById('btn-start-shift2').onclick = () => startShift(1);
+      document.getElementById('btn-next-shift').onclick = () => startShift((state.shiftIndex + 1) % SHIFTS.length);
+      document.getElementById('btn-finale-idcard').onclick = () => switchTab('idcard');
+
+      // Case board scroll buttons
+      document.getElementById('case-scroll-left').onclick = () => {
+        SoundFX.keyClick();
+        document.getElementById('case-board-nodes').scrollBy({ left: -140, behavior: 'smooth' });
+      };
+      document.getElementById('case-scroll-right').onclick = () => {
+        SoundFX.keyClick();
+        document.getElementById('case-board-nodes').scrollBy({ left: 140, behavior: 'smooth' });
+      };
+
+      // Modals close buttons
+      document.getElementById('btn-close-ev-modal').onclick = () => {
+        SoundFX.keyClick();
+        document.getElementById('modal-evidence').classList.add('hidden');
+      };
+      document.getElementById('btn-close-folder-modal').onclick = () => {
+        SoundFX.keyClick();
+        document.getElementById('modal-folder').classList.add('hidden');
+      };
+
+      // ID Card Avatar & City Cyclers
+      document.getElementById('btn-cycle-avatar').onclick = () => {
+        SoundFX.switchFlip(true);
+        state.profile.avatarIdx = (state.profile.avatarIdx + 1) % SPRITES.avatars.length;
+        renderIDCard();
+      };
+      document.getElementById('btn-cycle-city').onclick = () => {
+        SoundFX.switchFlip(true);
+        state.profile.cityIdx = (state.profile.cityIdx + 1) % CITIES.length;
+        renderIDCard();
+      };
+
+      // 4 Mechanical Action Keys
+      document.querySelectorAll('.action-key').forEach(btn => {
+        btn.addEventListener('mouseenter', () => SoundFX.keyClick());
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-action');
+          if (action === 'TWISTED_IT') openHighlighter();
+          else commitAction(action, []);
+        });
+      });
+
+      document.getElementById('btn-cancel-highlight').onclick = () => {
+        SoundFX.keyClick();
+        document.getElementById('highlight-zone').classList.add('hidden');
+        document.getElementById('post-b-text').classList.remove('hidden');
+        document.getElementById('action-keys-wrap').classList.remove('hidden');
+        document.getElementById('wire-main').setAttribute('stroke', '#f59e0b');
+        document.getElementById('wire-pill').style.borderColor = '#f59e0b';
+        document.getElementById('wire-pill-text').style.color = '#f59e0b';
+        document.getElementById('wire-pill-text').textContent = '↓ How does Post 2 relate to Post 1?';
+      };
+
+      document.getElementById('btn-lock-highlight').onclick = () => {
+        commitAction('TWISTED_IT', [...state.selectedWords]);
+      };
+
+      // Toss papers off desk -> slow Case Board Update screen
+      document.getElementById('btn-next-slip').onclick = () => {
+        if (state.transitioning) return;
+        state.transitioning = true;
+
+        SoundFX.paperToss();
+        const lastRes = state.results[state.cardIndex];
+        const slipA = document.getElementById('slip-a');
+        const slipB = document.getElementById('slip-b');
+        document.getElementById('feedback-drawer').classList.add('hidden');
+        document.getElementById('wire-zone').classList.add('wire-fading');
+
+        slipA.style.animationDelay = '0ms';
+        slipB.style.animationDelay = '40ms';
+        slipA.classList.remove('animate-teleprinter-in');
+        slipB.classList.remove('animate-teleprinter-in');
+        void slipA.offsetWidth;
+
+        slipA.classList.add('animate-toss-out');
+        slipB.classList.add(lastRes && lastRes.action === 'UNRELATED' ? 'animate-shred-out' : 'animate-toss-out');
+
+        setTimeout(() => {
+          state.transitioning = false;
+          showGraphBeatScreen();
+        }, 340);
+      };
+
+      document.getElementById('btn-beat-continue').onclick = () => {
+        SoundFX.keyClick();
+        document.getElementById('screen-graph-beat').classList.add('hidden');
+        if (state.cardIndex < currentShift().cards.length - 1) {
+          document.getElementById('case-board-strip').classList.remove('hidden');
+          document.getElementById('screen-game').classList.remove('hidden');
+          loadCard(state.cardIndex + 1);
+        } else {
+          showFinale();
+        }
+      };
+
+      document.getElementById('btn-copy-result').onclick = () => {
+        SoundFX.keyClick();
+        const text = document.getElementById('share-receipt').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 1800);
+      };
+    }
+
+    function initApp() {
+      document.getElementById('start-desk-sprite').innerHTML = SPRITES.desk;
+      updateTopInkIndicator();
+      updateSfxButton();
+      wireEvents();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

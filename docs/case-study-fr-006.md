@@ -118,7 +118,7 @@ Always verify *why* two cards are connected — never confuse **counter-evidence
   - `CITES_SOURCE`: verified outbound URL directly inside a tweet (`web:e4ad4d142c66ec5a` → `x:2005992246047543412`).
   - `NOTE_CITES`: verified URL cited inside the Community Note (`tg:mod_russia/59869` → `x:2005940689008263596`, `+29.17 h`; `web:e4ad4d142c66ec5a` → `x:2005940689008263596`, `+9.92 h`).
   - `INFERRED`: reserved for unverified/Phase-2 links (must always render dashed and labeled `UNVERIFIED`).
-- **Known UI nuance to check when demoing:** In `Case View`, Column `01 ORIGINAL SOURCES` connects left-to-right into Column `02` for clean reading flow. When presenting `fr-006`, explain clearly that `tg:mod_russia/59869` (`29 Dec 04:44`) preceded the viral X post (`29 Dec 15:20`), whereas `themoscowtimes.com` (`30 Dec`) was published the next day as **corroborating press counter-evidence cited by the Community Note**.
+- **Verified UI edge routing (Column `01` → noted claim):** Sources linked only by `NOTE_CITES` (including `tg:mod_russia/59869` and `themoscowtimes.com`) stay positioned in Column `01 ORIGINAL SOURCES` and connect with a distinct dotted, low-emphasis **`CITED IN NOTE`** edge directly to the noted claim (`@dupontaignan` in Column `03`), never into `@Compte X #1`. When presenting `fr-006`, still note chronologically that `tg:mod_russia/59869` (`29 Dec 04:44`) preceded `@Compte X #1` (`29 Dec 15:20`), whereas `themoscowtimes.com` (`30 Dec`) was published the next day as corroborating press counter-evidence cited by the Community Note.
 
 ### Audit 3 — Timestamps & Causal Order (`delta_t_ms >= 0`)
 Run the automated QA check or inspect `reports/fr-006.qa.md`:
@@ -138,8 +138,11 @@ for row in conn.execute('SELECT edge_type, COUNT(*) FROM edges WHERE case_id=\"f
 ```
 
 ### Audit 5 — Privacy & Neutrality Guardrails
-- **Pseudonymisation check:** Confirm no private account (`followers < 10,000` or unknown follower count from syndication) has its handle exposed in `viewer/public/exports/fr-006.graph.json`. Note that `x:2005660173562716404` is conservatively shown as **`Compte X #1`** because X's syndication endpoint omits `followers_count` — privacy-by-default works even when metadata is incomplete.
+- **Pseudonymisation check:** Confirm no private account (`followers < 10,000` or unknown follower count from syndication) has its handle exposed anywhere in `viewer/public/exports/fr-006.graph.json` (`0` leaked handles). Note that `x:2005660173562716404` is conservatively shown as **`Compte X #1`** with its exported `url` rewritten to `https://x.com/i/web/status/2005660173562716404` and `@handle` mentions scrubbed because X's syndication endpoint omits `followers_count` — privacy-by-default works even when metadata is incomplete.
 - **No person-level labels:** Confirm that badges (`NOTED`, `ORIGIN`, `TELEGRAM`) describe **content / structural roles**, never accusing an individual account of intent or foreign interference.
+
+### Vigie Hero Signal Cross-Reference (`vigie/`)
+- `fr-006` serves as the default real-evidence hero signal (`sig_hero`) in `.venv/bin/python -m vigie.simulate --seed 42 --hero fr-006` (`exports/fr-006.graph.json`, with fallback to `viewer/public/exports/fr-006.graph.json`). Confirmed by `15` synthetic honest sentinels across `3` communities (`5` each), `sig_hero` releases `@4500ms` under M1/M2/M3 bridging (`k=3`) and `@7681ms` under `naive_threshold=12`, while a `200`-account coordinated burst (`sig_redteam`) is quarantined to `eff_w=1.00` and blocked from release in bridging mode.
 
 ---
 

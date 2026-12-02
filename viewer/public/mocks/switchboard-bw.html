@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Switchboard restyle</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700&family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: #1C1C1C; background: #fff; }
+  .top { padding: 26px 40px 6px; }
+  .top h1 { margin: 0; font: 700 32px 'Barlow Condensed', sans-serif; }
+  .top p { margin: 6px 0 0; color: #5E5E5E; max-width: 80ch; line-height: 1.45; }
+  h2 { margin: 28px 40px 4px; font: 700 26px 'Barlow Condensed', sans-serif; }
+  .why { margin: 0 40px 12px; color: #444; max-width: 80ch; line-height: 1.45; }
+
+  /* the desk, shared structure */
+  .desk { margin: 0 40px; padding: 16px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; font-family: 'Pixelify Sans', sans-serif; }
+  .hud { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+  .hud .t { font: 10px 'Press Start 2P', monospace; letter-spacing: .04em; }
+  .hud .sp { flex: 1; }
+  .tab { font: 9px 'Press Start 2P', monospace; padding: 8px 10px; }
+  .panel { padding: 14px; display: grid; gap: 12px; align-content: start; }
+  .lbl { font: 9px 'Press Start 2P', monospace; letter-spacing: .04em; }
+  .post { padding: 12px 14px; }
+  .post .h { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; }
+  .post .h .n { font: 8px 'Press Start 2P', monospace; padding: 4px 6px; }
+  .post .h .time { margin-left: auto; font-weight: 400; font-size: 13px; }
+  .post p { margin: 8px 0 0; font-size: 18px; line-height: 1.35; }
+  .ask { justify-self: center; font: 600 14px 'Pixelify Sans', sans-serif; padding: 5px 12px; }
+  .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .st { padding: 10px 12px; text-align: left; font-family: 'Pixelify Sans', sans-serif; cursor: pointer; }
+  .st b { display: flex; justify-content: space-between; font: 10px 'Press Start 2P', monospace; }
+  .st small { display: block; margin-top: 6px; font-size: 13px; }
+  .board > svg { width: 100%; height: 300px; display: block; }
+  .legend { display: flex; gap: 14px; font-size: 12px; flex-wrap: wrap; }
+
+  /* A · Paper desk: white ground, ink pixel frames, hard offset shadows */
+  .a { background: #F6F6F3; border: 3px solid #1C1C1C; box-shadow: 6px 6px 0 #1C1C1C; }
+  .a .hud .t { color: #1C1C1C; }
+  .a .tab { border: 3px solid #1C1C1C; background: #fff; box-shadow: 3px 3px 0 #1C1C1C; }
+  .a .tab.on { background: #1C1C1C; color: #fff; }
+  .a .panel { background: #fff; border: 3px solid #1C1C1C; box-shadow: 4px 4px 0 #1C1C1C; }
+  .a .post { border: 3px solid #1C1C1C; background: #fff; }
+  .a .post .n { background: #1C1C1C; color: #fff; }
+  .a .ask { border: 2px dashed #1C1C1C; background: #fff; }
+  .a .st { border: 3px solid #1C1C1C; background: #fff; box-shadow: 3px 3px 0 #1C1C1C; color: #1C1C1C; }
+  .a .st:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1C1C1C; }
+  .a .st.tw { border-color: #E1000F; box-shadow: 3px 3px 0 #E1000F; } .a .st.tw b { color: #E1000F; }
+  .a .st.co { border-color: #0E7C55; box-shadow: 3px 3px 0 #0E7C55; } .a .st.co b { color: #0E7C55; }
+  .a .st.un { border-style: dashed; color: #5E5E5E; box-shadow: none; }
+  .a .meter { display: flex; gap: 3px; } .a .meter i { width: 10px; height: 12px; border: 2px solid #1C1C1C; } .a .meter i.on { background: #1C1C1C; }
+
+  /* B · Night line: ink ground, white pixel frames, a quiet scanline */
+  .b { background: #1C1C1C; color: #fff; border: 3px solid #1C1C1C; box-shadow: 6px 6px 0 #000; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); }
+  .b .tab { border: 3px solid #fff; color: #fff; }
+  .b .tab.on { background: #fff; color: #1C1C1C; }
+  .b .panel { border: 3px solid #fff; background: #111; }
+  .b .post { border: 3px solid #fff; background: #F6F6F3; color: #1C1C1C; }
+  .b .post .n { background: #1C1C1C; color: #fff; }
+  .b .ask { border: 2px dashed #fff; color: #fff; }
+  .b .st { border: 3px solid #fff; background: #111; color: #fff; box-shadow: 3px 3px 0 #000; }
+  .b .st.tw { border-color: #FF4A55; } .b .st.tw b { color: #FF4A55; }
+  .b .st.co { border-color: #2EBF7F; } .b .st.co b { color: #2EBF7F; }
+  .b .st.un { border-style: dashed; color: #A9A9A4; }
+  .b .meter { display: flex; gap: 3px; } .b .meter i { width: 10px; height: 12px; border: 2px solid #fff; } .b .meter i.on { background: #fff; }
+  .buddy { display: flex; align-items: center; gap: 10px; }
+  .buddy .say { font-size: 14px; padding: 6px 10px; border: 3px solid currentColor; }
+  @media (max-width: 1000px) { .desk { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Switchboard, restyled to the line plan (still 8-bit)</h1>
+  <p>Same game, same screens, same mechanics: only the skin changes. The navy, cyan and amber dashboard goes; the game moves into the landing's world of ink, white, one red for “twisted” and one green for “calls it out”, while keeping its pixel fonts, square frames and hard offset shadows. The case board becomes a pixel version of the route map. Pixel Vigie's spot is shown but comes in the next step.</p>
+</div>
+
+<h2>A · Paper desk</h2>
+<p class="why">White ground and black pixel frames, like the landing printed on an 8-bit console. My pick: going from the landing's stamp desk demo to the real game feels like one product, and red and green stay as loud as they are on the map.</p>
+<div class="desk a" id="a"></div>
+
+<h2>B · Night line</h2>
+<p class="why">Ink ground with white pixel frames and a faint scanline: keeps the “night shift at a console” mood of today's game, but black and white instead of navy. Post slips stay as white paper so the content reads the same.</p>
+<div class="desk b" id="b"></div>
+
+<script>
+const sprite = (fill, shadow, eye) => {
+  const M = ['.....XXXXXX.....','...XXXXXXXXXX...','..XXXXXXXXXXXX..','.XXXXXXXXXXXXXX.','.XXXXXXXXXXXXXX.','XXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXX','.XXXXXXXXXXXXXX.','.XXXXXXXXXXXXXX.','..XXXXXXXXXXXX..','.XXXXXXXXXXXX...','.XX..XXXXXX.....','XX..............'];
+  let o = '';
+  M.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'X') o += `<rect x="${x + 1}" y="${y + 1}" width="1" height="1" fill="${shadow}"/>`; }));
+  M.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'X') o += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`; }));
+  [[5,5],[5,6],[5,7],[6,5],[6,6],[6,7],[9,5],[9,6],[9,7],[10,5],[10,6],[10,7]].forEach(([x, y]) => o += `<rect x="${x}" y="${y}" width="1" height="1" fill="${eye}"/>`);
+  return `<svg width="54" height="54" viewBox="-1 -1 18 18" shape-rendering="crispEdges">${o}</svg>`;
+};
+// the case board as a pixel route: stations down a line, the active one blinking
+const board = (ink, ground, muted) => `<svg viewBox="0 0 320 300" shape-rendering="crispEdges">
+  <rect x="0" y="0" width="320" height="300" fill="${ground}"/>
+  <path d="M 60 40 V 120" stroke="${ink}" stroke-width="6"/>
+  <path d="M 60 120 V 160 H 180 V 200" stroke="${muted}" stroke-width="6" stroke-dasharray="6 6" fill="none"/>
+  <path d="M 180 200 H 260 V 260" stroke="${muted}" stroke-width="6" stroke-dasharray="6 6" fill="none"/>
+  <rect x="48" y="28" width="24" height="24" fill="${ground}" stroke="${ink}" stroke-width="6"/>
+  <rect x="48" y="108" width="24" height="24" fill="${ink}"/>
+  <rect x="168" y="188" width="24" height="24" fill="${ground}" stroke="${muted}" stroke-width="6"/>
+  <rect x="248" y="248" width="24" height="24" fill="${ground}" stroke="${muted}" stroke-width="6"/>
+  <text x="84" y="46" font-family="'Press Start 2P'" font-size="8" fill="${ink}">01 PRESS RELEASE</text>
+  <text x="84" y="124" font-family="'Press Start 2P'" font-size="8" fill="${ink}">02 STAMP ME ▸</text>
+  <text x="204" y="204" font-family="'Press Start 2P'" font-size="8" fill="${muted}">03 ???</text>
+  <text x="200" y="244" font-family="'Press Start 2P'" font-size="8" fill="${muted}">04 ???</text>
+</svg>`;
+const desk = (dark) => `
+  <div class="hud">
+    <span class="tab on">DESK</span><span class="tab">ID CARD</span><span class="tab">SHIFTS</span>
+    <span class="sp"></span><span class="t">CLARITY</span><span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="t">STREAK ×2</span>
+  </div>
+  <div class="panel">
+    <span class="lbl">LINK 1 OF 5 · CASE #43</span>
+    <div class="post"><div class="h"><span class="n">1 · EARLIER</span>Diplomatic Press Office<span class="time">07:30</span></div><p>Our delegation has requested a routine scheduling review of tomorrow's bilateral working group agenda.</p></div>
+    <span class="ask">↓ How does Post 2 relate to Post 1?</span>
+    <div class="post"><div class="h"><span class="n">2 · LATER</span>@EuroWireDesk<span class="time">08:20</span></div><p>A delegation says it has asked for a routine scheduling review of tomorrow's bilateral working group.</p></div>
+    <div class="stamps">
+      <button class="st"><b>SAME STORY <span>1</span></b><small>Repeats the same claim faithfully</small></button>
+      <button class="st tw"><b>TWISTED IT <span>2</span></b><small>Exaggerates, crops or changes the meaning</small></button>
+      <button class="st co"><b>CALLS IT OUT <span>3</span></b><small>Pushes back on Post 1</small></button>
+      <button class="st un"><b>UNRELATED <span>4</span></b><small>Noise, not the same story</small></button>
+    </div>
+  </div>
+  <div class="panel board">
+    <span class="lbl">LIVE CASE BOARD · THE CANCELLED SUMMIT</span>
+    ${dark ? board('#fff', '#111', '#6E6E6A') : board('#1C1C1C', '#fff', '#B5B5AF')}
+    <div class="legend"><span>━ same</span><span style="color:${dark ? '#FF4A55' : '#E1000F'}">━ twisted</span><span style="color:${dark ? '#2EBF7F' : '#0E7C55'}">━ calls it out</span><span>┅ noise</span></div>
+    <div class="buddy">${dark ? sprite('#fff', '#000091', '#000091') : sprite('#000091', '#1C1C1C', '#fff')}<span class="say">Vigie goes here (next step)</span></div>
+  </div>`;
+document.getElementById('a').innerHTML = desk(false);
+document.getElementById('b').innerHTML = desk(true);
+</script>
+</body>
+</html>

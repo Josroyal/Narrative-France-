@@ -1,0 +1,1198 @@
+/* ==========================================================================
+   VIGIE SWITCHBOARD — 8-Bit Retro Arcade Desk × Paper desk palette
+   The landing's line-plan world on an 8-bit console: warm paper shades for
+   surfaces, ink for type and frames, red only for "twisted", green only for "calls it out".
+   ========================================================================== */
+
+.sb-root {
+  --desk-bg: #E7E4DB;
+  --console-bg: #EEECE5;
+  --console-bg-elevated: #F0EEE8;
+  --console-border: #C9C4B8;
+  --console-shadow: #D3CEC2;
+  --well-bg: #E6E3D9;
+  --paper-bg: #FFFFFF;
+  --paper-ink: #1C1C1C;
+  --obs-blue: #1C1C1C;
+  --obs-cyan: #1C1C1C;
+  --amber: #1C1C1C;
+  --green: #0E7C55;
+  --red: #E1000F;
+  --slate: #55534D;
+
+  background-color: var(--desk-bg);
+  color: #1C1C1C;
+  font-family: 'Pixelify Sans', sans-serif;
+  background-image:
+    radial-gradient(rgba(28, 28, 28, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #ECE9E2 0%, #E6E3D9 100%);
+  background-size: 16px 16px, 100% 100%;
+  isolation: isolate;
+}
+
+/* Scoped Toggleable Subtle CRT Scanline Overlay (NEVER touches body or other MVP tabs) */
+.sb-root.sb-crt-enabled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(28, 28, 28, 0.02) 0px,
+    rgba(28, 28, 28, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.font-arcade {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0.03em;
+}
+
+.font-pixel {
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+/* Heavy Steel Switchboard Console Panel (Observatory harmonized) */
+.console-panel {
+  background: linear-gradient(180deg, #F0EEE8 0%, #EEECE5 100%);
+  border: 3px solid var(--console-border);
+  box-shadow:
+    inset 0 2px 0 rgba(28, 28, 28, 0.02),
+    5px 5px 0px var(--console-shadow);
+  border-radius: 10px;
+}
+
+/* Recessed Dark CRT Screen Well */
+.crt-well {
+  background: var(--well-bg);
+  border: 2px solid #1C1C1C;
+  box-shadow:
+    inset 0 2px 8px rgba(28, 28, 28, 0.13),
+    0 1px 0 rgba(28, 28, 28, 0.02);
+  border-radius: 8px;
+}
+
+/* Drafting / Corkboard Grid for 2D Rumor Graph */
+.drafting-board {
+  background-color: #EAE7E0;
+  background-image:
+    linear-gradient(rgba(28, 28, 28, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 28, 28, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 3px solid #C9C4B8;
+  box-shadow:
+    inset 0 0 36px rgba(28, 28, 28, 0.11),
+    5px 5px 0px #1C1C1C;
+  border-radius: 10px;
+}
+
+/* Crisp Archival Paper Clippings */
+.paper-slip {
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 3px solid #1C1C1C;
+  box-shadow: 5px 5px 0px #1C1C1C;
+  border-radius: 8px;
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.18s ease;
+}
+
+.paper-slip.snipped-away {
+  transform: translateY(10px) rotate(1.4deg);
+  opacity: 0.94;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+}
+
+.paper-slip.preview-unrelated-tilt {
+  transform: rotate(1.1deg) translateY(3px);
+}
+
+.paper-slip.preview-twist-tremor {
+  border-color: #E1000F;
+}
+
+.paper-slip.markup-active {
+  border-color: #E1000F;
+  box-shadow: 5px 5px 0px #1C1C1C, 0 0 0 2px rgba(225, 0, 15, 0.09);
+}
+
+/* Jagged 8-bit pixel tear-perforation along top edge of cut paper slip */
+.paper-tear-edge {
+  position: absolute;
+  top: -8px;
+  left: -1px;
+  right: -1px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+
+/* Mini 8-bit pixel shredder teeth bar at bottom of Post 2 slip zone */
+.pixel-shredder-bar {
+  background: linear-gradient(180deg, #F8F7F4 0%, #EFEDE7 60%, #E5E1D7 100%);
+  border: 2px solid #C9C4B8;
+  border-top: 3px solid #1C1C1C;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 4px 4px 0 #1C1C1C, inset 0 2px 0 rgba(28, 28, 28, 0.04);
+  overflow: hidden;
+}
+
+.shredder-mouth-slot {
+  height: 10px;
+  background: #E4E0D5;
+  border-bottom: 1px solid #C9C4B8;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Laminated Press Pass Card (with optional pointer-reactive foil variables) */
+.press-pass {
+  background: linear-gradient(135deg, #FFFFFF 0%, #EFECE3 100%);
+  color: #1C1C1C;
+  border: 3px solid #1C1C1C;
+  box-shadow: 6px 6px 0px #1C1C1C;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.press-pass::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    var(--foil-angle, 118deg),
+    transparent 36%,
+    rgba(255, 255, 255, 0.44) 47%,
+    rgba(28, 28, 28, 0.03) 52%,
+    rgba(28, 28, 28, 0.02) 55%,
+    transparent 64%
+  );
+  transform: translate(var(--foil-x, 0%), var(--foil-y, 0%));
+  transition: transform 0.12s ease-out;
+  pointer-events: none;
+}
+
+/* Mechanical Switchboard Keycaps */
+.mech-key {
+  position: relative;
+  border: 3px solid #1C1C1C;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.24),
+    0 4px 0 #1C1C1C;
+  border-radius: 8px;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mech-key:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+.mech-key:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    0 1px 0 #1C1C1C;
+}
+
+.mech-key:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Mini Pixel Keycap Shortcut Badge ([1] [2] [3] [4]) */
+.pixel-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1C1C1C;
+  color: #1C1C1C;
+  border: 2px solid rgba(28, 28, 28, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 0 rgba(28, 28, 28, 0.12);
+  border-radius: 4px;
+}
+
+/* Mode Tab Active State (Observatory Electric Blue) */
+.mode-tab-active {
+  background: #1C1C1C !important;
+  color: #F7F6F1 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.38),
+    0 2px 0 #1C1C1C,
+    0 0 14px rgba(28, 28, 28, 0.07);
+  transform: translateY(2px);
+}
+
+/* Metallic Teleprinter Slot */
+.printer-slot {
+  background: linear-gradient(180deg, #E6E3D9 0%, #F8F7F4 48%, #E5E1D7 100%);
+  border: 2px solid #C9C4B8;
+  border-radius: 6px;
+  height: 14px;
+  position: relative;
+  box-shadow: inset 0 3px 6px rgba(28, 28, 28, 0.13);
+}
+
+.printer-slot::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 4px;
+  height: 4px;
+  background: #E2DFD4;
+  border-radius: 2px;
+}
+
+/* LED Clarity Segments */
+.led-seg {
+  height: 11px;
+  border-radius: 2px;
+  background: #F2F0EC;
+  border: 1px solid #1C1C1C;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.led-seg-compact {
+  height: 8px;
+}
+
+/* Unified Widescreen Single-Row Console Bar */
+.sb-cockpit-bar {
+  box-shadow:
+    inset 0 2px 0 rgba(28, 28, 28, 0.02),
+    4px 4px 0px var(--console-shadow);
+}
+
+/* Compact Metallic Teleprinter Slot for Widescreen Cockpit */
+.printer-slot-compact {
+  height: 11px;
+}
+
+.printer-slot-compact::after {
+  top: 3px;
+  height: 3px;
+}
+
+.led-seg.lit-amber {
+  background: #1C1C1C;
+  box-shadow: 0 0 6px rgba(28, 28, 28, 0.12);
+}
+
+.led-seg.lit-green {
+  background: #0E7C55;
+  box-shadow: 0 0 6px rgba(14, 124, 85, 0.18);
+}
+
+.led-seg.lit-cyan {
+  background: #1C1C1C;
+  box-shadow: 0 0 8px rgba(28, 28, 28, 0.14);
+}
+
+.led-seg.lit-blue {
+  background: #1C1C1C;
+  box-shadow: 0 0 8px rgba(28, 28, 28, 0.14);
+}
+
+/* Top Case Board Strip Nodes */
+.case-node {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-node.fogged {
+  background: #EAE7E0;
+  border-color: #C9C4B8;
+  color: #6B6862;
+}
+
+.case-node.active-target {
+  background: #1C1C1C;
+  border-color: #1C1C1C;
+  color: #F7F6F1;
+  box-shadow: 0 0 12px rgba(28, 28, 28, 0.06);
+}
+
+.case-node.revealed {
+  background: #F3F2ED;
+  color: #1C1C1C;
+  cursor: pointer;
+}
+
+.case-node.revealed:hover {
+  filter: brightness(1.16);
+  transform: translateY(-1px);
+}
+
+.case-board-scroll {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #C9C4B8 #1C1C1C;
+}
+
+/* Word Highlighter Tokens (legacy fallback + inline paper highlighter) */
+.word-token {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 3px 2px;
+  border-radius: 5px;
+  border: 2px solid #E4E0D5;
+  background: #F0EDE5;
+  color: #1C1C1C;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.08s ease;
+}
+
+.word-token:hover {
+  border-color: #E1000F;
+  background: #FCE4E5;
+}
+
+.word-token.selected {
+  background: #E1000F;
+  color: #FFFFFF;
+  border-color: #1C1C1C;
+  box-shadow: 2px 2px 0 #1C1C1C;
+  transform: translateY(-1px);
+}
+
+/* Inline Paper Word Highlighter (Didactic Red-Pen Felt-Marker directly on Paper Slip 2) */
+.inline-paper-word {
+  position: relative;
+  display: inline-block;
+  padding: 1px 4px;
+  margin: 1px 1px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #1C1C1C;
+  font: inherit;
+  line-height: 1.38;
+  cursor: pointer;
+  z-index: 0;
+  transition: background-color 0.08s ease, border-color 0.08s ease, color 0.1s ease;
+}
+
+.inline-paper-word:hover:not(.marked) {
+  background: rgba(225, 0, 15, 0.04);
+  border-color: rgba(225, 0, 15, 0.12);
+}
+
+.inline-paper-word.divergent-hint:not(.marked) {
+  border-bottom: 2px dotted rgba(225, 0, 15, 0.10);
+}
+
+.inline-paper-word.marked {
+  color: #A8000B;
+  font-weight: 700;
+  border-bottom: 2px solid #E1000F;
+}
+
+.inline-paper-word.marked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(225, 0, 15, 0.04) 0%,
+    rgba(225, 0, 15, 0.08) 60%,
+    rgba(225, 0, 15, 0.10) 100%
+  );
+  border-radius: 3px;
+  z-index: -1;
+  transform-origin: left center;
+}
+
+/* Static post-stamp inline red-marker highlight on Paper Slip 2 */
+.paper-marked-word {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(225, 0, 15, 0.06);
+  border-bottom: 2px solid #E1000F;
+  color: #A8000B;
+  font-weight: 700;
+}
+
+.paper-marked-word.bullseye-hit {
+  background: rgba(28, 28, 28, 0.06);
+  border: 2px solid #1C1C1C;
+  box-shadow: 2px 2px 0 rgba(28, 28, 28, 0.04);
+  color: #1C1C1C;
+  padding: 0 5px;
+}
+
+/* Post 1 Visual Diff during TWISTED_IT highlight mode */
+.diff-word-shared {
+  opacity: 0.42;
+  color: #6B6862;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+
+.diff-word-divergent {
+  background: rgba(28, 28, 28, 0.04);
+  border-bottom: 2px solid rgba(28, 28, 28, 0.09);
+  border-radius: 2px;
+  padding: 0 2px;
+  color: #1C1C1C;
+  font-weight: 700;
+  transition: background-color 0.16s ease;
+}
+
+/* Combo Heat HUD States */
+.combo-well-overclock {
+  border-color: #1C1C1C !important;
+  box-shadow:
+    inset 0 2px 8px rgba(28, 28, 28, 0.13),
+    0 0 12px rgba(28, 28, 28, 0.07);
+  position: relative;
+}
+
+.combo-well-overdrive {
+  border-color: #1C1C1C !important;
+  box-shadow:
+    inset 0 2px 8px rgba(28, 28, 28, 0.13),
+    0 0 14px rgba(28, 28, 28, 0.09),
+    0 0 4px rgba(28, 28, 28, 0.09);
+  position: relative;
+}
+
+.sb-hud-overdrive {
+  position: relative;
+  overflow: hidden;
+  border-color: #1C1C1C !important;
+  box-shadow:
+    inset 0 2px 0 rgba(28, 28, 28, 0.04),
+    5px 5px 0px var(--console-shadow),
+    0 0 18px rgba(28, 28, 28, 0.05);
+}
+
+.hud-overdrive-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28%;
+  left: -30%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(28, 28, 28, 0.02) 40%,
+    rgba(28, 28, 28, 0.04) 52%,
+    rgba(28, 28, 28, 0.02) 64%,
+    transparent 100%
+  );
+}
+
+/* Fuse Socket Shatter & Rising Pixel Smoke */
+.fuse-socket-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fuse-smoke-puff {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: #C2BDB2;
+  box-shadow: 2px -1px 0 #CFCAC0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fuse-smoke-puff.puff-2 {
+  width: 5px;
+  height: 5px;
+  background: #CBC6BC;
+  left: 38%;
+}
+
+.fuse-smoke-puff.puff-3 {
+  width: 3px;
+  height: 3px;
+  background: #3F3E3D;
+  left: 62%;
+}
+
+/* Bull's-Eye Gold Desk Console Rim-Flash */
+.sb-bullseye-flash {
+  border-radius: 10px;
+}
+
+/* Physical Switchboard Beat Toggles */
+.beat-toggle {
+  border: 3px solid #1C1C1C;
+  border-radius: 8px;
+  transition: all 0.12s ease;
+  cursor: pointer;
+}
+
+.beat-toggle.on {
+  background: #E3F1EA;
+  border-color: #0E7C55;
+  box-shadow: inset 0 2px 0 rgba(14, 124, 85, 0.06), 0 3px 0 #1C1C1C;
+}
+
+.beat-toggle.off {
+  background: #EEECE5;
+  border-color: #C9C4B8;
+  box-shadow: 0 3px 0 #1C1C1C;
+}
+
+/* Manila Case Folder */
+.manila-folder {
+  background: #F3EEDF;
+  color: #1C1C1C;
+  border: 3px solid #1C1C1C;
+  box-shadow: 4px 4px 0 #1C1C1C;
+  border-radius: 6px;
+  position: relative;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.manila-folder:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.manila-folder.locked-folder {
+  background: #F3F2ED;
+  color: #55534D;
+  border-style: dashed;
+  border-color: #9A968D;
+}
+
+/* Accessible High-Contrast Focus Indicators (:focus-visible only) */
+.sb-root :where(button, a, [tabindex="0"], select, input):focus-visible {
+  outline: 2px solid #1C1C1C;
+  outline-offset: 2px;
+}
+
+.paper-slip :where(button, a, [tabindex="0"]):focus-visible,
+.press-pass :where(button, a, [tabindex="0"]):focus-visible {
+  outline: 2px solid #1C1C1C;
+  outline-offset: 2px;
+}
+
+/* ==================== KINETIC 8-BIT ANIMATIONS ==================== */
+@keyframes teleprinterFeed {
+  0%   { opacity: 0; transform: translateY(-42px) scaleY(0.88); }
+  40%  { opacity: 1; transform: translateY(-18px) scaleY(0.95); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes paperTossOut {
+  0%   { opacity: 1; transform: translateX(0) rotate(0deg); }
+  20%  { opacity: 1; transform: translateX(10px) rotate(1.2deg); }
+  100% { opacity: 0; transform: translateX(-115%) rotate(-8deg); }
+}
+
+@keyframes paperShredOut {
+  0%   { opacity: 1; transform: translateY(10px) rotate(1.4deg) scaleY(1); }
+  25%  { opacity: 1; transform: translateY(30px) rotate(0.4deg) scaleY(0.98); }
+  100% { opacity: 0; transform: translateY(125px) rotate(0.8deg) scaleY(0.88); }
+}
+
+/* 2-Stage Papers, Please Stamp Arm: Wind-Up -> Slam -> ~50ms Hit-Stop -> Lift */
+@keyframes stampArmSlam {
+  0%   { opacity: 0; transform: translate(34px, -108px) scale(1.22) rotate(12deg); }
+  15%  { opacity: 1; transform: translate(42px, -124px) scale(1.28) rotate(16deg); }
+  34%  { opacity: 1; transform: translate(0px, 2px) scale(0.95) rotate(-6deg); }
+  45%  { opacity: 1; transform: translate(0px, 3px) scale(0.96) rotate(-7deg); }
+  58%  { opacity: 1; transform: translate(5px, -16px) scale(1.03) rotate(-1deg); }
+  100% { opacity: 0; transform: translate(32px, -96px) scale(1.12) rotate(10deg); }
+}
+
+@keyframes stampSlam {
+  0%   { transform: scale(2.3) rotate(-14deg); opacity: 0; }
+  55%  { transform: scale(0.9) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-7deg); opacity: 0.96; }
+}
+
+/* Crisp 2-pixel vertical desk recoil on stamp impact */
+@keyframes deskRecoil {
+  0%   { transform: translateY(0px); }
+  28%  { transform: translateY(2px); }
+  66%  { transform: translateY(-0.5px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Didactic Hover Preview Animations */
+@keyframes wirePacketStream {
+  0%   { transform: translateY(-4px); opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translateY(58px); opacity: 0; }
+}
+
+@keyframes wireZigzagJitter {
+  0%, 100% { transform: translateX(0px); }
+  25%  { transform: translateX(-1.5px); }
+  50%  { transform: translateX(1.5px); }
+  75%  { transform: translateX(-1px); }
+}
+
+@keyframes paperPixelTremor {
+  0%, 100% { transform: translate(0px, 0px); }
+  25%  { transform: translate(-1px, 0px); }
+  50%  { transform: translate(1px, 0.5px); }
+  75%  { transform: translate(-0.5px, -0.5px); }
+}
+
+@keyframes previewShieldPush {
+  0%, 100% { transform: translateY(1px) scale(1); opacity: 0.92; }
+  50%  { transform: translateY(-3px) scale(1.06); opacity: 1; }
+}
+
+@keyframes cutSparkBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%  { opacity: 0.15; transform: scale(0.6); }
+}
+
+@keyframes shredderChomp {
+  0%   { transform: translateX(0px); }
+  50%  { transform: translateX(-8px); }
+  100% { transform: translateX(0px); }
+}
+
+/* Inline Red-Marker Left-to-Right Felt-Pen Sweep */
+@keyframes redMarkerSweep {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* Bull's-Eye 8-Bit Crosshair Snap & Gold Console Rim Flash */
+@keyframes crosshairSnap {
+  0%   { transform: scale(2.1) rotate(-24deg); opacity: 0; }
+  55%  { transform: scale(0.88) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes bullseyeConsoleFlash {
+  0%   { box-shadow: 0 0 0 0 rgba(28, 28, 28, 0.00), inset 0 0 0 0 rgba(28, 28, 28, 0.00); }
+  22%  { box-shadow: 0 0 0 3px rgba(28, 28, 28, 0.15), 0 0 24px 4px rgba(28, 28, 28, 0.10), inset 0 0 18px rgba(28, 28, 28, 0.06); }
+  100% { box-shadow: 0 0 0 0 rgba(28, 28, 28, 0.00), inset 0 0 0 0 rgba(28, 28, 28, 0.00); }
+}
+
+/* Combo Heat Overclock / Overdrive & LED Cascade Pop */
+@keyframes overdriveScanPulse {
+  0%   { left: -32%; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 108%; opacity: 0; }
+}
+
+@keyframes pixelSparkleTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%  { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes ledSegmentPop {
+  0%   { filter: brightness(1.9); transform: scaleY(1.22); }
+  100% { filter: brightness(1); transform: scaleY(1); }
+}
+
+/* Shattering Pixel Fuse Flash & Rising Smoke Puffs */
+@keyframes fuseSocketFlash {
+  0%   { filter: brightness(3.2) drop-shadow(0 0 6px #1C1C1C); transform: scale(1.25) rotate(-6deg); }
+  35%  { filter: brightness(1.8) drop-shadow(0 0 6px #E1000F); transform: scale(0.92) rotate(5deg); }
+  70%  { filter: brightness(1.2); transform: scale(1.04) rotate(-2deg); }
+  100% { filter: brightness(1); transform: scale(1) rotate(0deg); }
+}
+
+@keyframes fuseSmokeRise {
+  0%   { opacity: 0.95; transform: translate(-50%, 0px) scale(0.9); }
+  60%  { opacity: 0.65; transform: translate(-30%, -12px) scale(1.25); }
+  100% { opacity: 0; transform: translate(-70%, -22px) scale(1.5); }
+}
+
+@keyframes boardSlideIn {
+  0%   { opacity: 0; transform: translateY(22px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes graphEdgeDraw {
+  0%   { stroke-dashoffset: 260; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes graphNodePin {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(-5deg); filter: blur(4px); }
+  65%  { opacity: 1; transform: translate(-50%, -50%) scale(0.94) rotate(1deg); filter: blur(0px); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); filter: blur(0px); }
+}
+
+@keyframes badgePopIn {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  70%  { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes wireFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes scissorsCutAcross {
+  0%   { opacity: 0; transform: translateX(-85px) scale(0.8) rotate(-18deg); }
+  55%  { opacity: 1; transform: translateX(0px) scale(1.3) rotate(-14deg); }
+  100% { opacity: 0; transform: translateX(95px) scale(0.85) rotate(12deg); }
+}
+
+@keyframes sparkShootDown {
+  0%   { opacity: 0; transform: translateY(-24px) scale(0.7); }
+  50%  { opacity: 1; transform: translateY(4px) scale(1.3); }
+  100% { opacity: 0; transform: translateY(32px) scale(0.6); }
+}
+
+@keyframes shieldBounceIn {
+  0%   { opacity: 0; transform: translateY(-28px) scale(1.6); }
+  55%  { opacity: 1; transform: translateY(3px) scale(0.92); }
+  100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+
+@keyframes twistWave {
+  0%   { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+  45%  { opacity: 1; transform: scale(1.35) rotate(6deg); }
+  100% { opacity: 0; transform: scale(1.6) rotate(-4deg); }
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  45% { transform: translate(5px, -3px); }
+  70% { transform: translate(-3px, -2px); }
+}
+
+@keyframes lockedWiggle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes staticFlash {
+  0%   { opacity: 0.85; transform: translateX(0px); }
+  25%  { opacity: 0.65; transform: translateX(-3px); }
+  55%  { opacity: 0.78; transform: translateX(3px); }
+  100% { opacity: 0; transform: translateX(0px); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -52px) scale(1.1); }
+}
+
+@keyframes comboPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.25) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes pulseAmber {
+  0%, 100% {
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), 0 4px 0 #1C1C1C, 0 0 0 0 rgba(28, 28, 28, 0.09);
+  }
+  50% {
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), 0 4px 0 #1C1C1C, 0 0 18px 4px rgba(28, 28, 28, 0.08);
+  }
+}
+
+@keyframes pulseAmberWell {
+  0%, 100% {
+    box-shadow: inset 0 2px 8px rgba(28, 28, 28, 0.13), 0 0 8px rgba(28, 28, 28, 0.06);
+  }
+  50% {
+    box-shadow: inset 0 2px 8px rgba(28, 28, 28, 0.13), 0 0 18px rgba(28, 28, 28, 0.12);
+  }
+}
+
+@keyframes pulseBlue {
+  0%, 100% {
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), 0 4px 0 #1C1C1C, 0 0 0 0 rgba(28, 28, 28, 0.09);
+  }
+  50% {
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), 0 4px 0 #1C1C1C, 0 0 18px 4px rgba(28, 28, 28, 0.08);
+  }
+}
+
+@keyframes sonarPing {
+  0% { transform: scale(0.7); opacity: 1; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Static base styling for overlays & stamps */
+.stamp-arm-overlay {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  width: 96px;
+  height: 82px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.rubber-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border: 4px solid currentColor;
+  border-radius: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 3px 3px 0 rgba(28, 28, 28, 0.04);
+  transform: rotate(-7deg);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.static-glitch-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(225, 0, 15, 0.09) 0px,
+      rgba(225, 0, 15, 0.09) 2px,
+      rgba(255, 255, 255, 0.24) 2px,
+      rgba(255, 255, 255, 0.24) 4px,
+      rgba(28, 28, 28, 0.04) 4px,
+      rgba(28, 28, 28, 0.04) 6px
+    );
+}
+
+.float-popup {
+  position: fixed;
+  pointer-events: none;
+  z-index: 95;
+  text-shadow: 3px 3px 0 #D9D4C7;
+}
+
+.wire-dashed {
+  stroke-dasharray: 8 6;
+}
+
+.wire-fading {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Motion opt-in (full 8-bit stepped arcade juice when prefers-reduced-motion: no-preference) */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-teleprinter-in {
+    animation: teleprinterFeed 0.34s steps(6, end) both;
+  }
+  .animate-teleprinter-in-delayed {
+    animation: teleprinterFeed 0.34s steps(6, end) 85ms both;
+  }
+  .animate-toss-out {
+    animation: paperTossOut 0.32s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+  }
+  .animate-shred-out {
+    animation: paperShredOut 0.34s steps(8, end) forwards;
+  }
+  .stamp-arm-overlay {
+    animation: stampArmSlam 0.5s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+  }
+  .rubber-stamp {
+    animation: stampSlam 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .sb-desk-recoil {
+    animation: deskRecoil 0.175s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wire-packet {
+    animation: wirePacketStream 0.72s linear infinite;
+  }
+  .wire-packet-2 {
+    animation: wirePacketStream 0.72s linear 0.24s infinite;
+  }
+  .wire-packet-3 {
+    animation: wirePacketStream 0.72s linear 0.48s infinite;
+  }
+  .wire-zigzag-jitter {
+    animation: wireZigzagJitter 0.16s steps(2, end) infinite;
+  }
+  .paper-slip.preview-twist-tremor {
+    animation: paperPixelTremor 0.18s steps(2, end) infinite;
+  }
+  .wire-preview-shield {
+    animation: previewShieldPush 0.75s ease-in-out infinite;
+  }
+  .cut-spark-pixel {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: cutSparkBlink 0.36s steps(2, end) infinite;
+  }
+  .cut-spark-pixel-alt {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: cutSparkBlink 0.36s steps(2, end) 0.18s infinite;
+  }
+  .shredder-teeth-running {
+    animation: shredderChomp 0.11s steps(2, end) infinite;
+  }
+  .inline-paper-word.marked::before {
+    animation: redMarkerSweep 0.2s steps(6, end) forwards;
+  }
+  .bullseye-crosshair {
+    animation: crosshairSnap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .sb-bullseye-flash {
+    animation: bullseyeConsoleFlash 0.65s ease-out;
+  }
+  .combo-well-overclock {
+    animation: pulseAmberWell 1.1s ease-in-out infinite;
+  }
+  .combo-sparkle {
+    animation: pixelSparkleTwinkle 0.65s steps(2, end) infinite;
+  }
+  .combo-sparkle-alt {
+    animation: pixelSparkleTwinkle 0.65s steps(2, end) 0.32s infinite;
+  }
+  .hud-overdrive-scan {
+    animation: overdriveScanPulse 2.1s linear infinite;
+  }
+  .led-seg.led-pop {
+    animation: ledSegmentPop 0.18s ease-out;
+  }
+  .fuse-socket-shattering {
+    animation: fuseSocketFlash 0.42s steps(4, end);
+  }
+  .fuse-smoke-puff {
+    animation: fuseSmokeRise 1.15s steps(6, end) forwards;
+  }
+  .fuse-smoke-puff.puff-2 {
+    animation: fuseSmokeRise 1.25s steps(6, end) 0.14s forwards;
+  }
+  .fuse-smoke-puff.puff-3 {
+    animation: fuseSmokeRise 1.1s steps(6, end) 0.28s forwards;
+  }
+  .animate-board-in {
+    animation: boardSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .edge-drawing {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: graphEdgeDraw 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+  }
+  .node-pinning {
+    opacity: 0;
+    animation: graphNodePin 0.52s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+  }
+  .badge-popping {
+    opacity: 0;
+    animation: badgePopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+  }
+  .wire-dashed {
+    animation: wireFlow 0.7s linear infinite;
+  }
+  .animate-scissors-cut {
+    animation: scissorsCutAcross 0.45s ease-in-out forwards;
+  }
+  .animate-spark-down {
+    animation: sparkShootDown 0.38s ease-out forwards;
+  }
+  .animate-shield-bounce {
+    animation: shieldBounceIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-twist-wave {
+    animation: twistWave 0.45s ease-out forwards;
+  }
+  .shake-active {
+    animation: screenShake 0.24s linear;
+  }
+  .animate-locked-wiggle {
+    animation: lockedWiggle 0.22s ease-in-out;
+  }
+  .static-glitch-flash {
+    animation: staticFlash 0.18s steps(4, end) forwards;
+  }
+  .float-popup {
+    animation: floatUp 1.05s ease-out forwards;
+  }
+  .animate-combo-pop {
+    animation: comboPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pulse-amber {
+    animation: pulseAmber 1.5s ease-in-out infinite;
+  }
+  .pulse-blue {
+    animation: pulseBlue 1.5s ease-in-out infinite;
+  }
+  .sonar-ring {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: sonarPing 1.4s ease-out infinite;
+  }
+}
+
+/* Reduced motion fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .case-board-scroll {
+    scroll-behavior: auto;
+  }
+  .mech-key:active:not(:disabled) {
+    transform: none;
+  }
+  .stamp-arm-overlay,
+  .static-glitch-flash,
+  .animate-scissors-cut,
+  .animate-spark-down,
+  .animate-shield-bounce,
+  .animate-twist-wave,
+  .hud-overdrive-scan,
+  .fuse-smoke-puff {
+    display: none;
+  }
+  .wire-packet,
+  .wire-packet-2,
+  .wire-packet-3 {
+    opacity: 0.9;
+  }
+  .sonar-ring {
+    opacity: 0.45;
+  }
+}
+
+/* Coarse pointer touch-target boost */
+@media (pointer: coarse) {
+  .word-token {
+    padding: 4px 10px;
+    min-height: 36px;
+  }
+  .inline-paper-word {
+    padding: 3px 6px;
+    margin: 2px 1px;
+  }
+}
+
+/* Native <dialog> scroll containment & backdrop (NodeInspectModal + Archive Dossier Dialog) */
+.sb-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.sb-dialog::backdrop {
+  background: rgba(28, 28, 28, 0.12);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-dialog[open] {
+    animation: boardSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* 8-bit icons drawn by PixelIcon.tsx in place of system emoji */
+.pixel-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+/* Start screen: the game in three looping pixel panels (stepped, like the rest of the 8-bit world) */
+.how-slip-b { animation: howSlip 5s steps(1, end) infinite; }
+.how-stamp { animation: howStamp 5s steps(1, end) infinite; }
+.how-mark { animation: howMark 5s steps(1, end) infinite; }
+.how-line { stroke-dasharray: 30; animation: howLine 5s steps(6, end) infinite; }
+.how-node { animation: howNode 5s steps(1, end) infinite; }
+@keyframes howSlip { 0%, 8% { opacity: 0; transform: translate(4px, 4px); } 10%, 100% { opacity: 1; transform: none; } }
+@keyframes howStamp {
+  0%, 22% { transform: translateY(-6px); }
+  26% { transform: translateY(0); }
+  30% { transform: translateY(2px); }
+  34%, 100% { transform: translateY(-6px); }
+}
+@keyframes howMark { 0%, 29% { opacity: 0; } 30%, 100% { opacity: 1; } }
+@keyframes howLine { 0%, 44% { stroke-dashoffset: 30; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes howNode { 0%, 61% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .how-slip-b, .how-stamp, .how-mark, .how-line, .how-node { animation: none; }
+  .how-line { stroke-dashoffset: 0; }
+}
+
+/* Pixel Vigie and its speech bubble: square frame, hard shadow, stepped entrance */
+.pixel-vigie-wrap { position: relative; display: inline-block; line-height: 0; }
+.pixel-vigie-say {
+  position: absolute;
+  left: 4px;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 190px;
+  padding: 5px 8px;
+  background: #FFFFFF;
+  border: 2px solid #1C1C1C;
+  box-shadow: 3px 3px 0 #1C1C1C;
+  font: 600 12px/1.25 'Pixelify Sans', sans-serif;
+  color: #1C1C1C;
+  white-space: normal;
+  z-index: 30;
+  animation: vigieSay 3.2s steps(1, end) both;
+}
+.pixel-vigie-say::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: -8px;
+  width: 6px;
+  height: 6px;
+  background: #FFFFFF;
+  border: 2px solid #1C1C1C;
+  border-top: 0;
+  border-left: 0;
+  box-shadow: 2px 2px 0 #1C1C1C;
+}
+@keyframes vigieSay {
+  0% { opacity: 0; transform: translateY(4px); }
+  6%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pixel-vigie-say { animation: none; } }
+
+/* the wire pill is Vigie's speech bubble: a square pixel tail points back at Vigie */
+.vigie-pill::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: inherit;
+  border-left: 2px solid;
+  border-bottom: 2px solid;
+  border-color: inherit;
+  transform: skewY(-35deg);
+  transform-origin: 100% 0;
+}

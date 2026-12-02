@@ -1,791 +1,1627 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import {
-  Background,
-  BackgroundVariant,
-  BaseEdge,
-  Controls,
-  EdgeLabelRenderer,
-  getBezierPath,
-  Handle,
-  Position,
-  ReactFlow,
-  useNodesState,
-  useReactFlow,
-  type Edge,
-  type EdgeProps,
-  type Node,
-  type NodeProps,
-} from '@xyflow/react';
-import {
-  ArrowRight,
-  Calendar,
-  Flame,
-  Globe,
-  Heart,
-  Layers,
-  MessageCircle,
-  Repeat2,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from 'lucide-react';
+  buildEcosystem,
+  fmtCompact,
+  type EcoCase,
+  type EcoLayout,
+  type EcoModel,
+  type EcoNode,
+  type EcoRaceRow,
+  type EcosystemFile,
+  type Finding,
+} from '../universe/ecosystem';
+import { formatGap } from '../routemap/buildRoute';
+import { fmtMs } from './routemap/format';
 import type { CaseGraph } from '../types';
+import type { AiUserSubmission } from '../aifield/types';
+import { AiFieldView } from './aifield/AiFieldView';
+import './routemap/routemap.css';
+import './universe.css';
+import { Vigie, type VigieMood } from './mascot/Vigie';
 
-export interface PreviewSatellite {
-  id: string;
-  roleLabel: string;
-  accent: 'cyan' | 'amber' | 'crimson';
-  author: string;
-  text: string;
-  image: string | null;
-  likes: number;
-  url: string | null;
-}
+export type MapLens = 'network' | 'race' | 'ai';
 
-export interface UniverseCaseData {
-  file: string;
-  id: string;
-  title: string;
-  heroImage: string | null;
-  seedAuthor: string;
-  seedText: string;
-  noteText: string;
-  nodeCount: number;
-  sourceCount: number;
-  quoteCount: number;
-  totalLikes: number;
-  dateLabel: string;
-  dateMs: number;
-  domains: string[];
-  authors: string[];
-  satellites: PreviewSatellite[];
-  expanded: boolean;
-  onToggleExpand: (caseId: string) => void;
-  onOpen: (file: string) => void;
-}
-
-function formatNum(n: number): string {
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + 'M';
-  if (n >= 1_000) return (n / 1_000).toFixed(1) + 'k';
-  return String(n);
-}
-
-function cleanText(raw: string): string {
-  return (raw || '')
-    .replace(/&gt;/g, '>')
-    .replace(/&lt;/g, '<')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/https?:\/\/[^\s<>")]+/g, '')
-    .replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]+\s*:\s*/g, '')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
-
-function formatShortDate(iso: string | null): string {
-  if (!iso) return 'Undated';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
-  return d.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
-function buildCaseSummary(
-  file: string,
-  g: CaseGraph,
-  onToggleExpand: (id: string) => void,
-  onOpen: (f: string) => void
-): UniverseCaseData {
-  const seed = g.nodes.find((n) => n.role === 'seed' || n.has_note) || g.nodes[0];
-  const validSources = g.nodes.filter(
-    (n) => n.kind === 'source' && n.text?.trim() && !n.title.toLowerCase().includes('deleted')
-  );
-  const posts = g.nodes.filter((n) => n.kind === 'post');
-  const totalLikes = posts.reduce((acc, n) => acc + (n.metrics?.likes || 0), 0);
-  const quoteCount = g.edges.filter((e) => e.type === 'QUOTES').length;
-  const dateIso = seed?.time_iso || g.case.note?.created_iso || null;
-  const dateMs = dateIso ? Date.parse(dateIso) : 0;
-
-  // Pick the sharpest available real image (prefer source image, fallback to seed/post image)
-  const heroSourceImg = validSources.find((s) => s.image)?.image || null;
-  const heroPostImg = seed?.image || posts.find((p) => p.image)?.image || null;
-  const heroImage = heroSourceImg || heroPostImg;
-
-  // Build up to 4 real satellite preview cards for in-place expansion inside Universe View
-  const satellites: PreviewSatellite[] = [];
-  if (validSources[0]) {
-    satellites.push({
-      id: `${g.case.id}:sat:src`,
-      roleLabel: 'ORIGINAL SOURCE',
-      accent: 'cyan',
-      author: validSources[0].author,
-      text: cleanText(validSources[0].title),
-      image: validSources[0].image,
-      likes: 0,
-      url: validSources[0].url,
-    });
-  }
-  const parentQuoteEdge = seed
-    ? g.edges.find((e) => e.target === seed.id && e.type === 'QUOTES')
-    : null;
-  const parentNode = parentQuoteEdge
-    ? g.nodes.find((n) => n.id === parentQuoteEdge.source)
-    : null;
-  if (parentNode) {
-    satellites.push({
-      id: `${g.case.id}:sat:origx`,
-      roleLabel: 'QUOTED ORIGIN ON X',
-      accent: 'amber',
-      author: `@${parentNode.author}`,
-      text: cleanText(parentNode.title),
-      image: parentNode.image,
-      likes: parentNode.metrics.likes,
-      url: parentNode.url,
-    });
-  }
-  const topAmp = posts
-    .filter((p) => p.id !== seed?.id && p.id !== parentNode?.id)
-    .sort((a, b) => (b.metrics.likes || 0) - (a.metrics.likes || 0))[0];
-  if (topAmp) {
-    satellites.push({
-      id: `${g.case.id}:sat:amp`,
-      roleLabel: 'TOP AMPLIFIER',
-      accent: 'crimson',
-      author: `@${topAmp.author}`,
-      text: cleanText(topAmp.title),
-      image: topAmp.image,
-      likes: topAmp.metrics.likes,
-      url: topAmp.url,
-    });
-  }
-  if (g.case.note?.text) {
-    satellites.push({
-      id: `${g.case.id}:sat:note`,
-      roleLabel: 'COMMUNITY NOTE',
-      accent: 'cyan',
-      author: validSources.slice(0, 2).map((s) => s.author).join(' · ') || 'Community Notes',
-      text: cleanText(g.case.note.text),
-      image: null,
-      likes: 0,
-      url: seed?.url || null,
-    });
-  }
-
-  return {
-    file,
-    id: g.case.id,
-    title: g.case.title,
-    heroImage,
-    seedAuthor: seed?.author || 'Unknown',
-    seedText: cleanText(seed?.text || seed?.title || ''),
-    noteText: cleanText(g.case.note?.text || ''),
-    nodeCount: g.nodes.length,
-    sourceCount: validSources.length,
-    quoteCount,
-    totalLikes,
-    dateLabel: formatShortDate(dateIso),
-    dateMs: Number.isNaN(dateMs) ? 0 : dateMs,
-    domains: Array.from(new Set(validSources.map((s) => s.author))),
-    authors: Array.from(
-      new Set(posts.map((p) => p.author).filter((a) => !a.startsWith('Compte X #')))
-    ),
-    satellites,
-    expanded: false,
-    onToggleExpand,
-    onOpen,
-  };
-}
-
-function UniverseEdge(props: EdgeProps) {
-  const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data } = props;
-  const meta = (data || {}) as { color?: string; label?: string; dashed?: boolean };
-  const [edgePath, labelX, labelY] = getBezierPath({
-    sourceX,
-    sourceY,
-    sourcePosition,
-    targetX,
-    targetY,
-    targetPosition,
-    curvature: 0.3,
-  });
-
-  return (
-    <>
-      <BaseEdge
-        path={edgePath}
-        style={{
-          stroke: meta.color || '#38BDF8',
-          strokeWidth: 1.8,
-          strokeDasharray: meta.dashed ? '5 5' : undefined,
-          opacity: 0.75,
-        }}
-      />
-      {meta.label && (
-        <EdgeLabelRenderer>
-          <div
-            style={{
-              position: 'absolute',
-              transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
-              pointerEvents: 'none',
-            }}
-            className="px-2 py-0.5 rounded-full bg-[#0A0C10]/95 border border-white/15 font-mono-label text-[10px] text-[#CBD5E1]"
-          >
-            {meta.label}
-          </div>
-        </EdgeLabelRenderer>
-      )}
-    </>
-  );
-}
-
-function CaseDossierNode({ data }: NodeProps) {
-  const c = data as unknown as UniverseCaseData;
-
-  return (
-    <div
-      className={`animate-node-in w-[360px] rounded-2xl bg-[#111622]/96 backdrop-blur-xl border overflow-hidden shadow-[0_20px_56px_rgba(0,0,0,0.6)] transition-all duration-200 cursor-grab active:cursor-grabbing ${
-        c.expanded
-          ? 'border-[#38BDF8] ring-2 ring-[#2997FF]/35'
-          : 'border-white/12 hover:border-white/30'
-      }`}
-    >
-      <Handle id="top" type="source" position={Position.Top} className="!opacity-0 !w-2 !h-2" />
-      <Handle id="bottom" type="source" position={Position.Bottom} className="!opacity-0 !w-2 !h-2" />
-      <Handle id="left" type="source" position={Position.Left} className="!opacity-0 !w-2 !h-2" />
-      <Handle id="right" type="source" position={Position.Right} className="!opacity-0 !w-2 !h-2" />
-      <Handle id="t-left" type="target" position={Position.Left} className="!opacity-0 !w-2 !h-2" />
-      <Handle id="t-right" type="target" position={Position.Right} className="!opacity-0 !w-2 !h-2" />
-
-      {/* Real Hero Photo Header */}
-      <div className="relative h-[148px] w-full bg-[#0A0D14] overflow-hidden border-b border-white/10">
-        {c.heroImage ? (
-          <img
-            src={c.heroImage}
-            alt={c.title}
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#162033] to-[#0A0D14]" />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111622] via-[#111622]/35 to-transparent" />
-
-        {/* Top Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-          <span className="px-2.5 py-1 rounded-full bg-[#0A0C10]/80 backdrop-blur border border-white/15 font-mono-label text-[10px] font-semibold text-white/90 uppercase">
-            {c.id} · {c.dateLabel}
-          </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E62E2D]/85 backdrop-blur text-[11px] font-semibold text-white shadow">
-            <Flame className="w-3 h-3" /> {formatNum(c.totalLikes)}
-          </span>
-        </div>
-
-        {/* Title resting cleanly on bottom of image */}
-        <div className="absolute bottom-3 left-4 right-4">
-          <h2 className="text-[16px] font-bold text-white leading-snug drop-shadow">
-            {c.title}
-          </h2>
-        </div>
-      </div>
-
-      {/* Editorial Claim vs. Note Summary */}
-      <div className="p-4 space-y-3">
-        {/* Noted Claim snippet */}
-        <div className="pl-3 border-l-2 border-[#E62E2D]/80 space-y-0.5">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[#FF7B7B]">Noted claim · @{c.seedAuthor}</span>
-          </div>
-          <p className="text-xs text-white/85 leading-relaxed line-clamp-2">{c.seedText}</p>
-        </div>
-
-        {/* Community Note snippet */}
-        {c.noteText && (
-          <div className="pl-3 border-l-2 border-[#38BDF8]/80 space-y-0.5">
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-[#38BDF8]">
-              <ShieldCheck className="w-3 h-3" /> Community Note
-            </div>
-            <p className="font-editorial text-[13.5px] text-white/90 leading-snug line-clamp-2">
-              {c.noteText}
-            </p>
-          </div>
-        )}
-
-        {/* Source Domains Strip */}
-        {c.domains.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {c.domains.slice(0, 3).map((d) => (
-              <span
-                key={d}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 font-mono-label text-[10px] text-[#94A3B8]"
-              >
-                <Globe className="w-2.5 h-2.5 text-[#38BDF8]" /> {d}
-              </span>
-            ))}
-            {c.domains.length > 3 && (
-              <span className="font-mono-label text-[10px] text-[#64748B]">
-                +{c.domains.length - 3}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Interactive Action Footer */}
-      <div className="px-4 py-3 bg-white/[0.02] border-t border-white/8 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 font-mono-label text-[11px] text-[#94A3B8]">
-          <span className="inline-flex items-center gap-1" title="Collected posts & sources">
-            <Layers className="w-3 h-3 text-white/50" /> {c.nodeCount}
-          </span>
-          <span className="inline-flex items-center gap-1" title="Quote-tweets">
-            <Repeat2 className="w-3 h-3 text-[#E62E2D]" /> {c.quoteCount}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              c.onToggleExpand(c.id);
-            }}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-              c.expanded
-                ? 'bg-[#2997FF]/20 text-[#7DD3FC] border border-[#2997FF]/40'
-                : 'bg-white/[0.06] hover:bg-white/[0.12] text-[#CBD5E1] border border-white/10'
-            }`}
-          >
-            {c.expanded ? (
-              <>
-                <X className="w-3 h-3" /> Close peek
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-3 h-3 text-[#38BDF8]" /> Quick peek
-              </>
-            )}
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              c.onOpen(c.file);
-            }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#2997FF] hover:bg-[#38BDF8] text-xs font-semibold text-white transition-colors cursor-pointer shadow"
-          >
-            Explore <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SatelliteMiniNode({ data }: NodeProps) {
-  const s = data as unknown as PreviewSatellite;
-  const accentBorder =
-    s.accent === 'cyan'
-      ? 'border-[#2997FF]/50'
-      : s.accent === 'amber'
-      ? 'border-[#F59E0B]/55'
-      : 'border-[#E62E2D]/55';
-  const accentText =
-    s.accent === 'cyan'
-      ? 'text-[#38BDF8]'
-      : s.accent === 'amber'
-      ? 'text-[#FBBF24]'
-      : 'text-[#FF7B7B]';
-
-  return (
-    <div
-      className={`animate-node-in w-[245px] rounded-xl bg-[#0D121C]/95 backdrop-blur border ${accentBorder} p-3 shadow-xl cursor-grab active:cursor-grabbing`}
-    >
-      <Handle id="top" type="target" position={Position.Top} className="!opacity-0 !w-1.5 !h-1.5" />
-      <Handle id="bottom" type="target" position={Position.Bottom} className="!opacity-0 !w-1.5 !h-1.5" />
-      <Handle id="left" type="target" position={Position.Left} className="!opacity-0 !w-1.5 !h-1.5" />
-      <Handle id="right" type="target" position={Position.Right} className="!opacity-0 !w-1.5 !h-1.5" />
-
-      <div className="flex items-center justify-between gap-2 mb-1.5">
-        <span className={`font-mono-label text-[9px] font-bold tracking-wider ${accentText}`}>
-          {s.roleLabel}
-        </span>
-        {s.likes > 0 && (
-          <span className="font-mono-label text-[10px] text-[#94A3B8] inline-flex items-center gap-1">
-            <Heart className="w-2.5 h-2.5" /> {formatNum(s.likes)}
-          </span>
-        )}
-      </div>
-
-      <div className="flex gap-2.5 items-start">
-        <div className="flex-1 min-w-0">
-          <div className="text-xs font-semibold text-white truncate mb-0.5">{s.author}</div>
-          <p className="text-[11.5px] text-[#CBD5E1] leading-snug line-clamp-3">{s.text}</p>
-        </div>
-        {s.image && (
-          <img
-            src={s.image}
-            alt=""
-            className="w-11 h-11 rounded-lg object-cover shrink-0 border border-white/10"
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
-const universeNodeTypes = {
-  dossier: CaseDossierNode,
-  satellite: SatelliteMiniNode,
-};
-const universeEdgeTypes = { uedge: UniverseEdge };
-
-type ArrangeMode = 'free' | 'timeline' | 'virality';
-
-interface UniverseViewProps {
+export interface UniverseViewProps {
   availableFiles: string[];
   onSelectCase: (file: string) => void;
-  resetToken: number;
+  lens: MapLens;
+  onLensChange: (lens: MapLens) => void;
+  userSubmissions: AiUserSubmission[];
+  onAddSubmission: (sub: AiUserSubmission) => void;
+  onRemoveSubmission: (id: string) => void;
+  onOpenAiCase: (caseId: string, signalId?: string) => void;
+  onOpenSwitchboard: () => void;
 }
 
-function computeFreeAnchor(idx: number): { x: number; y: number } {
-  const cols = 4;
-  const col = idx % cols;
-  const row = Math.floor(idx / cols);
-  // Subtle organic stagger so it feels like an investigative board, not a rigid spreadsheet
-  const staggerY = col % 2 === 1 ? 48 : 0;
-  const staggerX = row % 2 === 1 ? 26 : 0;
+type Box = { x: number; y: number; w: number; h: number };
+type P = { x: number; y: number };
+type Focus = { kind: 'case' | 'node' | 'finding'; id: string } | null;
+type RaceSort = 'chronological' | 'slowest';
+
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const PANEL = 316;
+
+/** A safe viewBox framing `b` inside the available viewport, never inverting on small screens. */
+function frame(b: Box, size: { w: number; h: number }, opts: { leftInset?: number; rightInset?: number } = {}): Box {
+  const W = Math.max(240, size.w || 1200);
+  const H = Math.max(240, size.h || 700);
+  const narrow = W < 900;
+  const leftInset = narrow ? 0 : (opts.leftInset ?? PANEL);
+  const rightInset = narrow ? 0 : (opts.rightInset ?? 0);
+  const availW = Math.max(120, W - leftInset - rightInset - 32);
+  const availH = Math.max(120, H - 32);
+  const bw = Math.max(1, b.w);
+  const bh = Math.max(1, b.h);
+  const s = Math.max(0.05, Math.min(availW / bw, availH / bh));
   return {
-    x: 40 + col * 420 + staggerX,
-    y: 40 + row * 465 + staggerY,
+    x: b.x - (leftInset + (availW + 32 - bw * s) / 2) / s,
+    y: b.y - (H - bh * s) / 2 / s,
+    w: W / s,
+    h: H / s,
   };
 }
 
-export function UniverseView({ availableFiles, onSelectCase, resetToken }: UniverseViewProps) {
-  const { fitView } = useReactFlow();
-  const [cases, setCases] = useState<UniverseCaseData[]>([]);
-  const [expandedCaseId, setExpandedCaseId] = useState<string | null>(null);
-  const [arrangeMode, setArrangeMode] = useState<ArrangeMode>('free');
+/** Hide labels that would collide: story titles first, then labels in priority order. */
+function declutter(svg: SVGSVGElement | null) {
+  if (!svg) return;
+  const placed: DOMRect[] = [];
+  const hits = (r: DOMRect) => placed.some((q) => r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom);
+  svg.querySelectorAll<SVGTextElement>('.eco-pin-title').forEach((t) => {
+    const r = t.getBoundingClientRect();
+    if (r.width) placed.push(r);
+  });
+  const lbls = Array.from(svg.querySelectorAll<SVGTextElement>('.eco-lbl'));
+  lbls.forEach((t) => t.classList.remove('eco-hide'));
+  const rects = lbls.map((t) => t.getBoundingClientRect());
+  lbls.forEach((t, i) => {
+    const r = rects[i];
+    if (!r.width) return;
+    if (hits(r)) t.classList.add('eco-hide');
+    else placed.push(r);
+  });
+}
 
-  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
-  const [edges, setEdges] = useState<Edge[]>([]);
+function boundsOf(pts: P[], extraTop = 0): Box {
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys) - extraTop;
+  return { x, y, w: Math.max(...xs) - x || 1, h: Math.max(...ys) - y || 1 };
+}
 
-  const draggingIdRef = useRef<string | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const isExpandActionRef = useRef<boolean>(false);
+const num = (id: string) => id.replace('fr-', '');
 
-  const handleToggleExpand = useCallback((caseId: string) => {
-    isExpandActionRef.current = true;
-    setExpandedCaseId((prev) => (prev === caseId ? null : caseId));
-  }, []);
+function roleText(n: EcoNode, cases: EcoCase[]): string {
+  const parts: string[] = [];
+  const title = (id: string) => cases.find((c) => c.id === id)?.title ?? id;
+  if (n.noted) parts.push(`Posted the noted claim in story ${num(n.home)}`);
+  if (n.origin) parts.push(`Started the chain in story ${num(n.home)}`);
+  if (n.notesBacked) parts.push(`Cited by ${n.notesBacked} Community ${n.notesBacked === 1 ? 'Note' : 'Notes'}`);
+  if (n.interchange) parts.push(`Interchange hub across ${n.cases.length} stories`);
+  else if (n.recurring) parts.push(`Appears in ${n.cases.length} stories`);
+  if (!parts.length) parts.push(n.kind === 'web' ? `Linked in “${short(title(n.home), 40)}”` : `Quoted or replied in story ${num(n.home)}`);
+  return parts.join(' · ');
+}
+
+function transferPath(a: P, b: P): string {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const bend = Math.min(48, len * 0.16);
+  const cx = mx - (dy / len) * bend;
+  const cy = my + (dx / len) * bend;
+  return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+}
+
+/* shape tells the kind; double-ringed marks highlight recurring Interchange Hubs ("Correspondances") */
+function Mark({ n }: { n: EcoNode }) {
+  const r = n.r;
+  if (n.synthetic) return <circle r={r} className="m-synth-node" />;
+  if (n.kind === 'web') {
+    return (
+      <>
+        {n.interchange && <rect x={-r - 4} y={-r - 4} width={(r + 4) * 2} height={(r + 4) * 2} rx={3} className="m-hub-ring note" />}
+        <rect x={-r} y={-r} width={r * 2} height={r * 2} rx={1.5} className={n.noteSource ? 'm-src note' : 'm-src'} />
+      </>
+    );
+  }
+  if (n.kind === 'telegram') {
+    return (
+      <>
+        {n.interchange && <circle r={r + 5} className="m-hub-ring" />}
+        <rect x={-r} y={-r} width={r * 2} height={r * 2} rx={1} transform="rotate(45)" className="m-tg" />
+      </>
+    );
+  }
+  if (n.interchange) {
+    return (
+      <>
+        <circle r={r + 5} className="m-hub-ring" />
+        <circle r={r} className={n.noted ? 'm-noted' : n.public ? (n.origin ? 'm-public origin' : 'm-public') : 'm-private'} />
+      </>
+    );
+  }
+  if (n.noted) return <circle r={r} className="m-noted" />;
+  if (!n.public) return <circle r={r} className="m-private" />;
+  return <circle r={r} className={n.origin ? 'm-public origin' : 'm-public'} />;
+}
+
+export function UniverseView({
+  availableFiles,
+  onSelectCase,
+  lens,
+  onLensChange,
+  userSubmissions,
+  onAddSubmission,
+  onRemoveSubmission,
+  onOpenAiCase,
+  onOpenSwitchboard,
+}: UniverseViewProps) {
+  const [eco, setEco] = useState<EcosystemFile | null>(null);
+  const [graphs, setGraphs] = useState<{ file: string; graph: CaseGraph }[]>([]);
+  const [loadError, setLoadError] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
+
+  const [hover, setHover] = useState<Focus>(null);
+  const [focus, setFocus] = useState<Focus>(null);
+  const [card, setCard] = useState<{ x: number; y: number } | null>(null);
+  const [caption, setCaption] = useState<string | null>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const [show, setShow] = useState({ public: true, private: true, sources: true, hubs: true, synthetic: false });
+
+  // Search combobox state
+  const [query, setQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  // Findings collapse state (auto-collapses on narrow viewports)
+  const [collapsed, setCollapsed] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 960 : false));
+
+  // Correction Race state
+  const [raceHours, setRaceHours] = useState<number | null>(null);
+  const [racePlaying, setRacePlaying] = useState(false);
+  const [raceSort, setRaceSort] = useState<RaceSort>('chronological');
+  const [brokenThumbs, setBrokenThumbs] = useState<Set<string>>(() => new Set());
+
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const wrapSizeRef = useRef<{ w: number; h: number }>({ w: 1200, h: 700 });
+  const svgRef = useRef<SVGSVGElement>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const posRef = useRef<Map<string, P>>(new Map());
+  const pinRef = useRef<Map<string, P>>(new Map());
+  const viewRef = useRef<Box>({ x: 0, y: 0, w: 1000, h: 700 });
+  const fitWRef = useRef(1000);
+  const animRef = useRef<gsap.core.Timeline | null>(null);
+  const cameraTweenRef = useRef<gsap.core.Tween | null>(null);
+  const touched = useRef(false);
+  const declutterTimer = useRef<number | null>(null);
+  const invRef = useRef(1);
+  const collapsedInitRef = useRef<boolean>(typeof window !== 'undefined' ? window.innerWidth < 960 : false);
+
+  // Cached SVG element collections to prevent per-frame querySelectorAll thrashing
+  const nodeElsRef = useRef<SVGGElement[]>([]);
+  const linkElsRef = useRef<SVGLineElement[]>([]);
+  const pinElsRef = useRef<SVGGElement[]>([]);
+  const routeElsRef = useRef<SVGPathElement[]>([]);
+  const arcElsRef = useRef<SVGPathElement[]>([]);
 
   useEffect(() => {
-    if (availableFiles.length === 0) return;
-    let cancelled = false;
+    let live = true;
+    setLoadError(false);
+    fetch('/exports/ecosystem.json')
+      .then((r) => {
+        if (!r.ok) throw new Error('missing');
+        return r.json() as Promise<EcosystemFile>;
+      })
+      .then((data) => live && setEco(data))
+      .catch(() => {
+        if (live) {
+          setEco(null);
+          setLoadError(true);
+        }
+      });
+    return () => {
+      live = false;
+    };
+  }, [retryNonce]);
+
+  useEffect(() => {
+    if (!availableFiles.length) return;
+    let live = true;
     Promise.all(
       availableFiles.map((file) =>
         fetch(`/exports/${file}`)
-          .then((r) => r.json())
-          .then((g: CaseGraph) => buildCaseSummary(file, g, handleToggleExpand, onSelectCase))
+          .then((r) => (r.ok ? r.json() : null))
+          .then((graph: CaseGraph | null) => (graph ? { file, graph } : null))
           .catch(() => null)
       )
-    ).then((results) => {
-      if (cancelled) return;
-      setCases(results.filter((x): x is UniverseCaseData => x !== null));
+    ).then((list) => {
+      if (!live) return;
+      const valid = list.filter((g): g is { file: string; graph: CaseGraph } => g !== null);
+      setGraphs(valid);
+      if (!valid.length) setLoadError(true);
     });
     return () => {
-      cancelled = true;
+      live = false;
     };
-  }, [availableFiles, handleToggleExpand, onSelectCase]);
+  }, [availableFiles, retryNonce]);
 
-  // Compute real cross-case shared links ONLY (shared press domain or shared named X author)
-  const crossCaseEdges = useMemo<Edge[]>(() => {
-    const out: Edge[] = [];
-    for (let i = 0; i < cases.length; i++) {
-      for (let j = i + 1; j < cases.length; j++) {
-        const a = cases[i];
-        const b = cases[j];
-        const sharedDomains = a.domains.filter((d) => b.domains.includes(d));
-        const sharedAuthors = a.authors.filter((u) => b.authors.includes(u));
-        if (sharedDomains.length > 0) {
-          out.push({
-            id: `shared-dom:${a.id}-${b.id}`,
-            source: a.id,
-            target: b.id,
-            sourceHandle: 'right',
-            targetHandle: 't-left',
-            type: 'uedge',
-            data: { color: '#38BDF8', label: `Shared source: ${sharedDomains[0]}`, dashed: true },
-          });
-        } else if (sharedAuthors.length > 0) {
-          out.push({
-            id: `shared-auth:${a.id}-${b.id}`,
-            source: a.id,
-            target: b.id,
-            sourceHandle: 'right',
-            targetHandle: 't-left',
-            type: 'uedge',
-            data: { color: '#FBBF24', label: `Shared account: @${sharedAuthors[0]}`, dashed: true },
-          });
-        }
-      }
-    }
-    return out;
-  }, [cases]);
+  const model = useMemo<EcoModel | null>(() => (eco && graphs.length ? buildEcosystem(eco, graphs) : null), [eco, graphs]);
+  const caseById = useMemo(() => new Map((model?.cases ?? []).map((c) => [c.id, c])), [model]);
 
-  // Gentle bounding-box repulsion so dragging or expanding a case pushes neighbors smoothly aside
-  const wakeRepulsion = useCallback((pinnedId?: string | null) => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    let frames = 0;
-    const tick = () => {
-      frames += 1;
-      let maxMove = 0;
-      setNodes((prev) => {
-        const next = prev.map((n) => ({ ...n, position: { ...n.position } }));
-        const dims = next.map((n) =>
-          n.type === 'dossier' ? { w: 360, h: 390 } : { w: 245, h: 118 }
-        );
-        const pad = 28;
+  const maxRaceHours = model ? Math.max(12, Math.round(model.race.maxMs / 3_600_000)) : 48;
+  const effectiveRaceHours = raceHours ?? maxRaceHours;
 
-        for (let i = 0; i < next.length; i++) {
-          for (let j = i + 1; j < next.length; j++) {
-            const ni = next[i];
-            const nj = next[j];
-            const bi = dims[i];
-            const bj = dims[j];
-
-            const cix = ni.position.x + bi.w / 2;
-            const ciy = ni.position.y + bi.h / 2;
-            const cjx = nj.position.x + bj.w / 2;
-            const cjy = nj.position.y + bj.h / 2;
-
-            const ox = (bi.w + bj.w) / 2 + pad - Math.abs(cjx - cix);
-            const oy = (bi.h + bj.h) / 2 + pad - Math.abs(cjy - ciy);
-
-            if (ox > 0 && oy > 0) {
-              const iPin = ni.id === draggingIdRef.current || ni.id === pinnedId;
-              const jPin = nj.id === draggingIdRef.current || nj.id === pinnedId;
-              const wi = iPin && !jPin ? 0 : !iPin && jPin ? 1 : 0.5;
-              const wj = 1 - wi;
-              const k = 0.28;
-
-              if (ox < oy) {
-                const dir = cjx >= cix ? 1 : -1;
-                const push = Math.min(26, ox * k);
-                ni.position.x -= dir * push * wi;
-                nj.position.x += dir * push * wj;
-                maxMove = Math.max(maxMove, push);
-              } else {
-                const dir = cjy >= ciy ? 1 : -1;
-                const push = Math.min(26, oy * k);
-                ni.position.y -= dir * push * wi;
-                nj.position.y += dir * push * wj;
-                maxMove = Math.max(maxMove, push);
-              }
-            }
-          }
-        }
-        return maxMove > 0.1 ? next : prev;
-      });
-
-      if ((maxMove > 0.25 && frames < 75) || draggingIdRef.current !== null) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        rafRef.current = null;
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }, [setNodes]);
-
+  // Reset race playhead cleanly when entering Race lens
   useEffect(() => {
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    if (lens !== 'race') {
+      setRacePlaying(false);
+      return;
+    }
+    if (!model) return;
+    if (reduceMotion()) {
+      setRaceHours(maxRaceHours);
+      setRacePlaying(false);
+    } else if (raceHours === null) {
+      setRaceHours(0);
+      setRacePlaying(true);
+    }
+  }, [lens, model, maxRaceHours, raceHours]);
+
+  // Delta-time rAF playback for Correction Race
+  useEffect(() => {
+    if (!racePlaying || lens !== 'race') return;
+    let raf = 0;
+    let prev = performance.now();
+    const durationSec = 9.5;
+    const speed = maxRaceHours / durationSec;
+    const tick = (now: number) => {
+      const dt = Math.min(0.08, (now - prev) / 1000);
+      prev = now;
+      setRaceHours((cur) => {
+        const next = (cur ?? 0) + speed * dt;
+        if (next >= maxRaceHours) {
+          setRacePlaying(false);
+          return maxRaceHours;
+        }
+        return next;
+      });
+      raf = window.requestAnimationFrame(tick);
     };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, [racePlaying, lens, maxRaceHours]);
+
+  // Clear stale selection/card when switching top lenses
+  useEffect(() => {
+    setHover(null);
+    setFocus(null);
+    setCard(null);
+    setCaption(null);
+  }, [lens]);
+
+  // Observe container dimensions (eliminates svg.getBoundingClientRect in setView)
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const updateSize = (w: number, h: number) => {
+      wrapSizeRef.current = { w, h };
+      const narrow = window.innerWidth < 960;
+      if (narrow !== collapsedInitRef.current) {
+        collapsedInitRef.current = narrow;
+        if (narrow) setCollapsed(true);
+      }
+    };
+    updateSize(el.clientWidth || 1200, el.clientHeight || 700);
+    const ro = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (rect && rect.width > 0 && rect.height > 0) updateSize(rect.width, rect.height);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [lens, model]);
+
+  // Vigie guides the map: it reacts to the finding, story, or live race state
+  const vigieOn = hover ?? focus;
+  const FINDING_MOOD: Record<string, VigieMood> = { cut: 'twisted', speed: 'noted', sources: 'noted', synthetic: 'following', recurring: 'following' };
+  const FINDING_LINE: Record<string, string> = {
+    recurring: 'Double-ringed Interchange Hubs cross multiple stories.',
+    sources: 'Community Notes lean on these shared sources.',
+    speed: 'How long the Note took to catch up.',
+    reach: 'The largest audience behind a noted post.',
+    cut: 'Context dropped crossing from Telegram to X.',
+    private: 'Small X accounts stay unnamed dots.',
+    synthetic: 'Hollow dots show scale only — excluded from findings.',
+  };
+  const hoverCase = hover?.kind === 'case' ? caseById.get(hover.id) : undefined;
+
+  const raceStatus = useMemo(() => {
+    if (!model) return { notedCount: 0, activeCount: 0, total: 0 };
+    const total = model.race.rows.length;
+    const notedCount = model.race.rows.filter((r) => r.correctionMs != null && r.correctionMs / 3_600_000 <= effectiveRaceHours).length;
+    return { notedCount, activeCount: total - notedCount, total };
+  }, [model, effectiveRaceHours]);
+
+  const vigieMood: VigieMood = useMemo(() => {
+    if (lens === 'race') {
+      if (hoverCase?.cutFrom) return 'twisted';
+      if (raceStatus.total > 0 && raceStatus.notedCount === raceStatus.total) return 'noted';
+      return racePlaying ? 'following' : 'curious';
+    }
+    if (vigieOn?.kind === 'finding') return FINDING_MOOD[vigieOn.id] ?? 'curious';
+    if (focus?.kind === 'case' && !hover) return 'following';
+    return 'curious';
+  }, [lens, hoverCase, raceStatus, racePlaying, vigieOn, focus, hover]);
+
+  const vigieLine = useMemo(() => {
+    if (lens === 'race') {
+      if (hoverCase) {
+        const cH = hoverCase.correctionMs != null ? formatGap(hoverCase.correctionMs) : '—';
+        return `Story ${num(hoverCase.id)}: Note shown after ${cH}${hoverCase.views ? ` · ${fmtCompact(hoverCase.views)} views` : ''}.`;
+      }
+      if (raceStatus.total > 0 && raceStatus.notedCount === raceStatus.total) {
+        return `All ${raceStatus.total} stories reached a Community Note. Click any row to inspect or step its route.`;
+      }
+      return `At ${effectiveRaceHours.toFixed(1)} h: ${raceStatus.activeCount} of ${raceStatus.total} stories still circulating without a Note.`;
+    }
+    if (hover?.kind === 'finding') return FINDING_LINE[hover.id] ?? 'This part lights up on the map.';
+    if (hoverCase) return `Story ${num(hoverCase.id)}: ${hoverCase.title}. Click to follow it.`;
+    return caption ?? 'Hover an Interchange Hub, story pin, or finding to trace connections.';
+  }, [lens, hoverCase, raceStatus, effectiveRaceHours, hover, caption]);
+
+  const vigieWatch =
+    lens === 'network' && hover?.kind === 'case'
+      ? wrapRef.current?.querySelector<HTMLElement>(`[data-pin="${CSS.escape(hover.id)}"]`) ?? null
+      : null;
+
+  /* what is lit: a story's whole crowd, a node and its links, or a finding's nodes */
+  const active = hover ?? focus;
+  const lit = useMemo(() => {
+    if (!model || !active) return null;
+    if (active.kind === 'case') return new Set(model.nodes.filter((n) => n.cases.includes(active.id)).map((n) => n.id));
+    if (active.kind === 'node') return new Set([active.id, ...(model.neighbors.get(active.id) ?? [])]);
+    return new Set(model.findings.find((x) => x.id === active.id)?.ids ?? []);
+  }, [model, active]);
+  const litCases = useMemo(() => {
+    if (!model || !active) return null;
+    if (active.kind === 'case') return new Set([active.id]);
+    if (active.kind === 'node') return new Set(model.byId.get(active.id)?.cases ?? []);
+    return new Set(model.findings.find((x) => x.id === active.id)?.cases ?? []);
+  }, [model, active]);
+  const routeCases = useMemo<EcoCase[]>(() => {
+    if (!model || !active) return [];
+    if (active.kind === 'case') return [caseById.get(active.id)].filter((c): c is EcoCase => Boolean(c));
+    if (active.kind === 'finding' && ['speed', 'cut', 'reach'].includes(active.id))
+      return [...(litCases ?? [])].map((id) => caseById.get(id)).filter((c): c is EcoCase => Boolean(c));
+    return [];
+  }, [model, active, caseById, litCases]);
+
+  const drawRoutes = useCallback(() => {
+    const pos = posRef.current;
+    routeElsRef.current.forEach((p) => {
+      const ids = p.dataset.route;
+      if (!ids) return;
+      const pts = ids.split(',').map((id) => pos.get(id)).filter((q): q is P => Boolean(q));
+      p.setAttribute('d', pts.length < 2 ? '' : `M ${pts.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' L ')}`);
+    });
   }, []);
 
-  // Build dossier nodes + optional expanded satellite preview nodes
-  useEffect(() => {
-    if (cases.length === 0) return;
-
-    const sorted = [...cases];
-    if (arrangeMode === 'timeline') {
-      sorted.sort((a, b) => a.dateMs - b.dateMs);
-    } else if (arrangeMode === 'virality') {
-      sorted.sort((a, b) => b.totalLikes - a.totalLikes);
-    }
-
-    setNodes((prev) => {
-      const prevPos = new Map(prev.map((n) => [n.id, n.position]));
-      const dossierNodes: Node[] = sorted.map((c, idx) => {
-        let pos: { x: number; y: number };
-        if (isExpandActionRef.current && prevPos.has(c.id)) {
-          pos = prevPos.get(c.id)!;
-        } else if (arrangeMode === 'timeline' || arrangeMode === 'virality') {
-          const cols = Math.min(5, Math.max(3, Math.ceil(sorted.length / 2)));
-          const col = idx % cols;
-          const row = Math.floor(idx / cols);
-          pos = { x: 40 + col * 410, y: 80 + row * 460 + (col % 2) * 24 };
-        } else {
-          pos = computeFreeAnchor(idx);
-        }
-        return {
-          id: c.id,
-          type: 'dossier',
-          position: pos,
-          zIndex: c.id === expandedCaseId ? 30 : 10,
-          data: { ...c, expanded: c.id === expandedCaseId } as unknown as Record<string, unknown>,
-        };
-      });
-
-      const satNodes: Node[] = [];
-      const satEdges: Edge[] = [];
-
-      if (expandedCaseId) {
-        const host = dossierNodes.find((n) => n.id === expandedCaseId);
-        const hostCase = cases.find((c) => c.id === expandedCaseId);
-        if (host && hostCase) {
-          const offsets = [
-            { dx: -285, dy: 20, sH: 'left', tH: 'right' },
-            { dx: 395, dy: 20, sH: 'right', tH: 'left' },
-            { dx: -285, dy: 220, sH: 'left', tH: 'right' },
-            { dx: 395, dy: 220, sH: 'right', tH: 'left' },
-          ];
-          hostCase.satellites.forEach((sat, idx) => {
-            const off = offsets[idx % offsets.length];
-            satNodes.push({
-              id: sat.id,
-              type: 'satellite',
-              position: { x: host.position.x + off.dx, y: host.position.y + off.dy },
-              zIndex: 25,
-              data: sat as unknown as Record<string, unknown>,
-            });
-            satEdges.push({
-              id: `sat-edge:${host.id}->${sat.id}`,
-              source: host.id,
-              target: sat.id,
-              sourceHandle: off.sH,
-              targetHandle: off.tH,
-              type: 'uedge',
-              data: {
-                color:
-                  sat.accent === 'cyan'
-                    ? '#38BDF8'
-                    : sat.accent === 'amber'
-                    ? '#FBBF24'
-                    : '#E62E2D',
-              },
-            });
-          });
-        }
-      }
-
-      setEdges([...crossCaseEdges, ...satEdges]);
-      return [...dossierNodes, ...satNodes];
+  const drawTransfers = useCallback(() => {
+    const pos = posRef.current;
+    const pins = pinRef.current;
+    arcElsRef.current.forEach((p) => {
+      const hubId = p.dataset.hub;
+      const caseId = p.dataset.case;
+      if (!hubId || !caseId) return;
+      const a = pos.get(hubId);
+      const pin = pins.get(caseId);
+      if (!a || !pin) return;
+      p.setAttribute('d', transferPath(a, { x: pin.x, y: pin.y - 40 }));
     });
+  }, []);
 
-    const expanding = isExpandActionRef.current;
-    isExpandActionRef.current = false;
+  const apply = useCallback(
+    (pos: Map<string, P>, pins: Map<string, P>) => {
+      posRef.current = pos;
+      pinRef.current = pins;
+      nodeElsRef.current.forEach((g) => {
+        const p = pos.get(g.dataset.node!);
+        if (p) g.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);
+      });
+      linkElsRef.current.forEach((l) => {
+        const [a, b] = l.dataset.link!.split('|');
+        const pa = pos.get(a);
+        const pb = pos.get(b);
+        if (!pa || !pb) return;
+        l.setAttribute('x1', pa.x.toFixed(1));
+        l.setAttribute('y1', pa.y.toFixed(1));
+        l.setAttribute('x2', pb.x.toFixed(1));
+        l.setAttribute('y2', pb.y.toFixed(1));
+      });
+      pinElsRef.current.forEach((g) => {
+        const p = pins.get(g.dataset.pin!);
+        if (p) g.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);
+      });
+      drawRoutes();
+      drawTransfers();
+    },
+    [drawRoutes, drawTransfers]
+  );
 
-    setTimeout(() => {
-      wakeRepulsion(expanding ? expandedCaseId : null);
-      fitView({ padding: 0.14, duration: 350 });
-    }, 50);
-  }, [cases, expandedCaseId, arrangeMode, resetToken, crossCaseEdges, setNodes, wakeRepulsion, fitView]);
+  const setView = useCallback((b: Box) => {
+    viewRef.current = b;
+    const svg = svgRef.current;
+    svg?.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`);
+    if (svg) {
+      const r = wrapSizeRef.current;
+      const s = r.w > 0 ? Math.min(r.w / Math.max(1, b.w), r.h / Math.max(1, b.h)) : 1;
+      const inv = Math.max(1, Math.min(4.5, 0.92 / Math.max(0.05, s)));
+      if (Math.abs(inv - invRef.current) > 0.02) {
+        invRef.current = inv;
+        svg.style.setProperty('--inv', inv.toFixed(2));
+      }
+    }
+    setZoomed(b.w < fitWRef.current * 0.55);
+    if (declutterTimer.current) window.clearTimeout(declutterTimer.current);
+    declutterTimer.current = window.setTimeout(() => declutter(svgRef.current), 140);
+  }, []);
 
-  const totals = useMemo(() => {
-    const posts = cases.reduce((a, c) => a + c.nodeCount, 0);
-    const likes = cases.reduce((a, c) => a + c.totalLikes, 0);
-    const sources = cases.reduce((a, c) => a + c.sourceCount, 0);
-    return { posts, likes, sources };
-  }, [cases]);
+  const cancelCamera = useCallback(() => {
+    cameraTweenRef.current?.kill();
+    cameraTweenRef.current = null;
+    animRef.current?.kill();
+    animRef.current = null;
+  }, []);
+
+  const camera = useCallback(
+    (to: Box, duration = 0.6) => {
+      cameraTweenRef.current?.kill();
+      const v0 = { ...viewRef.current };
+      const k = { t: 0 };
+      const tw = gsap.to(k, {
+        t: 1,
+        duration: reduceMotion() ? 0 : duration,
+        ease: 'power3.inOut',
+        onUpdate: () => setView({ x: v0.x + (to.x - v0.x) * k.t, y: v0.y + (to.y - v0.y) * k.t, w: v0.w + (to.w - v0.w) * k.t, h: v0.h + (to.h - v0.h) * k.t }),
+      });
+      cameraTweenRef.current = tw;
+      return tw;
+    },
+    [setView]
+  );
+
+  const travel = useCallback(
+    (target: EcoLayout, opts: { from?: Map<string, P>; fromPins?: Map<string, P>; duration?: number } = {}) => {
+      const from = opts.from ?? new Map(posRef.current);
+      const fromPins = opts.fromPins ?? new Map(pinRef.current);
+      const toPins = new Map(target.hulls.map((h) => [h.id, h.pin]));
+      cancelCamera();
+      const k = { t: 0 };
+      const v0 = { ...viewRef.current };
+      const v1 = frame(target.bounds, wrapSizeRef.current);
+      fitWRef.current = v1.w;
+      const lerp = (a: P | undefined, b: P, t: number) => (a ? { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t } : b);
+      const step = () => {
+        const pos = new Map<string, P>();
+        target.pos.forEach((p, id) => pos.set(id, lerp(from.get(id), p, k.t)));
+        const pins = new Map<string, P>();
+        toPins.forEach((p, id) => pins.set(id, lerp(fromPins.get(id), p, k.t)));
+        apply(pos, pins);
+        setView({ x: v0.x + (v1.x - v0.x) * k.t, y: v0.y + (v1.y - v0.y) * k.t, w: v0.w + (v1.w - v0.w) * k.t, h: v0.h + (v1.h - v0.h) * k.t });
+      };
+      const tl = gsap.timeline().to(k, { t: 1, duration: reduceMotion() ? 0 : (opts.duration ?? 1), ease: 'power3.inOut', onUpdate: step, onComplete: step });
+      animRef.current = tl;
+      return tl;
+    },
+    [apply, cancelCamera, setView]
+  );
+
+  // Cache SVG elements whenever model or network lens mounts
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !model || lens !== 'network') {
+      nodeElsRef.current = [];
+      linkElsRef.current = [];
+      pinElsRef.current = [];
+      routeElsRef.current = [];
+      arcElsRef.current = [];
+      return;
+    }
+    nodeElsRef.current = Array.from(svg.querySelectorAll<SVGGElement>('[data-node]'));
+    linkElsRef.current = Array.from(svg.querySelectorAll<SVGLineElement>('[data-link]'));
+    pinElsRef.current = Array.from(svg.querySelectorAll<SVGGElement>('[data-pin]'));
+    arcElsRef.current = Array.from(svg.querySelectorAll<SVGPathElement>('[data-hub]'));
+    routeElsRef.current = Array.from(svg.querySelectorAll<SVGPathElement>('[data-route]'));
+  }, [model, lens]);
+
+  // Refresh route path refs when lit routeCases change
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || lens !== 'network') return;
+    routeElsRef.current = Array.from(svg.querySelectorAll<SVGPathElement>('[data-route]'));
+    drawRoutes();
+    if (reduceMotion()) return;
+    svg.querySelectorAll<SVGPathElement>('.eco-route-main').forEach((p) => {
+      const L = p.getTotalLength();
+      if (L) gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' });
+    });
+  }, [routeCases, lens, drawRoutes]);
+
+  /* opening choreography in Network lens: crowds gather out of pins, hero story lights up */
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    if (!model || !svg || lens !== 'network') return;
+    const net = model.network;
+    const v = frame(net.bounds, wrapSizeRef.current);
+    fitWRef.current = v.w;
+    setView(v);
+    const pins = new Map(net.hulls.map((h) => [h.id, h.pin]));
+    const hero = model.cases.find((c) => c.hero);
+    const tell = () => {
+      if (!hero || touched.current) return;
+      setFocus({ kind: 'case', id: hero.id });
+      setCaption(`Story ${num(hero.id)} · ${hero.title}. Follow its path or hover any Interchange Hub.`);
+    };
+    const release = () => {
+      if (touched.current) return;
+      setFocus(null);
+      setCaption(null);
+    };
+    if (reduceMotion()) {
+      apply(net.pos, pins);
+      tell();
+      return;
+    }
+    const start = new Map<string, P>();
+    model.nodes.forEach((n) => {
+      const c = pins.get(n.home) ?? { x: 0, y: 0 };
+      start.set(n.id, { x: c.x, y: c.y + 80 });
+    });
+    apply(start, pins);
+    const ctx = gsap.context(() => {
+      gsap
+        .timeline()
+        .from('.eco-pin', { opacity: 0, y: 8, duration: 0.4, stagger: 0.05, ease: 'power3.out' }, 0)
+        .add(travel(net, { from: start, fromPins: pins, duration: 1.35 }), 0.1)
+        .from('.eco-links', { opacity: 0, duration: 0.6 }, 0.45)
+        .from('.eco-transfers', { opacity: 0, duration: 0.6 }, 0.75)
+        .from('.eco-hull', { opacity: 0, duration: 0.7 }, 0.95)
+        .from('.eco-findings', { opacity: 0, x: -12, duration: 0.45, ease: 'power3.out' }, 1.1)
+        .call(tell, undefined, 1.65)
+        .call(release, undefined, 6.2);
+    }, svg.parentElement!);
+    return () => ctx.revert();
+  }, [model, lens, apply, setView, travel]);
+
+  /* wheel zoom, 1-finger pan, and 2-finger touch pinch-to-zoom */
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || lens !== 'network') return;
+    const toSvg = (cx: number, cy: number) => {
+      const r = svg.getBoundingClientRect();
+      const v = viewRef.current;
+      const s = Math.max(v.w / Math.max(1, r.width), v.h / Math.max(1, r.height));
+      return { x: v.x - (r.width * s - v.w) / 2 + (cx - r.left) * s, y: v.y - (r.height * s - v.h) / 2 + (cy - r.top) * s, s };
+    };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      touched.current = true;
+      cancelCamera();
+      setCard(null);
+      const p = toSvg(e.clientX, e.clientY);
+      const v = viewRef.current;
+      const maxW = Math.max(fitWRef.current * 1.8, 3600);
+      const w = Math.max(240, Math.min(maxW, v.w * Math.exp(e.deltaY * 0.0015)));
+      const h = (v.h * w) / v.w;
+      setView({ x: p.x - ((p.x - v.x) * w) / v.w, y: p.y - ((p.y - v.y) * h) / v.h, w, h });
+    };
+
+    const pointers = new Map<number, P>();
+    let drag: { x: number; y: number; v: Box; s: number } | null = null;
+    let pinch: { dist: number; mid: P; v: Box; svgMid: P } | null = null;
+
+    const startPinch = () => {
+      const pts = Array.from(pointers.values());
+      if (pts.length < 2) return;
+      const [a, b] = pts;
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const dist = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+      const svgMid = toSvg(mid.x, mid.y);
+      pinch = { dist, mid, v: { ...viewRef.current }, svgMid: { x: svgMid.x, y: svgMid.y } };
+      drag = null;
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element).closest('[data-node],[data-pin]')) return;
+      cancelCamera();
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try {
+        svg.setPointerCapture(e.pointerId);
+      } catch {
+        // Synthetic events may lack pointer capture
+      }
+      if (pointers.size === 1) {
+        drag = { x: e.clientX, y: e.clientY, v: { ...viewRef.current }, s: toSvg(e.clientX, e.clientY).s };
+        svg.classList.add('gv-grabbing');
+      } else if (pointers.size === 2) {
+        startPinch();
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size >= 2 && pinch) {
+        const [a, b] = Array.from(pointers.values());
+        const dist = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+        const ratio = pinch.dist / dist;
+        const maxW = Math.max(fitWRef.current * 1.8, 3600);
+        const w = Math.max(240, Math.min(maxW, pinch.v.w * ratio));
+        const h = (pinch.v.h * w) / pinch.v.w;
+        touched.current = true;
+        setCard(null);
+        setView({
+          x: pinch.svgMid.x - ((pinch.svgMid.x - pinch.v.x) * w) / pinch.v.w,
+          y: pinch.svgMid.y - ((pinch.svgMid.y - pinch.v.y) * h) / pinch.v.h,
+          w,
+          h,
+        });
+        return;
+      }
+      if (!drag) return;
+      const dx = (e.clientX - drag.x) * drag.s;
+      const dy = (e.clientY - drag.y) * drag.s;
+      if (Math.abs(dx) + Math.abs(dy) > 3) {
+        touched.current = true;
+        setCard(null);
+      }
+      setView({ ...drag.v, x: drag.v.x - dx, y: drag.v.y - dy });
+    };
+
+    const onUp = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size === 1) {
+        const [rem] = Array.from(pointers.values());
+        pinch = null;
+        drag = { x: rem.x, y: rem.y, v: { ...viewRef.current }, s: toSvg(rem.x, rem.y).s };
+      } else {
+        drag = null;
+        pinch = null;
+        svg.classList.remove('gv-grabbing');
+      }
+    };
+
+    svg.addEventListener('wheel', onWheel, { passive: false });
+    svg.addEventListener('pointerdown', onDown);
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerup', onUp);
+    svg.addEventListener('pointercancel', onUp);
+    svg.addEventListener('lostpointercapture', onUp);
+    return () => {
+      svg.removeEventListener('wheel', onWheel);
+      svg.removeEventListener('pointerdown', onDown);
+      svg.removeEventListener('pointermove', onMove);
+      svg.removeEventListener('pointerup', onUp);
+      svg.removeEventListener('pointercancel', onUp);
+      svg.removeEventListener('lostpointercapture', onUp);
+    };
+  }, [model, lens, cancelCamera, setView]);
+
+  const zoomStep = useCallback(
+    (factor: number) => {
+      const v = viewRef.current;
+      const cx = v.x + v.w / 2;
+      const cy = v.y + v.h / 2;
+      const maxW = Math.max(fitWRef.current * 1.8, 3600);
+      const w = Math.max(240, Math.min(maxW, v.w * factor));
+      const h = (v.h * w) / v.w;
+      touched.current = true;
+      setCard(null);
+      camera({ x: cx - w / 2, y: cy - h / 2, w, h }, 0.22);
+    },
+    [camera]
+  );
+
+  const fit = useCallback(() => {
+    if (!model) return;
+    touched.current = true;
+    setCard(null);
+    setFocus(null);
+    camera(frame(model.network.bounds, wrapSizeRef.current), 0.5);
+  }, [model, camera]);
+
+  // Global keyboard shortcuts: Escape closes card/focus; + / - / 0 / f control map zoom (when not typing)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
+      if (e.key === 'Escape') {
+        if (card) {
+          setCard(null);
+          setFocus(null);
+          lastTriggerRef.current?.focus();
+          lastTriggerRef.current = null;
+        } else if (focus) {
+          setFocus(null);
+        }
+        return;
+      }
+      if (typing || lens !== 'network') return;
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        zoomStep(0.75);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        zoomStep(1.33);
+      } else if (e.key === '0' || e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        fit();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [card, focus, lens, zoomStep, fit]);
+
+  // Move focus into opened dialog card for keyboard / screen-reader users
+  useEffect(() => {
+    if (card && cardRef.current) {
+      const closeBtn = cardRef.current.querySelector<HTMLButtonElement>('.rm-x');
+      closeBtn?.focus({ preventScroll: true });
+    }
+  }, [card]);
+
+  // Click-outside dismissal for search dropdown
+  useEffect(() => {
+    const onDocDown = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocDown);
+    return () => document.removeEventListener('mousedown', onDocDown);
+  }, []);
+
+  const select = useCallback(
+    (f: Focus, anchor?: Element | null) => {
+      touched.current = true;
+      setCaption(null);
+      setFocus(f);
+      if (anchor instanceof HTMLElement) lastTriggerRef.current = anchor;
+      if (f?.kind === 'case' && model) {
+        setCard({ x: -1, y: -1 });
+        if (lens === 'network') {
+          const pts = model.nodes.filter((n) => n.cases.includes(f.id)).map((n) => posRef.current.get(n.id)).filter((p): p is P => Boolean(p));
+          const pin = pinRef.current.get(f.id);
+          if (pin) pts.push(pin);
+          if (pts.length) camera(frame(boundsOf(pts, 100), wrapSizeRef.current, { rightInset: 380 }), 0.65);
+        }
+        return;
+      }
+      if (anchor && wrapRef.current) {
+        const w = wrapRef.current.getBoundingClientRect();
+        const r = anchor.getBoundingClientRect();
+        setCard({ x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top });
+      } else setCard(null);
+    },
+    [model, lens, camera]
+  );
+
+  const showFinding = useCallback(
+    (f: Finding) => {
+      select({ kind: 'finding', id: f.id });
+      const pts = f.ids.map((id) => posRef.current.get(id)).filter((p): p is P => Boolean(p));
+      if (!pts.length) return;
+      const b = boundsOf(pts, 60);
+      const minW = fitWRef.current * 0.4;
+      const grow = Math.max(0, minW - b.w) / 2;
+      camera(frame({ x: b.x - grow, y: b.y - grow * 0.5, w: b.w + grow * 2, h: b.h + grow }, wrapSizeRef.current), 0.65);
+    },
+    [select, camera]
+  );
+
+  const selectRef = useRef(select);
+  selectRef.current = select;
+
+  const linkEls = useMemo(
+    () =>
+      model?.links.map((l) => (
+        <line
+          key={`${l.s}|${l.t}|${l.type}`}
+          data-link={`${l.s}|${l.t}`}
+          className={`eco-link t-${l.type} ${l.cases.length > 1 ? 'cross' : ''} ${l.synthetic ? 'synth' : ''}`}
+        />
+      )) ?? null,
+    [model]
+  );
+
+  const transferEls = useMemo(
+    () =>
+      model?.transferArcs.map((a) => (
+        <path
+          key={a.id}
+          data-hub={a.hubId}
+          data-case={a.caseId}
+          className={`eco-transfer ${a.kind === 'note_source' ? 'note' : ''}`}
+        />
+      )) ?? null,
+    [model]
+  );
+
+  const nodeEls = useMemo(() => {
+    if (!model) return null;
+    return (
+      <>
+        {model.nodes.map((n) => {
+          const kb = !n.synthetic && (n.interchange || n.important);
+          return (
+            <g
+              key={n.id}
+              data-node={n.id}
+              className={`eco-node ${n.interchange ? 'hub' : ''}`}
+              tabIndex={kb ? 0 : undefined}
+              role={kb ? 'button' : undefined}
+              aria-label={kb ? `${n.name} · ${roleText(n, model.cases)}` : undefined}
+              onMouseEnter={() => {
+                touched.current = true;
+                setHover({ kind: 'node', id: n.id });
+              }}
+              onMouseLeave={() => setHover(null)}
+              onClick={(e) => selectRef.current({ kind: 'node', id: n.id }, e.currentTarget)}
+              onKeyDown={
+                kb
+                  ? (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      selectRef.current({ kind: 'node', id: n.id }, e.currentTarget);
+                    }
+                  }
+                  : undefined
+              }
+            >
+              <Mark n={n} />
+              {n.important && n.public && (
+                <text className="eco-lbl" y={-n.r - (n.interchange ? 10 : 6)} textAnchor="middle">
+                  {short(n.name, 24)}
+                </text>
+              )}
+              <title>{n.synthetic ? 'Synthetic account (demo data)' : `${n.name} · ${roleText(n, model.cases)}`}</title>
+            </g>
+          );
+        })}
+        {model.nodes
+          .filter((n) => n.public && !n.important)
+          .map((n) => (
+            <g key={`l:${n.id}`} data-node={n.id} className="eco-minor" pointerEvents="none">
+              <text className="eco-lbl minor" y={-n.r - 5} textAnchor="middle">
+                {short(n.name, 22)}
+              </text>
+            </g>
+          ))}
+      </>
+    );
+  }, [model]);
+
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !model || lens !== 'network') return;
+    const visible = (n: EcoNode) => {
+      if (n.synthetic) return show.synthetic;
+      if (n.interchange && show.hubs) return true;
+      if (n.noted) return true;
+      if (n.kind === 'web') return show.sources;
+      if (n.public || n.kind === 'telegram') return show.public;
+      return show.private;
+    };
+    const off = new Set(model.nodes.filter((n) => !visible(n)).map((n) => n.id));
+    const sel = focus?.kind === 'node' ? focus.id : null;
+    nodeElsRef.current.forEach((g) => {
+      const id = g.dataset.node!;
+      g.classList.toggle('eco-off', off.has(id));
+      g.classList.toggle('eco-faint', Boolean(lit && !lit.has(id)));
+      g.classList.toggle('sel', id === sel);
+    });
+    linkElsRef.current.forEach((l) => {
+      const [a, b] = l.dataset.link!.split('|');
+      const on = !lit || (lit.has(a) && lit.has(b));
+      l.classList.toggle('eco-off', off.has(a) || off.has(b));
+      l.classList.toggle('eco-faint', !on);
+      l.classList.toggle('lit', Boolean(lit) && on);
+    });
+    const activeFinding = active?.kind === 'finding' ? active.id : null;
+    const litHubMode = activeFinding === 'recurring' || activeFinding === 'sources';
+    arcElsRef.current.forEach((arc) => {
+      const hubId = arc.dataset.hub!;
+      const caseId = arc.dataset.case!;
+      const hubHidden = off.has(hubId) || !show.hubs;
+      const isLit =
+        !hubHidden &&
+        Boolean(
+          litHubMode
+            ? lit?.has(hubId)
+            : active?.kind === 'node'
+              ? active.id === hubId
+              : active?.kind === 'case'
+                ? active.id === caseId
+                : false
+        );
+      arc.classList.toggle('eco-off', hubHidden);
+      arc.classList.toggle('lit', isLit);
+      arc.classList.toggle('faint', Boolean(active && !isLit));
+    });
+  }, [model, lens, lit, active, focus, show, nodeEls]);
+
+  /* search: stories, sources and public accounts */
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!model || q.length < 2) return [];
+    const stories = model.cases
+      .filter((c) => c.title.toLowerCase().includes(q) || num(c.id).includes(q))
+      .map((c) => ({ key: c.id, kind: 'case' as const, label: c.title, sub: `Story ${num(c.id)}` }));
+    const named = model.nodes
+      .filter((n) => !n.synthetic && (n.public || n.kind !== 'x') && n.name.toLowerCase().includes(q))
+      .sort((a, b) => Number(b.interchange) - Number(a.interchange) || b.degree - a.degree)
+      .map((n) => ({ key: n.id, kind: 'node' as const, label: n.name, sub: roleText(n, model.cases) }));
+    return [...stories, ...named].slice(0, 8);
+  }, [model, query]);
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [query]);
+
+  const choose = useCallback(
+    (r: { key: string; kind: 'case' | 'node' }) => {
+      setQuery('');
+      setSearchOpen(false);
+      if (r.kind === 'case') return select({ kind: 'case', id: r.key });
+      const node = model?.byId.get(r.key);
+      if (node) {
+        setShow((prev) => ({
+          ...prev,
+          sources: node.kind === 'web' ? true : prev.sources,
+          public: node.public || node.kind === 'telegram' ? true : prev.public,
+          hubs: node.interchange ? true : prev.hubs,
+        }));
+      }
+      const p = posRef.current.get(r.key);
+      setFocus({ kind: 'node', id: r.key });
+      if (!p) return;
+      const w = fitWRef.current * 0.45;
+      const h = (w * viewRef.current.h) / Math.max(1, viewRef.current.w);
+      camera({ x: p.x - w / 2, y: p.y - h / 2, w, h }, 0.6).eventCallback('onComplete', () => {
+        const el = svgRef.current?.querySelector(`[data-node="${CSS.escape(r.key)}"]`);
+        if (el) select({ kind: 'node', id: r.key }, el);
+      });
+    },
+    [model, select, camera]
+  );
+
+  const sortedRaceRows = useMemo<EcoRaceRow[]>(() => {
+    if (!model) return [];
+    const copy = [...model.race.rows];
+    if (raceSort === 'slowest') {
+      return copy.sort((a, b) => (b.correctionMs ?? -1) - (a.correctionMs ?? -1));
+    }
+    return copy.sort((a, b) => a.seedMs - b.seedMs);
+  }, [model, raceSort]);
+
+  if (loadError) {
+    return (
+      <div className="rm-root uv-empty">
+        <Vigie mood="curious" size={64} />
+        <p className="uv-err-title">Could not load the Observatory ecosystem data.</p>
+        <p className="uv-err-sub">Check that /exports/ecosystem.json and the case graphs are available.</p>
+        <button className="rm-tb primary" onClick={() => setRetryNonce((n) => n + 1)}>
+          Retry loading map
+        </button>
+      </div>
+    );
+  }
+
+  if (!model) {
+    return (
+      <div className="rm-root uv-empty">
+        <Vigie mood="following" size={64} />
+        <span>Drawing the map of accounts and sources…</span>
+      </div>
+    );
+  }
+
+  const focusNode = focus?.kind === 'node' ? model.byId.get(focus.id) : null;
+  const focusCase = focus?.kind === 'case' ? caseById.get(focus.id) : null;
+  const wrapW = wrapSizeRef.current.w;
+  const wrapH = wrapSizeRef.current.h;
+  const hulls = model.network.hulls;
+  const realAccountsCount = model.nodes.length - model.meta.synthetic;
+  const hubCount = model.nodes.filter((n) => n.interchange).length;
+  const firstSeedMs = model.cases[0]?.seedMs ?? 0;
+  const lastSeedMs = model.cases[model.cases.length - 1]?.seedMs ?? 0;
 
   return (
-    <div className="flex-1 h-full relative">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        nodeTypes={universeNodeTypes}
-        edgeTypes={universeEdgeTypes}
-        nodesDraggable={true}
-        onNodeDragStart={(_, node) => {
-          draggingIdRef.current = node.id;
-          wakeRepulsion();
-        }}
-        onNodeDrag={() => {
-          if (rafRef.current === null) wakeRepulsion();
-        }}
-        onNodeDragStop={() => {
-          draggingIdRef.current = null;
-          wakeRepulsion();
-        }}
-        onPaneClick={() => {
-          if (expandedCaseId) {
-            isExpandActionRef.current = true;
-            setExpandedCaseId(null);
-          }
-        }}
-        fitView
-        minZoom={0.25}
-        maxZoom={1.75}
-        proOptions={{ hideAttribution: true }}
-      >
-        <Background variant={BackgroundVariant.Dots} color="#1A2232" gap={32} size={1.2} />
-        <Controls showInteractive={false} />
-      </ReactFlow>
-
-      {/* Bottom Floating Observatory Control Dock */}
-      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4 px-4 py-2.5 rounded-full bg-[#101622]/92 backdrop-blur-xl border border-white/12 shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-        <div className="flex items-center gap-3 text-xs text-[#94A3B8] pr-3 border-r border-white/10">
-          <span className="font-semibold text-white">{cases.length} cases</span>
-          <span>·</span>
-          <span className="inline-flex items-center gap-1">
-            <MessageCircle className="w-3.5 h-3.5 text-[#38BDF8]" /> {totals.posts} nodes
-          </span>
-          <span>·</span>
-          <span className="inline-flex items-center gap-1">
-            <Flame className="w-3.5 h-3.5 text-[#E62E2D]" /> {formatNum(totals.likes)} likes
-          </span>
-          <span>·</span>
-          <span className="inline-flex items-center gap-1">
-            <Globe className="w-3.5 h-3.5 text-[#38BDF8]" /> {totals.sources} sources
-          </span>
+    <div className="rm-root uv-root">
+      <div className="rm-head">
+        <div className="rm-title">
+          <h1>
+            {lens === 'network' && `${realAccountsCount} accounts and sources, ${model.cases.length} stories`}
+            {lens === 'race' && `The Correction Race — ${model.cases.length} French stories`}
+            {lens === 'ai' && `AI Draft Layer — candidate bridges across ${model.cases.length} stories`}
+          </h1>
+          <div className="rm-sub">
+            {lens === 'network' &&
+              `Plan du réseau: ${hubCount} double-ringed Interchange Hubs connect multiple stories; private X accounts (<10k) stay unnamed dots.`}
+            {lens === 'race' &&
+              'From first viral claim (0 h) to Community Note shown. Solid black = unchecked circulation; green cap = Note live.'}
+            {lens === 'ai' &&
+              'Candidate cross-platform links drafted by embeddings & dual LLMs — unverified hypotheses awaiting Switchboard review.'}
+          </div>
         </div>
-
-        <div className="flex items-center gap-1 text-xs">
-          <button
-            onClick={() => setArrangeMode('free')}
-            className={`px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
-              arrangeMode === 'free'
-                ? 'bg-white/14 text-white'
-                : 'text-[#94A3B8] hover:text-white'
-            }`}
-          >
-            Free Canvas
-          </button>
-          <button
-            onClick={() => setArrangeMode('timeline')}
-            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
-              arrangeMode === 'timeline'
-                ? 'bg-white/14 text-white'
-                : 'text-[#94A3B8] hover:text-white'
-            }`}
-          >
-            <Calendar className="w-3 h-3" /> Timeline
-          </button>
-          <button
-            onClick={() => setArrangeMode('virality')}
-            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
-              arrangeMode === 'virality'
-                ? 'bg-white/14 text-white'
-                : 'text-[#94A3B8] hover:text-white'
-            }`}
-          >
-            <Flame className="w-3 h-3" /> Virality
-          </button>
+        <div className="rm-total">
+          {lens === 'race' ? (
+            <>
+              {model.race.within12h} of {model.race.rows.length} noted within 12 h
+              <strong>{model.race.medianMs != null ? formatGap(model.race.medianMs) : '—'} median</strong>
+              {fmtCompact(model.race.totalViews)} reported views across noted posts
+            </>
+          ) : (
+            <>
+              {model.cases.length > 0 ? `${fmtMs(firstSeedMs, { year: true, time: false })} – ${fmtMs(lastSeedMs, { year: true, time: false })}` : '—'}
+              <strong>{model.links.filter((l) => !l.synthetic).length} verified links</strong>
+              {model.meta.private} private X accounts unnamed · {hubCount} interchange hubs
+            </>
+          )}
         </div>
       </div>
+
+      <div className="rm-toolbar uv-toolbar">
+        <div className="gv-seg" role="tablist" aria-label="Map lens">
+          <button type="button" role="tab" aria-selected={lens === 'network'} className={lens === 'network' ? 'on' : ''} onClick={() => onLensChange('network')}>
+            Network
+          </button>
+          <button type="button" role="tab" aria-selected={lens === 'race'} className={lens === 'race' ? 'on' : ''} onClick={() => onLensChange('race')}>
+            Correction Race
+          </button>
+          <button type="button" role="tab" aria-selected={lens === 'ai'} className={lens === 'ai' ? 'on' : ''} onClick={() => onLensChange('ai')}>
+            AI Draft
+          </button>
+        </div>
+
+        {lens === 'network' && (
+          <>
+            <button type="button" className="rm-tb" onClick={fit}>
+              Fit
+            </button>
+            <div className="eco-search" ref={searchWrapRef}>
+              <input
+                value={query}
+                role="combobox"
+                aria-expanded={searchOpen && query.trim().length >= 2}
+                aria-controls="eco-search-list"
+                aria-activedescendant={searchOpen && results[activeIdx] ? `eco-sr-${results[activeIdx].key}` : undefined}
+                onFocus={() => setSearchOpen(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSearchOpen(true);
+                }}
+                placeholder="Find story, hub, source…"
+                aria-label="Search the map"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown' && results.length) {
+                    e.preventDefault();
+                    setSearchOpen(true);
+                    setActiveIdx((i) => (i + 1) % results.length);
+                  } else if (e.key === 'ArrowUp' && results.length) {
+                    e.preventDefault();
+                    setSearchOpen(true);
+                    setActiveIdx((i) => (i - 1 + results.length) % results.length);
+                  } else if (e.key === 'Enter' && results[activeIdx]) {
+                    e.preventDefault();
+                    choose(results[activeIdx]);
+                  } else if (e.key === 'Escape') {
+                    setQuery('');
+                    setSearchOpen(false);
+                  }
+                }}
+              />
+              {searchOpen && query.trim().length >= 2 && (
+                <div id="eco-search-list" className="eco-results" role="listbox" aria-label="Map matches">
+                  {results.length > 0 ? (
+                    results.map((r, i) => (
+                      <button
+                        key={r.key}
+                        id={`eco-sr-${r.key}`}
+                        type="button"
+                        role="option"
+                        aria-selected={i === activeIdx}
+                        className={i === activeIdx ? 'active' : ''}
+                        onClick={() => choose(r)}
+                      >
+                        <b>{short(r.label, 46)}</b>
+                        <span>{short(r.sub, 60)}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <div className="eco-sr-empty">No matching story, source, or public account (accounts under 10k are never named).</div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="rm-legend gv-legend eco-filters" aria-label="Legend and filters">
+              <span className="eco-legend-key">
+                <i className="eco-k noted" />
+                Noted claim
+              </span>
+              <span className="eco-legend-key">
+                <i className="eco-k tg" />
+                Telegram
+              </span>
+              <button type="button" aria-pressed={show.hubs} onClick={() => setShow((v) => ({ ...v, hubs: !v.hubs }))}>
+                <i className="eco-k hub" />
+                Interchange hubs ({hubCount})
+              </button>
+              <button type="button" aria-pressed={show.public} onClick={() => setShow((v) => ({ ...v, public: !v.public }))}>
+                <i className="eco-k public" />
+                Public X
+              </button>
+              <button type="button" aria-pressed={show.private} onClick={() => setShow((v) => ({ ...v, private: !v.private }))}>
+                <i className="eco-k private" />
+                Private dots
+              </button>
+              <button type="button" aria-pressed={show.sources} onClick={() => setShow((v) => ({ ...v, sources: !v.sources }))}>
+                <i className="eco-k src" />
+                <i className="eco-k src note" />
+                Sources
+              </button>
+              {model.meta.synthetic > 0 && (
+                <button type="button" aria-pressed={show.synthetic} onClick={() => setShow((v) => ({ ...v, synthetic: !v.synthetic }))}>
+                  <i className="eco-k synth" />
+                  Scale (+{model.meta.synthetic.toLocaleString('en-US')} sim)
+                </button>
+              )}
+            </div>
+          </>
+        )}
+
+        {lens === 'race' && (
+          <>
+            <button
+              type="button"
+              className="rm-tb primary"
+              onClick={() => {
+                if (effectiveRaceHours >= maxRaceHours) {
+                  setRaceHours(0);
+                  setRacePlaying(true);
+                } else {
+                  setRacePlaying((p) => !p);
+                }
+              }}
+            >
+              {racePlaying ? '❚❚ Pause' : effectiveRaceHours >= maxRaceHours ? '↺ Replay race' : '▶ Play the race'}
+            </button>
+            <input
+              type="range"
+              className="rm-scrub race-scrub"
+              aria-label="Elapsed hours since first claim"
+              min={0}
+              max={maxRaceHours}
+              step={0.1}
+              value={effectiveRaceHours}
+              onChange={(e) => {
+                setRacePlaying(false);
+                setRaceHours(Number.parseFloat(e.target.value));
+              }}
+            />
+            <span className="race-clock">{effectiveRaceHours.toFixed(1)} h</span>
+            <div className="gv-seg" role="tablist" aria-label="Sort stories">
+              <button type="button" role="tab" aria-selected={raceSort === 'chronological'} className={raceSort === 'chronological' ? 'on' : ''} onClick={() => setRaceSort('chronological')}>
+                By date
+              </button>
+              <button type="button" role="tab" aria-selected={raceSort === 'slowest'} className={raceSort === 'slowest' ? 'on' : ''} onClick={() => setRaceSort('slowest')}>
+                Slowest first
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {lens === 'ai' ? (
+        <div className="uv-ai-host">
+          <AiFieldView
+            embedded
+            userSubmissions={userSubmissions}
+            onAddSubmission={onAddSubmission}
+            onRemoveSubmission={onRemoveSubmission}
+            onOpenCase={onSelectCase}
+            onOpenAiCase={onOpenAiCase}
+            onOpenSwitchboard={onOpenSwitchboard}
+          />
+        </div>
+      ) : lens === 'race' ? (
+        <div className="gv-wrap race-wrap" ref={wrapRef}>
+          <div className="race-board">
+            <div className="race-head">
+              <div className="race-col-story">Story & date</div>
+              <div className="race-col-track">
+                {model.race.ticksHours.map((h) => {
+                  const pct = (h / maxRaceHours) * 100;
+                  return (
+                    <span key={h} className="race-tick" style={{ left: `${pct}%` }}>
+                      {h}h
+                    </span>
+                  );
+                })}
+                <span className="race-playhead-tag" style={{ left: `${(effectiveRaceHours / maxRaceHours) * 100}%` }}>
+                  {effectiveRaceHours.toFixed(1)} h
+                </span>
+              </div>
+              <div className="race-col-views">Views</div>
+            </div>
+
+            <div className="race-rows">
+              {sortedRaceRows.map((row) => {
+                const corrH = row.correctionMs != null ? row.correctionMs / 3_600_000 : null;
+                const progressH = corrH != null ? Math.min(effectiveRaceHours, corrH) : effectiveRaceHours;
+                const barPct = Math.min(100, (progressH / maxRaceHours) * 100);
+                const noted = corrH != null && effectiveRaceHours >= corrH;
+                const isSelected = focus?.kind === 'case' && focus.id === row.id;
+                const thumbBroken = brokenThumbs.has(row.id);
+
+                return (
+                  <button
+                    key={row.id}
+                    type="button"
+                    className={`race-row ${isSelected ? 'on' : ''}`}
+                    onMouseEnter={() => setHover({ kind: 'case', id: row.id })}
+                    onMouseLeave={() => setHover(null)}
+                    onClick={(e) => select({ kind: 'case', id: row.id }, e.currentTarget)}
+                    onDoubleClick={() => onSelectCase(row.file)}
+                  >
+                    <div className="race-story-cell">
+                      <span className="race-thumb">
+                        {row.image && !thumbBroken ? (
+                          <img
+                            src={`/${row.image}`}
+                            alt=""
+                            onError={() => setBrokenThumbs((prev) => new Set([...prev, row.id]))}
+                          />
+                        ) : (
+                          <span className="race-thumb-fallback">{row.num}</span>
+                        )}
+                      </span>
+                      <span className="rm-sign">{row.num}</span>
+                      <span className="race-story-meta">
+                        <span className="race-title" lang="fr">
+                          {row.title}
+                        </span>
+                        <span className="race-sub">
+                          {fmtMs(row.seedMs, { year: true, time: false })}
+                          {row.hasCut && <span className="race-cut-pill">✂ Cut</span>}
+                          {row.sharedActors > 0 && <span className="race-hub-pill">{row.sharedActors} shared</span>}
+                        </span>
+                      </span>
+                    </div>
+
+                    <div className="race-track-cell" aria-hidden="true">
+                      {model.race.ticksHours.map((h) => (
+                        <i key={h} className="race-gridline" style={{ left: `${(h / maxRaceHours) * 100}%` }} />
+                      ))}
+                      <i className="race-playhead-line" style={{ left: `${(effectiveRaceHours / maxRaceHours) * 100}%` }} />
+                      <div className="race-rail" />
+                      <div className={`race-bar ${noted ? 'noted' : ''}`} style={{ width: `${barPct}%` }} />
+                      {noted && corrH != null ? (
+                        <span className="race-cap noted" style={{ left: `${Math.min(98, (corrH / maxRaceHours) * 100)}%` }}>
+                          <i className="race-cap-sq" />
+                          <span>{formatGap(row.correctionMs!)}</span>
+                        </span>
+                      ) : (
+                        effectiveRaceHours > 0.2 && (
+                          <span className="race-cap running" style={{ left: `${Math.min(96, barPct)}%` }}>
+                            Unchecked
+                          </span>
+                        )
+                      )}
+                    </div>
+
+                    <div className="race-views-cell">{row.views > 0 ? fmtCompact(row.views) : '—'}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="eco-guide race-guide">
+            <Vigie mood={vigieMood} size={56} />
+            <div className="eco-caption" role="status" aria-live="polite">
+              {vigieLine}
+            </div>
+          </div>
+
+          {card && focusCase && (
+            <div ref={cardRef} className="gv-card dock" style={{ maxHeight: wrapH - 24 }} role="dialog" aria-label={focusCase.title}>
+              <button
+                type="button"
+                className="rm-x"
+                aria-label="Close"
+                onClick={() => {
+                  setCard(null);
+                  setFocus(null);
+                  lastTriggerRef.current?.focus();
+                  lastTriggerRef.current = null;
+                }}
+              >
+                ✕
+              </button>
+              {focusCase.image && !brokenThumbs.has(focusCase.id) && (
+                <img
+                  className="gv-card-img"
+                  src={`/${focusCase.image}`}
+                  alt=""
+                  onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
+                />
+              )}
+              <div className="gv-card-b">
+                <div className="gv-card-head">
+                  <span className="rm-sign">{num(focusCase.id)}</span>
+                  {focusCase.cutFrom && <span className="rm-sign cut">✂ CONTEXT CUT</span>}
+                </div>
+                <h3 lang="fr">{focusCase.title}</h3>
+                <p className="gv-meta">
+                  {focusCase.nodeCount} accounts and sources · {focusCase.route.journeyMs != null ? formatGap(focusCase.route.journeyMs) : '—'} journey
+                  {focusCase.correctionMs != null ? ` · Note shown after ${formatGap(focusCase.correctionMs)}` : ''}
+                </p>
+                <p className="gv-note" lang="fr">
+                  <b>COMMUNITY NOTE</b> {focusCase.route.noteText}
+                </p>
+                <button type="button" className="rm-tb primary gv-open" onClick={() => onSelectCase(focusCase.file)}>
+                  Follow this story in Case View ›
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="gv-wrap" ref={wrapRef}>
+          <svg
+            ref={svgRef}
+            className={`gv-svg eco-svg ${zoomed ? 'zoomed' : ''} ${lit ? 'focused' : ''}`}
+            role="region"
+            aria-label={`Ecosystem of ${realAccountsCount} accounts and sources across ${model.cases.length} stories`}
+            onClick={(e) => {
+              if (!(e.target as Element).closest('[data-node],[data-pin]')) {
+                setFocus(null);
+                setCard(null);
+                setCaption(null);
+              }
+            }}
+          >
+            <defs>
+              {model.cases.map((c) => (
+                <clipPath key={c.id} id={`eco-clip-${c.id}`}>
+                  <circle r={24} />
+                </clipPath>
+              ))}
+            </defs>
+
+            {hulls.map((h) => (
+              <path key={h.id} className={`eco-hull ${litCases && !litCases.has(h.id) ? 'eco-faint' : ''} ${litCases?.has(h.id) ? 'lit' : ''}`} d={h.d} />
+            ))}
+
+            <g className="eco-links">{linkEls}</g>
+            <g className="eco-transfers">{transferEls}</g>
+
+            {/* routes of the lit stories: the chain to the noted post, the Note's sources, a context cut */}
+            <g className="eco-routes">
+              {routeCases.map((c) => {
+                const noted = c.path[c.path.length - 1];
+                return (
+                  <g key={c.id}>
+                    {c.cutFrom && c.path[0] && <path data-route={`${c.cutFrom},${c.path[0]}`} className="eco-route-cut" />}
+                    {c.noteSources.map((s) => (
+                      <path key={s} data-route={`${s},${noted}`} className="eco-route-note" />
+                    ))}
+                    <path data-route={c.path.join(',')} className="eco-route-main" />
+                  </g>
+                );
+              })}
+            </g>
+
+            {nodeEls}
+
+            {/* one pin per story: its picture, number and title */}
+            {model.cases.map((c) => (
+              <g
+                key={c.id}
+                data-pin={c.id}
+                className={`eco-pin ${litCases && !litCases.has(c.id) ? 'eco-faint' : ''}`}
+                tabIndex={0}
+                role="button"
+                aria-label={`Story ${num(c.id)}: ${c.title}`}
+                onMouseEnter={() => {
+                  touched.current = true;
+                  setHover({ kind: 'case', id: c.id });
+                }}
+                onMouseLeave={() => setHover(null)}
+                onClick={(e) => select({ kind: 'case', id: c.id }, e.currentTarget)}
+                onDoubleClick={() => onSelectCase(c.file)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    select({ kind: 'case', id: c.id }, e.currentTarget);
+                  }
+                }}
+              >
+                <g className="eco-pin-body">
+                  <text y={-74} textAnchor="middle" className="eco-pin-title">
+                    {short(c.title, 30)}
+                  </text>
+                  <g transform="translate(0,-40)">
+                    <circle r={26} fill="#fff" stroke="#1C1C1C" strokeWidth={3} />
+                    {c.image && <image href={`/${c.image}`} x={-24} y={-24} width={48} height={48} preserveAspectRatio="xMidYMid slice" clipPath={`url(#eco-clip-${c.id})`} />}
+                    {c.cutFrom && (
+                      <g transform="translate(20,-20)">
+                        <rect x={-10} y={-10} width={20} height={20} rx={3} fill="#D7261E" />
+                        <text y={5} textAnchor="middle" className="gv-cut">
+                          ✂
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                  <rect x={-17} y={-22} width={34} height={20} rx={3} fill="#1C1C1C" />
+                  <text y={-7.5} textAnchor="middle" className="gv-badge">
+                    {num(c.id)}
+                  </text>
+                </g>
+              </g>
+            ))}
+          </svg>
+
+          {/* what the map shows: findings computed from the data; each lights its part of the map */}
+          <div className={`eco-findings ${collapsed ? 'collapsed' : ''}`} aria-label="What the map shows">
+            <button type="button" className="eco-f-head" aria-expanded={!collapsed} onClick={() => setCollapsed((c) => !c)}>
+              What the map shows
+              <span aria-hidden="true">{collapsed ? '+' : '–'}</span>
+            </button>
+            <div className="eco-f-list" hidden={collapsed}>
+              {model.findings.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={`eco-f ${focus?.kind === 'finding' && focus.id === f.id ? 'on' : ''} ${f.tone ?? ''}`}
+                  onClick={() => (focus?.kind === 'finding' && focus.id === f.id ? fit() : showFinding(f))}
+                  onMouseEnter={() => {
+                    touched.current = true;
+                    setHover({ kind: 'finding', id: f.id });
+                  }}
+                  onMouseLeave={() => setHover(null)}
+                >
+                  <b>{f.figure}</b>
+                  <span>{f.text}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="eco-zoom-bar" role="group" aria-label="Map zoom controls">
+            <button type="button" aria-label="Zoom in" title="Zoom in (+)" onClick={() => zoomStep(0.75)}>
+              +
+            </button>
+            <button type="button" aria-label="Zoom out" title="Zoom out (-)" onClick={() => zoomStep(1.33)}>
+              −
+            </button>
+            <button type="button" aria-label="Fit whole map" title="Fit map (0)" onClick={fit}>
+              Fit
+            </button>
+          </div>
+
+          {/* Vigie guides the map from the bottom edge */}
+          <div className="eco-guide">
+            <Vigie mood={vigieMood} watch={vigieWatch} size={60} />
+            <div className="eco-caption" role="status" aria-live="polite">
+              {vigieLine}
+            </div>
+          </div>
+
+          {card && (focusNode || focusCase) && (
+            <div
+              ref={cardRef}
+              className={`gv-card ${focusCase ? 'dock' : wrapW < 640 ? 'sheet-mobile' : card.x > wrapW - 400 ? 'left' : ''}`}
+              style={
+                focusCase
+                  ? { maxHeight: wrapH - 24 }
+                  : wrapW < 640
+                    ? { maxHeight: wrapH * 0.56 }
+                    : { left: card.x, top: Math.max(8, Math.min(card.y - 40, wrapH - 250)), maxHeight: wrapH - 16 }
+              }
+              role="dialog"
+              aria-label={focusCase ? focusCase.title : focusNode?.name}
+            >
+              <button
+                type="button"
+                className="rm-x"
+                aria-label="Close"
+                onClick={() => {
+                  setCard(null);
+                  setFocus(null);
+                  lastTriggerRef.current?.focus();
+                  lastTriggerRef.current = null;
+                }}
+              >
+                ✕
+              </button>
+              {focusCase ? (
+                <>
+                  {focusCase.image && !brokenThumbs.has(focusCase.id) && (
+                    <img
+                      className="gv-card-img"
+                      src={`/${focusCase.image}`}
+                      alt=""
+                      onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
+                    />
+                  )}
+                  <div className="gv-card-b">
+                    <div className="gv-card-head">
+                      <span className="rm-sign">{num(focusCase.id)}</span>
+                      {focusCase.cutFrom && <span className="rm-sign cut">✂ CONTEXT CUT</span>}
+                    </div>
+                    <h3 lang="fr">{focusCase.title}</h3>
+                    <p className="gv-meta">
+                      {focusCase.nodeCount} accounts and sources · {focusCase.route.journeyMs != null ? formatGap(focusCase.route.journeyMs) : '—'} journey
+                      {focusCase.correctionMs != null ? ` · Note shown after ${formatGap(focusCase.correctionMs)}` : ''}
+                    </p>
+                    <p className="gv-note" lang="fr">
+                      <b>COMMUNITY NOTE</b> {focusCase.route.noteText}
+                    </p>
+                    <button type="button" className="rm-tb primary gv-open" onClick={() => onSelectCase(focusCase.file)}>
+                      Follow this story in Case View ›
+                    </button>
+                  </div>
+                </>
+              ) : focusNode ? (
+                <div className="gv-card-b">
+                  <span className="gv-kind">
+                    {focusNode.kind === 'web'
+                      ? 'Press source'
+                      : focusNode.kind === 'telegram'
+                        ? 'Telegram channel'
+                        : focusNode.public
+                          ? 'Public account on X'
+                          : 'Private account on X'}
+                    {focusNode.interchange ? ' · Interchange hub' : ''}
+                  </span>
+                  <h3>{focusNode.name}</h3>
+                  <p className="gv-meta">
+                    {roleText(focusNode, model.cases)}
+                    {focusNode.followers ? ` · ${focusNode.followers.toLocaleString('en-US')} followers` : ''} · {focusNode.posts}{' '}
+                    {focusNode.posts === 1 ? 'post' : 'posts'} seen
+                  </p>
+                  {!focusNode.public && focusNode.kind === 'x' && <p className="gv-meta">Under 10k followers and not verified, so it is never named.</p>}
+                  <div className="gv-caselist">
+                    {focusNode.cases.map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          select({ kind: 'case', id }, svgRef.current?.querySelector(`[data-pin="${CSS.escape(id)}"]`) ?? undefined);
+                        }}
+                      >
+                        <span className="rm-sign">{num(id)}</span>
+                        <span lang="fr">{short(caseById.get(id)?.title ?? id, 44)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

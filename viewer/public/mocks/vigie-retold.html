@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie retold</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #1C1C1C; --mute: #5E5E5E; --line: #DEDED9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header { padding: 28px 40px 4px; }
+  h1 { margin: 0; font: 700 32px 'Barlow Condensed', sans-serif; }
+  header p { margin: 8px 0 0; color: var(--mute); max-width: 72ch; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; margin: 22px 40px; padding: 26px 28px; border: 1.5px solid var(--ink); border-radius: 12px; }
+  .hero { display: grid; place-items: center; }
+  .meta h2 { margin: 0; font: 700 26px 'Barlow Condensed', sans-serif; }
+  .meta p { margin: 6px 0 16px; line-height: 1.45; color: #333; max-width: 62ch; }
+  .moods { display: flex; gap: 22px; flex-wrap: wrap; }
+  .mood { display: grid; justify-items: center; gap: 6px; font: 600 12px Barlow, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .sizes { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px 3px 6px; border: 1.5px solid var(--ink); border-radius: 999px; font: 700 15px 'Barlow Condensed', sans-serif; color: var(--ink); }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vigie · Retold, pushed further</h1>
+  <p>Same base as B: the story (solid Bleu France) and its retelling (the second bubble) never quite line up. Each version below gives the retelling one more idea of its own. Moods: record, twisted (the retelling pulls away in red), noted (a Note snaps them back together) and mapped.</p>
+</header>
+<main id="rows"></main>
+
+<script>
+const B = '#000091', B2 = '#6A6AF4', PALE = '#E3E3FD', R = '#E1000F', G = '#0E7C55';
+const BUBBLE = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
+// The retelling's bubble is mirrored: its tail points the other way, a second speaker answering the first.
+const MIRROR = 'M 32 8 A 22 22 0 1 0 44.2 48.3 L 55 56 L 50.6 43.5 A 22 22 0 0 0 32 8 Z';
+let uid = 0;
+const svg = (inner, size) => `<svg width="${size}" height="${size * 66 / 76}" viewBox="0 0 76 66" aria-hidden="true">${inner}</svg>`;
+const tick = (x, y) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${G}" stroke="#fff" stroke-width="2.5"/><path d="M ${x-3.4} ${y} l 2.4 2.5 l 4.6 -5" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const OFF = { record: 'translate(11 -3)', twisted: 'translate(17 -1) rotate(12 32 30)', noted: 'translate(0 0)', mapped: 'translate(11 -3)' };
+// Eyes glance towards the retelling: the story keeps an eye on what it became.
+const glance = (m) => m === 'mapped'
+  ? `<circle cx="27" cy="31" r="4.2" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="38.5" cy="31" r="4.2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M 31.2 31 H 34.3" stroke="#fff" stroke-width="2.4"/>`
+  : m === 'noted'
+  ? `<rect x="24" y="25" width="5" height="11" rx="2.5" fill="#fff"/><rect x="35" y="25" width="5" height="11" rx="2.5" fill="#fff"/>`
+  : `<rect x="26.5" y="25" width="5" height="11" rx="2.5" fill="#fff"/><rect x="37.5" y="25" width="5" height="11" rx="2.5" fill="#fff"/>`;
+
+// B1 · Answer: mirrored second bubble, the overlap seam printed in white across the front.
+function answer(m) {
+  const id = 'c' + (uid++);
+  const col = m === 'twisted' ? R : B;
+  const t = `transform="${OFF[m]}"`;
+  return `<defs><clipPath id="${id}"><path d="${BUBBLE}"/></clipPath></defs>
+    <g transform="translate(0 4)">
+      <path d="${MIRROR}" ${t} fill="${m === 'twisted' ? '#FDE8E9' : PALE}" stroke="${col}" stroke-width="2.6"/>
+      <path d="${BUBBLE}" fill="${B}"/>
+      <path d="${MIRROR}" ${t} fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="${m === 'twisted' ? '3 2.5' : 'none'}" clip-path="url(#${id})"/>
+      ${glance(m)}${m === 'noted' ? tick(51, 50) : ''}
+    </g>`;
+}
+
+// B2 · Newsprint: the retelling is a halftone, a cheaper reprint of the original.
+function newsprint(m) {
+  const id = 'p' + (uid++);
+  const col = m === 'twisted' ? R : B2;
+  return `<defs><pattern id="${id}" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.8" cy="1.8" r="1.15" fill="${col}"/></pattern></defs>
+    <g transform="translate(0 4)">
+      <path d="${MIRROR}" transform="${OFF[m]}" fill="url(#${id})"/>
+      <path d="${BUBBLE}" fill="${B}"/>
+      ${glance(m)}${m === 'noted' ? tick(51, 50) : ''}
+    </g>`;
+}
+
+// B3 · Cut-out: the retelling is the original with a bite taken out of it, the part that was left out.
+function cutout(m) {
+  const id = 'm' + (uid++);
+  const col = m === 'twisted' ? R : B;
+  const bite = m === 'noted' ? '' : `<circle cx="${m === 'twisted' ? 60 : 57}" cy="${m === 'twisted' ? 12 : 16}" r="${m === 'twisted' ? 12 : 9}" fill="#000"/>`;
+  return `<defs><mask id="${id}"><rect width="76" height="66" fill="#fff"/>${bite}</mask></defs>
+    <g transform="translate(0 4)">
+      <g mask="url(#${id})"><path d="${MIRROR}" transform="${OFF[m]}" fill="none" stroke="${col}" stroke-width="2.6"/></g>
+      ${m === 'noted' ? '' : `<path d="M ${m === 'twisted' ? '50 3 L 70 22' : '50 10 L 63 23'}" stroke="${col}" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>`}
+      <path d="${BUBBLE}" fill="${B}"/>
+      ${glance(m)}${m === 'noted' ? tick(51, 50) : ''}
+    </g>`;
+}
+
+const ROWS = [
+  { f: answer, name: 'B1 · The answer', text: 'The retelling is mirrored, so its tail points the other way: a second voice answering the first. Where they overlap, the edge of the retelling shows through as a thin white seam, so you can always see how much of the original it still covers. The eyes glance towards it.', pill: 'Note: 18 drones reported' },
+  { f: newsprint, name: 'B2 · The reprint', text: 'The retelling is printed in halftone dots, like a cheap newspaper reprint of the original. It gives the mark a press and print texture nobody else in the space has, and the dots stay crisp because they are drawn, not faked with a filter.', pill: 'Note: 18 drones reported' },
+  { f: cutout, name: 'B3 · The cut', text: 'The retelling is an outline with a bite taken out of its corner along a dashed cut line: the part of the story that was left out. It says the product’s main finding (context gets cropped) in the logo itself. Twisted makes the bite bigger and red.', pill: 'Note: 18 drones reported' },
+];
+const MOODS = ['record', 'twisted', 'noted', 'mapped'];
+document.getElementById('rows').innerHTML = ROWS.map(r => `
+  <section class="row">
+    <div class="hero">${svg(r.f('record'), 250)}</div>
+    <div class="meta">
+      <h2>${r.name}</h2>
+      <p>${r.text}</p>
+      <div class="moods">${MOODS.map(m => `<div class="mood">${svg(r.f(m), 92)}${m}</div>`).join('')}</div>
+      <div class="sizes">
+        <span class="pill">${svg(r.f('record'), 34)}${r.pill}</span>
+        ${svg(r.f('record'), 20)} favicon size
+      </div>
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>

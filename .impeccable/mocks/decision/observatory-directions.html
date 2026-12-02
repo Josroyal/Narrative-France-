@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Observatory directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,400..600&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #2a2a2a; font-family: system-ui, sans-serif; }
+  .switch { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #1b1b1b; color: #eee; font-size: 14px; }
+  .switch button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid #555; background: #2e2e2e; color: #eee; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #fff; color: #111; border-color: #fff; }
+  .switch .note { margin-left: auto; color: #aaa; font-size: 13px; }
+  .stage { padding: 16px; display: flex; justify-content: center; }
+  .frame { flex-shrink: 0; width: 1440px; height: 900px; transform-origin: top center; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .mock { display: none; width: 1440px; height: 900px; position: absolute; inset: 0; }
+  .mock.on { display: grid; grid-template-rows: 56px 1fr; }
+  .body { display: grid; grid-template-columns: 248px minmax(0, 1fr) 336px; min-height: 0; }
+  .canvas { position: relative; overflow: hidden; }
+  .rail, .inspector { overflow: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ============ A. REVUE DE PRESSE: the cutting table ============ */
+  #a { --ground: #E7E5DF; --sheet: #FBFAF7; --ink: #121212; --mute: #55524C; --rule: #C9C5BC; --hl: #FFE14D; --pencil: #D52B1E; --note: #1F5FBF;
+       background: var(--ground); color: var(--ink); font-family: Archivo, sans-serif; font-stretch: 100%; }
+  #a header { display: flex; align-items: center; gap: 28px; padding: 0 20px; border-bottom: 3px solid var(--ink); background: var(--ground); }
+  #a .brand { font-stretch: 70%; font-weight: 800; font-size: 20px; letter-spacing: .01em; text-transform: uppercase; }
+  #a nav { display: flex; gap: 2px; }
+  #a nav a { font-stretch: 75%; font-weight: 700; font-size: 15px; text-transform: uppercase; padding: 16px 12px 13px; color: var(--mute); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+  #a nav a.on { color: var(--ink); border-bottom-color: var(--pencil); }
+  #a .search { margin-left: auto; width: 240px; height: 34px; border: 1.5px solid var(--ink); background: var(--sheet); padding: 0 10px; font: 14px Archivo, sans-serif; }
+  #a .rail { border-right: 1px solid var(--rule); padding: 14px 0; }
+  #a .rail h3 { font-stretch: 75%; font-weight: 700; font-size: 13px; text-transform: uppercase; margin: 0 16px 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+  #a .case { display: grid; grid-template-columns: 52px 1fr; gap: 4px; padding: 7px 16px; font-size: 13px; line-height: 1.25; border-bottom: 1px solid var(--rule); }
+  #a .case b { font-stretch: 75%; font-weight: 700; color: var(--mute); }
+  #a .case.on { background: var(--sheet); box-shadow: inset 3px 0 0 var(--pencil); }
+  #a .case.on b { color: var(--pencil); }
+  #a .canvas { padding: 18px 22px; }
+  #a .casehead h1 { font-stretch: 68%; font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase; margin: 0; letter-spacing: -.005em; }
+  #a .casehead .meta { margin-top: 8px; display: flex; gap: 18px; font-size: 13px; color: var(--mute); }
+  #a .casehead .meta strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  #a .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 16px; }
+  #a .colhead { font-stretch: 75%; font-weight: 700; font-size: 13px; text-transform: uppercase; border-top: 3px solid var(--ink); padding-top: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  #a .colhead span { color: var(--mute); font-weight: 500; }
+  #a .clip { background: var(--sheet); border: 1px solid var(--rule); padding: 10px 12px; font-size: 13px; line-height: 1.35; margin-bottom: 12px; }
+  #a .clip .by { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; margin-bottom: 5px; }
+  #a .clip .by time { font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
+  #a .clip q { quotes: "« " " »"; font-style: italic; font-size: 14px; }
+  #a .clip .fig { font-size: 12px; color: var(--mute); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  #a .clip.noted { border: 2px solid var(--pencil); }
+  #a .clip.notecard { border: 2px solid var(--note); }
+  #a .clip img { width: 100%; height: 86px; object-fit: cover; display: block; margin-bottom: 7px; filter: grayscale(1) contrast(1.05); }
+  #a mark { background: var(--hl); padding: 0 2px; }
+  #a .redline { text-decoration: underline wavy var(--pencil) 1.5px; text-underline-offset: 3px; }
+  #a .spread { font-size: 12px; color: var(--mute); border-top: 1px dashed var(--rule); padding-top: 6px; }
+  #a .spread b { color: var(--ink); font-size: 15px; font-stretch: 75%; }
+  /* signature: the crop strip */
+  #a .crop { margin-top: 6px; display: grid; grid-template-columns: 1fr 70px 1fr; align-items: center; }
+  #a .crophead { grid-column: 1 / -1; font-stretch: 75%; font-weight: 700; font-size: 13px; text-transform: uppercase; color: var(--pencil); border-top: 3px solid var(--pencil); padding-top: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  #a .strip { background: var(--sheet); border: 1px solid var(--rule); padding: 10px 12px; font-size: 13px; line-height: 1.5; position: relative; }
+  #a .strip .line { display: block; color: #8b877f; }
+  #a .strip .line.kept { color: var(--ink); }
+  #a .strip.orig { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  #a .strip.orig .line.cut { text-decoration: line-through; text-decoration-color: #b5b0a6; }
+  #a .scissor { text-align: center; font-size: 12px; color: var(--pencil); font-weight: 700; }
+  #a .scissor svg { display: block; margin: 0 auto 4px; }
+  #a .strip.after { clip-path: polygon(0 4%, 4% 0, 8% 5%, 12% 0, 16% 4%, 20% 0, 24% 5%, 28% 0, 32% 4%, 36% 0, 40% 5%, 44% 0, 48% 4%, 52% 0, 56% 5%, 60% 0, 64% 4%, 68% 0, 72% 5%, 76% 0, 80% 4%, 84% 0, 88% 5%, 92% 0, 96% 4%, 100% 0, 100% 100%, 0 100%); padding-top: 16px; }
+  #a .inspector { border-left: 1px solid var(--rule); padding: 16px 18px; font-size: 13px; line-height: 1.4; }
+  #a .inspector h3 { font-stretch: 75%; font-weight: 700; font-size: 13px; text-transform: uppercase; border-top: 3px solid var(--ink); padding-top: 5px; margin: 0 0 10px; }
+  #a .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin-bottom: 18px; }
+  #a .kv dt { color: var(--mute); } #a .kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+  #a .legend li { display: flex; gap: 10px; align-items: center; margin-bottom: 7px; list-style: none; }
+  #a .legend ul { padding: 0; margin: 0; }
+  #a .sw { width: 34px; height: 0; border-top: 2.5px solid var(--ink); }
+  #a .btn { display: inline-block; margin-top: 14px; padding: 8px 12px; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; font-stretch: 85%; text-transform: uppercase; }
+
+  /* ============ B. PLAN DE LIGNE: the rumor's route map ============ */
+  #b { --ground: #FFFFFF; --rail: #F3F3F1; --ink: #161616; --mute: #5D5D5D; --rule: #DADAD6;
+       --tg: #7A4FA3; --x: #161616; --press: #E87A00; --note: #00915F; --note-text: #00754C; --cut: #D0021B;
+       background: var(--ground); color: var(--ink); font-family: Barlow, sans-serif; }
+  #b header { display: flex; align-items: center; gap: 26px; padding: 0 20px; border-bottom: 1px solid var(--rule); }
+  #b .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  #b .brand i { width: 26px; height: 26px; border-radius: 50%; border: 5px solid var(--ink); display: inline-block; }
+  #b nav { display: flex; gap: 6px; }
+  #b nav a { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 16px; padding: 6px 12px; border-radius: 4px; color: var(--mute); text-decoration: none; }
+  #b nav a.on { background: var(--ink); color: #fff; }
+  #b .search { margin-left: auto; width: 240px; height: 34px; border: 1px solid var(--rule); border-radius: 4px; padding: 0 10px; font: 15px Barlow, sans-serif; background: var(--rail); }
+  #b .rail { background: var(--rail); border-right: 1px solid var(--rule); padding: 14px 0; }
+  #b .rail h3 { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 14px; color: var(--mute); margin: 0 16px 8px; text-transform: uppercase; letter-spacing: .04em; }
+  #b .case { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; padding: 7px 16px; font-size: 14px; line-height: 1.2; }
+  #b .case b { width: 28px; height: 20px; border-radius: 10px; background: #fff; border: 1.5px solid var(--ink); font-family: 'Barlow Condensed'; font-size: 13px; display: grid; place-items: center; }
+  #b .case.on { background: #fff; font-weight: 600; } #b .case.on b { background: var(--ink); color: #fff; }
+  #b .canvas { padding: 18px 24px; }
+  #b .casehead { display: flex; align-items: flex-end; justify-content: space-between; }
+  #b .casehead h1 { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 34px; margin: 0; line-height: 1.05; }
+  #b .casehead .sub { color: var(--mute); font-size: 15px; margin-top: 4px; }
+  #b .total { text-align: right; font-family: 'Barlow Condensed'; font-size: 15px; color: var(--mute); }
+  #b .total strong { display: block; font-size: 30px; color: var(--ink); font-weight: 700; }
+  #b svg.map { display: block; margin-top: 8px; }
+  #b .inspector { border-left: 1px solid var(--rule); padding: 16px 18px; font-size: 14px; line-height: 1.4; }
+  #b .inspector h3 { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 18px; margin: 0 0 4px; }
+  #b .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; color: #fff; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 14px; }
+  #b .quote { font-size: 14.5px; margin: 6px 0 12px; padding: 8px 10px; background: var(--rail); border-radius: 4px; }
+  #b .legend { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  #b .legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 14px; }
+  #b .ln { width: 36px; height: 6px; border-radius: 3px; }
+  #b .btn { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; }
+
+  #b .toolbar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  #b .toolbar .group { display: flex; gap: 6px; }
+  #b .tb { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; font: 600 14px Barlow, sans-serif; color: var(--ink); }
+  #b .tb.icon { width: 32px; padding: 0; justify-content: center; font-size: 17px; }
+  #b .tb.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #b .stops { list-style: none; margin: 10px 0 0; padding: 0; position: relative; }
+  #b .stops::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 6px; border-radius: 3px; background: linear-gradient(#7A4FA3 0 12%, transparent 12% 23%, #161616 23% 70%, #00915F 70%); }
+  #b .stops li { position: relative; display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 5px 0; font-size: 14px; line-height: 1.2; }
+  #b .stops .dot { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); position: relative; z-index: 1; }
+  #b .stops .t { font-family: 'Barlow Condensed'; font-weight: 600; color: var(--mute); font-size: 14px; font-variant-numeric: tabular-nums; }
+  #b .stops .cutrow { color: #D0021B; font-weight: 700; font-family: 'Barlow Condensed'; font-size: 14px; }
+  #b .stops .cutrow .dot { border: none; background: transparent; display: grid; place-items: center; font-size: 15px; }
+  #b .stops small { display: block; color: var(--mute); font-size: 12.5px; }
+  #b .tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--ink); color: #fff; font: 600 12px 'Barlow Condensed'; vertical-align: 1px; }
+  /* ============ C. SCELLÉ: the evidence register ============ */
+  #c { --ground: #DADDE0; --tag: #F1E6C8; --tag-edge: #CDBB8B; --ink: #1C1C1C; --mute: #4F5257; --rule: #B8BCC1; --seal: #A3231B; --shell: #262829;
+       background: var(--ground); color: var(--ink); font-family: 'Libre Franklin', sans-serif; }
+  #c header { display: flex; align-items: center; gap: 24px; padding: 0 20px; background: var(--shell); color: #E9E4D6; }
+  #c .brand { font-weight: 700; font-size: 16px; letter-spacing: .02em; }
+  #c .brand small { font-family: 'Courier Prime'; font-weight: 400; color: #BFB79F; margin-left: 8px; }
+  #c nav { display: flex; gap: 4px; }
+  #c nav a { font-size: 14px; font-weight: 500; padding: 8px 12px; color: #BDB8AA; text-decoration: none; border-radius: 3px; }
+  #c nav a.on { background: var(--tag); color: var(--ink); }
+  #c .search { margin-left: auto; width: 240px; height: 32px; border: 1px solid #4a4d4f; background: #1d1f20; color: #ddd; border-radius: 3px; padding: 0 10px; font: 14px 'Libre Franklin', sans-serif; }
+  #c .rail { border-right: 1px solid var(--rule); padding: 14px 0; background: #E4E6E8; }
+  #c .rail h3 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 0 16px 8px; }
+  #c .case { display: grid; grid-template-columns: 58px 1fr; gap: 6px; padding: 7px 16px; font-size: 13px; line-height: 1.25; border-bottom: 1px solid #d0d3d6; }
+  #c .case b { font-family: 'Courier Prime'; font-weight: 700; color: var(--mute); }
+  #c .case.on { background: var(--tag); } #c .case.on b { color: var(--seal); }
+  #c .canvas { padding: 16px 22px; display: grid; align-content: start; gap: 14px; }
+  #c .casehead h1 { font-size: 26px; font-weight: 700; margin: 0; }
+  #c .casehead .sub { font-family: 'Courier Prime'; font-size: 14px; color: var(--mute); margin-top: 3px; }
+  #c .exhibits { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: start; }
+  #c .tag { background: var(--tag); border: 1px solid var(--tag-edge); border-radius: 4px; padding: 10px 11px 10px 11px; font-size: 12.5px; line-height: 1.35; position: relative; }
+  #c .tag::before { content: ""; position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--ground); border: 1px solid var(--tag-edge); }
+  #c .tag .no { font-family: 'Courier Prime'; font-weight: 700; font-size: 15px; color: var(--seal); }
+  #c .tag .src { font-weight: 600; font-size: 12px; margin: 2px 0 5px; }
+  #c .tag .src time { font-weight: 400; color: var(--mute); font-family: 'Courier Prime'; display: block; }
+  #c .tag q { quotes: "« " " »"; }
+  #c .tag.noted { outline: 2px solid var(--seal); outline-offset: -1px; }
+  #c .tag.gap { background: #fff; border: 1.5px dashed var(--seal); }
+  #c table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+  #c caption { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); padding-bottom: 6px; }
+  #c th { text-align: left; font-weight: 600; font-size: 12px; color: var(--mute); padding: 7px 10px; border-bottom: 1.5px solid var(--ink); background: #F4F5F6; }
+  #c td { padding: 7px 10px; border-bottom: 1px solid #E2E4E6; vertical-align: middle; }
+  #c td.mono { font-family: 'Courier Prime'; white-space: nowrap; }
+  #c tr.hl td { background: #FBF3F2; }
+  #c .seal { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; }
+  #c .seal i { width: 16px; height: 16px; border-radius: 50%; background: var(--seal); box-shadow: inset 0 0 0 3px #c4473f; display: inline-block; }
+  #c .seal.open i { background: transparent; border: 1.5px dashed var(--seal); box-shadow: none; }
+  #c .inspector { border-left: 1px solid var(--rule); padding: 16px 18px; font-size: 13px; line-height: 1.4; background: #E4E6E8; }
+  #c .inspector h3 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 0 0 8px; }
+  #c .box { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; margin-bottom: 12px; }
+  #c .box .no { font-family: 'Courier Prime'; font-weight: 700; color: var(--seal); }
+  #c .btn { display: inline-block; padding: 8px 12px; border-radius: 3px; background: var(--shell); color: #fff; font-weight: 600; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="switch" role="toolbar" aria-label="Direction">
+  <button data-t="a" aria-pressed="true">A · Revue de presse (assigned)</button>
+  <button data-t="b" aria-pressed="false">B · Plan de ligne</button>
+  <button data-t="c" aria-pressed="false">C · Scellé</button>
+  <span class="note">Static mockups · real fr-006 data · same shell, different world</span>
+</div>
+<div class="stage"><div class="frame" id="frame">
+
+<!-- ======================= A ======================= -->
+<section class="mock on" id="a" aria-label="Direction A: Revue de presse">
+  <header>
+    <div class="brand">Narrative Observatory</div>
+    <nav><a href="#">Universe</a><a class="on" href="#">Case View</a><a href="#">Switchboard</a><a href="#">Vigie</a></nav>
+    <input class="search" placeholder="Search cases, accounts, domains" aria-label="Search" />
+  </header>
+  <div class="body">
+    <aside class="rail" aria-label="Cases">
+      <h3>11 cases</h3>
+      <div class="case"><b>fr-001</b>Amendement I-1358 : taxe au Go</div>
+      <div class="case"><b>fr-002</b>Mélenchon, Crimée et Russie</div>
+      <div class="case"><b>fr-003</b>DPI-A : embryons et trisomie 21</div>
+      <div class="case"><b>fr-004</b>Ivermectine : Covid-19 et cancer</div>
+      <div class="case"><b>fr-005</b>Ukraine et guerre hybride russe</div>
+      <div class="case on"><b>fr-006</b>Valdaï : communiqué Telegram MoD → X</div>
+      <div class="case"><b>fr-007</b>Déclaration de Macron à Trappes</div>
+      <div class="case"><b>fr-008</b>Circulaire sur les prestations sociales</div>
+      <div class="case"><b>fr-009</b>PLF 2027 : Gouvernement vs Medef</div>
+      <div class="case"><b>fr-010</b>Faux élu PS d'Occitanie</div>
+      <div class="case"><b>fr-011</b>Dette française et spread</div>
+    </aside>
+    <main class="canvas">
+      <div class="casehead">
+        <h1>Valdaï : communiqué Telegram MoD → X</h1>
+        <div class="meta"><span>29–31 déc. 2025</span><span>Record → claim <strong>+10,6 h</strong></span><span>Claim → Community Note shown <strong>+34,9 h</strong></span><span><strong>35</strong> pieces</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <div class="colhead">Original sources <span>2</span></div>
+          <div class="clip"><img src="../../../viewer/public/media/web_e4ad4d142c66ec5a.jpg" alt="" /><div class="by">themoscowtimes.com <time>30 déc.</time></div>Valdai residents report no signs of claimed Ukrainian drone attack on Putin residence</div>
+          <div class="clip"><div class="by">Telegram · mod_russia <time>29 déc. 04:44</time></div>Overnight report: 89 drones intercepted, 18 over the Novgorod region.<div class="fig">246 000 views · translated from Russian</div></div>
+        </div>
+        <div>
+          <div class="colhead">Origin on X <span>+10,6 h</span></div>
+          <div class="clip"><div class="by">Compte X #1 <time>29 déc. 15:20</time></div><q>ALERTE INFO | L'Ukraine aurait tenté d'<span class="redline">ASSASSINER Vladimir Poutine</span> en visant sa <span class="redline">résidence</span> dans la région de Novgorod.</q><div class="fig">12 164 likes · 743 replies</div></div>
+          <div class="spread"><b>+41</b> reactions · 2 quotes, 24 shares, 15 replies · <u>Open the spread</u></div>
+        </div>
+        <div>
+          <div class="colhead">Noted claim <span>+18,6 h</span></div>
+          <div class="clip noted"><div class="by">@dupontaignan <time>30 déc. 09:55</time></div><q>Si cette attaque est avérée, cela sera l'ultime preuve que Zelensky et le système qui l'entoure ne veulent pas de la paix…</q><div class="fig">56 383 views · 645 likes · 247 reposts</div></div>
+          <div class="spread"><b>+29</b> reactions · 1 quote, 3 shares, 25 replies · <u>Open the spread</u></div>
+        </div>
+        <div>
+          <div class="colhead">Community Note <span>+16,3 h</span></div>
+          <div class="clip notecard"><div class="by" style="color:var(--note)">Community Note <time>31 déc. 02:14</time></div><q>Le ministère de la défense russe n'a communiqué que sur <mark>18 drones</mark> dans la région. Les habitants n'ont signalé ni alerte ni explosion.</q><div class="fig">Cites t.me/mod_russia/59869 · themoscowtimes.com</div></div>
+        </div>
+      </div>
+      <div class="crop" aria-label="What the crop removed">
+        <div class="crophead">Context cropped · what the X post kept from the record <span>Linked by the Community Note, not by a repost</span></div>
+        <div class="strip orig">
+          <span class="line cut">Night of 28–29 Dec, 23:00–07:00 Moscow time:</span>
+          <span class="line cut">89 Ukrainian fixed-wing drones intercepted —</span>
+          <span class="line cut">49 over Bryansk, 11 Adygea, 7 Krasnodar…</span>
+          <span class="line kept"><mark>18 over the Novgorod region.</mark></span>
+          <span class="line cut">No residence named. No assassination attempt.</span>
+        </div>
+        <div class="scissor"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>+10,6 h</div>
+        <div class="strip after"><span class="line kept">« L'Ukraine aurait tenté d'<span class="redline">ASSASSINER Vladimir Poutine</span> en visant sa <span class="redline">résidence</span> dans la région de <mark>Novgorod</mark>. »</span><span class="line" style="margin-top:6px">Credits Russia's foreign minister and "state media". No link to the ministry's report.</span></div>
+      </div>
+    </main>
+    <aside class="inspector" aria-label="Inspector">
+      <h3>Selected · context cut</h3>
+      <dl class="kv"><dt>From</dt><dd>Telegram · mod_russia</dd><dt>To</dt><dd>Compte X #1 (origin on X)</dd><dt>Gap</dt><dd>+10,6 h</dd><dt>Proof</dt><dd>Community Note cites the Telegram post</dd><dt>Kept</dt><dd><mark>18 drones · Novgorod</mark></dd><dt>Added on X</dt><dd><span class="redline">assassination · residence</span></dd></dl>
+      <h3>How links are marked</h3>
+      <div class="legend"><ul>
+        <li><span class="sw"></span>Quote or reply (verified)</li>
+        <li><span class="sw" style="border-color:var(--note)"></span>Cited in Community Note</li>
+        <li><span class="sw" style="border-top:2.5px dashed var(--mute)"></span>Parallel topic · unverified</li>
+        <li><span class="sw" style="border-top:2.5px dashed var(--pencil)"></span>Context cut</li>
+        <li><mark>highlight</mark> kept from the record · <span class="redline">red pencil</span> added on the way</li>
+      </ul></div>
+      <span class="btn">Send to Switchboard</span>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="mock" id="b" aria-label="Direction B: Plan de ligne">
+  <header>
+    <div class="brand"><i aria-hidden="true"></i>Narrative Observatory</div>
+    <nav><a href="#">Universe</a><a class="on" href="#">Case View</a><a href="#">Switchboard</a><a href="#">Vigie</a></nav>
+    <input class="search" placeholder="Search cases, accounts, domains" aria-label="Search" />
+  </header>
+  <div class="body">
+    <aside class="rail" aria-label="Cases">
+      <h3>11 lines</h3>
+      <div class="case"><b>01</b>Amendement I-1358 : taxe au Go</div>
+      <div class="case"><b>02</b>Mélenchon, Crimée et Russie</div>
+      <div class="case"><b>03</b>DPI-A : embryons et trisomie 21</div>
+      <div class="case"><b>04</b>Ivermectine : Covid-19 et cancer</div>
+      <div class="case"><b>05</b>Ukraine et guerre hybride russe</div>
+      <div class="case on"><b>06</b>Valdaï : communiqué Telegram MoD → X</div>
+      <div class="case"><b>07</b>Déclaration de Macron à Trappes</div>
+      <div class="case"><b>08</b>Circulaire sur les prestations sociales</div>
+      <div class="case"><b>09</b>PLF 2027 : Gouvernement vs Medef</div>
+      <div class="case"><b>10</b>Faux élu PS d'Occitanie</div>
+      <div class="case"><b>11</b>Dette française et spread</div>
+    </aside>
+    <main class="canvas">
+      <div class="casehead">
+        <div><h1>Valdaï : communiqué Telegram MoD → X</h1><div class="sub">From a ministry report on Telegram to a Community Note on X</div></div>
+        <div class="total">Journey time<strong>45.5 h</strong>4 platforms · 1 cut transfer</div>
+      </div>
+      <div class="toolbar">
+        <div class="group"><span class="tb primary">▶ Replay journey</span><span class="tb">Speed 1.5×</span></div>
+        <div class="group"><span class="tb icon" aria-label="Zoom out">−</span><span class="tb icon" aria-label="Zoom in">+</span><span class="tb">Fit</span></div>
+      </div>
+      <svg class="map" width="808" height="640" viewBox="0 0 808 640" role="img" aria-label="Route map of case fr-006 on a time axis: Telegram, X, press and Community Note lines">
+        <!-- day bands (x = 60 + hours since 29 Dec 00:00 × 13.33) -->
+        <rect x="380" y="20" width="320" height="572" fill="#F6F6F4"/>
+        <g font-family="Barlow Condensed" font-weight="600" font-size="14" fill="#5D5D5D">
+          <text x="220" y="38" text-anchor="middle">MON 29 DEC</text><text x="540" y="38" text-anchor="middle">TUE 30 DEC</text><text x="744" y="38" text-anchor="middle">WED 31</text>
+        </g>
+        <!-- time axis -->
+        <g font-family="Barlow" font-size="13" fill="#5D5D5D">
+          <line x1="60" y1="594" x2="790" y2="594" stroke="#C9C9C4"/>
+          <g stroke="#C9C9C4"><line x1="60" y1="588" x2="60" y2="600"/><line x1="220" y1="588" x2="220" y2="600"/><line x1="380" y1="588" x2="380" y2="600"/><line x1="540" y1="588" x2="540" y2="600"/><line x1="700" y1="588" x2="700" y2="600"/></g>
+          <text x="60" y="616" text-anchor="middle">00:00</text><text x="220" y="616" text-anchor="middle">12:00</text><text x="380" y="616" text-anchor="middle">00:00</text><text x="540" y="616" text-anchor="middle">12:00</text><text x="700" y="616" text-anchor="middle">00:00</text>
+        </g>
+        <!-- line signs -->
+        <g font-family="Barlow Condensed" font-weight="600" font-size="15" fill="#fff">
+          <rect x="0" y="98" width="72" height="24" rx="4" fill="#7A4FA3"/><text x="36" y="115" text-anchor="middle">TELEGRAM</text>
+          <rect x="0" y="248" width="72" height="24" rx="4" fill="#161616"/><text x="36" y="265" text-anchor="middle">X</text>
+          <rect x="0" y="388" width="72" height="24" rx="4" fill="#E87A00"/><text x="36" y="405" text-anchor="middle" fill="#161616">PRESS</text>
+          <rect x="0" y="518" width="72" height="24" rx="4" fill="#00915F"/><text x="36" y="535" text-anchor="middle">NOTE</text>
+        </g>
+        <!-- citations (dotted = cited by the Note, not reposted) -->
+        <path d="M 123 102 L 123 76 Q 123 60 139 60 L 629 60 Q 645 60 645 76 L 645 482 Q 645 500 627 512 L 617 520" stroke="#00915F" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+        <text x="390" y="54" font-family="Barlow" font-size="13" fill="#00754C" text-anchor="middle" font-weight="600">The Community Note cites the ministry report</text>
+        <path d="M 380 410 L 380 512 Q 380 530 398 530 L 596 530" stroke="#00915F" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+        <!-- lines -->
+        <line x1="96" y1="110" x2="150" y2="110" stroke="#7A4FA3" stroke-width="10" stroke-linecap="round"/>
+        <line x1="264" y1="260" x2="540" y2="260" stroke="#161616" stroke-width="10" stroke-linecap="round"/>
+        <line x1="352" y1="400" x2="408" y2="400" stroke="#E87A00" stroke-width="10" stroke-linecap="round"/>
+        <line x1="609" y1="530" x2="730" y2="530" stroke="#00915F" stroke-width="10" stroke-linecap="round"/>
+        <!-- noted claim attaches to the Note -->
+        <path d="M 512 268 L 512 482 Q 512 500 530 500 L 591 500 Q 609 500 609 518" stroke="#00915F" stroke-width="5" fill="none"/>
+        <!-- spreads: side branches ending in a terminus -->
+        <g stroke="#9A9A96" stroke-width="5" fill="none" stroke-linecap="round"><path d="M 264 268 L 264 318"/><path d="M 512 268 L 512 268"/><path d="M 520 268 Q 532 300 560 318 L 576 318"/></g>
+        <g stroke="#9A9A96" stroke-width="3"><line x1="254" y1="320" x2="274" y2="320"/><line x1="578" y1="308" x2="578" y2="328"/></g>
+        <g font-family="Barlow" fill="#161616"><text x="282" y="318" font-size="14" font-weight="700">+41 reactions</text><text x="282" y="334" font-size="12.5" fill="#5D5D5D">2 quotes · 24 shares · 15 replies</text>
+          <text x="588" y="314" font-size="14" font-weight="700">+29 reactions</text><text x="588" y="330" font-size="12.5" fill="#5D5D5D">1 quote · 3 shares · 25 replies</text></g>
+        <!-- the cut transfer: Telegram -> X, interrupted, selected -->
+        <path d="M 123 118 L 123 150" stroke="#D0021B" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 123 206 L 123 226 Q 123 252 149 256 L 250 259" stroke="#D0021B" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <g transform="translate(123,178)">
+          <rect x="-79" y="-19" width="158" height="38" rx="6" fill="none" stroke="#161616" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="-72" y="-13" width="144" height="26" rx="4" fill="#D0021B"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="15" fill="#fff">✂ CONTEXT CUT · 10.6 h</text>
+        </g>
+        <!-- journey-time pills -->
+        <g font-family="Barlow Condensed" font-weight="600" font-size="14">
+          <rect x="370" y="250" width="48" height="20" rx="10" fill="#fff" stroke="#161616" stroke-width="1.5"/><text x="394" y="265" text-anchor="middle" fill="#161616">18.6 h</text>
+          <rect x="488" y="420" width="48" height="20" rx="10" fill="#fff" stroke="#00915F" stroke-width="1.5"/><text x="512" y="435" text-anchor="middle" fill="#00754C">7.3 h</text>
+          <rect x="645" y="520" width="48" height="20" rx="10" fill="#fff" stroke="#00915F" stroke-width="1.5"/><text x="669" y="535" text-anchor="middle" fill="#00754C">9.0 h</text>
+        </g>
+        <!-- stations -->
+        <g fill="#fff" stroke-width="4">
+          <circle cx="123" cy="110" r="11" stroke="#7A4FA3"/>
+          <circle cx="264" cy="260" r="12" stroke="#161616"/>
+          <circle cx="380" cy="400" r="11" stroke="#E87A00"/>
+          <circle cx="609" cy="530" r="11" stroke="#00915F"/>
+        </g>
+        <circle cx="512" cy="260" r="14" fill="#161616"/><circle cx="512" cy="260" r="6" fill="#fff"/>
+        <circle cx="730" cy="530" r="15" fill="#00915F"/><circle cx="730" cy="530" r="6" fill="#fff"/>
+        <!-- station names -->
+        <g font-family="Barlow" fill="#161616">
+          <text x="140" y="88" font-size="15" font-weight="700">mod_russia</text><text x="140" y="104" font-size="13" fill="#5D5D5D">Ministry report · 04:44 · 246k views</text>
+          <text x="282" y="238" font-size="15" font-weight="700">Compte X #1</text><text x="282" y="252" font-size="13" fill="#5D5D5D" dy="-1">« ALERTE INFO » · 15:20 · 12.2k likes</text>
+          <text x="532" y="238" font-size="15" font-weight="700">@dupontaignan</text>
+          <rect x="636" y="226" width="50" height="17" rx="3" fill="#161616"/><text x="661" y="239" font-size="12" font-weight="600" fill="#fff" text-anchor="middle" font-family="Barlow Condensed">NOTED</text>
+          <text x="532" y="252" font-size="13" fill="#5D5D5D" dy="-1">09:55 · 56k views</text>
+          <text x="398" y="428" font-size="15" font-weight="700">themoscowtimes.com</text><text x="398" y="444" font-size="13" fill="#5D5D5D">Residents report no attack</text>
+          <text x="609" y="562" font-size="14" font-weight="700" fill="#00754C" text-anchor="middle">Note written</text><text x="609" y="577" font-size="13" fill="#5D5D5D" text-anchor="middle">17:12</text>
+          <text x="730" y="562" font-size="14" font-weight="700" fill="#00754C" text-anchor="middle">Note shown</text><text x="730" y="577" font-size="13" fill="#5D5D5D" text-anchor="middle">02:14 · terminus</text>
+        </g>
+      </svg>
+    </main>
+    <aside class="inspector" aria-label="Inspector">
+      <span class="pill" style="background:#D0021B">✂ Context cut · Telegram → X · 10.6 h</span>
+      <div style="margin-top:10px;color:#5D5D5D;font-size:13px">Ministry report, translated from Russian</div>
+      <div class="quote">89 drones intercepted overnight, 18 over the Novgorod region. No residence, no assassination attempt.</div>
+      <div style="color:#5D5D5D;font-size:13px">On X, 10.6 h later, no link to the report</div>
+      <div class="quote" lang="fr">« L'Ukraine aurait tenté d'ASSASSINER Vladimir Poutine en visant sa résidence… »</div>
+      <div style="font-size:13px;color:#5D5D5D">Linked by the Community Note, which cites the Telegram post. Not a repost.</div>
+      <h3 style="margin-top:16px">Stops</h3>
+      <ol class="stops">
+        <li><span class="dot" style="border-color:#7A4FA3"></span><span>mod_russia<small>Telegram · ministry report</small></span><span class="t">29 · 04:44</span></li>
+        <li class="cutrow"><span class="dot">✂</span><span>Context cut</span><span class="t" style="color:#D0021B">+10.6 h</span></li>
+        <li><span class="dot"></span><span>Compte X #1<small>X · origin post</small></span><span class="t">29 · 15:20</span></li>
+        <li><span class="dot" style="background:#161616"></span><span>@dupontaignan<span class="tag">NOTED</span><small>X · quotes Compte X #1</small></span><span class="t">30 · 09:55</span></li>
+        <li><span class="dot" style="border-color:#00915F"></span><span>Note written<small>Cites the report and The Moscow Times</small></span><span class="t">30 · 17:12</span></li>
+        <li><span class="dot" style="border-color:#00915F;background:#00915F"></span><span>Note shown<small>Terminus</small></span><span class="t">31 · 02:14</span></li>
+      </ol>
+      <div class="legend">
+        <div><span class="ln" style="background:#7A4FA3"></span>Telegram</div>
+        <div><span class="ln" style="background:#161616"></span>X · quotes and replies</div>
+        <div><span class="ln" style="background:#E87A00"></span>Press</div>
+        <div><span class="ln" style="background:#00915F"></span>Community Note</div>
+        <div><span class="ln" style="background:repeating-linear-gradient(90deg,#00915F 0 3px,transparent 3px 9px)"></span>Cited by the Note, not reposted</div>
+        <div><span class="ln" style="background:#D0021B"></span>Context cut at a transfer</div>
+      </div>
+      <span class="btn">Send to Switchboard</span>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="mock" id="c" aria-label="Direction C: Scellé">
+  <header>
+    <div class="brand">Narrative Observatory<small>registre fr-006</small></div>
+    <nav><a href="#">Universe</a><a class="on" href="#">Case View</a><a href="#">Switchboard</a><a href="#">Vigie</a></nav>
+    <input class="search" placeholder="Search cases, accounts, domains" aria-label="Search" />
+  </header>
+  <div class="body">
+    <aside class="rail" aria-label="Cases">
+      <h3>Registers · 11</h3>
+      <div class="case"><b>fr-001</b>Amendement I-1358 : taxe au Go</div>
+      <div class="case"><b>fr-002</b>Mélenchon, Crimée et Russie</div>
+      <div class="case"><b>fr-003</b>DPI-A : embryons et trisomie 21</div>
+      <div class="case"><b>fr-004</b>Ivermectine : Covid-19 et cancer</div>
+      <div class="case"><b>fr-005</b>Ukraine et guerre hybride russe</div>
+      <div class="case on"><b>fr-006</b>Valdaï : communiqué Telegram MoD → X</div>
+      <div class="case"><b>fr-007</b>Déclaration de Macron à Trappes</div>
+      <div class="case"><b>fr-008</b>Circulaire sur les prestations sociales</div>
+      <div class="case"><b>fr-009</b>PLF 2027 : Gouvernement vs Medef</div>
+      <div class="case"><b>fr-010</b>Faux élu PS d'Occitanie</div>
+      <div class="case"><b>fr-011</b>Dette française et spread</div>
+    </aside>
+    <main class="canvas">
+      <div class="casehead"><h1>Valdaï : communiqué Telegram MoD → X</h1><div class="sub">5 pièces · 5 custody entries · 3 sealed · 1 cut · 29–31.12.2025</div></div>
+      <div class="exhibits">
+        <div class="tag"><div class="no">P-01</div><div class="src">Telegram · mod_russia<time>29.12 04:44</time></div>89 drones intercepted overnight, 18 over Novgorod. <i>(translated)</i></div>
+        <div class="tag"><div class="no">P-02</div><div class="src">X · Compte X #1<time>29.12 15:20</time></div><q lang="fr">L'Ukraine aurait tenté d'ASSASSINER Vladimir Poutine…</q></div>
+        <div class="tag"><div class="no">P-03</div><div class="src">themoscowtimes.com<time>30.12</time></div>Valdai residents report no signs of the claimed attack.</div>
+        <div class="tag noted"><div class="no">P-04 · noted</div><div class="src">X · @dupontaignan<time>30.12 09:55</time></div><q lang="fr">Si cette attaque est avérée, cela sera l'ultime preuve…</q></div>
+        <div class="tag"><div class="no">P-05 · note</div><div class="src">Community Note<time>31.12 02:14 shown</time></div><q lang="fr">…n'a communiqué que sur 18 drones dans la région.</q></div>
+      </div>
+      <table>
+        <caption>Chain of custody</caption>
+        <thead><tr><th>#</th><th>When</th><th>From</th><th>To</th><th>Link</th><th>Proof</th><th>Seal</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="mono">C-1</td><td class="mono">+10.6 h</td><td class="mono">P-01</td><td class="mono">P-02</td><td>Context cut: 18 drones → "assassination attempt"</td><td>Community Note cites P-01</td><td><span class="seal open"><i></i>Not sealed</span></td></tr>
+          <tr><td class="mono">C-2</td><td class="mono">+18.6 h</td><td class="mono">P-02</td><td class="mono">P-04</td><td>Quote post</td><td>X quote ID</td><td><span class="seal"><i></i>Sealed</span></td></tr>
+          <tr><td class="mono">C-3</td><td class="mono">+7.3 h</td><td class="mono">P-04</td><td class="mono">P-05</td><td>Community Note attached</td><td>Note ID 2006050888…</td><td><span class="seal"><i></i>Sealed</span></td></tr>
+          <tr><td class="mono">C-4</td><td class="mono">—</td><td class="mono">P-01</td><td class="mono">P-05</td><td>Cited in note</td><td>t.me/mod_russia/59869</td><td><span class="seal"><i></i>Sealed</span></td></tr>
+          <tr><td class="mono">C-5</td><td class="mono">—</td><td class="mono">P-03</td><td class="mono">P-05</td><td>Cited in note</td><td>themoscowtimes.com</td><td><span class="seal"><i></i>Sealed</span></td></tr>
+          <tr><td class="mono">C-6</td><td class="mono">29.12–31.12</td><td class="mono">P-02, P-04</td><td class="mono">+70</td><td>Spread: quotes, shares, replies</td><td>X API</td><td><span class="seal"><i></i>Sealed</span></td></tr>
+        </tbody>
+      </table>
+    </main>
+    <aside class="inspector" aria-label="Inspector">
+      <h3>Entry C-1 · not sealed</h3>
+      <div class="box"><span class="no">P-01</span> · ministry report<br/>89 drones intercepted, <b>18 over Novgorod</b>. No residence, no assassination attempt.</div>
+      <div class="box" lang="fr"><span class="no">P-02</span> · 10.6 h later on X<br/>« L'Ukraine aurait tenté d'<b>ASSASSINER</b> Vladimir Poutine en visant sa <b>résidence</b>… »</div>
+      <p>Why not sealed: the X post never links P-01. The link comes from the Community Note, which cites both. Switchboard players can seal or cut it.</p>
+      <h3 style="margin-top:14px">Seals</h3>
+      <p style="margin:0 0 6px"><span class="seal"><i></i>Sealed: structural proof (quote, reply, citation, note)</span></p>
+      <p style="margin:0 0 12px"><span class="seal open"><i></i>Not sealed: inferred or parallel, needs human review</span></p>
+      <span class="btn">Send C-1 to Switchboard</span>
+    </aside>
+  </div>
+</section>
+
+</div></div>
+<script>
+  const frame = document.getElementById('frame');
+  function fit() { const s = Math.min(1, (window.innerWidth - 32) / 1440); frame.style.transform = `scale(${s})`; frame.parentElement.style.height = (900 * s + 32) + 'px'; }
+  addEventListener('resize', fit); fit();
+  const pick = (t) => { document.querySelectorAll('.mock').forEach(m => m.classList.toggle('on', m.id === t)); document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); history.replaceState(null, '', '#' + t); };
+  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => pick(b.dataset.t)));
+  if (location.hash) pick(location.hash.slice(1));
+</script>
+</body>
+</html>

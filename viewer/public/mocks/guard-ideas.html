@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The guard: three ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #1C1C1C; --mute: #5E5E5E; --rule: #DEDED9; --rail: #F4F4F2; --cut: #D7261E; --bleu: #000091; --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header { padding: 28px 40px 4px; max-width: 1100px; }
+  h1 { margin: 0; font: 700 36px 'Barlow Condensed', sans-serif; }
+  header p { margin: 8px 0 0; color: var(--mute); line-height: 1.5; max-width: 78ch; }
+  section.idea { margin: 28px 40px; padding: 22px 24px 26px; border: 1.5px solid var(--ink); border-radius: 12px; max-width: 1100px; }
+  .idea h2 { margin: 0; font: 700 28px 'Barlow Condensed', sans-serif; }
+  .idea > p { margin: 6px 0 16px; color: #333; line-height: 1.5; max-width: 80ch; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font: 700 16px Barlow, sans-serif; cursor: pointer; transition: transform 140ms var(--ease); }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .chip { display: inline-block; padding: 3px 9px; border-radius: 4px; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .02em; background: var(--ink); color: #fff; white-space: nowrap; }
+  .chip.grey { background: #6B6B66; }
+  .chip.out { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+  .say { position: absolute; padding: 7px 11px; background: #fff; border: 1.5px solid var(--ink); border-radius: 12px 12px 12px 2px; font: 700 15px/1.2 'Barlow Condensed', sans-serif; max-width: 210px; box-shadow: 0 10px 24px -16px rgba(0,0,0,.5); transition: opacity 200ms ease; }
+  .lbl { font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: .08em; color: var(--mute); }
+
+  /* ── A ── */
+  .a-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; height: 440px; }
+  .a-side { position: relative; overflow: hidden; padding: 14px 16px; }
+  .a-side + .a-side { border-left: 1.5px solid var(--ink); background: #FAFAF7; }
+  .a-post { position: relative; z-index: 2; width: 300px; background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.35); padding: 10px 12px; margin-top: 10px; }
+  .a-who { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14.5px; }
+  .a-who small { margin-left: auto; font: 600 12.5px 'Barlow Condensed', sans-serif; color: var(--mute); }
+  .av { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ink); display: grid; place-items: center; font: 700 10px 'Barlow Condensed', sans-serif; }
+  .a-post p { margin: 6px 0 8px; }
+  .a-add { font-weight: 700; text-decoration: underline 3px var(--cut); text-underline-offset: 3px; }
+  .a-count { display: flex; gap: 16px; font: 700 15px 'Barlow Condensed', sans-serif; color: var(--mute); }
+  .a-count b { color: var(--ink); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .a-pub { position: absolute; z-index: 3; right: 30px; top: 70px; padding: 6px 12px; border: 3px solid var(--ink); border-radius: 6px; font: 700 22px 'Barlow Condensed', sans-serif; letter-spacing: .06em; transform: rotate(-8deg) scale(1.6); opacity: 0; background: rgba(255,255,255,.9); }
+  .a-pub.on { opacity: 1; transform: rotate(-8deg) scale(1); transition: transform 260ms cubic-bezier(.3,1.6,.5,1), opacity 120ms; }
+  .a-share { position: absolute; left: 16px; width: 270px; padding: 7px 10px; background: #fff; border: 1.5px solid #9C9C97; border-radius: 8px; font-size: 13px; color: #333; opacity: 0; transform: translateY(-30px) rotate(var(--r)); transition: opacity 300ms ease, transform 500ms var(--ease); }
+  .a-share.on { opacity: 1; transform: translateY(0) rotate(var(--r)); }
+  .a-share b { font-weight: 700; }
+  .a-svg { position: absolute; inset: 0; }
+  .a-city { fill: var(--ink); }
+  .a-lamp { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  .a-bot { fill: #fff; stroke: var(--ink); stroke-width: 1.2; }
+  .a-link { stroke: #B5B5B0; stroke-width: 4; stroke-dasharray: 3 8; stroke-linecap: round; fill: none; }
+  .a-slip { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .a-t { font: 700 14px 'Barlow Condensed', sans-serif; fill: var(--ink); }
+  .a-tm { font: 600 12px 'Barlow Condensed', sans-serif; fill: var(--mute); letter-spacing: .04em; }
+  .a-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; }
+
+  /* ── B ── */
+  .b-stage { position: relative; height: 420px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+  .b-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .b-lane { stroke: #E4E4DF; stroke-width: 1.5; }
+  .b-lname { font: 700 15px 'Barlow Condensed', sans-serif; fill: var(--ink); }
+  .b-tick { font: 600 12px 'Barlow Condensed', sans-serif; fill: var(--mute); }
+  .b-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.2; }
+  .b-stamp { fill: var(--ink); }
+  .b-head { fill: var(--ink); }
+  .b-clock { font: 700 22px 'Barlow Condensed', sans-serif; fill: var(--ink); }
+
+  /* ── C ── */
+  .c-stage { position: relative; height: 440px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+  .c-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (max-width: 900px) { .a-split { grid-template-columns: 1fr; height: auto; } .a-side { height: 400px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>The guard: three ideas, working</h1>
+  <p>Each one is a quick prototype with real motion, in the landing’s style. Press the buttons. They only show the idea; the real page would wrap the one you pick in the landing’s headline, short steps and Vigie. Every figure here is simulated.</p>
+</header>
+
+<!-- ───────────── A ───────────── -->
+<section class="idea">
+  <h2>A · Launch the attack yourself</h2>
+  <p>Same 200 fake accounts, same made-up post, two rules side by side. On the left, a platform that counts votes: the post goes viral. On the right, our map: the swarm folds into one voice and the link never lights. Then lay the trap.</p>
+  <div class="a-split">
+    <div class="a-side" id="aL">
+      <div class="a-head"><span class="lbl">A PLATFORM THAT COUNTS VOTES</span></div>
+      <div class="a-post">
+        <div class="a-who"><span class="av">#4</span>Compte X #4 <small>X · 09:02</small></div>
+        <p lang="fr">URGENT : retraits plafonnés à <span class="a-add">80 €</span> dès demain !</p>
+        <div class="a-count"><span>♥ <b id="aLikes">3</b></span><span>↻ <b id="aShares">0</b></span><span><b id="aViews">40</b> views</span></div>
+      </div>
+      <div class="a-pub" id="aPub">TRENDING</div>
+      <div id="aShareBox"></div>
+    </div>
+    <div class="a-side" id="aR">
+      <div class="a-head"><span class="lbl">OUR MAP · THE GUARD</span><span class="chip grey" id="aChip">0 of 3 cities</span></div>
+      <svg class="a-svg" viewBox="0 0 520 440" preserveAspectRatio="xMidYMid meet" id="aSvg"></svg>
+      <div class="say" id="aSay" style="left:22px;top:300px">Two posts on my desk. Nobody has stamped yet.</div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="btn primary" id="aGo">▶ Launch 200 fake accounts</button>
+    <button class="btn" id="aTrap" disabled>Lay the trap</button>
+    <button class="btn" id="aReset">Reset</button>
+  </div>
+</section>
+
+<!-- ───────────── B ───────────── -->
+<section class="idea">
+  <h2>B · The morning of the attack, replayed</h2>
+  <p>A replay on a clock, like Case View. Two kinds of crowd on the same timeline: 200 fake accounts all stamp within four seconds, from one invite; real cities stamp on their own, hours apart. The guard keeps the bunch as one voice and waits for the spread.</p>
+  <div class="b-stage"><svg class="b-svg" viewBox="0 0 1040 420" id="bSvg"></svg></div>
+  <div class="ctrl"><button class="btn primary" id="bGo">▶ Replay the morning</button></div>
+</section>
+
+<!-- ───────────── C ───────────── -->
+<section class="idea">
+  <h2>C · Lights over France</h2>
+  <p>Every volunteer is a small light that blinks at its own, human rhythm. The 200 fake accounts, off the coast from one bought invite, blink in perfect lockstep. That sync is the giveaway: the guard rings them, counts them as one voice, and dims them.</p>
+  <div class="c-stage"><canvas id="cCan"></canvas></div>
+  <div class="ctrl"><button class="btn primary" id="cGo">Run the guard’s scan</button><button class="btn" id="cReset">Reset</button></div>
+</section>
+
+<script>
+/* shared: a small Vigie */
+const BUB = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
+function vigieSvg(x, y, s, mood) {
+  const echo = { curious: 'translate(5 4) rotate(-4 32 30)', wary: 'translate(-7 3) rotate(6 32 30)', happy: 'translate(0 0)' }[mood];
+  const eye = (ex) => mood === 'wary' ? `<rect x="${ex - 2.9}" y="27.5" width="5.8" height="5" rx="2.5" fill="#fff"/>` : mood === 'happy' ? `<path d="M ${ex - 3.5} 31.5 Q ${ex} 26.5 ${ex + 3.5} 31.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>` : `<rect x="${ex - 2.5}" y="24.5" width="5" height="11" rx="2.5" fill="#fff"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="${BUB}" transform="${echo}" fill="none" stroke="#000091" stroke-width="2.6"/><path d="${BUB}" fill="#000091"/>${eye(26.5)}${eye(37.5)}</g>`;
+}
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+/* ───── A ───── */
+(() => {
+  const svg = document.getElementById('aSvg'), say = document.getElementById('aSay'), chip = document.getElementById('aChip');
+  const go = document.getElementById('aGo'), trap = document.getElementById('aTrap'), reset = document.getElementById('aReset');
+  const likes = document.getElementById('aLikes'), shares = document.getElementById('aShares'), views = document.getElementById('aViews');
+  const pub = document.getElementById('aPub'), box = document.getElementById('aShareBox');
+  const cities = [{ n: 'Lyon', x: 120, y: 120 }, { n: 'Marseille', x: 260, y: 90 }, { n: 'Lille', x: 400, y: 120 }];
+  let raf = 0, t0 = 0, mode = 'idle';
+  const bots = Array.from({ length: 200 }, (_, i) => ({ sx: 540 + Math.random() * 120, sy: 140 + Math.random() * 260, ang: Math.random() * 6.28, rad: 30 + Math.random() * 60, d: Math.random() * 0.6 }));
+  const VOICE = { x: 400, y: 300 };
+  function draw(p, trapT) {
+    let h = '';
+    // two post slips and their link (stays dotted)
+    h += `<rect class="a-slip" x="70" y="200" width="150" height="46" rx="6"/><text class="a-t" x="82" y="228">Banks: limits unchanged</text>`;
+    h += `<rect class="a-slip" x="300" y="200" width="150" height="46" rx="6"/><text class="a-t" x="312" y="228">“€80 cap on ATMs!”</text>`;
+    h += `<path class="a-link" d="M 220 223 H 300"/>`;
+    // three real cities: a crowd each, and a lamp
+    cities.forEach((c, i) => {
+      for (let k = 0; k < 22; k++) { const a = k * 2.4, r = Math.sqrt((k + .5) / 22) * 20; h += `<circle class="a-city" cx="${c.x + Math.cos(a) * r}" cy="${c.y + Math.sin(a) * r}" r="2.2"/>`; }
+      h += `<text class="a-t" x="${c.x}" y="${c.y - 30}" text-anchor="middle">${c.n}</text>`;
+      h += `<rect class="a-lamp" x="${215 + i * 34}" y="262" width="20" height="20" rx="4"/>`;
+    });
+    h += `<text class="a-tm" x="267" y="300" text-anchor="middle">CITY LAMPS · NONE LIT</text>`;
+    // 200 bots: pour in, swirl, then fold into one voice
+    const fade = trapT == null ? 1 : 1 - 0.9 * ease(Math.min(1, trapT));
+    bots.forEach((b) => {
+      const q = Math.max(0, Math.min(1, (p - b.d) / 0.5));
+      const fold = Math.max(0, Math.min(1, (p - 1.1) / 0.6));
+      const swirlX = VOICE.x + Math.cos(b.ang + p * 3) * b.rad, swirlY = VOICE.y + Math.sin(b.ang + p * 3) * b.rad * 0.6;
+      let x = b.sx + (swirlX - b.sx) * ease(q), y = b.sy + (swirlY - b.sy) * ease(q);
+      x += (VOICE.x - x) * ease(fold); y += (VOICE.y - y) * ease(fold);
+      if (q > 0) h += `<circle class="a-bot" cx="${x}" cy="${y}" r="2.6" opacity="${(1 - fold * 0.9) * fade}"/>`;
+    });
+    if (p > 1.6) {
+      h += `<circle cx="${VOICE.x}" cy="${VOICE.y}" r="${9 * (trapT == null ? 1 : 1 - 0.5 * ease(Math.min(1, trapT)))}" fill="#6B6B66" opacity="${fade}"/>`;
+      h += `<text class="a-t" x="${VOICE.x}" y="${VOICE.y + 30}" text-anchor="middle" opacity="${fade}">200 accounts = 1 voice</text>`;
+      if (trapT != null && trapT > 0.6) h += `<text class="a-tm" x="${VOICE.x}" y="${VOICE.y + 48}" text-anchor="middle">WEIGHT 10%</text>`;
+    }
+    h += vigieSvg(232, 324, 0.9, mode === 'trap' ? 'happy' : p > 0.1 ? 'wary' : 'curious');
+    svg.innerHTML = h;
+  }
+  function viral(p) {
+    const n = Math.round(Math.min(1, p / 1.6) * 200);
+    likes.textContent = 3 + n * 9; shares.textContent = n; views.textContent = (40 + n * 640).toLocaleString('en-US');
+    if (n >= 12) pub.classList.add('on');
+    const k = Math.min(7, Math.floor(p * 5));
+    while (box.children.length < k) {
+      const i = box.children.length, d = document.createElement('div');
+      d.className = 'a-share'; d.style.setProperty('--r', `${(i % 2 ? 1 : -1) * (1 + i * .4)}deg`); d.style.top = `${190 + i * 30}px`; d.style.left = `${16 + (i % 3) * 14}px`;
+      d.innerHTML = `<b>Account #${130 + i * 17}</b> shared · “€80 cap on ATMs!”`;
+      box.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
+    }
+  }
+  function loop(now) {
+    const p = (now - t0) / 1000;
+    if (mode === 'attack') {
+      draw(p); viral(p);
+      if (p > 0.3) say.textContent = '200 stamps in four seconds, all from one invite…';
+      if (p > 1.7) { say.textContent = 'They only vouch for each other. That is one voice. Link held.'; chip.textContent = '1 voice · 0 of 3 cities · held'; }
+      if (p < 2.6) raf = requestAnimationFrame(loop); else { trap.disabled = false; }
+    } else if (mode === 'trap') {
+      const tt = p / 1.2; draw(2.6, tt);
+      say.textContent = 'A made-up test pair: they stamped it blind. Weight down to 10%.';
+      if (tt < 1.2) raf = requestAnimationFrame(loop);
+    }
+  }
+  go.onclick = () => { cancelAnimationFrame(raf); mode = 'attack'; t0 = performance.now(); go.disabled = true; raf = requestAnimationFrame(loop); };
+  trap.onclick = () => { cancelAnimationFrame(raf); mode = 'trap'; t0 = performance.now(); trap.disabled = true; raf = requestAnimationFrame(loop); };
+  reset.onclick = () => { cancelAnimationFrame(raf); mode = 'idle'; go.disabled = false; trap.disabled = true; pub.classList.remove('on'); box.innerHTML = ''; likes.textContent = 3; shares.textContent = 0; views.textContent = 40; chip.textContent = '0 of 3 cities'; say.textContent = 'Two posts on my desk. Nobody has stamped yet.'; draw(0); };
+  draw(0);
+})();
+
+/* ───── B ───── */
+(() => {
+  const svg = document.getElementById('bSvg'), go = document.getElementById('bGo');
+  const X0 = 150, X1 = 1000; // 09:00 → 13:00
+  const tx = (min) => X0 + (min / 240) * (X1 - X0);
+  const lanes = [{ n: '200 fake accounts', y: 110 }, { n: 'Lyon', y: 220 }, { n: 'Marseille', y: 275 }, { n: 'Lille', y: 330 }];
+  const real = [{ lane: 1, min: 38 }, { lane: 2, min: 121 }, { lane: 3, min: 197 }];
+  const bots = Array.from({ length: 200 }, () => ({ min: 2 + Math.random() * 0.067, dy: (Math.random() - .5) * 60 }));
+  let raf = 0;
+  function frame(clockMin) {
+    let h = '';
+    lanes.forEach((l) => { h += `<line class="b-lane" x1="${X0}" y1="${l.y}" x2="${X1}" y2="${l.y}"/><text class="b-lname" x="20" y="${l.y + 5}">${l.n}</text>`; });
+    for (let m = 0; m <= 240; m += 60) h += `<text class="b-tick" x="${tx(m)}" y="395" text-anchor="middle">${String(9 + m / 60).padStart(2, '0')}:00</text><line class="b-lane" x1="${tx(m)}" y1="70" x2="${tx(m)}" y2="375"/>`;
+    // bots: all within seconds, a dense bunch
+    bots.forEach((b) => { if (clockMin >= b.min) h += `<circle class="b-dot" cx="${tx(b.min) + Math.random() * 0}" cy="${110 + b.dy}" r="3"/>`; });
+    if (clockMin > 6) h += `<rect x="${tx(2) - 14}" y="62" width="40" height="96" rx="8" fill="none" stroke="#1C1C1C" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b-lname" x="${tx(2) + 40}" y="82">200 stamps within 4 seconds · one invite</text><text class="b-tick" x="${tx(2) + 40}" y="100">counted as 1 voice</text>`;
+    // real cities: one stamp each, hours apart
+    real.forEach((r, i) => {
+      if (clockMin >= r.min) {
+        const L = lanes[r.lane];
+        h += `<rect class="b-stamp" x="${tx(r.min) - 34}" y="${L.y - 13}" width="68" height="26" rx="4"/><text x="${tx(r.min)}" y="${L.y + 5}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="13" fill="#fff">STAMP ${i + 1}/3</text>`;
+      }
+    });
+    if (clockMin >= 197) h += `<text class="b-lname" x="${tx(197) + 44}" y="275" fill="#D7261E">3 cities, on their own → the link counts</text>`;
+    // playhead + clock
+    const px = tx(Math.min(240, clockMin));
+    h += `<line x1="${px}" y1="60" x2="${px}" y2="375" stroke="#1C1C1C" stroke-dasharray="3 4"/><rect x="${px - 38}" y="20" width="76" height="30" rx="5" class="b-head"/><text x="${px}" y="42" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="#fff">${String(9 + Math.floor(clockMin / 60)).padStart(2, '0')}:${String(Math.floor(clockMin % 60)).padStart(2, '0')}</text>`;
+    svg.innerHTML = h;
+  }
+  go.onclick = () => {
+    cancelAnimationFrame(raf);
+    const t0 = performance.now();
+    const step = (now) => {
+      const s = (now - t0) / 1000;
+      // slow through the bot burst, then fast-forward the hours
+      const clock = s < 1.6 ? 1.9 + s * 1.5 : 4.3 + (s - 1.6) * 60;
+      frame(Math.min(240, clock));
+      if (clock < 240) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  frame(0);
+})();
+
+/* ───── C ───── */
+(() => {
+  const can = document.getElementById('cCan'), go = document.getElementById('cGo'), rs = document.getElementById('cReset');
+  const ctx = can.getContext('2d');
+  let W = 0, H = 0, scan = -1, found = 0;
+  const fit = () => { const r = can.getBoundingClientRect(); W = r.width; H = r.height; can.width = W * devicePixelRatio; can.height = H * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+  fit(); addEventListener('resize', fit);
+  const cities = [{ n: 'Lille', x: .46, y: .16 }, { n: 'Paris', x: .42, y: .32 }, { n: 'Bordeaux', x: .28, y: .62 }, { n: 'Lyon', x: .56, y: .58 }, { n: 'Marseille', x: .55, y: .82 }];
+  const people = [];
+  cities.forEach((c) => { for (let k = 0; k < 30; k++) { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 38; people.push({ x: c.x, y: c.y, ox: Math.cos(a) * r, oy: Math.sin(a) * r, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.6 }); } });
+  const BOT = { x: .82, y: .3 };
+  const bots = Array.from({ length: 100 }, () => { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 46; return { ox: Math.cos(a) * r, oy: Math.sin(a) * r }; });
+  function hexPath() { const cx = W * .44, cy = H * .5, R = Math.min(W * .26, H * .46); ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); } ctx.closePath(); }
+  function draw(now) {
+    const t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    hexPath(); ctx.fillStyle = '#F6F6F3'; ctx.fill(); ctx.strokeStyle = '#E1E1DC'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = "700 14px 'Barlow Condensed'"; ctx.fillStyle = '#1C1C1C'; ctx.textAlign = 'center';
+    cities.forEach((c) => ctx.fillText(c.n, c.x * W, c.y * H - 46));
+    // people: each blinks on its own rhythm
+    people.forEach((p) => {
+      const b = 0.25 + 0.75 * Math.max(0, Math.sin(t * p.sp + p.ph)) ** 4;
+      ctx.beginPath(); ctx.arc(p.x * W + p.ox, p.y * H + p.oy, 2.6, 0, 6.28); ctx.fillStyle = `rgba(28,28,28,${b})`; ctx.fill();
+    });
+    // bots: all blink together
+    const dim = found ? Math.max(0.12, 1 - (t - found) * .8) : 1;
+    const sync = 0.2 + 0.8 * Math.max(0, Math.sin(t * 3)) ** 6;
+    bots.forEach((b) => { ctx.beginPath(); ctx.arc(BOT.x * W + b.ox, BOT.y * H + b.oy, 2.6, 0, 6.28); ctx.fillStyle = `rgba(28,28,28,${sync * dim})`; ctx.fill(); });
+    ctx.fillStyle = '#1C1C1C'; ctx.fillText('200 accounts · one bought invite', BOT.x * W, BOT.y * H - 60);
+    // the scan line
+    if (scan >= 0) {
+      const sx = scan * W; ctx.strokeStyle = 'rgba(28,28,28,.6)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke(); ctx.setLineDash([]);
+      scan += 0.006; if (scan > BOT.x && !found) found = t; if (scan > 1.05) scan = -1;
+    }
+    if (found) {
+      ctx.strokeStyle = '#1C1C1C'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.arc(BOT.x * W, BOT.y * H, 58, 0, 6.28); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#1C1C1C'; ctx.font = "700 15px 'Barlow Condensed'"; ctx.fillText('blinking in lockstep → counted as 1 voice', BOT.x * W, BOT.y * H + 82);
+    }
+    // Vigie
+    ctx.save(); ctx.translate(W * .08, H * .78); ctx.scale(1.1, 1.1); const p = new Path2D(BUB); ctx.fillStyle = '#000091'; ctx.fill(p); ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(24, 24.5, 5, 11, 2.5); ctx.roundRect(35, 24.5, 5, 11, 2.5); ctx.fill(); ctx.restore();
+    ctx.font = "700 15px 'Barlow Condensed'"; ctx.fillStyle = '#1C1C1C'; ctx.textAlign = 'left';
+    ctx.fillText(found ? 'Real people blink at their own pace. These never do.' : 'Watch the lights. Something is too regular.', W * .08 + 78, H * .78 + 28);
+    requestAnimationFrame(draw);
+  }
+  go.onclick = () => { scan = 0; found = 0; };
+  rs.onclick = () => { scan = -1; found = 0; };
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

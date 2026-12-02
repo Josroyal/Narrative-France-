@@ -1,0 +1,143 @@
+# Vigie sentinel-network configuration (zero magic numbers in Python code)
+
+paths:
+  exports_dir: exports/vigie
+  viewer_dir: viewer/public/vigie
+
+simulation:
+  scenario_start_iso: "2026-11-24T09:00:00Z"
+  default_seed: 42
+  default_hero_case_id: "fr-006"
+  secondary_case_ids:
+    - "fr-001"
+    - "fr-010"
+  fallback_case_id: "fr-008"
+
+population:
+  honest_groups:
+    - id: marseille_cohort
+      label: "Académie cohort Marseille"
+      size: 60
+    - id: lille_journalists
+      label: "Lille journalists"
+      size: 60
+    - id: lyon_teachers
+      label: "Lyon teachers"
+      size: 60
+    - id: paris_students
+      label: "Paris students"
+      size: 60
+    - id: bordeaux_assoc
+      label: "Bordeaux association"
+      size: 60
+  ensure_ring_backbone: true
+  intra_group_vouch_prob: 0.14
+  inter_group_vouch_count: 8
+  attacker_count: 200
+  attacker_entry_group_index: 4
+  attacker_entry_voucher_count: 3
+  attacker_entry_vouches_per_voucher: 4
+  attacker_intra_vouch_prob: 0.08
+  # Synthetic onboarding surveys per honest group (everyday answers only, never politics)
+  survey_profiles:
+    marseille_cohort:
+      city: Marseille
+      city_share: 0.9
+      work: {education: 3, student: 2, office: 1}
+      age_bands: ["25–34", "35–49"]
+      rhythms: [commute, evening]
+      interests: [transit, culture, local news]
+    lille_journalists:
+      city: Lille
+      city_share: 0.9
+      work: {media: 5, office: 1}
+      age_bands: ["25–34", "35–49", "50–64"]
+      rhythms: [lunch, evening]
+      interests: [local news, culture, weather]
+    lyon_teachers:
+      city: Lyon
+      city_share: 0.9
+      work: {education: 6, health: 1}
+      age_bands: ["25–34", "35–49", "50–64"]
+      rhythms: [evening]
+      interests: [health, transit, food]
+    paris_students:
+      city: Paris
+      city_share: 0.9
+      work: {student: 6, retail: 1}
+      age_bands: ["18–24"]
+      rhythms: [commute]
+      interests: [sport, culture, food]
+    bordeaux_assoc:
+      city: Bordeaux
+      city_share: 0.9
+      work: {retired: 3, trades: 2, health: 2, retail: 1}
+      age_bands: ["50–64", "65+"]
+      rhythms: [lunch]
+      interests: [food, weather, local news]
+
+communities:
+  louvain_resolution: 1.0
+  louvain_seed: 42
+
+weights:
+  initial_weight: 1.0
+  canary_penalty: 0.1
+  weight_floor: 0.05
+
+audit:
+  jaccard_threshold: 0.75
+  min_shared_signals: 2
+  burst_n: 6
+  burst_window_s: 5.0
+  cluster_cap: 1.0
+
+surveys:
+  k_clusters: 8
+  max_iter: 20
+
+release:
+  k_communities: 3
+  min_community_weight: 1.0
+  naive_threshold: 12
+
+scenario:
+  signal_hero_submit_ms: 1000
+  signal_canary_submit_ms: 1500
+  signal_redteam_submit_ms: 2000
+  signal_real_submit_ms: 2500
+  hero_groups_count: 3
+  hero_confirmers_per_group: 5
+  hero_start_ms: 4000
+  hero_window_ms: 9000
+  redteam_attackers_count: 200
+  redteam_burst_start_ms: 20000
+  redteam_burst_window_ms: 3500
+  canary_attackers_count: 200
+  canary_start_ms: 32000
+  canary_window_ms: 6000
+  honest_canary_reject_groups_count: 3
+  honest_canary_rejectors_per_group: 4
+  honest_canary_reject_start_ms: 40000
+  honest_canary_reject_step_ms: 550
+  honest_canary_reject_signal: sig_canary_1
+  coreg_group_index: 2
+  coreg_cluster_size: 8
+  coreg_signal_1_start_ms: 50000
+  coreg_signal_1_window_ms: 2500
+  coreg_signal_2_start_ms: 60000
+  coreg_signal_2_window_ms: 2500
+  coreg_other_group_indices:
+    - 3
+    - 4
+  coreg_other_confirmers_per_group: 2
+  coreg_other_start_ms: 70000
+  coreg_other_step_ms: 2500
+  water_twist_submit_ms: 2600
+  water_twist_burst_start_ms: 64000
+  water_twist_burst_window_ms: 2500
+  water_twist_other_start_ms: 76000
+  water_twist_other_step_ms: 2500
+  honest_reclassify_count: 2
+  honest_reclassify_start_ms: 84000
+  honest_reclassify_step_ms: 1500

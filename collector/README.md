@@ -11,8 +11,8 @@ Complete technical and operational documentation for the Phase 1 data collection
 3. **Small & deliberate:** Target 3–5 complete French cases, budgeted at `<= 80` logged-in X requests per case (`<= 400` total).
 4. **Privacy & methodological honesty:**
    - Raw data (`data/`, `accounts.db`, `cookies*`, `/exports/`, `/reports/`) is strictly git-ignored.
-   - Accounts with `< 10,000` followers are pseudonymised at export time (`Compte X #1`, `Compte X #2`, …).
-   - Labels go on content, never people. Solid graph edges represent verified structural links; keyword-matched Telegram posts are explicitly flagged as unverified parallel context.
+   - Accounts with `< 10,000` followers are pseudonymised at export time (`Compte X #1`, `Compte X #2`, …), with `@handle` mentions scrubbed and X URLs rewritten to `https://x.com/i/web/status/<tweet_id>` so real handles never leak into exported JSONs.
+   - Labels go on content, never people. Solid graph edges represent verified structural links; sources linked only by `NOTE_CITES` render with a distinct dotted `CITED IN NOTE` link to the noted claim; keyword-matched Telegram posts are explicitly flagged as unverified parallel context.
 
 ---
 
@@ -25,8 +25,9 @@ Complete technical and operational documentation for the Phase 1 data collection
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# Verify everything works locally:
+# Verify collector tests locally (7 tests) or run full suite (19 tests incl. Vigie):
 .venv/bin/python -m pytest -v tests/test_collector.py
+.venv/bin/python -m pytest -v
 ```
 
 Key dependencies ([requirements.txt](../requirements.txt)):
@@ -35,6 +36,7 @@ Key dependencies ([requirements.txt](../requirements.txt)):
 - `twscrape` — Cookie-authenticated X forward expansion (Step 5).
 - `pillow` — Resizes the first image per post/article to max 480 px JPEG.
 - `pandas` + `langdetect` — Filters and scores the Community Notes TSV dumps.
+- `networkx` — Louvain community detection used by the Vigie sentinel-network engine (`vigie/`).
 
 ---
 
@@ -58,12 +60,15 @@ exports/                       # git-ignored local exports (<case_id>.graph.json
 reports/                       # git-ignored QA checklists (<case_id>.qa.md)
 accounts.db                    # git-ignored twscrape cookie pool (NEVER commit)
 
-viewer/public/                 # Bundled pseudonymised graphs + thumbnails (~2.7 MB, committed for demo)
+viewer/public/                 # Bundled pseudonymised graphs (`~572 KB`), 35 UI thumbnails (`~1.1 MB`, 0 missing), and Vigie demo runs (`~712 KB`)
   exports/
     index.json                 # List of available *.graph.json files
-    fr-001.graph.json ...
+    fr-001.graph.json ...      # 11 exported cases (`fr-001`..`fr-011`)
   media/
-    *.jpg
+    *.jpg                      # Every .jpg referenced across all exported graphs
+  vigie/
+    demo_run.json              # Compact bridging run (`361,330` B)
+    demo_run_naive.json        # Compact naive comparison (`361,300` B)
 ```
 
 ---
@@ -183,10 +188,11 @@ Run **one case at a time**, starting with the no-login dry run if desired:
 | [s2_hydrate.py](s2_hydrate.py) | Hydrates a single tweet via `cdn.syndication.twimg.com/tweet-result` (expands `t.co`, downloads first image, logs missing fields) | None |
 | [s3_backward.py](s3_backward.py) | Walks `quoted_id` and `reply_to_id` upstream up to depth 10; records `missing` placeholders for deleted parents | None |
 | [s4_sources.py](s4_sources.py) | Fetches non-social URLs from Community Notes & tweets using original working URLs + `truststore`, extracts title/date/lead/`og:image` with `trafilatura` | None |
-| [s5_forward_x.py](s5_forward_x.py) | Uses `twscrape` for up to 5 key tweets per case: `quoted_tweet_id:<id>` (`Top`, then `Latest` only if `Top >= 15`), `url:"<domain/path>"` within case window (top 2 valid sources), and replies (25 for seed, 15 for others) | Cookies (`accounts.db`) |
+| [s5_forward_x.py](s5_forward_x.py) | Uses `twscrape` for up to 5 key tweets per case: `quoted_tweet_id:<id>` (`Top`, then `Latest` only if `Top >= 15`), `url:"<domain/path>"` within case window (top 2 valid sources), and replies (25 for seed, 15 for others); skips unused thumbnail downloads on non-rendered forward posts | Cookies (`accounts.db`) |
 | [s6_telegram.py](s6_telegram.py) | Optional public channel scraper (`https://t.me/s/<channel>?q=<kw>` or `?before=<id>`); extracts timestamp, text, links, views, forwarded-from, first image | None |
 | [s7_edges.py](s7_edges.py) | Idempotently rebuilds all structural edges (`QUOTES`, `REPLIES_TO`, `CITES_SOURCE`, `NOTE_CITES`, `FORWARDED`) and checks causal order (`delta_t_ms >= 0`) | Offline |
-| [s9_export.py](s9_export.py) | Prunes for display, pseudonymises `<10k`-follower accounts, builds animation `events`, writes `exports/<case_id>.graph.json`, and syncs `viewer/public/` | Offline |
+| [s9_export.py](s9_export.py) | Prunes for display, pseudonymises `<10k`-follower accounts (rewriting `url` to `/i/web/status/<id>` and scrubbing mentions), strips non-UI image paths, writes `exports/<case_id>.graph.json`, and `run_case.py` syncs every UI-referenced `.jpg` (`0` dangling paths) to `viewer/public/` | Offline |
+| [s10_ecosystem.py](s10_ecosystem.py) | Exports every account and source across all cases (who quoted, replied to or cited whom, roles per case, Note sources) to `exports/ecosystem.json` and `viewer/public/exports/ecosystem.json` for Universe. Private accounts get a stable alias and no handle, name or follower count. Run with `python -m collector.s10_ecosystem`; add `--synthetic 1500` to fill the map with SYNTHETIC accounts for demos at scale (each flagged `synthetic`, never named, excluded from the findings; `--seed` fixes the draw) | Offline |
 | [s8_qa.py](s8_qa.py) | Runs the 9-point QA checklist and writes `reports/<case_id>.qa.md`; marks case `qa_ok` if all checks pass | Offline |
 
 #### Anti-blocking & Rate-Limit Protections (`s5_forward_x.py`)

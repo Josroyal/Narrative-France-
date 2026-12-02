@@ -13,7 +13,7 @@ import httpx
 from collector import load_config, resolve_path
 from collector.cache import cached_fetch
 from collector.db import get_case, get_case_posts, get_post, upsert_actor, upsert_post
-from collector.media import compute_dhash, hamming_distance, save_first_image
+from collector.media import compute_dhash, hamming_distance, safe_post_id, save_first_image
 from collector.timeutil import normalize
 from collector.urls import canonicalize, extract_urls
 
@@ -343,6 +343,9 @@ def run_telegram(
 
             post_id = f"tg:{m['data_post']}"
             media_local = None
+            resolved_media_dir = media_dir or resolve_path(cfg["paths"]["media_dir"])
+            probe_target = resolved_media_dir / f"{safe_post_id(post_id)}.jpg"
+            probe_existed = probe_target.exists()
 
             # If text/URL didn't match yet, check perceptual image hash (dHash) against case images
             if signal is None and download_media and m["image_urls"] and case_dhashes:
@@ -355,6 +358,8 @@ def run_telegram(
                         signal = "perceptual_image_dhash"
 
             if signal is None:
+                if media_local and not probe_existed and resolve_path(media_local) == probe_target:
+                    probe_target.unlink(missing_ok=True)
                 return False
 
             if media_local is None and download_media and m["image_urls"]:

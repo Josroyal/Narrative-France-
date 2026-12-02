@@ -189,6 +189,79 @@ def store_twscrape_tweet(
     return get_post(conn, post_id)
 
 
+def _download_top_amplifier_media(
+    conn: sqlite3.Connection,
+    case_id: str,
+    raw_dir: Optional[Path] = None,
+    media_dir: Optional[Path] = None,
+) -> Optional[str]:
+    """Download image only for the single highest-likes amplifier (or hero fallback if needed)."""
+    case = get_case(conn, case_id)
+    if not case:
+        return None
+    posts = get_case_posts(conn, case_id)
+    seed_id = f"x:{case['seed_tweet_id']}"
+    seed_post = next((p for p in posts if p["post_id"] == seed_id), None)
+    parent_id = seed_post.get("quoted_id") if seed_post else None
+
+    x_candidates = [
+        p for p in posts
+        if p["platform"] == "x" and p["post_id"] not in (seed_id, parent_id)
+    ]
+    if not x_candidates:
+        return None
+
+    def _likes(p: Dict[str, Any]) -> int:
+        return int(json.loads(p.get("metrics_json") or "{}").get("likes") or 0)
+
+    by_likes = sorted(x_candidates, key=_likes, reverse=True)
+    top_amp = by_likes[0]
+    top_remote = json.loads(top_amp.get("media_remote_json") or "[]")
+    if top_remote:
+        if top_amp.get("media_local_path"):
+            return top_amp["media_local_path"]
+        local_path = save_first_image(
+            conn, top_amp["post_id"], top_remote, media_dir=media_dir, raw_dir=raw_dir
+        )
+        if local_path:
+            conn.execute(
+                "UPDATE posts SET media_local_path = ? WHERE post_id = ?",
+                (local_path, top_amp["post_id"]),
+            )
+            conn.commit()
+            return local_path
+
+    has_valid_web_img = any(
+        p["platform"] == "web"
+        and (p.get("text") or "").strip()
+        and "deleted" not in (p.get("text") or "").splitlines()[0].lower()
+        and p.get("media_local_path")
+        for p in posts
+    )
+    seed_has_img = bool(seed_post and seed_post.get("media_local_path"))
+    if not has_valid_web_img and not seed_has_img:
+        for p in x_candidates:
+            if p["post_id"] == top_amp["post_id"]:
+                continue
+            remote = json.loads(p.get("media_remote_json") or "[]")
+            if not remote:
+                continue
+            if p.get("media_local_path"):
+                return p["media_local_path"]
+            local_path = save_first_image(
+                conn, p["post_id"], remote, media_dir=media_dir, raw_dir=raw_dir
+            )
+            if local_path:
+                conn.execute(
+                    "UPDATE posts SET media_local_path = ? WHERE post_id = ?",
+                    (local_path, p["post_id"]),
+                )
+                conn.commit()
+                return local_path
+
+    return None
+
+
 def _count_used_x_requests(conn: sqlite3.Connection) -> int:
     cur = conn.execute(
         "SELECT COUNT(*) AS c FROM fetch_log WHERE kind IN ('twscrape_detail', 'twscrape_search')"
@@ -306,7 +379,7 @@ async def _run_forward_async(
             for item in items:
                 if store_twscrape_tweet(
                     conn, item, case_id, discovered_by, raw_ref=raw_path,
-                    raw_dir=raw_dir, media_dir=media_dir, download_media=download_media
+                    raw_dir=raw_dir, media_dir=media_dir, download_media=False
                 ):
                     added += 1
         return added
@@ -366,6 +439,9 @@ async def _run_forward_async(
                     conn, item, case_id, "forward_reply", raw_ref=raw_path,
                     raw_dir=raw_dir, media_dir=media_dir, download_media=False
                 )
+
+    if download_media:
+        _download_top_amplifier_media(conn, case_id, raw_dir=raw_dir, media_dir=media_dir)
 
     update_case_status(conn, case_id, "forward_done")
     return requests_this_run

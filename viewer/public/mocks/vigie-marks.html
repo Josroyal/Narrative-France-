@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie marks</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bleu: #000091; --rouge: #E1000F; --vert: #0E7C55; --ink: #1C1C1C; --mute: #5E5E5E; --line: #DEDED9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header { padding: 28px 40px 4px; }
+  h1 { margin: 0; font: 700 32px 'Barlow Condensed', sans-serif; }
+  header p { margin: 8px 0 0; color: var(--mute); max-width: 72ch; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; margin: 22px 40px; padding: 26px 28px; border: 1.5px solid var(--ink); border-radius: 12px; }
+  .hero { display: grid; place-items: center; }
+  .meta h2 { margin: 0; font: 700 26px 'Barlow Condensed', sans-serif; }
+  .meta p { margin: 6px 0 16px; line-height: 1.45; color: #333; max-width: 62ch; }
+  .moods { display: flex; gap: 22px; flex-wrap: wrap; }
+  .mood { display: grid; justify-items: center; gap: 6px; font: 600 12px Barlow, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .sizes { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 5px; border: 1.5px solid var(--ink); border-radius: 999px; font: 700 15px 'Barlow Condensed', sans-serif; color: var(--ink); }
+  .dark { background: var(--bleu); color: #fff; border-color: var(--bleu); }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vigie, as a mark</h1>
+  <p>Same idea you liked: Vigie is a story, drawn as a speech bubble. These three keep that and give it one ownable detail, drawn on a strict grid in Bleu France with a single red accent. No character illustration, no blush, no smile: it should sit next to the map and the type like a logo, not a sticker. Each row shows the four moods the landing uses and the small pill size.</p>
+</header>
+<main id="rows"></main>
+
+<script>
+const B = '#000091', R = '#E1000F', G = '#0E7C55', K = '#1C1C1C';
+// The bubble you already have: a circle (centre 32,30, r 22) with a tail to the bottom-left.
+const BUBBLE = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
+const svg = (inner, size, vb = '0 0 64 64') => `<svg width="${size}" height="${size}" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+const tick = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="${G}" stroke="#fff" stroke-width="2.5"/><path d="M ${x-3.6} ${y} l 2.6 2.7 l 4.8 -5.2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// A · Guillemets: the eyes are French quotation marks « », because Vigie is what somebody said.
+const chev = (x, dir, c, w = 3) => { const d = dir * 3.6; return `<path d="M ${x} 25.5 L ${x - d} 30 L ${x} 34.5" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const quoteEyes = (c = '#fff', cR = c) => chev(23.5, 1, c) + chev(27.6, 1, c) + chev(36.4, -1, cR) + chev(40.5, -1, cR);
+function A(m) {
+  if (m === 'record') return `<path d="${BUBBLE}" fill="${B}"/>${quoteEyes()}`;
+  if (m === 'twisted') return `<path d="${BUBBLE}" fill="${B}"/>${chev(23.5,1,'#fff')+chev(27.6,1,'#fff')}<g transform="rotate(-90 38 30) translate(0 0)">${chev(36.4,-1,R)+chev(40.5,-1,R)}</g>`;
+  if (m === 'noted') return `<path d="${BUBBLE}" fill="${B}"/>${quoteEyes()}${tick(50, 48)}`;
+  return `<path d="${BUBBLE}" fill="${B}"/><circle cx="25" cy="30" r="3.6" fill="#fff"/><circle cx="39" cy="30" r="3.6" fill="#fff"/><path d="M 25 30 H 39" stroke="#fff" stroke-width="2" stroke-dasharray="2 3"/>`;
+}
+
+// B · Retold: a second bubble, the retelling, sits slightly off the first. The gap between them is the story's drift.
+const eyes = (c = '#fff') => `<rect x="24" y="24" width="5" height="11" rx="2.5" fill="${c}"/><rect x="35" y="24" width="5" height="11" rx="2.5" fill="${c}"/>`;
+function Bm(m) {
+  const off = { record: [3.5, 3.5, 0], twisted: [7, 5, 9], noted: [0, 0, 0], mapped: [3.5, 3.5, 0] }[m];
+  const ghost = `<path d="${BUBBLE}" transform="translate(${off[0]} ${off[1]}) rotate(${off[2]} 32 30)" fill="none" stroke="${m === 'twisted' ? R : B}" stroke-width="2.6"/>`;
+  const front = `<path d="${BUBBLE}" fill="${B}"/>`;
+  if (m === 'mapped') return ghost + front + `<circle cx="26.5" cy="30" r="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="37.5" cy="30" r="4" fill="none" stroke="#fff" stroke-width="2.4"/>`;
+  return ghost + front + eyes() + (m === 'noted' ? tick(50, 48) : '');
+}
+
+// C · Speaking line: the bubble's tail keeps going and becomes the route line the map draws. Eyes are two stops.
+const stop = (x, y, c = B) => `<circle cx="${x}" cy="${y}" r="4.4" fill="#fff" stroke="${c}" stroke-width="2.8"/>`;
+function C(m) {
+  const body = `<path d="${BUBBLE}" fill="${B}"/>`;
+  const eyesC = `<circle cx="25.5" cy="29" r="3.8" fill="#fff"/><circle cx="38.5" cy="29" r="3.8" fill="#fff"/>`;
+  const tail = (c = K, dash = '') => `<path d="M 9 56 V 62" stroke="${c}" stroke-width="3" stroke-linecap="round" ${dash}/>`;
+  if (m === 'record') return body + eyesC + tail();
+  if (m === 'twisted') return body + `<circle cx="25.5" cy="29" r="3.8" fill="#fff"/><rect x="34.5" y="27.6" width="8" height="3" rx="1.5" fill="#fff"/>` + `<path d="M 9 56 V 58.4" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M 5.5 60 L 12.5 58" stroke="${R}" stroke-width="2.6" stroke-linecap="round"/>`;
+  if (m === 'noted') return body + eyesC + tail() + tick(50, 48);
+  return body + stop(25.5, 29) + stop(38.5, 29) + `<path d="M 29.9 29 H 34.1" stroke="#fff" stroke-width="2.6"/>` + tail();
+}
+
+const ROWS = [
+  { f: A, name: 'A · Guillemets', text: 'The eyes are French quotation marks, « and ». Vigie is literally a quote: something somebody said. When the story is twisted, the closing quote tips over in red; the quote no longer matches what was said. It is the most French and the most ownable of the three, and it still reads as a face at 24px.', pill: '“Attack on Putin’s home”' },
+  { f: Bm, name: 'B · Retold', text: 'A faint second bubble sits just off the first, like a print slightly out of register. That gap is the whole product: the retelling never lines up exactly with the original. Twisted pulls the outline away in red; when a Note lands, the two bubbles snap back into one.', pill: 'Note: 18 drones reported' },
+  { f: C, name: 'C · Speaking line', text: 'The tail of the bubble keeps going and becomes the route line the map draws, and the eyes are two stops on it. It ties the mascot to the map’s “line plan” look. Twisted cuts the line in red; mapped turns the eyes into stations.', pill: 'Your turn' },
+];
+const MOODS = ['record', 'twisted', 'noted', 'mapped'];
+document.getElementById('rows').innerHTML = ROWS.map(r => `
+  <section class="row">
+    <div class="hero">${svg(r.f('record'), 220, '0 0 64 66')}</div>
+    <div class="meta">
+      <h2>${r.name}</h2>
+      <p>${r.text}</p>
+      <div class="moods">${MOODS.map(m => `<div class="mood">${svg(r.f(m), 84, '0 0 64 66')}${m}</div>`).join('')}</div>
+      <div class="sizes">
+        <span class="pill">${svg(r.f('record'), 30, '0 0 64 66')}${r.pill}</span>
+        ${svg(r.f('record'), 18, '0 0 64 66')} favicon size
+      </div>
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>

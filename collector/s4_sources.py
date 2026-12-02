@@ -35,6 +35,15 @@ def _extract_og_image(html: str) -> Optional[str]:
 
 def parse_article_html(html: str, url: str) -> Dict[str, Any]:
     """Extract title, date, sitename, lead text, and og:image from HTML."""
+    empty = {"title": "", "text": "", "sitename": None, "created_ms": None, "created_iso": None, "image_url": None}
+    if html.lstrip().startswith("%PDF"):
+        # a PDF, not a page: name it from its file instead of showing raw bytes
+        stem = Path(urlparse(url).path).stem.replace("_", " ").replace("-", " ").strip()
+        title = f"PDF document: {stem}" if stem else "PDF document"
+        return {**empty, "title": title, "text": title}
+    if "requires js enabled" in html.lower():
+        return empty  # a JavaScript wall, not the article
+
     meta = trafilatura.extract_metadata(html, default_url=url)
     body = trafilatura.extract(html, include_comments=False, include_tables=False) or ""
 
@@ -189,6 +198,7 @@ def run_sources(
     raw_dir: Optional[Path] = None,
     media_dir: Optional[Path] = None,
     download_media: bool = True,
+    max_source_images: int = 4,
 ) -> int:
     """Collect all cited/linked non-social source articles for a case."""
     case = get_case(conn, case_id)
@@ -207,11 +217,14 @@ def run_sources(
 
     posts = get_case_posts(conn, case_id)
     post_url_pairs: List[Tuple[str, str]] = []
+    spine_post_urls: List[str] = []
+    other_post_urls: List[str] = []
     all_urls: Set[str] = set(note_urls)
 
     for p in posts:
         if p["platform"] == "web":
             continue
+        is_spine = p.get("discovered_by") in ("seed", "backward")
         outbound = json.loads(p.get("outbound_urls_json") or "[]")
         for u in outbound:
             cu = canonicalize(u, conn=conn, unwrap=True, raw_dir=raw_dir)
@@ -219,17 +232,32 @@ def run_sources(
                 fetch_url_by_canon.setdefault(cu, u)
                 all_urls.add(cu)
                 post_url_pairs.append((p["post_id"], cu))
+                target_list = spine_post_urls if is_spine else other_post_urls
+                if cu not in target_list:
+                    target_list.append(cu)
 
-    for cu in sorted(all_urls):
-        fetch_and_store_article(
+    # Fetch spine-cited sources first, then Community Note sources, then remaining forward-cited sources,
+    # capping downloaded og:image thumbnails at max_source_images valid articles.
+    ordered_urls: List[str] = []
+    seen_order: Set[str] = set()
+    for cu in spine_post_urls + note_urls + other_post_urls:
+        if cu not in seen_order:
+            seen_order.add(cu)
+            ordered_urls.append(cu)
+
+    saved_images = 0
+    for cu in ordered_urls:
+        art = fetch_and_store_article(
             conn,
             cu,
             case_id=case_id,
             fetch_url=fetch_url_by_canon.get(cu),
             raw_dir=raw_dir,
             media_dir=media_dir,
-            download_media=download_media,
+            download_media=(download_media and saved_images < max_source_images),
         )
+        if art and (art.get("text") or "").strip() and art.get("media_local_path"):
+            saved_images += 1
 
     # Create NOTE_CITES edges (article -> seed tweet)
     seed_post_id = f"x:{case['seed_tweet_id']}"

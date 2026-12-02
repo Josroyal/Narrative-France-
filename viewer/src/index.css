@@ -1,21 +1,95 @@
 @import "tailwindcss";
 
+/* Schibsted Grotesk, self-hosted (variable font: one file per subset covers 400–700). */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The Evidence Desk tokens (DESIGN.md). Exposed as Tailwind colors: bg-paper, text-ink, border-rule… */
+@theme {
+  --color-paper: #F6F4EF;
+  --color-paper-deep: #EFECE6;
+  --color-sheet: #FFFFFF;
+  --color-ink: #141413;
+  --color-stone: #57534E;
+  --color-stone-faint: #78716C;
+  --color-rule: #E2DDD5;
+  --color-rule-strong: #D6D1C7;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-deep: #1E40AF;
+  --color-cobalt-wash: #EFF6FF;
+  --color-crimson: #C81E1E;
+  --color-crimson-deep: #991B1B;
+  --color-crimson-wash: #FEF2F2;
+  --color-amber: #B45309;
+  --color-amber-wash: #FFFBEB;
+  --color-ledger: #15803D;
+  --color-ledger-wash: #F0FDF4;
+  --ease-arrive: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-float: 0 8px 24px rgba(20, 20, 19, 0.08);
+  --shadow-lift: 0 18px 44px -12px rgba(20, 20, 19, 0.18);
+}
+
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter Tight', system-ui, -apple-system, sans-serif;
-    background-color: #0A0C10;
-    color: #FFFFFF;
+    font-family: Barlow, system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #1C1C1C;
     margin: 0;
     overflow: hidden;
   }
 
+  ::selection {
+    background: #BFDBFE;
+    color: #141413;
+  }
+
   .font-mono-label {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   .font-editorial {
     font-family: 'Newsreader', Georgia, serif;
   }
+
+  /* Kicker: the desk's filing mark (chapter lines, panel captions). */
+  .kicker {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #57534E;
+  }
+}
+
+/* Pressable controls: instant feedback on press (Emil: scale 0.97, strong ease-out). */
+.press {
+  transition: transform 160ms var(--ease-arrive), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+.press:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
 }
 
 @keyframes sheetRise {
@@ -33,84 +107,15 @@
   animation: sheetRise 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes nodeAppear {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes orbitCW {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbitCCW {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes corePulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.92;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 1;
-  }
-}
-
-.animate-orbit-cw {
-  animation: orbitCW 14s linear infinite;
-}
-
-.animate-orbit-ccw {
-  animation: orbitCCW 22s linear infinite;
-}
-
-.animate-core-pulse {
-  animation: corePulse 3.2s ease-in-out infinite;
-}
-
-.animate-node-in {
-  animation: nodeAppear 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.react-flow__attribution {
-  display: none;
-}
-
-/* Dark theme for React Flow controls */
-.react-flow__controls {
-  background: #11151C !important;
-  border: 1px solid #1C222D !important;
-  border-radius: 8px !important;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-}
-
-.react-flow__controls-button {
-  background: #11151C !important;
-  border-bottom: 1px solid #1C222D !important;
-  color: #CBD5E1 !important;
-  fill: #CBD5E1 !important;
-}
-
-.react-flow__controls-button:hover {
-  background: #1C222D !important;
-  color: #FFFFFF !important;
-  fill: #FFFFFF !important;
-}
+/* Cases: the title is the story picker, and the two readings sit right under it */
+.case-title-picker { position: relative; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: pointer; }
+.case-title-picker select { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0 22px 0 0; margin: 0; max-width: 100%; font: 700 28px/1.1 'Barlow Condensed', sans-serif; color: #1C1C1C; cursor: pointer; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; border-bottom: 2px solid transparent; }
+.case-title-picker svg { position: absolute; right: 0; pointer-events: none; color: #5E5E5E; }
+@media (hover: hover) { .case-title-picker:hover select { border-bottom-color: #DEDED9; } }
+.case-title-picker select:focus-visible { outline: 2px solid #12925F; outline-offset: 3px; border-radius: 2px; }
+.case-switch { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid #DEDED9; border-radius: 8px; background: #F4F4F2; }
+.case-switch button { height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: none; font: 600 17px 'Barlow Condensed', sans-serif; color: #5E5E5E; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.case-switch button[aria-selected='true'] { background: #1C1C1C; color: #FFFFFF; cursor: default; }
+@media (hover: hover) { .case-switch button[aria-selected='false']:hover { color: #1C1C1C; background: #FFFFFF; } }
+.case-switch button:focus-visible { outline: 2px solid #12925F; outline-offset: 2px; }
+.case-title-picker select { field-sizing: content; }

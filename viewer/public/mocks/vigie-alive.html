@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie alive</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bleu: #000091; --rouge: #E1000F; --vert: #0E7C55; --ink: #1C1C1C; --mute: #5E5E5E; --line: #DEDED9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header { padding: 24px 40px 0; }
+  h1 { margin: 0; font: 700 30px 'Barlow Condensed', sans-serif; }
+  header p { margin: 6px 0 0; color: var(--mute); max-width: 76ch; line-height: 1.45; }
+  .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; padding: 22px 40px 40px; }
+  .stage { position: relative; border: 1.5px solid var(--ink); border-radius: 12px; min-height: 420px; display: grid; place-items: center; overflow: hidden; }
+  .say { position: absolute; top: 22px; left: 22px; right: 22px; font: 700 22px/1.2 'Barlow Condensed', sans-serif; min-height: 54px; }
+  .say small { display: block; font: 400 14px Barlow, sans-serif; color: var(--mute); margin-top: 4px; }
+  .side { display: grid; gap: 18px; align-content: start; }
+  .moods { display: flex; flex-wrap: wrap; gap: 8px; }
+  .moods button { font: 700 15px 'Barlow Condensed', sans-serif; padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; cursor: pointer; transition: transform 140ms cubic-bezier(.23,1,.32,1); }
+  .moods button:active { transform: scale(.97); }
+  .moods button.on { background: var(--ink); color: #fff; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .box h3 { margin: 0 0 8px; font: 700 13px Barlow, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .targets { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .word { font: 700 18px Barlow, sans-serif; padding: 6px 10px; border: 1.5px dashed var(--rouge); border-radius: 6px; color: var(--ink); cursor: default; }
+  .cta { font: 700 15px Barlow, sans-serif; padding: 9px 14px; border-radius: 6px; background: var(--ink); color: #fff; border: 0; cursor: pointer; }
+  .note { font: 600 14px Barlow, sans-serif; padding: 6px 10px; border: 1.5px solid var(--vert); color: var(--vert); border-radius: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px 3px 4px; border: 1.5px solid var(--ink); border-radius: 999px; font: 700 15px 'Barlow Condensed', sans-serif; }
+  .pill .rig { width: 40px; height: 36px; }
+  .hint { font-size: 13px; color: var(--mute); }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vigie, alive (throwaway test)</h1>
+  <p>Move your mouse around: Vigie watches it. Click the moods to see how it acts at each stage of the landing. Hover the twisted word, the Note or the button and it looks at them and reacts. Leave the mouse still for a few seconds and it gets restless. The small one in the pill is the same character at the size it will have at the bottom of the page.</p>
+</header>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="say" id="say"></div>
+    <div class="rig" id="big" style="width:300px;height:270px"></div>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h3>Moods (one per landing stage)</h3>
+      <div class="moods" id="moods"></div>
+    </div>
+    <div class="box">
+      <h3>Things it notices (hover them)</h3>
+      <div class="targets">
+        <span class="word" id="t-word">ASSASSINER</span>
+        <span class="note" id="t-note">Community Note added</span>
+        <button class="cta" id="t-cta">Open the map ›</button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>At pill size</h3>
+      <span class="pill"><span class="rig" id="small"></span><span id="pilltext">Hi! Follow me</span></span>
+      <p class="hint">Same rig, same moods, 40px wide.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { gsap } from '/vendor/gsap.module.js';
+const B = '#000091', R = '#E1000F', G = '#0E7C55';
+const BUBBLE = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
+gsap.defaults({ overwrite: 'auto' });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// One rig: echo outline (the retelling), body, two eyes (pill, round and happy-arc forms), brows, tick.
+function makeRig(el) {
+  el.innerHTML = `<svg viewBox="0 0 72 64" width="100%" height="100%" overflow="visible">
+    <g class="echo"><path d="${BUBBLE}" fill="none" stroke="${B}" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g class="body">
+      <path d="${BUBBLE}" fill="${B}"/>
+      <g class="brows" opacity="0">
+        <path class="brow l" d="M 21.5 19.5 L 28.5 21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="brow r" d="M 42.5 19.5 L 35.5 21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="eyes">
+        <g class="eye l"><rect class="pill" x="-2.5" y="-5.5" width="5" height="11" rx="2.5" fill="#fff"/><path class="arc" d="M -3.5 1.5 Q 0 -3.5 3.5 1.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0"/></g>
+        <g class="eye r"><rect class="pill" x="-2.5" y="-5.5" width="5" height="11" rx="2.5" fill="#fff"/><path class="arc" d="M -3.5 1.5 Q 0 -3.5 3.5 1.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0"/></g>
+      </g>
+      <g class="tick" opacity="0"><circle cx="50" cy="48" r="7.5" fill="${G}" stroke="#fff" stroke-width="2.5"/><path d="M 46.6 48 l 2.4 2.5 l 4.6 -5" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+  </svg>`;
+  const q = (s) => el.querySelector(s);
+  const svg = q('svg'), body = q('.body'), echo = q('.echo'), echoPath = q('.echo path');
+  const eyes = q('.eyes'), eyeL = q('.eye.l'), eyeR = q('.eye.r');
+  const pills = el.querySelectorAll('.pill'), arcs = el.querySelectorAll('.arc');
+  const brows = q('.brows'), browL = q('.brow.l'), browR = q('.brow.r'), tick = q('.tick');
+  gsap.set(body, { transformOrigin: '32px 52px' });
+  gsap.set(echo, { x: 5, y: 4, transformOrigin: '32px 30px' });
+  gsap.set(eyeL, { x: 26.5, y: 30 });
+  gsap.set(eyeR, { x: 37.5, y: 30 });
+  gsap.set([...pills], { transformOrigin: '0px 0px' });
+  const look = { x: 0, y: 0 };
+  let gazeLock = null;
+  const gazeTo = (dx, dy) => gsap.to(eyes, { x: dx, y: dy, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+
+  // Blink on its own, every few seconds, unless the eyes are closed in a happy arc.
+  let happy = false;
+  const blink = () => {
+    if (!happy && !reduce) gsap.to([...pills], { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, ease: 'power1.in' });
+    gsap.delayedCall(2.2 + Math.random() * 3, blink);
+  };
+  gsap.delayedCall(1.5, blink);
+
+  const mood = {};
+  let wobble;
+  function reset() {
+    happy = false; wobble?.kill();
+    gsap.killTweensOf([echo, echoPath, body, brows, browL, browR, tick, ...pills, ...arcs]);
+    gsap.to(echoPath, { stroke: B, duration: 0.2 });
+    gsap.to([...pills], { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.25, ease: 'power3.out' });
+    gsap.to([...arcs], { opacity: 0, duration: 0.15 });
+    gsap.to(brows, { opacity: 0, duration: 0.15 });
+    gsap.to(tick, { opacity: 0, scale: 0.6, transformOrigin: '50px 48px', duration: 0.15 });
+  }
+  // Curious: head tilt, one eye a little taller, a small hop.
+  mood.curious = () => {
+    reset();
+    gsap.to(body, { rotation: -7, duration: 0.5, ease: 'back.out(2)' });
+    gsap.to(echo, { x: 5, y: 4, rotation: -4, duration: 0.6, ease: 'power3.out' });
+    gsap.to(pills[0], { scaleY: 1.15, duration: 0.3 });
+    hop(0.6);
+  };
+  // Twisted: eyes go wide and round, brows shoot up, the retelling tears off in red and shivers.
+  mood.twisted = () => {
+    reset();
+    gsap.to([...pills], { scaleX: 1.5, scaleY: 1.2, duration: 0.18, ease: 'back.out(3)' });
+    gsap.to(brows, { opacity: 1, duration: 0.15 });
+    gsap.fromTo(browL, { rotation: 0 }, { rotation: -16, y: -2, svgOrigin: '25 20', duration: 0.2 });
+    gsap.fromTo(browR, { rotation: 0 }, { rotation: 16, y: -2, svgOrigin: '39 20', duration: 0.2 });
+    gsap.to(body, { rotation: 4, duration: 0.25, ease: 'power3.out' });
+    gsap.fromTo(body, { scaleY: 0.86, scaleX: 1.1 }, { scaleY: 1, scaleX: 1, duration: 0.6, ease: 'elastic.out(1.1, 0.4)' });
+    gsap.to(echoPath, { stroke: R, duration: 0.15 });
+    gsap.to(echo, { x: 12, y: 8, rotation: 10, duration: 0.35, ease: 'power4.out' });
+    if (!reduce) wobble = gsap.to(echo, { rotation: 13, x: 13.5, duration: 0.09, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 0.35 });
+  };
+  // Following: squints and leans in, the retelling trails behind like motion.
+  mood.following = () => {
+    reset();
+    gsap.to([...pills], { scaleY: 0.45, scaleX: 1.15, duration: 0.25 });
+    gsap.to(body, { rotation: 9, duration: 0.4, ease: 'power3.out' });
+    gsap.to(echo, { x: -7, y: 3, rotation: 6, duration: 0.5, ease: 'power3.out' });
+  };
+  // Noted: eyes close in a happy arc, the retelling snaps back into place, a green tick pops.
+  mood.noted = () => {
+    reset(); happy = true;
+    gsap.to([...pills], { opacity: 0, duration: 0.12 });
+    gsap.to([...arcs], { opacity: 1, duration: 0.15, delay: 0.05 });
+    gsap.to(body, { rotation: 0, duration: 0.4 });
+    gsap.to(echo, { x: 0, y: 0, rotation: 0, duration: 0.7, ease: 'elastic.out(1, 0.45)' });
+    gsap.to(tick, { opacity: 1, scale: 1, duration: 0.4, delay: 0.25, ease: 'back.out(3)' });
+    hop(0.35);
+  };
+  // Inviting: looks at the button and bounces, as if to say "this way".
+  mood.inviting = () => {
+    reset();
+    gsap.to(body, { rotation: -4, duration: 0.4 });
+    gsap.to(echo, { x: 5, y: 4, rotation: 0, duration: 0.5 });
+    gsap.to(pills[1], { scaleY: 1.15, duration: 0.3 });
+    if (!reduce) gsap.to(body, { y: -5, duration: 0.28, yoyo: true, repeat: 3, ease: 'power2.out' });
+  };
+  function hop(d) {
+    if (reduce) return;
+    gsap.timeline()
+      .to(body, { scaleY: 0.9, scaleX: 1.06, duration: 0.09 })
+      .to(body, { y: -8, scaleY: 1.06, scaleX: 0.96, duration: 0.18, ease: 'power2.out' })
+      .to(body, { y: 0, scaleY: 1, scaleX: 1, duration: d, ease: 'bounce.out' });
+  }
+  // Eyes follow a point on screen, within a small range so they stay inside the face.
+  function lookAt(px, py) {
+    const r = svg.getBoundingClientRect();
+    const cx = r.left + r.width * 0.45, cy = r.top + r.height * 0.47;
+    const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 260);
+    gazeTo((dx / d) * 4 * k, (dy / d) * 3 * k);
+  }
+  return { mood, lookAt, setLock: (fn) => { gazeLock = fn; }, get lock() { return gazeLock; }, body, echo, pills, gazeTo };
+}
+
+const big = makeRig(document.getElementById('big'));
+const small = makeRig(document.getElementById('small'));
+const rigs = [big, small];
+const LINES = {
+  curious: ['Hi! I’m a story. Watch what happens to me.', 'Hero: curious, tilts its head, hops in.'],
+  twisted: ['Wait, that’s not what I said!', 'The cut: eyes wide, the retelling tears off in red and shivers.'],
+  following: ['Hours behind me… the correction is on its way.', 'The race: squints, leans in, the echo trails behind.'],
+  noted: ['There. Now the context travels with me.', 'The Note lands: happy eyes, the echo snaps back, green tick.'],
+  inviting: ['Thousands more stories. Come see.', 'The closing board: looks at the button and bounces.'],
+};
+const PILL = { curious: 'Hi! Follow me', twisted: '“Attack on Putin’s home”', following: 'Correction: 19h behind', noted: 'Note: 18 drones reported', inviting: 'Your turn' };
+let current = 'curious';
+const say = document.getElementById('say');
+function setMood(m) {
+  current = m;
+  rigs.forEach((r) => r.mood[m]());
+  say.innerHTML = `${LINES[m][0]}<small>${LINES[m][1]}</small>`;
+  document.getElementById('pilltext').textContent = PILL[m];
+  document.querySelectorAll('#moods button').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+}
+document.getElementById('moods').innerHTML = Object.keys(LINES).map((m) => `<button data-m="${m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('');
+document.getElementById('moods').addEventListener('click', (e) => { const m = e.target.dataset?.m; if (m) setMood(m); });
+
+// Gaze: follow the mouse; when hovering something it cares about, lock onto it and react.
+let idle;
+const restless = () => {
+  if (reduce) return;
+  // Nobody is moving: glance left, right, then back, like it's waiting for you.
+  gsap.timeline().add(() => big.gazeTo(-4, 0)).add(() => big.gazeTo(4, -1), 0.7).add(() => big.gazeTo(0, 0), 1.4);
+  idle = setTimeout(restless, 6000);
+};
+addEventListener('pointermove', (e) => {
+  clearTimeout(idle); idle = setTimeout(restless, 4000);
+  rigs.forEach((r) => { if (!r.lock) r.lookAt(e.clientX, e.clientY); });
+});
+idle = setTimeout(restless, 4000);
+const centre = (el) => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+const REACT = { 't-word': 'twisted', 't-note': 'noted', 't-cta': 'inviting' };
+Object.entries(REACT).forEach(([id, m]) => {
+  const el = document.getElementById(id);
+  el.addEventListener('pointerenter', () => { rigs.forEach((r) => { r.setLock(true); r.lookAt(...centre(el)); }); setMood(m); });
+  el.addEventListener('pointerleave', () => rigs.forEach((r) => r.setLock(null)));
+});
+setMood('curious');
+</script>
+</body>
+</html>

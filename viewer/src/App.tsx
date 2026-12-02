@@ -1,535 +1,308 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Background,
-  BackgroundVariant,
-  Controls,
-  ReactFlow,
-  ReactFlowProvider,
-  useNodesState,
-  useReactFlow,
-  type Edge,
-  type Node,
-} from '@xyflow/react';
-import { FastForward, LayoutGrid, Pause, Play, RotateCcw } from 'lucide-react';
-import { edgeTypes } from './components/CustomEdge';
-import { nodeTypes } from './components/CustomNodes';
-import { UniverseView } from './components/UniverseView';
-import { buildEditorialLayout } from './layout';
-import { stepRepulsion } from './physics';
-import type { CaseGraph, GraphEvent } from './types';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { UniverseView, type MapLens } from './components/UniverseView';
+import { SwitchboardView } from './components/switchboard/SwitchboardView';
+import { RouteMapView } from './components/routemap/RouteMapView';
+import { Landing } from './components/landing/Landing';
+import { AiCaseView } from './components/aifield/AiCaseView';
+import { AiFeedSubmitter } from './components/aifield/AiFeedSubmitter';
+import { fetchPublicXHandles, sanitizeAtlasForPrivacy } from './aifield/privacy';
+import type { AiAtlasData, AiUserSubmission } from './aifield/types';
+import { HERO_CASE_ID } from './caseAnnotations';
+import type { CaseGraph } from './types';
+import { Vigie } from './components/mascot/Vigie';
+import { GuardView } from './components/guard/GuardView';
 
-const SAMPLE_GRAPH: CaseGraph = {
-  case: {
-    id: 'sample-demo',
-    title: 'Sample Cascade (run collector to load real exports)',
-    note: {
-      text: 'The cited Le Monde article states the opposite of the claim made in this post.',
-      created_iso: '2026-03-02T14:00:00Z',
-      first_shown_iso: '2026-03-02T15:10:00Z',
-    },
-  },
-  nodes: [
-    {
-      id: 'web:demo1',
-      kind: 'source',
-      platform: 'web',
-      lane: 'press',
-      time_iso: '2026-03-02T08:10:00Z',
-      created_ms: 1772439000000,
-      title: 'Rapport officiel : les chiffres réels publiés ce matin',
-      text: 'Rapport officiel : les chiffres réels publiés ce matin.',
-      author: 'lemonde.fr',
-      metrics: { likes: 0, retweets: 0, quotes: 0, replies: 0, views: 0 },
-      image: null,
-      url: 'https://lemonde.fr',
-      has_note: false,
-      discovery_order: 2,
-      role: 'origin',
-    },
-    {
-      id: 'x:1001',
-      kind: 'post',
-      platform: 'x',
-      lane: 'x',
-      time_iso: '2026-03-02T09:15:00Z',
-      created_ms: 1772442900000,
-      title: 'Regardez ce que révèle cet article du Monde…',
-      text: 'Regardez ce que révèle cet article du Monde…',
-      author: 'Compte X #1',
-      metrics: { likes: 420, retweets: 180, quotes: 30, replies: 50, views: 21000 },
-      image: null,
-      url: 'https://x.com/i/web/status/1001',
-      has_note: false,
-      discovery_order: 1,
-      role: 'patient_zero_x',
-    },
-    {
-      id: 'x:1002',
-      kind: 'post',
-      platform: 'x',
-      lane: 'x',
-      time_iso: '2026-03-02T10:45:00Z',
-      created_ms: 1772448300000,
-      title: 'SCANDALE : le gouvernement cache la vérité selon Le Monde !',
-      text: 'SCANDALE : le gouvernement cache la vérité selon Le Monde !',
-      author: 'ComptePublicFR',
-      metrics: { likes: 1240, retweets: 430, quotes: 85, replies: 112, views: 98000 },
-      image: null,
-      url: 'https://x.com/i/web/status/1002',
-      has_note: true,
-      discovery_order: 0,
-      role: 'seed',
-    },
-  ],
-  edges: [
-    {
-      id: 'QUOTES:x:1001->x:1002',
-      source: 'x:1001',
-      target: 'x:1002',
-      type: 'QUOTES',
-      delta_t_ms: 5400000,
-      confidence: 1.0,
-      weight: 3.2,
-    },
-  ],
-  events: [],
-};
+type AppMode = 'landing' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard';
 
-function ObservatoryCanvas() {
-  const { fitView } = useReactFlow();
-  const [appMode, setAppMode] = useState<'universe' | 'case'>('universe');
-  const [universeReset, setUniverseReset] = useState<number>(0);
+function parseLocation(): { mode: AppMode; lens: MapLens } {
+  const params = new URLSearchParams(window.location.search);
+  const view = params.get('view');
+  const lensParam = params.get('lens');
+  const lens: MapLens = lensParam === 'race' || lensParam === 'ai' ? lensParam : 'network';
+  if (view === 'ai-field') return { mode: 'universe', lens: 'ai' };
+  if (view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard') {
+    return { mode: view, lens };
+  }
+  return { mode: 'landing', lens };
+}
+
+export default function App() {
+  const initial = parseLocation();
+  const [appMode, setAppMode] = useState<AppMode>(initial.mode);
+  const [mapLens, setMapLens] = useState<MapLens>(initial.lens);
   const [availableFiles, setAvailableFiles] = useState<string[]>([]);
-  const [selectedFile, setSelectedFile] = useState<string>('__sample__');
-  const [graph, setGraph] = useState<CaseGraph>(SAMPLE_GRAPH);
-
-  const [expandedClusters, setExpandedClusters] = useState<Set<string>>(() => new Set());
-  const [layoutVersion, setLayoutVersion] = useState<number>(0);
-
-  const [rfNodes, setRfNodes, onNodesChange] = useNodesState<Node>([]);
-  const [allEdges, setAllEdges] = useState<Edge[]>([]);
-  const [events, setEvents] = useState<GraphEvent[]>([]);
-
-  const [stepIndex, setStepIndex] = useState<number>(0);
-  const [playing, setPlaying] = useState<boolean>(true);
-  const [speed, setSpeed] = useState<number>(1.5);
-  const [expandedNodeId, setExpandedNodeId] = useState<string | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const timerRef = useRef<number | null>(null);
-  const isClusterToggleRef = useRef<boolean>(false);
-  const homePositionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
-  const draggingIdRef = useRef<string | null>(null);
-  const expandedIdRef = useRef<string | null>(null);
-  const rafRef = useRef<number | null>(null);
-
-  expandedIdRef.current = expandedNodeId;
-
-  const wakePhysics = useCallback(() => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    let frames = 0;
-    const tick = () => {
-      frames += 1;
-      let shouldContinue = false;
-      setRfNodes((prev) => {
-        if (prev.length === 0) return prev;
-        const { nextNodes, maxMove } = stepRepulsion(
-          prev,
-          homePositionsRef.current,
-          expandedIdRef.current,
-          draggingIdRef.current
-        );
-        shouldContinue = (maxMove > 0.22 && frames < 95) || draggingIdRef.current !== null;
-        return nextNodes;
-      });
-      if (shouldContinue) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        rafRef.current = null;
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }, [setRfNodes]);
+  const [selectedFile, setSelectedFile] = useState<string | null>(null);
+  const [graph, setGraph] = useState<CaseGraph | null>(null);
+  const [titles, setTitles] = useState<Record<string, string>>({});
+  const [curtain, setCurtain] = useState<{ x: number; y: number } | null>(null);
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const [aiCaseTarget, setAiCaseTarget] = useState<{ caseId?: string | null; signalId?: string | null }>({});
+  const [aiSubmissions, setAiSubmissions] = useState<AiUserSubmission[]>([]);
+  const [caseSubmitter, setCaseSubmitter] = useState<{ open: boolean; caseId?: string }>({ open: false });
+  const [aiAtlas, setAiAtlas] = useState<AiAtlasData | null>(null);
+  const skipNextPushRef = useRef(true);
 
   useEffect(() => {
+    const onPopState = () => {
+      skipNextPushRef.current = true;
+      const next = parseLocation();
+      setAppMode(next.mode);
+      setMapLens(next.lens);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (appMode === 'landing') {
+      url.searchParams.delete('view');
+      url.searchParams.delete('lens');
+    } else {
+      url.searchParams.set('view', appMode);
+      if (appMode === 'universe') url.searchParams.set('lens', mapLens);
+      else url.searchParams.delete('lens');
+    }
+    const nextSearch = url.searchParams.toString();
+    const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`;
+    const curUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (skipNextPushRef.current) {
+      skipNextPushRef.current = false;
+      if (nextUrl !== curUrl) window.history.replaceState(null, '', nextUrl);
+      return;
+    }
+    if (nextUrl !== curUrl) window.history.pushState(null, '', nextUrl);
+  }, [appMode, mapLens]);
+
+  useEffect(() => {
+    if (!caseSubmitter.open || aiAtlas) return;
+    let live = true;
+    Promise.all([
+      fetch('/ai/ai_atlas.json').then((r) => (r.ok ? (r.json() as Promise<AiAtlasData>) : null)),
+      fetchPublicXHandles(),
+    ])
+      .then(([rawAtlas, publicHandles]) => {
+        if (!live || !rawAtlas) return;
+        setAiAtlas(sanitizeAtlasForPrivacy(rawAtlas, publicHandles));
+      })
+      .catch(() => { });
     return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      live = false;
     };
+  }, [caseSubmitter.open, aiAtlas]);
+
+  const addAiSubmission = useCallback((sub: AiUserSubmission) => {
+    setAiSubmissions((prev) => [sub, ...prev]);
   }, []);
 
-  useEffect(() => {
-    wakePhysics();
-  }, [expandedNodeId, wakePhysics]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setExpandedNodeId(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+  const removeAiSubmission = useCallback((id: string) => {
+    setAiSubmissions((prev) => prev.filter((s) => s.id !== id));
   }, []);
 
-  // Discover exported cases
+  const openAiCase = useCallback((caseId: string, signalId?: string) => {
+    setAiCaseTarget({ caseId, signalId: signalId ?? null });
+    setAppMode('ai-case');
+  }, []);
+
+  /* the hand-off from the landing: a circle grows from the button, the map opens underneath */
+  const explore = useCallback((from?: { x: number; y: number }) => {
+    if (!from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setAppMode('universe');
+    setCurtain(from);
+  }, []);
+  useLayoutEffect(() => {
+    const el = curtainRef.current;
+    if (!curtain || !el) return;
+    const r = Math.hypot(Math.max(curtain.x, window.innerWidth - curtain.x), Math.max(curtain.y, window.innerHeight - curtain.y));
+    const tl = gsap
+      .timeline({ onComplete: () => setCurtain(null) })
+      .fromTo(el, { clipPath: `circle(0px at ${curtain.x}px ${curtain.y}px)` }, { clipPath: `circle(${r}px at ${curtain.x}px ${curtain.y}px)`, duration: 0.6, ease: 'power3.inOut' })
+      // Vigie hops from the button into the middle of the growing circle
+      .from(el.querySelector('.ld-curtain-in'), { x: curtain.x - window.innerWidth / 2, y: curtain.y - window.innerHeight / 2, scale: 0.5, opacity: 0, duration: 0.55, ease: 'back.out(1.6)' }, 0.1)
+      .call(() => setAppMode('universe'), undefined, 0.65)
+      .to(el, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 0.95);
+    return () => {
+      tl.kill();
+    };
+  }, [curtain]);
+
+  // Discover exported cases, and their titles for the case picker
   useEffect(() => {
     fetch('/exports/index.json')
       .then((r) => (r.ok ? r.json() : []))
       .then((list: string[]) => {
-        if (Array.isArray(list) && list.length > 0) {
-          setAvailableFiles(list);
-          setSelectedFile(list[0]);
-        }
+        if (!Array.isArray(list) || list.length === 0) return;
+        setAvailableFiles(list);
+        setSelectedFile((prev) => prev ?? list.find((f) => f === `${HERO_CASE_ID}.graph.json`) ?? list[0]);
+        Promise.all(
+          list.map((f) =>
+            fetch(`/exports/${f}`)
+              .then((r) => r.json())
+              .then((g: CaseGraph) => [f, g.case.title] as const)
+              .catch(() => [f, f.replace('.graph.json', '')] as const)
+          )
+        ).then((pairs) => setTitles(Object.fromEntries(pairs)));
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
-  // Load selected case
+  // Load the selected case
   useEffect(() => {
-    setExpandedClusters(new Set());
-    setExpandedNodeId(null);
-    if (selectedFile === '__sample__') {
-      setGraph(SAMPLE_GRAPH);
-      return;
-    }
+    if (!selectedFile) return;
+    let live = true;
     fetch(`/exports/${selectedFile}`)
       .then((r) => r.json())
-      .then((g: CaseGraph) => setGraph(g))
-      .catch(() => setGraph(SAMPLE_GRAPH));
+      .then((g: CaseGraph) => live && setGraph(g))
+      .catch(() => live && setGraph(null));
+    return () => {
+      live = false;
+    };
   }, [selectedFile]);
 
-  const handleToggleCluster = useCallback((clusterId: string) => {
-    isClusterToggleRef.current = true;
-    setExpandedClusters((prev) => {
-      const next = new Set(prev);
-      if (next.has(clusterId)) next.delete(clusterId);
-      else next.add(clusterId);
-      return next;
-    });
-  }, []);
+  const openCase = useCallback(
+    (fileOrId: string) => {
+      const file = fileOrId.endsWith('.graph.json')
+        ? fileOrId
+        : availableFiles.find((f) => f.startsWith(`${fileOrId}.`)) ?? `${fileOrId}.graph.json`;
+      setSelectedFile(file);
+      setAppMode('case');
+    },
+    [availableFiles]
+  );
 
-  // Build layout whenever graph, expandedClusters, or layoutVersion changes
-  useEffect(() => {
-    const built = buildEditorialLayout(graph, expandedClusters, handleToggleCluster);
-
-    setRfNodes((prevNodes) => {
-      // Preserve dragged positions when toggling a cluster; reset positions when switching cases or clicking Reset Layout
-      if (isClusterToggleRef.current && prevNodes.length > 0) {
-        const prevPos = new Map(prevNodes.map((n) => [n.id, n.position]));
-        const merged = built.nodes.map((n) => ({
-          ...n,
-          position: prevPos.get(n.id) || n.position,
-        }));
-        built.nodes.forEach((n) => {
-          if (!homePositionsRef.current.has(n.id)) {
-            homePositionsRef.current.set(n.id, { ...n.position });
-          }
-        });
-        return merged;
-      }
-      homePositionsRef.current = new Map(built.nodes.map((n) => [n.id, { ...n.position }]));
-      return built.nodes;
-    });
-
-    setAllEdges(built.edges);
-    setEvents(built.events);
-
-    if (isClusterToggleRef.current) {
-      // Immediately reveal expanded cluster mini-cards without restarting animation
-      setStepIndex(built.events.length);
-      setPlaying(false);
-      isClusterToggleRef.current = false;
-      setTimeout(() => {
-        wakePhysics();
-        fitView({ padding: 0.14, duration: 320 });
-      }, 40);
-    } else {
-      setStepIndex(0);
-      setPlaying(true);
-      setTimeout(() => {
-        wakePhysics();
-        fitView({ padding: 0.16, duration: 350 });
-      }, 60);
-    }
-  }, [graph, expandedClusters, layoutVersion, handleToggleCluster, setRfNodes, fitView, wakePhysics]);
-
-  // Assembly animation timer
-  const totalEvents = events.length;
-  useEffect(() => {
-    if (!playing || stepIndex >= totalEvents) {
-      if (stepIndex >= totalEvents && playing) setPlaying(false);
-      return;
-    }
-    const intervalMs = Math.max(50, Math.round(230 / speed));
-    timerRef.current = window.setTimeout(() => {
-      setStepIndex((prev) => Math.min(totalEvents, prev + 1));
-    }, intervalMs);
-
-    return () => {
-      if (timerRef.current !== null) clearTimeout(timerRef.current);
-    };
-  }, [playing, stepIndex, totalEvents, speed]);
-
-  const focusId = hoveredId || expandedNodeId || null;
-
-  const { visibleNodes, visibleEdges } = useMemo(() => {
-    const activeNodeIds = new Set<string>();
-    const activeEdgeIds = new Set<string>();
-    const limit = Math.min(stepIndex, events.length);
-    for (let i = 0; i < limit; i++) {
-      const ev = events[i];
-      if (ev.op === 'add_node') activeNodeIds.add(ev.id);
-      else if (ev.op === 'add_edge') activeEdgeIds.add(ev.id);
-    }
-
-    const vEdges = allEdges.filter((e) => activeEdgeIds.has(e.id));
-
-    let highlightIds: Set<string> | null = null;
-    if (focusId) {
-      highlightIds = new Set([focusId]);
-      for (const e of vEdges) {
-        if (e.source === focusId) highlightIds.add(e.target);
-        if (e.target === focusId) highlightIds.add(e.source);
-      }
-    }
-
-    const vNodes = rfNodes
-      .filter((n) => activeNodeIds.has(n.id))
-      .map((n) => {
-        if (n.type === 'stage') return n;
-        const isExpanded = n.id === expandedNodeId;
-        return {
-          ...n,
-          zIndex: isExpanded ? 100 : 1,
-          data: {
-            ...n.data,
-            expanded: isExpanded,
-            dimmed: highlightIds ? !highlightIds.has(n.id) : false,
-          },
-        };
-      });
-
-    const styledEdges = vEdges.map((e) => ({
-      ...e,
-      style: highlightIds
-        ? { opacity: e.source === focusId || e.target === focusId ? 1 : 0.14 }
-        : undefined,
-    }));
-
-    return { visibleNodes: vNodes, visibleEdges: styledEdges };
-  }, [rfNodes, allEdges, events, stepIndex, focusId, expandedNodeId]);
-
-  const handleRestart = useCallback(() => {
-    setStepIndex(0);
-    setPlaying(true);
-  }, []);
-
-  const handleSkipEnd = useCallback(() => {
-    setPlaying(false);
-    setStepIndex(totalEvents);
-  }, [totalEvents]);
-
-  const handleResetLayout = useCallback(() => {
-    if (appMode === 'universe') {
-      setUniverseReset((v) => v + 1);
-      return;
-    }
-    isClusterToggleRef.current = false;
-    setExpandedClusters(new Set());
-    setExpandedNodeId(null);
-    setLayoutVersion((v) => v + 1);
-  }, [appMode]);
-
-  const handleOpenCaseFromUniverse = useCallback((file: string) => {
-    setSelectedFile(file);
-    setAppMode('case');
-  }, []);
+  const tab = (mode: AppMode, label: string, active = appMode === mode) => (
+    <button
+      onClick={() => setAppMode(mode)}
+      aria-current={active ? 'page' : undefined}
+      className={`press shrink-0 px-3 py-1.5 rounded-[4px] font-['Barlow_Condensed'] text-[16px] font-semibold cursor-pointer ${active ? 'bg-[#1C1C1C] text-white' : 'text-[#5E5E5E] hover:text-[#1C1C1C]'
+        }`}
+    >
+      {label}
+    </button>
+  );
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0A0C10] text-white overflow-hidden">
-      {/* Modern, Uncluttered Header */}
-      <header className="h-16 px-6 border-b border-white/10 bg-[#0D1118]/95 backdrop-blur flex items-center justify-between gap-4 shrink-0 z-20">
-        {/* Left: Brand & Active Title */}
-        <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-3 h-3 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8] shrink-0" />
-          <div className="min-w-0">
-            <div className="text-[15px] font-bold tracking-tight text-white truncate">
-              {appMode === 'universe' ? 'Narrative Observatory France' : graph.case.title}
-            </div>
-            <div className="text-xs text-[#8A94A6] truncate">
-              {appMode === 'universe'
-                ? 'Interactive Narrative Constellation · Drag systems or click any orb to inspect'
-                : 'Drag cards to rearrange · Click any card to read inline · Click orb to expand spread'}
-            </div>
-          </div>
-        </div>
-
-        {/* Center: Universe | Case View Pill Toggle */}
-        <div className="flex items-center bg-[#141A26] border border-white/12 rounded-full p-1 shrink-0">
-          <button
-            onClick={() => setAppMode('universe')}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-              appMode === 'universe'
-                ? 'bg-[#2997FF] text-white shadow-[0_0_16px_rgba(41,151,255,0.45)]'
-                : 'text-[#94A3B8] hover:text-white'
-            }`}
-          >
-            Universe
-          </button>
-          <button
-            onClick={() => setAppMode('case')}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-              appMode === 'case'
-                ? 'bg-[#2997FF] text-white shadow-[0_0_16px_rgba(41,151,255,0.45)]'
-                : 'text-[#94A3B8] hover:text-white'
-            }`}
-          >
-            Case View
-          </button>
-        </div>
-
-        {/* Right: Context-specific Controls */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {appMode === 'universe' ? (
-            <>
-              <span className="px-3 py-1.5 rounded-full bg-[#141A26] border border-white/10 text-xs font-medium text-[#CBD5E1]">
-                All · {availableFiles.length || 1} Cases
-              </span>
-              <span className="px-3 py-1.5 rounded-full bg-[#141A26] border border-white/10 text-xs font-mono-label text-[#94A3B8]">
-                Oct–Nov 2026
-              </span>
+    <div className="h-dvh w-screen flex flex-col overflow-hidden bg-white text-[#1C1C1C]">
+      <header className="h-14 px-3 sm:px-5 border-b border-[#DEDED9] bg-white flex items-center gap-3 sm:gap-6 shrink-0 z-20 min-w-0">
+        <button onClick={() => setAppMode('landing')} className="press flex items-center gap-2.5 min-w-0 shrink-0 cursor-pointer rounded-[4px]" aria-label="Narrative Observatory, home">
+          <span className="w-6 h-6 rounded-full border-[5px] border-[#1C1C1C] shrink-0" aria-hidden="true" />
+          <span className="text-[17px] font-bold truncate hidden sm:inline">Narrative Observatory</span>
+        </button>
+        <nav aria-label="Surfaces" className={`flex items-center gap-1.5 min-w-0 overflow-x-auto ${appMode === 'landing' ? 'hidden' : ''}`}>
+          {tab('universe', 'Map', appMode === 'universe')}
+          {tab('case', 'Cases', appMode === 'case' || appMode === 'ai-case')}
+          {tab('switchboard', 'Switchboard', appMode === 'switchboard')}
+          {tab('guard', 'Vigie guard', appMode === 'guard')}
+        </nav>
+        <div className="ml-auto flex items-center gap-2 shrink-0 min-w-0">
+          {appMode === 'landing' && (
+            <button onClick={() => setAppMode('universe')} className="press h-9 px-4 rounded-[4px] bg-[#1C1C1C] text-white text-[15px] font-bold cursor-pointer">
+              Open the map ›
+            </button>
+          )}
+          {(appMode === 'case' || appMode === 'ai-case') && (
+            <div className="inline-flex p-0.5 gap-0.5 border border-[#DEDED9] rounded-[6px] bg-[#F4F4F2] shrink-0" role="tablist" aria-label="Case layer">
               <button
-                onClick={handleResetLayout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141A26] border border-white/12 text-xs font-medium text-[#CBD5E1] hover:text-white hover:border-white/25 transition-colors cursor-pointer"
+                type="button"
+                role="tab"
+                aria-selected={appMode === 'case'}
+                onClick={() => setAppMode('case')}
+                className={`press h-7 px-2.5 rounded-[4px] font-['Barlow_Condensed'] text-[14px] font-semibold cursor-pointer ${appMode === 'case' ? 'bg-[#1C1C1C] text-white' : 'text-[#5E5E5E] hover:text-[#1C1C1C]'
+                  }`}
               >
-                <LayoutGrid className="w-3.5 h-3.5" /> Reset
+                Verified
               </button>
-            </>
-          ) : (
-            <>
-              <select
-                value={selectedFile}
-                onChange={(e) => setSelectedFile(e.target.value)}
-                aria-label="Select case"
-                className="bg-[#141A26] border border-white/12 rounded-lg px-3 py-2 text-xs font-medium text-white focus:outline-none focus:border-[#2997FF] cursor-pointer"
-              >
-                {availableFiles.length === 0 && (
-                  <option value="__sample__">Demo Cascade</option>
-                )}
-                {availableFiles.map((f) => (
-                  <option key={f} value={f}>
-                    Case: {f.replace('.graph.json', '')}
-                  </option>
-                ))}
-              </select>
-
               <button
-                onClick={handleResetLayout}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#141A26] border border-white/12 text-xs font-medium text-[#CBD5E1] hover:text-white hover:border-white/25 transition-colors cursor-pointer"
-                title="Snap all cards back to default layout"
+                type="button"
+                role="tab"
+                aria-selected={appMode === 'ai-case'}
+                onClick={() => openAiCase(selectedFile?.replace('.graph.json', '') ?? HERO_CASE_ID)}
+                className={`press h-7 px-2.5 rounded-[4px] font-['Barlow_Condensed'] text-[14px] font-semibold cursor-pointer ${appMode === 'ai-case' ? 'bg-[#1C1C1C] text-white' : 'text-[#5E5E5E] hover:text-[#1C1C1C]'
+                  }`}
               >
-                <LayoutGrid className="w-3.5 h-3.5" /> Reset
+                AI Bridges
               </button>
-
-              <div className="flex items-center gap-1 bg-[#141A26] border border-white/12 rounded-lg p-1">
-                <button
-                  onClick={() => {
-                    if (stepIndex >= totalEvents) setStepIndex(0);
-                    setPlaying((p) => !p);
-                  }}
-                  className="p-1.5 rounded-md hover:bg-white/10 text-white transition-colors cursor-pointer"
-                  title={playing ? 'Pause' : 'Play'}
-                >
-                  {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                </button>
-                <button
-                  onClick={handleRestart}
-                  className="p-1.5 rounded-md hover:bg-white/10 text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
-                  title="Replay animation"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={handleSkipEnd}
-                  className="p-1.5 rounded-md hover:bg-white/10 text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
-                  title="Show full timeline"
-                >
-                  <FastForward className="w-4 h-4" />
-                </button>
-                <select
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                  aria-label="Playback speed"
-                  className="bg-transparent px-1.5 py-1 text-xs font-mono-label text-[#94A3B8] focus:outline-none cursor-pointer"
-                >
-                  <option value={0.5}>0.5x</option>
-                  <option value={1}>1x</option>
-                  <option value={1.5}>1.5x</option>
-                  <option value={3}>3x</option>
-                </select>
-              </div>
-            </>
+            </div>
+          )}
+          {appMode === 'case' && availableFiles.length > 0 && (
+            <select
+              value={selectedFile ?? ''}
+              onChange={(e) => setSelectedFile(e.target.value)}
+              aria-label="Case"
+              className="h-[34px] max-w-[180px] sm:max-w-[340px] border border-[#DEDED9] rounded-[4px] px-2.5 bg-[#F4F4F2] text-[15px] font-semibold cursor-pointer"
+            >
+              {availableFiles.map((f) => (
+                <option key={f} value={f}>
+                  {f.replace('.graph.json', '').replace('fr-', '')} · {titles[f] ?? f.replace('.graph.json', '')}
+                </option>
+              ))}
+            </select>
           )}
         </div>
       </header>
 
-      {/* Main Interactive Canvas */}
-      <div className="flex-1 flex min-h-0 relative">
-        {appMode === 'universe' ? (
-          <ReactFlowProvider>
-            <UniverseView
-              availableFiles={availableFiles}
-              onSelectCase={handleOpenCaseFromUniverse}
-              resetToken={universeReset}
+      <main className="flex-1 flex min-h-0 overflow-hidden relative">
+        {appMode === 'landing' ? (
+          <Landing availableFiles={availableFiles} onExplore={explore} onOpenHero={() => openCase(HERO_CASE_ID)} onPlay={() => setAppMode('switchboard')} />
+        ) : appMode === 'universe' ? (
+          <UniverseView
+            availableFiles={availableFiles}
+            onSelectCase={openCase}
+            lens={mapLens}
+            onLensChange={setMapLens}
+            userSubmissions={aiSubmissions}
+            onAddSubmission={addAiSubmission}
+            onRemoveSubmission={removeAiSubmission}
+            onOpenAiCase={openAiCase}
+            onOpenSwitchboard={() => setAppMode('switchboard')}
+          />
+        ) : appMode === 'ai-case' ? (
+          <>
+            <AiCaseView
+              initialCaseId={aiCaseTarget.caseId}
+              initialSignalId={aiCaseTarget.signalId}
+              userSubmissions={aiSubmissions}
+              onOpenField={() => {
+                setMapLens('ai');
+                setAppMode('universe');
+              }}
+              onOpenDeterministicCase={openCase}
+              onOpenSwitchboard={() => setAppMode('switchboard')}
+              onOpenSubmitter={(caseId) => setCaseSubmitter({ open: true, caseId })}
             />
-          </ReactFlowProvider>
+            {caseSubmitter.open && aiAtlas && (
+              <AiFeedSubmitter
+                atlas={aiAtlas}
+                defaultCaseId={caseSubmitter.caseId}
+                onClose={() => setCaseSubmitter({ open: false })}
+                onPublishSubmission={(sub) => {
+                  addAiSubmission(sub);
+                  setCaseSubmitter({ open: false });
+                }}
+              />
+            )}
+          </>
+        ) : appMode === 'switchboard' ? (
+          <SwitchboardView />
+        ) : appMode === 'guard' ? (
+          <GuardView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
+        ) : graph ? (
+          <RouteMapView key={graph.case.id} graph={graph} />
         ) : (
-          <div className="flex-1 h-full">
-            <ReactFlow
-              nodes={visibleNodes}
-              edges={visibleEdges}
-              onNodesChange={onNodesChange}
-              nodeTypes={nodeTypes}
-              edgeTypes={edgeTypes}
-              nodesDraggable={true}
-              onNodeClick={(_, node) => {
-                if (node.type === 'stage' || node.type === 'cluster') return;
-                setExpandedNodeId((prev) => (prev === node.id ? null : node.id));
-              }}
-              onNodeDragStart={(_, node) => {
-                draggingIdRef.current = node.id;
-                wakePhysics();
-              }}
-              onNodeDrag={(_, node) => {
-                homePositionsRef.current.set(node.id, { ...node.position });
-                if (rafRef.current === null) wakePhysics();
-              }}
-              onNodeDragStop={(_, node) => {
-                homePositionsRef.current.set(node.id, { ...node.position });
-                draggingIdRef.current = null;
-                wakePhysics();
-              }}
-              onNodeMouseEnter={(_, node) => {
-                if (node.type !== 'stage') setHoveredId(node.id);
-              }}
-              onNodeMouseLeave={() => setHoveredId(null)}
-              onPaneClick={() => setExpandedNodeId(null)}
-              fitView
-              minZoom={0.25}
-              maxZoom={2}
-              proOptions={{ hideAttribution: true }}
-            >
-              <Background variant={BackgroundVariant.Dots} color="#1E2636" gap={28} size={1.2} />
-              <Controls showInteractive={false} />
-            </ReactFlow>
+          <div className="m-auto flex flex-col items-center gap-2 text-[#5E5E5E]">
+            <Vigie mood="following" size={64} />
+            Loading the case…
           </div>
         )}
-      </div>
+      </main>
+      {curtain && (
+        <div className="ld-curtain" ref={curtainRef} aria-hidden="true">
+          <div className="ld-curtain-in">
+            <Vigie mood="following" tone="light" size={84} />
+            <span>Opening the map…</span>
+          </div>
+        </div>
+      )}
     </div>
-  );
-}
-
-export default function App() {
-  return (
-    <ReactFlowProvider>
-      <ObservatoryCanvas />
-    </ReactFlowProvider>
   );
 }

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie mascot concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bleu: #000091; --bleu-2: #6A6AF4; --bleu-pale: #E3E3FD; --rouge: #E1000F; --ink: #1C1C1C; --mute: #5E5E5E; --paper: #F6F6F3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header { padding: 28px 40px 8px; }
+  h1 { margin: 0; font: 700 34px 'Barlow Condensed', sans-serif; }
+  header p { margin: 8px 0 0; color: var(--mute); max-width: 70ch; line-height: 1.45; }
+  .swatches { display: flex; gap: 10px; margin-top: 14px; }
+  .sw { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
+  .sw i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #0002; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 24px 40px 48px; }
+  .c { border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .stage { height: 340px; display: grid; place-items: center; background: var(--paper); position: relative; }
+  .stage.hero { background: #fff; }
+  .meta { padding: 16px 18px 18px; }
+  .meta h2 { margin: 0; font: 700 24px 'Barlow Condensed', sans-serif; }
+  .meta p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #333; }
+  .small { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #DEDED9; font-size: 13px; color: var(--mute); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1.5px solid var(--ink); border-radius: 999px; font: 700 14px 'Barlow Condensed', sans-serif; color: var(--ink); background: #fff; }
+  .bubble { position: absolute; top: 18px; right: 18px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px 12px 3px 12px; background: #fff; font: 700 16px/1.2 'Barlow Condensed', sans-serif; }
+  .beam { animation: sweep 4s ease-in-out infinite alternate; transform-origin: 130px 92px; }
+  @keyframes sweep { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  .blink { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+  @media (prefers-reduced-motion: reduce) { .beam, .blink { animation: none; } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vigie: three directions for the mascot</h1>
+  <p>Vigie is the lookout: it watches how stories travel and points out where they changed, without ever judging what is true. Palette from the French state's design system colours (Bleu France, white, Rouge Marianne), but no official logo, Marianne or “République Française” block, so the site never passes itself off as a government service.</p>
+  <div class="swatches">
+    <span class="sw"><i style="background:#000091"></i>Bleu France #000091</span>
+    <span class="sw"><i style="background:#6A6AF4"></i>Bleu France 525</span>
+    <span class="sw"><i style="background:#E3E3FD"></i>Bleu pale</span>
+    <span class="sw"><i style="background:#E1000F"></i>Rouge Marianne #E1000F (accent only)</span>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- A · the lookout in the crow's nest -->
+  <section class="c">
+    <div class="stage hero">
+      <span class="bubble">Bonjour! I’m Vigie.<br />I watch how stories travel.</span>
+      <svg width="240" height="300" viewBox="0 0 260 320" aria-label="Vigie in a crow's nest with a spyglass">
+        <!-- mast -->
+        <rect x="124" y="196" width="12" height="124" rx="3" fill="#1C1C1C" />
+        <!-- character -->
+        <g>
+          <!-- striped top (marinière) -->
+          <path d="M 86 196 C 86 160 108 146 130 146 C 152 146 174 160 174 196 Z" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+          <path d="M 90 172 H 170 M 87 184 H 173" stroke="#000091" stroke-width="6" />
+          <!-- scarf -->
+          <path d="M 108 150 Q 130 162 152 150 L 150 160 Q 130 170 110 160 Z" fill="#E1000F" />
+          <path d="M 146 158 l 10 16 l -9 2 Z" fill="#E1000F" />
+          <!-- head -->
+          <circle cx="130" cy="112" r="40" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+          <!-- beret -->
+          <path d="M 90 100 C 92 72 166 66 172 92 C 160 86 108 86 90 100 Z" fill="#000091" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+          <rect x="128" y="70" width="5" height="9" rx="2" fill="#000091" />
+          <!-- eye (the other is at the spyglass) -->
+          <g class="blink"><ellipse cx="114" cy="116" rx="5" ry="6.5" fill="#1C1C1C" /></g>
+          <path d="M 112 134 Q 122 140 132 134" stroke="#1C1C1C" stroke-width="3" fill="none" stroke-linecap="round" />
+          <circle cx="104" cy="128" r="5" fill="#E1000F" opacity=".18" />
+          <!-- spyglass -->
+          <g transform="rotate(-16 150 112)">
+            <rect x="138" y="104" width="30" height="16" rx="3" fill="#1C1C1C" />
+            <rect x="166" y="101" width="28" height="22" rx="3" fill="#000091" stroke="#1C1C1C" stroke-width="3" />
+            <rect x="192" y="98" width="20" height="28" rx="3" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+            <ellipse cx="212" cy="112" rx="4" ry="12" fill="#6A6AF4" stroke="#1C1C1C" stroke-width="2.5" />
+          </g>
+          <!-- hand -->
+          <circle cx="160" cy="132" r="9" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+        </g>
+        <!-- crow's nest -->
+        <path d="M 66 196 H 194 L 182 252 Q 180 260 172 260 H 88 Q 80 260 78 252 Z" fill="#000091" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M 72 214 H 188 M 75 232 H 185" stroke="#6A6AF4" stroke-width="3" />
+        <rect x="58" y="188" width="144" height="16" rx="8" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+      </svg>
+    </div>
+    <div class="meta">
+      <h2>A · The lookout</h2>
+      <p>Literally a <i>vigie</i>: a sailor in the crow's nest with a spyglass, in a striped marinière, beret and a red scarf. Warm, French, and it explains the name at a glance. It can point the spyglass at whatever the page is showing.</p>
+      <div class="small">
+        <span class="pill"><svg width="30" height="30" viewBox="70 60 120 120"><circle cx="130" cy="112" r="40" fill="#fff" stroke="#1C1C1C" stroke-width="5" /><path d="M 90 100 C 92 72 166 66 172 92 C 160 86 108 86 90 100 Z" fill="#000091" stroke="#1C1C1C" stroke-width="5" /><ellipse cx="114" cy="116" rx="7" ry="8.5" fill="#1C1C1C" /><circle cx="146" cy="116" r="10" fill="#000091" stroke="#1C1C1C" stroke-width="5"/></svg>“Attack on Putin’s home”</span>
+        at pill size
+      </div>
+    </div>
+  </section>
+
+  <!-- B · the lighthouse -->
+  <section class="c">
+    <div class="stage hero">
+      <span class="bubble">Bonjour! I’m Vigie.<br />I shed light, I don’t judge.</span>
+      <svg width="240" height="300" viewBox="0 0 260 320" aria-label="Vigie as a small lighthouse with a sweeping beam">
+        <!-- beam -->
+        <g class="beam">
+          <path d="M 130 92 L 252 48 L 252 136 Z" fill="#FFE58A" opacity=".7" />
+          <path d="M 130 92 L 8 48 L 8 136 Z" fill="#FFE58A" opacity=".35" />
+        </g>
+        <!-- roof -->
+        <path d="M 98 70 L 130 36 L 162 70 Z" fill="#E1000F" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <circle cx="130" cy="33" r="5" fill="#1C1C1C" />
+        <!-- lantern room with the face -->
+        <rect x="100" y="70" width="60" height="44" rx="8" fill="#E3E3FD" stroke="#1C1C1C" stroke-width="3" />
+        <g class="blink">
+          <ellipse cx="119" cy="90" rx="5" ry="6.5" fill="#1C1C1C" />
+          <ellipse cx="141" cy="90" rx="5" ry="6.5" fill="#1C1C1C" />
+        </g>
+        <path d="M 122 102 Q 130 108 138 102" stroke="#1C1C1C" stroke-width="3" fill="none" stroke-linecap="round" />
+        <!-- gallery -->
+        <rect x="88" y="112" width="84" height="12" rx="4" fill="#1C1C1C" />
+        <!-- tower: Bleu France and white bands -->
+        <path d="M 104 124 L 156 124 L 172 286 L 88 286 Z" fill="#fff" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M 106.6 150 L 153.4 150 L 158.6 200 L 101.4 200 Z" fill="#000091" />
+        <path d="M 99 226 L 161 226 L 166 266 L 94 266 Z" fill="#000091" />
+        <path d="M 104 124 L 156 124 L 172 286 L 88 286 Z" fill="none" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <rect x="122" y="246" width="16" height="40" rx="8" fill="#1C1C1C" />
+        <!-- rock -->
+        <path d="M 60 286 Q 130 270 200 286 L 206 300 H 54 Z" fill="#1C1C1C" />
+      </svg>
+    </div>
+    <div class="meta">
+      <h2>B · The lighthouse</h2>
+      <p>Vigie as a little lighthouse: Bleu France and white bands, a red lantern roof, a face in the lantern room, and a beam that sweeps. The message fits the product exactly: it lights the way and never judges. The beam can sweep onto whatever the page is explaining.</p>
+      <div class="small">
+        <span class="pill"><svg width="30" height="30" viewBox="84 30 92 92"><path d="M 98 70 L 130 36 L 162 70 Z" fill="#E1000F" stroke="#1C1C1C" stroke-width="5"/><rect x="100" y="70" width="60" height="44" rx="8" fill="#E3E3FD" stroke="#1C1C1C" stroke-width="5"/><ellipse cx="119" cy="90" rx="6" ry="7.5" fill="#1C1C1C"/><ellipse cx="141" cy="90" rx="6" ry="7.5" fill="#1C1C1C"/></svg>Note: 18 drones reported</span>
+        at pill size
+      </div>
+    </div>
+  </section>
+
+  <!-- C · the watchful owl -->
+  <section class="c">
+    <div class="stage hero">
+      <span class="bubble">Bonjour! I’m Vigie.<br />I keep an eye on stories.</span>
+      <svg width="240" height="300" viewBox="0 0 260 320" aria-label="Vigie as an owl with big watchful eyes and a red scarf">
+        <!-- branch -->
+        <path d="M 30 268 Q 130 252 232 270" stroke="#1C1C1C" stroke-width="10" fill="none" stroke-linecap="round" />
+        <!-- body -->
+        <path d="M 130 64 C 186 64 204 120 200 180 C 196 236 168 262 130 262 C 92 262 64 236 60 180 C 56 120 74 64 130 64 Z" fill="#000091" stroke="#1C1C1C" stroke-width="3" />
+        <!-- ear tufts -->
+        <path d="M 84 88 L 78 50 L 108 74 Z" fill="#000091" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M 176 88 L 182 50 L 152 74 Z" fill="#000091" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <!-- belly -->
+        <path d="M 130 150 C 162 150 176 178 172 212 C 168 240 150 252 130 252 C 110 252 92 240 88 212 C 84 178 98 150 130 150 Z" fill="#E3E3FD" />
+        <path d="M 112 190 q 6 6 12 0 M 136 190 q 6 6 12 0 M 124 212 q 6 6 12 0 M 112 232 q 6 6 12 0 M 136 232 q 6 6 12 0" stroke="#6A6AF4" stroke-width="3" fill="none" stroke-linecap="round" />
+        <!-- eyes -->
+        <circle cx="104" cy="118" r="26" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+        <circle cx="156" cy="118" r="26" fill="#fff" stroke="#1C1C1C" stroke-width="3" />
+        <g class="blink">
+          <circle cx="108" cy="120" r="11" fill="#1C1C1C" />
+          <circle cx="160" cy="120" r="11" fill="#1C1C1C" />
+          <circle cx="112" cy="115" r="3.5" fill="#fff" />
+          <circle cx="164" cy="115" r="3.5" fill="#fff" />
+        </g>
+        <!-- beak -->
+        <path d="M 122 140 L 138 140 L 130 156 Z" fill="#FFE58A" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <!-- scarf -->
+        <path d="M 86 160 Q 130 182 174 160 L 172 174 Q 130 194 88 174 Z" fill="#E1000F" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M 160 176 l 14 26 l -14 0 Z" fill="#E1000F" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round" />
+        <!-- feet -->
+        <path d="M 108 262 v 8 M 116 262 v 8 M 144 262 v 8 M 152 262 v 8" stroke="#FFB020" stroke-width="5" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="meta">
+      <h2>C · The owl</h2>
+      <p>An owl in Bleu France with huge watchful eyes and a red scarf. The most “mascot-like” and the most readable when small, but the owl is a common fact-check cliché and its look says “wise judge”, which edges towards verdicts.</p>
+      <div class="small">
+        <span class="pill"><svg width="30" height="30" viewBox="56 46 148 148"><path d="M 130 64 C 186 64 204 120 200 180 C 196 236 168 262 130 262 C 92 262 64 236 60 180 C 56 120 74 64 130 64 Z" fill="#000091"/><circle cx="104" cy="118" r="26" fill="#fff"/><circle cx="156" cy="118" r="26" fill="#fff"/><circle cx="108" cy="120" r="12" fill="#1C1C1C"/><circle cx="160" cy="120" r="12" fill="#1C1C1C"/></svg>Your turn!</span>
+        at pill size
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

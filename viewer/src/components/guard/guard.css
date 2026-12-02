@@ -1,0 +1,8 @@
+/* The guard: page shell around the film (hero and closing board). The film itself is in film/film.css.
+   Tokens come from .ld-root (landing.css). */
+.gd-end .ld-board h2 { max-width: 16ch; }
+
+@media (max-width: 900px) {
+  .gd-hero h1 { font-size: clamp(40px, 11vw, 56px); }
+  .gd-root .ld-stn { display: none; }
+}

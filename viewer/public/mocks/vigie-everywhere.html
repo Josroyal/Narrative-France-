@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie everywhere</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #1C1C1C; --mute: #5E5E5E; --line: #DEDED9; --bleu: #000091; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, sans-serif; color: var(--ink); background: #fff; }
+  header { padding: 26px 40px 4px; }
+  h1 { margin: 0; font: 700 32px 'Barlow Condensed', sans-serif; }
+  header p, .lede { margin: 6px 0 0; color: var(--mute); max-width: 78ch; line-height: 1.45; }
+  h2 { margin: 34px 40px 4px; font: 700 26px 'Barlow Condensed', sans-serif; }
+  .lede { margin: 0 40px 14px; }
+
+  /* ── the game: Switchboard's own 8-bit world ── */
+  .game { margin: 0 40px; padding: 22px; background: #0B1220; border-radius: 10px; color: #DCE3F2; display: grid; grid-template-columns: 300px 1fr; gap: 22px; font-family: 'Pixelify Sans', sans-serif; }
+  .buddy { border: 3px solid #2A3550; background: #121B2E; box-shadow: 4px 4px 0 #000; padding: 16px; display: grid; justify-items: center; gap: 12px; align-content: start; }
+  .buddy .tag { align-self: start; justify-self: start; font: 9px 'Press Start 2P', monospace; color: #8FA0C8; letter-spacing: .04em; }
+  .sprite { image-rendering: pixelated; shape-rendering: crispEdges; }
+  .box { width: 100%; min-height: 64px; padding: 10px 12px; border: 3px solid #DCE3F2; background: #0B1220; box-shadow: 4px 4px 0 #000; font: 600 16px/1.3 'Pixelify Sans', sans-serif; color: #fff; }
+  .meter { width: 100%; display: grid; gap: 6px; font: 9px 'Press Start 2P', monospace; color: #8FA0C8; }
+  .meter i { display: block; height: 12px; border: 3px solid #2A3550; background: linear-gradient(90deg, #6A6AF4 var(--v, 0%), transparent 0); }
+  .desk { display: grid; gap: 14px; align-content: start; }
+  .slips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .slip { border: 3px solid #2A3550; background: #121B2E; padding: 12px; box-shadow: 4px 4px 0 #000; font-size: 15px; line-height: 1.35; }
+  .slip b { display: block; font: 9px 'Press Start 2P', monospace; color: #8FA0C8; margin-bottom: 8px; }
+  .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stamps button { font: 10px/1.4 'Press Start 2P', monospace; color: #fff; background: #1A2440; border: 3px solid #3A4870; box-shadow: 4px 4px 0 #000; padding: 12px 8px; cursor: pointer; }
+  .stamps button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+  .stamps .t { border-color: #E1000F; } .stamps .c { border-color: #1FA36A; }
+  .extra { display: flex; gap: 10px; flex-wrap: wrap; }
+  .extra button { font: 9px 'Press Start 2P', monospace; color: #8FA0C8; background: none; border: 2px dashed #3A4870; padding: 8px 10px; cursor: pointer; }
+  .rules { font-size: 14px; color: #8FA0C8; line-height: 1.45; }
+
+  /* ── the rest of the MVP ── */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 40px 40px; }
+  .card { border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .scene { height: 210px; position: relative; background: #FAFAF7; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .card .txt { padding: 14px 18px 18px; }
+  .card h3 { margin: 0; font: 700 22px 'Barlow Condensed', sans-serif; }
+  .card p { margin: 6px 0 0; line-height: 1.45; color: #333; font-size: 15px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.5; color: #333; font-size: 15px; }
+  .chip { position: absolute; font: 600 12px Barlow, sans-serif; padding: 3px 8px; border-radius: 4px; background: #1C1C1C; color: #fff; }
+  .say { position: absolute; padding: 6px 10px; border: 2px solid var(--ink); border-radius: 10px 10px 10px 2px; background: #fff; font: 700 15px/1.2 'Barlow Condensed', sans-serif; }
+  @media (max-width: 960px) { .game, .grid { grid-template-columns: 1fr; } .slips { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vigie everywhere: the game and the rest of the MVP</h1>
+  <p>A concept page, not built into the app yet. Top: Vigie as your desk buddy in the Switchboard game, redrawn as a pixel sprite so the 8-bit world stays intact (try the stamps; “Unrelated” gets the scissors). Below: where the same character lives in Case View, Universe and the in-between moments.</p>
+</header>
+
+<h2>1 · In the game: your desk buddy</h2>
+<p class="lede">Same character, translated into the game's rules: drawn on a 16×14 pixel grid, moving in whole pixels and stepped frames (no smooth tweens), and the “retelling” outline becomes the game's hard offset shadow. It reacts to <i>what you stamped</i>, never to whether a post is true, and it never tells you that you were right or wrong.</p>
+<div class="game">
+  <div class="buddy">
+    <span class="tag">VIGIE · DESK BUDDY</span>
+    <svg class="sprite" id="sprite" width="240" height="160" viewBox="-2 -3 30 20"></svg>
+    <div class="box" id="line">Morning, operator. Two posts just came in.</div>
+    <div class="meter">FOCUS STREAK ×<span id="streak">0</span><i id="bar"></i></div>
+  </div>
+  <div class="desk">
+    <div class="slips">
+      <div class="slip"><b>POST 1 · TELEGRAM</b>89 drones intercepted overnight, 18 of them over the Novgorod region.</div>
+      <div class="slip"><b>POST 2 · X</b><span lang="fr">L’Ukraine aurait tenté d’ASSASSINER Vladimir Poutine en visant sa résidence…</span></div>
+    </div>
+    <div class="stamps">
+      <button data-r="same">1 · SAME STORY</button>
+      <button class="t" data-r="twisted">2 · TWISTED</button>
+      <button class="c" data-r="calls">3 · CALLS IT OUT</button>
+      <button data-r="unrelated">4 · UNRELATED</button>
+    </div>
+    <div class="extra">
+      <button data-r="streak">▶ 3 stamps in a row</button>
+      <button data-r="decoy">▶ decoy spotted</button>
+      <button data-r="shift">▶ shift complete</button>
+      <button data-r="idle">▶ idle at the desk</button>
+    </div>
+    <p class="rules">
+      How it gamifies, honestly: the <b>focus streak</b> counts stamps made with attention (you opened both posts, you tapped the changed words on a “twisted”), not “correct answers”. Spotting a planted <b>decoy</b> is the one thing Vigie can cheer as a catch, because decoys are ours. End of shift: Vigie stamps your ID card with how many links you helped confirm once three groups agreed.
+    </p>
+  </div>
+</div>
+
+<h2>2 · Across the rest of the MVP</h2>
+<p class="lede">The same Vigie as the landing, running on the same rig, so a jury member meets one character from the front door to the last screen. Each scene loops on its own.</p>
+<div class="grid" id="grid"></div>
+
+<script type="module">
+import { makeRig, gsap } from './vigie-rig.js';
+/* ── pixel Vigie ── */
+const MASK = [
+  '.....XXXXXX.....',
+  '...XXXXXXXXXX...',
+  '..XXXXXXXXXXXX..',
+  '.XXXXXXXXXXXXXX.',
+  '.XXXXXXXXXXXXXX.',
+  'XXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXX',
+  '.XXXXXXXXXXXXXX.',
+  '.XXXXXXXXXXXXXX.',
+  '..XXXXXXXXXXXX..',
+  '.XXXXXXXXXXXX...',
+  '.XX..XXXXXX.....',
+  'XX..............',
+];
+const FACE = {
+  open:   { eyes: [[5,4],[5,5],[5,6],[6,4],[6,5],[6,6],[9,4],[9,5],[9,6],[10,4],[10,5],[10,6]] },
+  blink:  { eyes: [[5,6],[6,6],[9,6],[10,6]] },
+  wide:   { eyes: [[4,4],[5,4],[6,4],[4,5],[5,5],[6,5],[4,6],[5,6],[6,6],[9,4],[10,4],[11,4],[9,5],[10,5],[11,5],[9,6],[10,6],[11,6]], brows: [[3,2],[4,2],[11,2],[12,2],[5,1],[10,1]] },
+  happy:  { eyes: [[4,6],[5,5],[6,5],[7,6],[8,6],[9,5],[10,5],[11,6]] },
+  squint: { eyes: [[5,5],[6,5],[9,5],[10,5]] },
+  away:   { eyes: [[4,4],[4,5],[4,6],[5,4],[5,5],[5,6],[8,4],[8,5],[8,6],[9,4],[9,5],[9,6]] },
+  wink:   { eyes: [[5,4],[5,5],[5,6],[6,4],[6,5],[6,6],[9,6],[10,6],[11,5]] },
+};
+const FRONT = '#6A6AF4', SHADOW = '#000091', RED = '#E1000F', GREEN = '#1FA36A';
+const sprite = document.getElementById('sprite');
+const st = { face: 'open', dx: 1, dy: 1, shadow: SHADOW, y: 0, x: 0, tick: false, spark: 0, sc: null, thread: null };
+// scissors, drawn from (17,3): two blades meeting at a pivot, yellow handles. 'open' and 'shut' frames.
+const SC = {
+  open: { blade: [[0,0],[1,1],[2,2],[6,0],[5,1],[4,2]], handle: [[1,4],[2,4],[1,5],[2,5],[4,4],[5,4],[4,5],[5,5]] },
+  shut: { blade: [[3,0],[3,1],[3,2]], handle: [[2,4],[2,5],[1,5],[4,4],[4,5],[5,5]] },
+};
+function draw() {
+  const px = (x, y, c) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+  let out = '';
+  const ox = st.x, oy = st.y;
+  if (st.dx || st.dy) MASK.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'X') out += px(x + st.dx + ox, y + st.dy + oy, st.shadow); }));
+  MASK.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'X') out += px(x + ox, y + oy, FRONT); }));
+  const f = FACE[st.face];
+  f.eyes.forEach(([x, y]) => out += px(x + ox, y + 1 + oy, '#fff'));
+  (f.brows || []).forEach(([x, y]) => out += px(x + ox, y + 1 + oy, '#fff'));
+  if (st.tick) [[13,10],[14,11],[15,10],[16,9],[17,8]].forEach(([x, y]) => out += px(x + ox, y + oy, GREEN));
+  if (st.spark) [[-1,-1],[16,-2],[17,3],[-2,5]].forEach(([x, y], i) => { if ((st.spark + i) % 2) out += px(x, y, '#FFD23F'); });
+  if (st.thread) for (let x = 15; x <= 27; x++) {
+    if (st.thread.cut && x === 20) continue;
+    const right = st.thread.cut && x > 20;
+    if (right && st.thread.drop > 4) continue;
+    if (x % 2) out += px(x, 6 + (right ? st.thread.drop : 0), '#8FA0C8');
+  }
+  if (st.sc) { const f = SC[st.sc]; f.blade.forEach(([x, y]) => out += px(17 + x, 3 + y, '#DCE3F2')); out += px(20, 6, '#DCE3F2'); f.handle.forEach(([x, y]) => out += px(17 + x, 3 + y + 3, '#FFD23F')); }
+  sprite.innerHTML = out;
+}
+// stepped animation: a list of frames, each a patch to the state and a hold in ms
+let timer = null;
+function play(frames, loop = false) {
+  clearTimeout(timer);
+  let i = 0;
+  const next = () => {
+    if (i >= frames.length) { if (loop) i = 0; else return; }
+    const [patch, ms] = frames[i++];
+    Object.assign(st, patch); draw();
+    timer = setTimeout(next, ms);
+  };
+  next();
+}
+const base = { face: 'open', dx: 1, dy: 1, shadow: SHADOW, y: 0, x: 0, tick: false, spark: 0, sc: null, thread: null };
+const line = document.getElementById('line');
+let streak = 0;
+const setStreak = (n) => { streak = n; document.getElementById('streak').textContent = n; document.getElementById('bar').style.setProperty('--v', Math.min(100, n * 20) + '%'); };
+const REACT = {
+  same: ['Same story. Logged.', [[{ ...base, y: 1 }, 110], [{ y: 0 }, 110], [{ y: 1 }, 110], [{ y: 0 }, 400], [{ face: 'blink' }, 90], [{ face: 'open' }, 0]]],
+  twisted: ['TWISTED! Tap the words that changed.', [[{ ...base, face: 'wide', dx: 2, dy: 2, shadow: RED }, 120], [{ dx: 3 }, 80], [{ dx: 2 }, 80], [{ dx: 3 }, 80], [{ dx: 2 }, 80], [{ dx: 3 }, 80], [{ dx: 2 }, 600]]],
+  calls: ['It calls it out. Linked to Post 1.', [[{ ...base, face: 'happy', y: -1 }, 100], [{ y: -2, dx: 0, dy: 0 }, 120], [{ y: -1 }, 100], [{ y: 0, tick: true }, 900]]],
+  unrelated: ['Not the same story. Snip! Link cut.', [[{ ...base, face: 'squint', sc: 'open', thread: { cut: false, drop: 0 } }, 300], [{ sc: 'shut' }, 120], [{ sc: 'open' }, 160], [{ sc: 'shut', thread: { cut: true, drop: 0 } }, 160], [{ sc: 'open', thread: { cut: true, drop: 1 } }, 90], [{ thread: { cut: true, drop: 2 } }, 90], [{ thread: { cut: true, drop: 3 } }, 90], [{ thread: { cut: true, drop: 5 } }, 200], [{ sc: null, face: 'away', x: -1 }, 400], [{ face: 'open', x: 0, thread: null }, 0]]],
+  streak: ['3 in a row! Your focus is on fire.', [[{ ...base, face: 'happy', y: -2, spark: 1 }, 120], [{ y: 0, spark: 2 }, 120], [{ y: -2, spark: 3 }, 120], [{ y: 0, spark: 4 }, 120], [{ spark: 0 }, 0]]],
+  decoy: ['Ha, that was one of our decoys. Good eye.', [[{ ...base, face: 'wink' }, 700], [{ face: 'open' }, 0]]],
+  shift: ['Shift done. 4 links sent for confirmation.', [[{ ...base, face: 'happy', dx: 0, dy: 0, tick: true, spark: 1 }, 140], [{ spark: 2, y: -1 }, 140], [{ spark: 3, y: 0 }, 140], [{ spark: 4, y: -1 }, 140], [{ spark: 0, y: 0 }, 0]]],
+  idle: ['Your desk, operator. Take your time.', [[{ ...base, face: 'away', x: -1 }, 600], [{ face: 'open', x: 1 }, 600], [{ x: 0 }, 300], [{ face: 'blink' }, 90], [{ face: 'open' }, 0]]],
+};
+document.querySelector('.desk').addEventListener('click', (e) => {
+  const r = e.target.closest('button')?.dataset.r;
+  if (!r) return;
+  const [text, frames] = REACT[r];
+  line.textContent = text;
+  play(frames);
+  if (['same', 'twisted', 'calls', 'unrelated'].includes(r)) setStreak(streak + 1);
+  if (r === 'streak') setStreak(3);
+  if (r === 'shift') setStreak(0);
+});
+draw();
+// it blinks on its own, in two frames
+setInterval(() => { if (st.face === 'open') { st.face = 'blink'; draw(); setTimeout(() => { if (st.face === 'blink') { st.face = 'open'; draw(); } }, 110); } }, 3400);
+
+/* ── the other screens, animated with the same rig as the landing ── */
+const CARDS = [
+  {
+    name: 'Case View: Vigie rides the route',
+    scene: `<svg width="100%" height="210" style="position:absolute;inset:0"><path d="M 40 160 H 200" stroke="#1C1C1C" stroke-width="4" fill="none"/><path d="M 200 160 L 250 100 H 330" stroke="#E1000F" stroke-width="4" fill="none"/><path d="M 330 100 H 460" stroke="#1C1C1C" stroke-width="4" fill="none"/>${[[40,160,'#1C1C1C'],[200,160,'#1C1C1C'],[330,100,'#1C1C1C'],[460,100,'#0E7C55']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${c}" stroke-width="4"/>`).join('')}</svg>
+      <span class="chip" style="left:16px;top:176px">TELEGRAM 04:44</span><span class="chip" style="left:214px;top:160px;background:#E1000F">CONTEXT CUT · 10.6 h</span><span class="chip" style="left:440px;top:118px;background:#0E7C55">NOTE</span>
+      <div class="rig" style="position:absolute;left:0;top:0;width:58px;height:52px"></div><div class="say" style="left:0;top:0;opacity:0"></div>`,
+    text: 'Vigie replaces the plain token as the replay playhead: it walks the line from station to station, turns <b>twisted</b> on the red cut and <b>noted</b> when it reaches the Note. Scrubbing the timeline scrubs its mood with it. When the replay ends it turns <b>inviting</b> towards “Open the map”.',
+    play(el, rig) {
+      const box = el.querySelector('.rig'), say = el.querySelector('.say');
+      const at = (x, y) => ({ x: x - 26, y: y - 58 });
+      const line = (t, x, y) => () => { say.textContent = t; gsap.fromTo(say, { opacity: 0, x: x, y: y - 6 }, { opacity: 1, y, duration: 0.25 }); };
+      gsap.set(box, at(40, 160));
+      return gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
+        .call(() => rig.mood.curious()).call(line('I start as a report.', 70, 70))
+        .to(box, { ...at(200, 160), duration: 1.2, ease: 'power2.inOut' }, '+=0.9')
+        .call(() => rig.mood.twisted()).call(line('Wait, that’s not what I said!', 260, 18))
+        .to(box, { keyframes: [at(250, 100), at(330, 100)], duration: 1, ease: 'power2.inOut' })
+        .to({}, { duration: 1.2 })
+        .call(() => rig.mood.following()).call(line('Hours later…', 360, 18))
+        .to(box, { ...at(460, 100), duration: 1.3, ease: 'power2.inOut' })
+        .call(() => rig.mood.noted()).call(line('There. The context is back.', 300, 18))
+        .to({}, { duration: 1.6 })
+        .call(() => rig.mood.inviting()).call(line('Open the map ›', 360, 18))
+        .to({}, { duration: 1.4 })
+        .to([box, say], { opacity: 0, duration: 0.3 })
+        .set(box, { ...at(40, 160), opacity: 1 });
+    },
+  },
+  {
+    name: 'Universe: the guide on the map',
+    scene: `<svg width="100%" height="210" style="position:absolute;inset:0">${[[200,70,40],[320,120,48],[440,70,34],[420,170,26]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#EDEDE8"/>`).join('')}<path d="M 200 70 L 320 120 L 440 70" stroke="#C9C9C3" stroke-width="2" fill="none"/><path class="lit" d="M 200 70 L 320 120 L 440 70" stroke="#1C1C1C" stroke-width="3" fill="none" opacity="0"/><path d="M 320 120 L 420 170" stroke="#C9C9C3" stroke-width="2"/></svg>
+      ${[['03',190,60],['06',310,110],['09',430,60],['11',410,160]].map(([n,x,y])=>`<span class="chip pin" data-n="${n}" style="left:${x}px;top:${y}px">${n}</span>`).join('')}
+      <svg class="cur" width="16" height="20" viewBox="0 0 16 20" style="position:absolute;left:0;top:0"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z" fill="#1C1C1C" stroke="#fff" stroke-width="1.5"/></svg>
+      <div class="rig" style="position:absolute;left:24px;top:128px;width:64px;height:58px"></div><div class="say" style="left:96px;top:150px;opacity:0"></div>`,
+    text: 'Vigie sits in the corner of the findings panel instead of a static title. Its eyes follow the pointer across the map and lock onto the story pin you hover. Opening a story makes it <b>following</b> while the camera flies; a finding about a context cut makes it <b>twisted</b>, one about Notes makes it <b>noted</b>.',
+    play(el, rig) {
+      const cur = el.querySelector('.cur'), say = el.querySelector('.say'), lit = el.querySelector('.lit');
+      const pin = el.querySelector('.pin[data-n="06"]');
+      const track = () => { const r = cur.getBoundingClientRect(); rig.lookAt(r.left, r.top); };
+      const talk = (t) => () => { say.textContent = t; gsap.fromTo(say, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25 }); };
+      gsap.set(cur, { x: 480, y: 190 });
+      return gsap.timeline({ repeat: -1, repeatDelay: 0.5, onUpdate: track })
+        .call(() => rig.mood.curious())
+        .to(cur, { x: 200, y: 80, duration: 1.2, ease: 'power2.inOut' })
+        .to(cur, { x: 440, y: 80, duration: 1.1, ease: 'power2.inOut' })
+        .to(cur, { x: 322, y: 124, duration: 0.8, ease: 'power2.inOut' })
+        .call(talk('This crowd is my story. Follow it?'))
+        .to(pin, { scale: 1.25, duration: 0.2, ease: 'back.out(3)' }, '<')
+        .to({}, { duration: 1 })
+        .to(cur, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 })
+        .call(() => rig.mood.following()).call(talk('Flying there…'))
+        .to(lit, { opacity: 1, duration: 0.3 })
+        .to({}, { duration: 1.6 })
+        .call(() => rig.mood.noted()).call(talk('A Note caught up with it after 19 h.'))
+        .to({}, { duration: 1.8 })
+        .to([say, lit], { opacity: 0, duration: 0.3 })
+        .to(pin, { scale: 1, duration: 0.2 }, '<');
+    },
+  },
+  {
+    name: 'Hand-off and loading',
+    scene: `<button class="btn" style="position:absolute;left:40px;top:150px;font:700 14px Barlow,sans-serif;padding:9px 14px;border:0;border-radius:6px;background:#1C1C1C;color:#fff">Open the map ›</button>
+      <div class="circ" style="position:absolute;left:40px;top:120px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#1C1C1C;transform:scale(0)"></div>
+      <div class="rig" style="position:absolute;left:180px;top:60px;width:70px;height:63px"></div>
+      <div class="rig2" style="position:absolute;left:226px;top:66px;width:76px;height:68px;opacity:0"></div>
+      <div class="say" style="left:316px;top:56px;opacity:0"></div>`,
+    text: 'When you press “Open the map”, Vigie hops into the ink circle that grows into Universe, so the hand-off reads as the character taking you there. While the map lays itself out, Vigie waits in <b>following</b> with the real count it is drawing, instead of a spinner.',
+    play(el, rig) {
+      const btn = el.querySelector('.btn'), circ = el.querySelector('.circ'), box = el.querySelector('.rig'), box2 = el.querySelector('.rig2'), say = el.querySelector('.say');
+      const light = makeRig(box2, 'light');
+      const b = () => btn.getBoundingClientRect();
+      gsap.set(circ, { left: 100, top: 168 });
+      return gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
+        .set([box, btn], { opacity: 1 }).set(box, { x: 0, y: 0 }).set(circ, { scale: 0 }).set([box2, say], { opacity: 0 })
+        .call(() => { rig.mood.curious(); const r = b(); rig.lookAt(r.left + 40, r.top); })
+        .to({}, { duration: 1 })
+        .call(() => rig.mood.inviting())
+        .to({}, { duration: 1 })
+        .to(btn, { scale: 0.95, duration: 0.08, yoyo: true, repeat: 1 })
+        .to(box, { keyframes: [{ x: -40, y: -30, duration: 0.25, ease: 'power2.out' }, { x: -90, y: 70, scale: 0.6, opacity: 0, duration: 0.3, ease: 'power2.in' }] })
+        .to(circ, { scale: 9, duration: 0.7, ease: 'power3.inOut' }, '<0.2')
+        .to(box2, { opacity: 1, duration: 0.2 })
+        .call(() => light.mood.following())
+        .call(() => { say.textContent = 'Drawing 682 accounts…'; gsap.to(say, { opacity: 1, duration: 0.25 }); })
+        .to({}, { duration: 2 })
+        .to([box2, say, circ], { opacity: 0, duration: 0.4 })
+        .set(circ, { opacity: 1, scale: 0 }).set(box, { scale: 1 });
+    },
+  },
+  {
+    name: 'Empty and error states',
+    scene: `<div class="rig" style="position:absolute;left:60px;top:60px;width:84px;height:76px"></div><div class="say" style="left:160px;top:56px;opacity:0">No story here yet.</div>
+      <button class="try" style="position:absolute;left:160px;top:110px;font:700 14px Barlow,sans-serif;padding:8px 12px;border:1.5px solid #1C1C1C;border-radius:6px;background:#fff;opacity:0">Try another case ›</button>`,
+    text: 'Anywhere a screen has nothing to show (a filter with no matches, a case that failed to load), Vigie says so in one plain line and points at the next step. Never a verdict, never a red alarm: red stays reserved for the context cut.',
+    play(el, rig) {
+      const say = el.querySelector('.say'), tryb = el.querySelector('.try');
+      return gsap.timeline({ repeat: -1, repeatDelay: 0.8 })
+        .set([say, tryb], { opacity: 0 })
+        .call(() => { rig.mood.curious(); rig.gazeTo(-3, 1); })
+        .to({}, { duration: 0.8 })
+        .call(() => rig.gazeTo(3, -1))
+        .to(say, { opacity: 1, duration: 0.25 })
+        .to({}, { duration: 0.9 })
+        .to(tryb, { opacity: 1, duration: 0.25 })
+        .call(() => { const r = tryb.getBoundingClientRect(); rig.lookAt(r.left + r.width / 2, r.top + r.height / 2); rig.mood.inviting(); })
+        .to({}, { duration: 2.2 });
+    },
+  },
+];
+const grid = document.getElementById('grid');
+grid.innerHTML = CARDS.map((c) => `<section class="card"><div class="scene">${c.scene}</div><div class="txt"><h3>${c.name}</h3><p>${c.text}</p></div></section>`).join('');
+// each scene plays only while it is on screen
+[...grid.querySelectorAll('.card')].forEach((card, i) => {
+  const rig = makeRig(card.querySelector('.rig'));
+  const tl = CARDS[i].play(card, rig).pause();
+  new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.4 }).observe(card);
+});
+
+</script>
+</body>
+</html>

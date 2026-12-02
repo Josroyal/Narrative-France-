@@ -1,0 +1,42 @@
+/* Vigie's dock: Vigie, its line, and the moves it can show you. Positioned by each screen. */
+.vd { pointer-events: none; font-family: 'Barlow', sans-serif; }
+.vd[hidden] { display: none; }
+.vd-home { display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+.vd-me { pointer-events: auto; flex: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; line-height: 0; }
+.vd-me:disabled { cursor: default; }
+.vd-me:focus-visible { outline: 2px solid #12925F; outline-offset: 3px; }
+.vd-say { pointer-events: auto; position: relative; max-width: 620px; margin-bottom: 10px; padding: 9px 13px; background: #FFFFFF; border: 1.5px solid #1C1C1C; border-radius: 12px 12px 12px 3px; box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.45); }
+.vd-say p { margin: 0; font: 500 15px/1.35 'Barlow', sans-serif; color: #1C1C1C; animation: vd-line 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.vd.small .vd-say { margin-bottom: 4px; padding: 6px 10px; }
+.vd.small .vd-say p { font-size: 13px; }
+.vd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+@media (min-width: 960px) { .vd-chips { flex-wrap: nowrap; } }
+.vd .vd-chip, .vd .vd-ask { height: 32px; padding: 0 11px; border: 1px solid #DEDED9; border-radius: 8px; background: #FFFFFF; color: #1C1C1C; font: 600 14px 'Barlow', sans-serif; cursor: pointer; white-space: nowrap; transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+.vd .vd-ask { margin-top: 6px; }
+.vd .vd-chip span { color: #5E5E5E; }
+@media (hover: hover) { .vd .vd-chip:hover, .vd .vd-ask:hover { border-color: #1C1C1C; } }
+.vd .vd-chip:active { transform: scale(0.97); }
+.vd .vd-chip:focus-visible, .vd .vd-ask:focus-visible { outline: 2px solid #12925F; outline-offset: 2px; }
+.vd-footprint { display: block; width: 72px; height: 66px; border: 1.5px dashed #9C9C97; border-radius: 50% 50% 50% 12%; }
+.vd.small .vd-footprint { width: 44px; height: 40px; }
+
+/* the flying Vigie: fixed to the window, placed by transform only */
+.vf-fly { position: fixed; left: 0; top: 0; z-index: 900; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 4px; width: 230px; pointer-events: none; will-change: transform; }
+.vf-say { pointer-events: auto; max-width: 230px; padding: 9px 13px; background: #FFFFFF; border: 1.5px solid #1C1C1C; border-radius: 12px 12px 12px 3px; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.5); }
+.vf-fly.mood-twisted .vf-say { border-color: #D7261E; }
+.vf-fly.mood-noted .vf-say { border-color: #12925F; }
+.vf-say p { margin: 0; font: 500 15px/1.35 'Barlow', sans-serif; color: #1C1C1C; }
+.vf-say button { margin-top: 6px; padding: 0; border: 0; background: none; font: 600 14px 'Barlow', sans-serif; color: #1C1C1C; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vf-say button:focus-visible { outline: 2px solid #12925F; outline-offset: 2px; }
+
+@keyframes vd-line { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vd-say p { animation: none; } }
+
+/* inline: Vigie introduces a case from its header row */
+.vd.inline .vd-home { align-items: center; }
+.vd.inline .vd-say { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 6px 8px 6px 12px; border-radius: 12px 12px 12px 3px; max-width: none; }
+.vd.inline .vd-say p { font-size: 14px; }
+.vd.inline .vd-chips { margin-top: 0; }
+.vd.inline .vd-chip { height: 30px; }
+.vd.inline .vd-footprint { width: 52px; height: 48px; }
+.vd.resting { visibility: hidden; }

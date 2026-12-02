@@ -1,7 +1,7 @@
 export type NodeKind = 'source' | 'post' | 'echo' | 'missing' | 'note' | 'cluster' | 'mini' | 'stage';
 export type Platform = 'web' | 'telegram' | 'x';
 export type Lane = 'press' | 'telegram' | 'x' | 'note';
-export type EdgeType = 'QUOTES' | 'REPLIES_TO' | 'CITES_SOURCE' | 'NOTE_CITES' | 'FORWARDED' | 'INFERRED' | 'CLUSTER';
+export type EdgeType = 'QUOTES' | 'REPLIES_TO' | 'CITES_SOURCE' | 'NOTE_CITES' | 'NOTE_LINK' | 'FORWARDED' | 'INFERRED' | 'CLUSTER';
 
 export interface NodeMetrics {
   likes: number;
@@ -27,30 +27,6 @@ export interface GraphNodeData {
   has_note: boolean;
   discovery_order: number;
   role: string;
-  is_crimson?: boolean;
-  dimmed?: boolean;
-  expanded?: boolean;
-}
-
-export interface ClusterNodeData {
-  id: string;
-  parentId: string;
-  parentAuthor: string;
-  quotesCount: number;
-  repliesCount: number;
-  sharesCount: number;
-  totalLikes: number;
-  itemCount: number;
-  expanded: boolean;
-  onToggle?: (clusterId: string) => void;
-  dimmed?: boolean;
-}
-
-export interface StageNodeData {
-  step: string;
-  label: string;
-  sublabel: string;
-  accent: 'cyan' | 'amber' | 'crimson' | 'telegram';
 }
 
 export interface GraphEdgeData {

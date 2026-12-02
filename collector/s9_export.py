@@ -3,6 +3,7 @@
 import json
 import math
 from pathlib import Path
+import re
 import sqlite3
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -28,14 +29,146 @@ def _lane_for_post(p: Dict[str, Any]) -> str:
     return "x"
 
 
-def _title_for_post(p: Dict[str, Any]) -> str:
-    text = (p.get("text") or "").strip()
-    if not text:
+def _title_for_text(text: str) -> str:
+    cleaned = text.strip()
+    if not cleaned:
         return "Deleted or unavailable"
-    first_line = text.splitlines()[0].strip()
+    first_line = cleaned.splitlines()[0].strip()
     if len(first_line) > 140:
         return first_line[:139].rstrip() + "…"
     return first_line
+
+
+def _title_for_post(p: Dict[str, Any]) -> str:
+    return _title_for_text(p.get("text") or "")
+
+
+def _node_url(p: Dict[str, Any], author: str) -> Optional[str]:
+    if author.startswith("Compte X #") and p["platform"] == "x" and p["post_id"].startswith("x:"):
+        tweet_id = p["post_id"].split(":", 1)[1]
+        return f"https://x.com/i/web/status/{tweet_id}"
+    return p.get("url")
+
+
+def ui_rendered_node_ids(graph: Dict[str, Any]) -> Set[str]:
+    """Return node IDs whose images are rendered in Case View or Universe View."""
+    nodes = graph.get("nodes") or []
+    edges = graph.get("edges") or []
+    by_id = {n["id"]: n for n in nodes}
+    ids: Set[str] = set()
+
+    # Case View (viewer/src/layout.ts)
+    seed = next(
+        (n for n in nodes if n.get("role") == "seed" or (n.get("has_note") and n.get("kind") == "post")),
+        None,
+    ) or next((n for n in nodes if n.get("kind") == "post"), None)
+
+    bchain: List[Dict[str, Any]] = []
+    if seed:
+        visited = {seed["id"]}
+        curr_id = seed["id"]
+        for _ in range(5):
+            parent_edge = next(
+                (
+                    e for e in edges
+                    if e.get("target") == curr_id
+                    and e.get("type") in ("QUOTES", "REPLIES_TO")
+                    and e.get("source") in by_id
+                    and by_id[e["source"]].get("kind") == "post"
+                    and e.get("source") not in visited
+                ),
+                None,
+            )
+            if not parent_edge:
+                break
+            visited.add(parent_edge["source"])
+            bchain.insert(0, by_id[parent_edge["source"]])
+            curr_id = parent_edge["source"]
+
+    x_spine_ids = {b["id"] for b in bchain} | ({seed["id"]} if seed else set())
+    ids.update(x_spine_ids)
+
+    direct_src_ids = {
+        e["source"]
+        for e in edges
+        if e.get("type") in ("CITES_SOURCE", "FORWARDED") and e.get("target") in x_spine_ids
+    }
+    note_or_spine_ids = {e["source"] for e in edges if e.get("type") == "NOTE_CITES"} | direct_src_ids
+
+    def _is_unavail(n: Dict[str, Any]) -> bool:
+        return n.get("kind") == "source" and (
+            not (n.get("text") or "").strip()
+            or "deleted or unavailable" in (n.get("title") or "").lower()
+        )
+
+    sources = [
+        n for n in nodes
+        if n.get("kind") == "source"
+        and not _is_unavail(n)
+        and (not note_or_spine_ids or n["id"] in note_or_spine_ids)
+    ]
+    if not sources:
+        sources = [n for n in nodes if n.get("kind") == "source" and not _is_unavail(n)][:2]
+    if not sources:
+        sources = [n for n in nodes if n.get("kind") == "source"][:1]
+    sources.sort(key=lambda n: (0 if n["id"] in direct_src_ids else 1, 0 if n.get("image") else 1))
+    for s in sources[:4]:
+        ids.add(s["id"])
+
+    verified_tg_ids = {
+        e["source"]
+        for e in edges
+        if e.get("type") in ("NOTE_CITES", "CITES_SOURCE", "FORWARDED")
+    }
+    all_tg = sorted(
+        [n for n in nodes if n.get("platform") == "telegram" and n.get("kind") == "post"],
+        key=lambda n: -int((n.get("metrics") or {}).get("views") or 0),
+    )
+    for tg in [n for n in all_tg if n["id"] in verified_tg_ids][:2]:
+        ids.add(tg["id"])
+    for tg in [n for n in all_tg if n["id"] not in verified_tg_ids][:2]:
+        ids.add(tg["id"])
+
+    # Universe View (viewer/src/components/UniverseView.tsx)
+    u_seed = next(
+        (n for n in nodes if n.get("role") == "seed" or n.get("has_note")),
+        nodes[0] if nodes else None,
+    )
+    valid_sources = [
+        n for n in nodes
+        if n.get("kind") == "source"
+        and (n.get("text") or "").strip()
+        and "deleted" not in (n.get("title") or "").lower()
+    ]
+    posts = [n for n in nodes if n.get("kind") == "post"]
+    hero_src = next((s for s in valid_sources if s.get("image")), None)
+    if hero_src:
+        ids.add(hero_src["id"])
+    elif u_seed and u_seed.get("image"):
+        ids.add(u_seed["id"])
+    else:
+        first_post_img = next((p for p in posts if p.get("image")), None)
+        if first_post_img:
+            ids.add(first_post_img["id"])
+    if valid_sources:
+        ids.add(valid_sources[0]["id"])
+    parent_quote_edge = next(
+        (e for e in edges if u_seed and e.get("target") == u_seed["id"] and e.get("type") == "QUOTES"),
+        None,
+    )
+    parent_node = by_id.get(parent_quote_edge["source"]) if parent_quote_edge else None
+    if parent_node:
+        ids.add(parent_node["id"])
+    amps = [
+        p for p in posts
+        if p["id"] != (u_seed["id"] if u_seed else None)
+        and p["id"] != (parent_node["id"] if parent_node else None)
+    ]
+    if amps:
+        top_amp = max(amps, key=lambda p: int((p.get("metrics") or {}).get("likes") or 0))
+        ids.add(top_amp["id"])
+
+    return ids
 
 
 def export_case(
@@ -117,8 +250,11 @@ def export_case(
     x_chain.sort(key=lambda x: x["created_ms"])
     patient_zero_x_id = x_chain[0]["post_id"] if x_chain else None
 
+    kept_posts = [p for p in posts if p["post_id"] in keep_ids]
+
     # Stable pseudonymisation per case for private accounts (<10k followers)
     alias_map: Dict[str, str] = {}
+    aliased_handles: Dict[str, str] = {}
     alias_counter = 1
 
     def _author_label(p: Dict[str, Any]) -> str:
@@ -130,9 +266,28 @@ def export_case(
         if actor.get("is_media_or_public"):
             return actor.get("handle") or actor.get("display_name") or aid
         if aid not in alias_map:
-            alias_map[aid] = f"Compte X #{alias_counter}"
+            alias = f"Compte X #{alias_counter}"
+            alias_map[aid] = alias
             alias_counter += 1
+            if actor.get("handle"):
+                aliased_handles[actor["handle"].lower()] = alias
         return alias_map[aid]
+
+    for p in kept_posts:
+        _author_label(p)
+
+    mention_re: Optional[re.Pattern[str]] = None
+    if aliased_handles:
+        sorted_handles = sorted(aliased_handles.keys(), key=len, reverse=True)
+        mention_re = re.compile(
+            r"@(" + "|".join(re.escape(h) for h in sorted_handles) + r")(?![A-Za-z0-9_])",
+            re.IGNORECASE,
+        )
+
+    def _scrub_mentions(text: str) -> str:
+        if not text or mention_re is None:
+            return text
+        return mention_re.sub(lambda m: f"@{aliased_handles[m.group(1).lower()]}", text)
 
     def _role_for(p: Dict[str, Any]) -> str:
         pid = p["post_id"]
@@ -157,9 +312,7 @@ def export_case(
         return "post"
 
     nodes: List[Dict[str, Any]] = []
-    for p in posts:
-        if p["post_id"] not in keep_ids:
-            continue
+    for p in kept_posts:
         metrics = json.loads(p.get("metrics_json") or "{}")
         clean_metrics = {
             "likes": int(metrics.get("likes") or 0),
@@ -172,6 +325,9 @@ def export_case(
         if p.get("media_local_path"):
             img_rel = f"media/{Path(p['media_local_path']).name}"
 
+        author = _author_label(p)
+        clean_text = _scrub_mentions(p.get("text") or "")
+
         nodes.append(
             {
                 "id": p["post_id"],
@@ -180,12 +336,12 @@ def export_case(
                 "lane": _lane_for_post(p),
                 "time_iso": p.get("created_iso"),
                 "created_ms": p.get("created_ms"),
-                "title": _title_for_post(p),
-                "text": p.get("text") or "",
-                "author": _author_label(p),
+                "title": _title_for_text(clean_text),
+                "text": clean_text,
+                "author": author,
                 "metrics": clean_metrics,
                 "image": img_rel,
-                "url": p.get("url"),
+                "url": _node_url(p, author),
                 "has_note": bool(p.get("has_community_note")),
                 "discovery_order": int(p.get("discovery_order") or 0),
                 "role": _role_for(p),
@@ -255,6 +411,12 @@ def export_case(
             }
         )
 
+    # Clear image paths on nodes not rendered in the UI so exports and viewer/public/media stay lean & consistent
+    rendered_ids = ui_rendered_node_ids({"nodes": nodes, "edges": kept_edges})
+    for n in nodes:
+        if n["id"] not in rendered_ids:
+            n["image"] = None
+
     # Build assembly animation events:
     # seed first -> backward chain -> sources -> forward branches sorted by time
     node_by_id = {n["id"]: n for n in nodes}
@@ -301,7 +463,7 @@ def export_case(
             "id": case["case_id"],
             "title": case.get("title") or case["case_id"],
             "note": {
-                "text": case.get("note_text") or "",
+                "text": _scrub_mentions(case.get("note_text") or ""),
                 "created_iso": note_created_iso,
                 "first_shown_iso": note_shown_iso,
             },

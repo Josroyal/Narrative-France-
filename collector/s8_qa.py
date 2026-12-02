@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from collector import load_config, resolve_path
 from collector.db import get_case, get_case_posts, get_post, update_case_status
 from collector.s2_hydrate import EXPECTED_SYNDICATION_FIELDS
+from collector.s9_export import ui_rendered_node_ids
 
 
 def run_qa(
@@ -107,10 +108,15 @@ def run_qa(
     # 7. >= 80% of exported nodes have local image or are intentionally imageless
     exported_nodes = (graph or {}).get("nodes") or []
     if exported_nodes:
+        ui_ids = ui_rendered_node_ids(graph or {})
         ok_media = 0
         for n in exported_nodes:
             if n["kind"] in ("echo", "missing"):
                 ok_media += 1
+                continue
+            if n["id"] not in ui_ids:
+                if not n.get("image"):
+                    ok_media += 1
                 continue
             p = by_id.get(n["id"], {})
             remote = json.loads(p.get("media_remote_json") or "[]")
