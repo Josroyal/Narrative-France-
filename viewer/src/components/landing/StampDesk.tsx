@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Translated } from './Translated';
 
 /**
  * A taste of Vigie Switchboard on the landing page, drawn in the game's 8-bit desk style:
@@ -18,6 +19,7 @@ export function StampDesk() {
   const [stamp, setStamp] = useState<Stamp | null>(null);
   const [n, setN] = useState(0);
   const s = STAMPS.find((x) => x.key === stamp);
+  const tap = stamp === 'twisted' ? 'sd-tapped' : '';
 
   return (
     <div className={`sd ${stamp ? 'stamped' : ''}`} aria-label="Try a Switchboard stamp">
@@ -25,15 +27,27 @@ export function StampDesk() {
       <div className="sd-slips">
         <div className="sd-slip">
           <span className="sd-tag">POST 1 · TELEGRAM</span>
-          <p>89 drones intercepted overnight, 18 of them over the Novgorod region.</p>
-          <small>Translated from Russian</small>
+          <p>
+            <Translated from="ru" english="89 drones intercepted overnight, 18 of them over the Novgorod region.">
+              …перехвачены 89 украинских БПЛА: 18 – над Новгородской областью…
+            </Translated>
+          </p>
         </div>
         <span className="sd-arrow" aria-hidden="true" />
         <div className="sd-slip">
           <span className="sd-tag">POST 2 · X</span>
-          <p lang="fr">
-            L’Ukraine aurait tenté d’<span className={stamp === 'twisted' ? 'sd-tapped' : ''}>ASSASSINER</span> Vladimir Poutine en visant sa{' '}
-            <span className={stamp === 'twisted' ? 'sd-tapped' : ''}>résidence</span>…
+          <p>
+            <Translated
+              from="fr"
+              delay={900}
+              english={
+                <>
+                  Ukraine allegedly tried to <span className={tap}>ASSASSINATE</span> Vladimir Putin by targeting his <span className={tap}>residence</span>…
+                </>
+              }
+            >
+              L’Ukraine aurait tenté d’<span className={tap}>ASSASSINER</span> Vladimir Poutine en visant sa <span className={tap}>résidence</span>…
+            </Translated>
           </p>
           {s && (
             <span key={n} className={`sd-mark ${s.tone}`} aria-live="polite">

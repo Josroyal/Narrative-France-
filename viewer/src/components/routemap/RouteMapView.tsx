@@ -178,9 +178,12 @@ interface RouteMapViewProps {
   currentStory?: string;
   onPickStory?: (value: string) => void;
   onOpenAi?: () => void;
+  /** Observatory: an "Open the map" button takes the place of the journey totals; the subtitle goes,
+   *  and "How to read this" moves into Vigie's bubble */
+  onOpenMap?: () => void;
 }
 
-export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpenAi }: RouteMapViewProps) {
+export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpenAi, onOpenMap }: RouteMapViewProps) {
   const model = useMemo(() => buildRoute(graph), [graph]);
   const [hover, setHover] = useState<string | null>(null);
   const [keyOpen, setKeyOpen] = useState(false);
@@ -524,6 +527,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
     if (!sheet) vigieHome.current();
   }, [sheet]);
   const vigieMoves: VigieMove[] = [
+    ...(onOpenMap ? [{ id: 'help', label: 'How to read this', line: '', mood: 'curious' as VigieMood, stay: true, run: () => (tour.start(), null) }] : []),
     ...(model.annotation.cut
       ? [
           {
@@ -659,9 +663,11 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
           ) : (
             <h1 lang="fr">{model.title}</h1>
           )}
-          <div className="rm-sub">
-            Follow the story from its first post to the Community Note. Click any stop to open it.
-          </div>
+          {!onOpenMap && (
+            <div className="rm-sub">
+              Follow the story from its first post to the Community Note. Click any stop to open it.
+            </div>
+          )}
           {onOpenAi && (
             <div className="rm-switch">
               <CaseLayerSwitch active="verified" onVerified={() => {}} onAi={onOpenAi} />
@@ -678,12 +684,18 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
             </div>
           )}
         </div>
+        {onOpenMap ? (
+          <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenMap}>
+            Open the map <span aria-hidden="true">›</span>
+          </button>
+        ) : (
         <div className="rm-total">
           Journey time
           <strong>{model.journeyMs != null ? formatGap(model.journeyMs) : '—'}</strong>
           {model.platformCount} {model.platformCount === 1 ? 'platform' : 'platforms'}
           {cut ? ' · 1 context cut' : ''}
         </div>
+        )}
       </div>
       <div className="rm-toolbar">
         <button className="rm-tb primary" onClick={replay}>
@@ -713,7 +725,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
             tl.progress(Number((e.target as HTMLInputElement).value) / 1000);
           }}
         />
-        {tour.button}
+        {!onOpenMap && tour.button}
         <div className="eco-key">
           <button type="button" className="rm-tb" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
             What the lines mean

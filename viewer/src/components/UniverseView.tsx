@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import {
   buildEcosystem,
-  fmtCompact,
   type EcoCase,
   type EcoLayout,
   type EcoModel,
   type EcoNode,
-  type EcoRaceRow,
   type EcosystemFile,
   type Finding,
 } from '../universe/ecosystem';
@@ -24,7 +23,7 @@ import { Vigie, type VigieMood } from './mascot/Vigie';
 import { assetUrl } from '../assetUrl';
 import { VigieDock, type VigieMove } from './vigie/VigieDock';
 
-export type MapLens = 'network' | 'race' | 'ai';
+export type MapLens = 'network' | 'ai';
 
 export interface UniverseViewProps {
   availableFiles: string[];
@@ -36,19 +35,34 @@ export interface UniverseViewProps {
   onRemoveSubmission: (id: string) => void;
   onOpenAiCase: (caseId: string, signalId?: string) => void;
   onOpenSwitchboard: () => void;
+  /** Observatory: render the search (and, while the map is shown, its help and legend) in this element instead */
+  toolsSlot?: HTMLElement | null;
+  /** Observatory: the map is kept mounted but out of sight while a story is open */
+  hidden?: boolean;
+  /** Observatory: the stories the map was built from, for the hot-topics list */
+  onCases?: (cases: EcoCase[]) => void;
+  /** Observatory: a story chosen in the search opens it, instead of only lighting it on the map */
+  onOpenStory?: (caseId: string) => void;
+  /** Observatory: the story under the pointer in the hot-topics list, lit on the map */
+  hoverStory?: string | null;
+  /** Observatory: a source or account was chosen in the search; bring the map back into view */
+  onShowMap?: () => void;
+  /** Observatory: leave out the map's title and totals */
+  hideHeader?: boolean;
+  /** Observatory: leave out the "Three things to notice" panel */
+  hideFindings?: boolean;
 }
 
 type Box = { x: number; y: number; w: number; h: number };
 type P = { x: number; y: number };
 type Focus = { kind: 'case' | 'node' | 'finding'; id: string } | null;
-type RaceSort = 'chronological' | 'slowest';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const NETWORK_TOUR: TourStep[] = [
   { target: `[data-pin="${HERO_CASE_ID}"]`, title: 'Each picture is one story', body: 'A misleading post that later got a Community Note. The grey cloud around it is everyone who shared or answered it.' },
   { target: '.eco-findings', title: 'Start with these facts', body: 'Click one and the map lights up the accounts behind it. Click a story’s picture to open it.' },
-  { target: '[aria-label="Map lens"]', title: 'Three ways to look', body: 'Network: who spread what. Correction Race: how long each story ran before a Note. Vigie AI: the links Vigie found between posts.' },
+  { target: '[aria-label="Map lens"]', title: 'Two ways to look', body: 'Network: who spread what. Vigie AI: the links Vigie found between posts.' },
 ];
 const SHOWN_FINDINGS = ['recurring', 'speed', 'cut'];
 const PANEL = 316;
@@ -170,6 +184,14 @@ export function UniverseView({
   onRemoveSubmission,
   onOpenAiCase,
   onOpenSwitchboard,
+  toolsSlot = null,
+  hidden = false,
+  onCases,
+  onOpenStory,
+  hoverStory = null,
+  onShowMap,
+  hideHeader = false,
+  hideFindings = false,
 }: UniverseViewProps) {
   const [eco, setEco] = useState<EcosystemFile | null>(null);
   const [graphs, setGraphs] = useState<{ file: string; graph: CaseGraph }[]>([]);
@@ -192,10 +214,6 @@ export function UniverseView({
   // Findings collapse state (auto-collapses on narrow viewports)
   const [collapsed, setCollapsed] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 960 : false));
 
-  // Correction Race state
-  const [raceHours, setRaceHours] = useState<number | null>(null);
-  const [racePlaying, setRacePlaying] = useState(false);
-  const [raceSort, setRaceSort] = useState<RaceSort>('chronological');
   const [brokenThumbs, setBrokenThumbs] = useState<Set<string>>(() => new Set());
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -266,49 +284,14 @@ export function UniverseView({
 
   const model = useMemo<EcoModel | null>(() => (eco && graphs.length ? buildEcosystem(eco, graphs) : null), [eco, graphs]);
   const caseById = useMemo(() => new Map((model?.cases ?? []).map((c) => [c.id, c])), [model]);
-
-  const maxRaceHours = model ? Math.max(12, Math.round(model.race.maxMs / 3_600_000)) : 48;
-  const effectiveRaceHours = raceHours ?? maxRaceHours;
-
-  // Reset race playhead cleanly when entering Race lens
   useEffect(() => {
-    if (lens !== 'race') {
-      setRacePlaying(false);
-      return;
-    }
-    if (!model) return;
-    if (reduceMotion()) {
-      setRaceHours(maxRaceHours);
-      setRacePlaying(false);
-    } else if (raceHours === null) {
-      setRaceHours(0);
-      setRacePlaying(true);
-    }
-  }, [lens, model, maxRaceHours, raceHours]);
-
-  // Delta-time rAF playback for Correction Race
+    if (model) onCases?.(model.cases);
+  }, [model, onCases]);
+  // a story hovered in the Observatory's list is lit on the map, as if the pointer were on its pin
   useEffect(() => {
-    if (!racePlaying || lens !== 'race') return;
-    let raf = 0;
-    let prev = performance.now();
-    const durationSec = 9.5;
-    const speed = maxRaceHours / durationSec;
-    const tick = (now: number) => {
-      const dt = Math.min(0.08, (now - prev) / 1000);
-      prev = now;
-      setRaceHours((cur) => {
-        const next = (cur ?? 0) + speed * dt;
-        if (next >= maxRaceHours) {
-          setRacePlaying(false);
-          return maxRaceHours;
-        }
-        return next;
-      });
-      raf = window.requestAnimationFrame(tick);
-    };
-    raf = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(raf);
-  }, [racePlaying, lens, maxRaceHours]);
+    if (hoverStory) setHover({ kind: 'case', id: hoverStory });
+    else setHover((h) => (h?.kind === 'case' ? null : h));
+  }, [hoverStory]);
 
   // Clear stale selection/card when switching top lenses
   useEffect(() => {
@@ -339,7 +322,7 @@ export function UniverseView({
     return () => ro.disconnect();
   }, [lens, model]);
 
-  // Vigie guides the map: it reacts to the finding, story, or live race state
+  // Vigie guides the map: it reacts to the finding or story under the pointer
   const vigieOn = hover ?? focus;
   const FINDING_MOOD: Record<string, VigieMood> = { cut: 'twisted', speed: 'noted', sources: 'noted', synthetic: 'following', recurring: 'following' };
   const FINDING_LINE: Record<string, string> = {
@@ -353,39 +336,17 @@ export function UniverseView({
   };
   const hoverCase = hover?.kind === 'case' ? caseById.get(hover.id) : undefined;
 
-  const raceStatus = useMemo(() => {
-    if (!model) return { notedCount: 0, activeCount: 0, total: 0 };
-    const total = model.race.rows.length;
-    const notedCount = model.race.rows.filter((r) => r.correctionMs != null && r.correctionMs / 3_600_000 <= effectiveRaceHours).length;
-    return { notedCount, activeCount: total - notedCount, total };
-  }, [model, effectiveRaceHours]);
-
   const vigieMood: VigieMood = useMemo(() => {
-    if (lens === 'race') {
-      if (hoverCase?.cutFrom) return 'twisted';
-      if (raceStatus.total > 0 && raceStatus.notedCount === raceStatus.total) return 'noted';
-      return racePlaying ? 'following' : 'curious';
-    }
     if (vigieOn?.kind === 'finding') return FINDING_MOOD[vigieOn.id] ?? 'curious';
     if (focus?.kind === 'case' && !hover) return 'following';
     return 'curious';
-  }, [lens, hoverCase, raceStatus, racePlaying, vigieOn, focus, hover]);
+  }, [vigieOn, focus, hover]);
 
   const vigieLine = useMemo(() => {
-    if (lens === 'race') {
-      if (hoverCase) {
-        const cH = hoverCase.correctionMs != null ? formatGap(hoverCase.correctionMs) : '—';
-        return `Story ${num(hoverCase.id)}: Note shown after ${cH}${hoverCase.views ? ` · ${fmtCompact(hoverCase.views)} views` : ''}.`;
-      }
-      if (raceStatus.total > 0 && raceStatus.notedCount === raceStatus.total) {
-        return `All ${raceStatus.total} stories reached a Community Note. Click any row to inspect or step its route.`;
-      }
-      return `At ${effectiveRaceHours.toFixed(1)} h: ${raceStatus.activeCount} of ${raceStatus.total} stories still circulating without a Note.`;
-    }
     if (hover?.kind === 'finding') return FINDING_LINE[hover.id] ?? 'This part lights up on the map.';
     if (hoverCase) return `Story ${num(hoverCase.id)}: ${hoverCase.title}. Click to follow it.`;
     return caption ?? 'Click a story’s picture to follow how it spread.';
-  }, [lens, hoverCase, raceStatus, effectiveRaceHours, hover, caption]);
+  }, [hoverCase, hover, caption]);
 
   const vigieWatch =
     lens === 'network' && hover?.kind === 'case'
@@ -604,7 +565,7 @@ export function UniverseView({
         .from('.eco-links', { opacity: 0, duration: 0.6 }, 0.45)
         .from('.eco-transfers', { opacity: 0, duration: 0.6 }, 0.75)
         .from('.eco-hull', { opacity: 0, duration: 0.7 }, 0.95)
-        .from('.eco-findings', { opacity: 0, x: -12, duration: 0.45, ease: 'power3.out' }, 1.1)
+        .from(hideFindings ? [] : '.eco-findings', { opacity: 0, x: -12, duration: 0.45, ease: 'power3.out' }, 1.1)
         .call(tell, undefined, 1.65)
         .call(release, undefined, 6.2);
     }, svg.parentElement!);
@@ -881,39 +842,6 @@ export function UniverseView({
       });
     return out;
   }, [model, caseById, select, showFinding]);
-  const slowestRow = model?.race.rows.reduce<(typeof model.race.rows)[number] | null>(
-    (a, r) => (r.correctionMs != null && (!a || (a.correctionMs ?? 0) < r.correctionMs) ? r : a),
-    null
-  );
-  const raceMoves: VigieMove[] = [
-    {
-      id: 'play',
-      label: 'Play the race',
-      line: 'Watch each story run until its Note appears.',
-      mood: 'following',
-      stay: true,
-      run: () => {
-        setRaceHours(0);
-        setRacePlaying(true);
-        return null;
-      },
-    },
-    ...(slowestRow
-      ? [
-          {
-            id: 'slowest',
-            label: 'Which story ran longest?',
-            line: 'This one ran the longest before a Note caught up.',
-            mood: 'curious' as VigieMood,
-            run: () => {
-              select({ kind: 'case', id: slowestRow.id });
-              document.querySelector(`[data-race-row="${CSS.escape(slowestRow.id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-              return '.gv-card';
-            },
-          },
-        ]
-      : []),
-  ];
   // Vigie comes home when what it showed is cleared, or the lens changes
   useEffect(() => {
     if (!focus) vigieHome.current();
@@ -1073,7 +1001,9 @@ export function UniverseView({
     (r: { key: string; kind: 'case' | 'node' }) => {
       setQuery('');
       setSearchOpen(false);
-      if (r.kind === 'case') return select({ kind: 'case', id: r.key });
+      if (r.kind === 'case') return onOpenStory ? onOpenStory(r.key) : select({ kind: 'case', id: r.key });
+      onShowMap?.();
+      if (lens !== 'network') onLensChange('network');
       const node = model?.byId.get(r.key);
       if (node) {
         setShow((prev) => ({
@@ -1093,17 +1023,8 @@ export function UniverseView({
         if (el) select({ kind: 'node', id: r.key }, el);
       });
     },
-    [model, select, camera]
+    [model, select, camera, onOpenStory, onShowMap, lens, onLensChange]
   );
-
-  const sortedRaceRows = useMemo<EcoRaceRow[]>(() => {
-    if (!model) return [];
-    const copy = [...model.race.rows];
-    if (raceSort === 'slowest') {
-      return copy.sort((a, b) => (b.correctionMs ?? -1) - (a.correctionMs ?? -1));
-    }
-    return copy.sort((a, b) => a.seedMs - b.seedMs);
-  }, [model, raceSort]);
 
   if (loadError) {
     return (
@@ -1118,7 +1039,7 @@ export function UniverseView({
     );
   }
 
-  const tour = useTour('map-network', NETWORK_TOUR, lens === 'network' && Boolean(model));
+  const tour = useTour('map-network', hideFindings ? NETWORK_TOUR.filter((t) => t.target !== '.eco-findings') : NETWORK_TOUR, lens === 'network' && Boolean(model) && !hidden);
 
   if (!model) {
     return (
@@ -1139,45 +1060,141 @@ export function UniverseView({
   const firstSeedMs = model.cases[0]?.seedMs ?? 0;
   const lastSeedMs = model.cases[model.cases.length - 1]?.seedMs ?? 0;
 
+  /* the map's search, help and legend; the Observatory shows them in its own top bar */
+  const searchBox = (
+    <div className="eco-search" ref={searchWrapRef}>
+      <input
+        value={query}
+        role="combobox"
+        aria-expanded={searchOpen && query.trim().length >= 2}
+        aria-controls="eco-search-list"
+        aria-activedescendant={searchOpen && results[activeIdx] ? `eco-sr-${results[activeIdx].key}` : undefined}
+        onFocus={() => setSearchOpen(true)}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setSearchOpen(true);
+        }}
+        placeholder="Find a story, source or account"
+        aria-label="Search the map"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' && results.length) {
+            e.preventDefault();
+            setSearchOpen(true);
+            setActiveIdx((i) => (i + 1) % results.length);
+          } else if (e.key === 'ArrowUp' && results.length) {
+            e.preventDefault();
+            setSearchOpen(true);
+            setActiveIdx((i) => (i - 1 + results.length) % results.length);
+          } else if (e.key === 'Enter' && results[activeIdx]) {
+            e.preventDefault();
+            choose(results[activeIdx]);
+          } else if (e.key === 'Escape') {
+            setQuery('');
+            setSearchOpen(false);
+          }
+        }}
+      />
+      {searchOpen && query.trim().length >= 2 && (
+        <div id="eco-search-list" className="eco-results" role="listbox" aria-label="Map matches">
+          {results.length > 0 ? (
+            results.map((r, i) => (
+              <button
+                key={r.key}
+                id={`eco-sr-${r.key}`}
+                type="button"
+                role="option"
+                aria-selected={i === activeIdx}
+                className={i === activeIdx ? 'active' : ''}
+                onClick={() => choose(r)}
+              >
+                <b>{short(r.label, 46)}</b>
+                <span>{short(r.sub, 60)}</span>
+              </button>
+            ))
+          ) : (
+            <div className="eco-sr-empty">No matching story, source, or public account (accounts under 10k are never named).</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+  const helpAndKey = (
+    <>
+      {tour.button}
+      <div className="eco-key">
+        <button type="button" className="rm-tb" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
+          What the shapes mean
+        </button>
+        {keyOpen && (
+      <div className="rm-legend gv-legend eco-filters eco-key-pop" aria-label="Legend and filters">
+        <span className="eco-key-hint">Click a row to show or hide it on the map.</span>
+        <span className="eco-legend-key">
+          <i className="eco-k noted" />
+          Noted claim
+        </span>
+        <span className="eco-legend-key">
+          <i className="eco-k tg" />
+          Telegram
+        </span>
+        <button type="button" aria-pressed={show.hubs} onClick={() => setShow((v) => ({ ...v, hubs: !v.hubs }))}>
+          <i className="eco-k hub" />
+          In several stories ({hubCount})
+        </button>
+        <button type="button" aria-pressed={show.public} onClick={() => setShow((v) => ({ ...v, public: !v.public }))}>
+          <i className="eco-k public" />
+          Public X
+        </button>
+        <button type="button" aria-pressed={show.private} onClick={() => setShow((v) => ({ ...v, private: !v.private }))}>
+          <i className="eco-k private" />
+          Private account (never named)
+        </button>
+        <button type="button" aria-pressed={show.sources} onClick={() => setShow((v) => ({ ...v, sources: !v.sources }))}>
+          <i className="eco-k src" />
+          <i className="eco-k src note" />
+          Sources
+        </button>
+        {model.meta.synthetic > 0 && (
+          <button type="button" aria-pressed={show.synthetic} onClick={() => setShow((v) => ({ ...v, synthetic: !v.synthetic }))}>
+            <i className="eco-k synth" />
+            Made-up, for scale
+          </button>
+        )}
+      </div>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="rm-root uv-root">
-      <div className="rm-head">
-        <div className="rm-title">
-          <h1>
-            {lens === 'network' && `${model.cases.length} stories and the ${realAccountsCount} accounts that spread them`}
-            {lens === 'race' && `How long each story ran before a Community Note`}
-            {lens === 'ai' && `Links Vigie found between posts`}
-          </h1>
-          <div className="rm-sub">
-            {lens === 'network' && 'Each grey cloud is the crowd around one story. Click a story’s picture to follow it.'}
-            {lens === 'race' && 'Each black bar is a story spreading with no context. It turns green when a Community Note appears.'}
-            {lens === 'ai' && 'Suggestions only: a person checks each one. Click a story to see its links.'}
+      {!hideHeader && (
+        <div className="rm-head">
+          <div className="rm-title">
+            <h1>
+              {lens === 'network' && `${model.cases.length} stories and the ${realAccountsCount} accounts that spread them`}
+              {lens === 'ai' && `Links Vigie found between posts`}
+            </h1>
+            <div className="rm-sub">
+              {lens === 'network' && 'Each grey cloud is the crowd around one story. Click a story’s picture to follow it.'}
+              {lens === 'ai' && 'Suggestions only: a person checks each one. Click a story to see its links.'}
+            </div>
+          </div>
+          <div className="rm-total">
+            {lens === 'network' ? (
+              <>
+                {model.cases.length > 0 ? `${fmtMs(firstSeedMs, { year: true, time: false })} – ${fmtMs(lastSeedMs, { year: true, time: false })}` : '—'}
+                <strong>{model.links.filter((l) => !l.synthetic).length} links</strong>
+                between accounts, seen by the collector
+              </>
+            ) : null}
           </div>
         </div>
-        <div className="rm-total">
-          {lens === 'race' ? (
-            <>
-              {model.race.within12h} of {model.race.rows.length} noted within 12 h
-              <strong>{model.race.medianMs != null ? formatGap(model.race.medianMs) : '—'} median</strong>
-              {fmtCompact(model.race.totalViews)} reported views across noted posts
-            </>
-          ) : lens === 'network' ? (
-            <>
-              {model.cases.length > 0 ? `${fmtMs(firstSeedMs, { year: true, time: false })} – ${fmtMs(lastSeedMs, { year: true, time: false })}` : '—'}
-              <strong>{model.links.filter((l) => !l.synthetic).length} links</strong>
-              between accounts, seen by the collector
-            </>
-          ) : null}
-        </div>
-      </div>
+      )}
 
       <div className="rm-toolbar uv-toolbar">
         <div className="gv-seg" role="tablist" aria-label="Map lens">
           <button type="button" role="tab" aria-selected={lens === 'network'} className={lens === 'network' ? 'on' : ''} onClick={() => onLensChange('network')}>
             Network
-          </button>
-          <button type="button" role="tab" aria-selected={lens === 'race'} className={lens === 'race' ? 'on' : ''} onClick={() => onLensChange('race')}>
-            Correction Race
           </button>
           <button type="button" role="tab" aria-selected={lens === 'ai'} className={lens === 'ai' ? 'on' : ''} onClick={() => onLensChange('ai')}>
             Vigie AI
@@ -1186,151 +1203,29 @@ export function UniverseView({
 
         {lens === 'network' && (
           <>
-            <button type="button" className="rm-tb" onClick={fit}>
-              Fit
-            </button>
-            <div className="eco-search" ref={searchWrapRef}>
-              <input
-                value={query}
-                role="combobox"
-                aria-expanded={searchOpen && query.trim().length >= 2}
-                aria-controls="eco-search-list"
-                aria-activedescendant={searchOpen && results[activeIdx] ? `eco-sr-${results[activeIdx].key}` : undefined}
-                onFocus={() => setSearchOpen(true)}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setSearchOpen(true);
-                }}
-                placeholder="Find a story, source or account"
-                aria-label="Search the map"
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown' && results.length) {
-                    e.preventDefault();
-                    setSearchOpen(true);
-                    setActiveIdx((i) => (i + 1) % results.length);
-                  } else if (e.key === 'ArrowUp' && results.length) {
-                    e.preventDefault();
-                    setSearchOpen(true);
-                    setActiveIdx((i) => (i - 1 + results.length) % results.length);
-                  } else if (e.key === 'Enter' && results[activeIdx]) {
-                    e.preventDefault();
-                    choose(results[activeIdx]);
-                  } else if (e.key === 'Escape') {
-                    setQuery('');
-                    setSearchOpen(false);
-                  }
-                }}
-              />
-              {searchOpen && query.trim().length >= 2 && (
-                <div id="eco-search-list" className="eco-results" role="listbox" aria-label="Map matches">
-                  {results.length > 0 ? (
-                    results.map((r, i) => (
-                      <button
-                        key={r.key}
-                        id={`eco-sr-${r.key}`}
-                        type="button"
-                        role="option"
-                        aria-selected={i === activeIdx}
-                        className={i === activeIdx ? 'active' : ''}
-                        onClick={() => choose(r)}
-                      >
-                        <b>{short(r.label, 46)}</b>
-                        <span>{short(r.sub, 60)}</span>
-                      </button>
-                    ))
-                  ) : (
-                    <div className="eco-sr-empty">No matching story, source, or public account (accounts under 10k are never named).</div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {tour.button}
-            <div className="eco-key">
-              <button type="button" className="rm-tb" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
-                What the shapes mean
+            {/* the Observatory keeps only the zoom bar's Fit */}
+            {toolsSlot ? null : (
+              <button type="button" className="rm-tb" onClick={fit}>
+                Fit
               </button>
-              {keyOpen && (
-            <div className="rm-legend gv-legend eco-filters eco-key-pop" aria-label="Legend and filters">
-              <span className="eco-key-hint">Click a row to show or hide it on the map.</span>
-              <span className="eco-legend-key">
-                <i className="eco-k noted" />
-                Noted claim
-              </span>
-              <span className="eco-legend-key">
-                <i className="eco-k tg" />
-                Telegram
-              </span>
-              <button type="button" aria-pressed={show.hubs} onClick={() => setShow((v) => ({ ...v, hubs: !v.hubs }))}>
-                <i className="eco-k hub" />
-                In several stories ({hubCount})
-              </button>
-              <button type="button" aria-pressed={show.public} onClick={() => setShow((v) => ({ ...v, public: !v.public }))}>
-                <i className="eco-k public" />
-                Public X
-              </button>
-              <button type="button" aria-pressed={show.private} onClick={() => setShow((v) => ({ ...v, private: !v.private }))}>
-                <i className="eco-k private" />
-                Private account (never named)
-              </button>
-              <button type="button" aria-pressed={show.sources} onClick={() => setShow((v) => ({ ...v, sources: !v.sources }))}>
-                <i className="eco-k src" />
-                <i className="eco-k src note" />
-                Sources
-              </button>
-              {model.meta.synthetic > 0 && (
-                <button type="button" aria-pressed={show.synthetic} onClick={() => setShow((v) => ({ ...v, synthetic: !v.synthetic }))}>
-                  <i className="eco-k synth" />
-                  Made-up, for scale
-                </button>
-              )}
-            </div>
-              )}
-            </div>
-          </>
-        )}
-
-        {lens === 'race' && (
-          <>
-            <button
-              type="button"
-              className="rm-tb primary"
-              onClick={() => {
-                if (effectiveRaceHours >= maxRaceHours) {
-                  setRaceHours(0);
-                  setRacePlaying(true);
-                } else {
-                  setRacePlaying((p) => !p);
-                }
-              }}
-            >
-              {racePlaying ? '❚❚ Pause' : effectiveRaceHours >= maxRaceHours ? '↺ Replay race' : '▶ Play the race'}
-            </button>
-            <input
-              type="range"
-              className="rm-scrub race-scrub"
-              aria-label="Elapsed hours since first claim"
-              min={0}
-              max={maxRaceHours}
-              step={0.1}
-              value={effectiveRaceHours}
-              onChange={(e) => {
-                setRacePlaying(false);
-                setRaceHours(Number.parseFloat(e.target.value));
-              }}
-            />
-            <span className="race-clock">{effectiveRaceHours.toFixed(1)} h</span>
-            <div className="gv-seg" role="tablist" aria-label="Sort stories">
-              <button type="button" role="tab" aria-selected={raceSort === 'chronological'} className={raceSort === 'chronological' ? 'on' : ''} onClick={() => setRaceSort('chronological')}>
-                By date
-              </button>
-              <button type="button" role="tab" aria-selected={raceSort === 'slowest'} className={raceSort === 'slowest' ? 'on' : ''} onClick={() => setRaceSort('slowest')}>
-                Slowest first
-              </button>
-            </div>
+            )}
+            {toolsSlot ? null : (
+              <>
+                {searchBox}
+                {helpAndKey}
+              </>
+            )}
           </>
         )}
       </div>
+      {toolsSlot &&
+        createPortal(
+          <>
+            {searchBox}
+            {!hidden && lens === 'network' && helpAndKey}
+          </>,
+          toolsSlot
+        )}
 
       {lens === 'ai' ? (
         <div className="uv-ai-host">
@@ -1343,153 +1238,6 @@ export function UniverseView({
             onOpenAiCase={onOpenAiCase}
             onOpenSwitchboard={onOpenSwitchboard}
           />
-        </div>
-      ) : lens === 'race' ? (
-        <div className="gv-wrap race-wrap" ref={wrapRef}>
-          <div className="race-board">
-            <div className="race-head">
-              <div className="race-col-story">Story & date</div>
-              <div className="race-col-track">
-                {model.race.ticksHours.map((h) => {
-                  const pct = (h / maxRaceHours) * 100;
-                  return (
-                    <span key={h} className="race-tick" style={{ left: `${pct}%` }}>
-                      {h}h
-                    </span>
-                  );
-                })}
-                <span className="race-playhead-tag" style={{ left: `${(effectiveRaceHours / maxRaceHours) * 100}%` }}>
-                  {effectiveRaceHours.toFixed(1)} h
-                </span>
-              </div>
-              <div className="race-col-views">Views</div>
-            </div>
-
-            <div className="race-rows">
-              {sortedRaceRows.map((row) => {
-                const corrH = row.correctionMs != null ? row.correctionMs / 3_600_000 : null;
-                const progressH = corrH != null ? Math.min(effectiveRaceHours, corrH) : effectiveRaceHours;
-                const barPct = Math.min(100, (progressH / maxRaceHours) * 100);
-                const noted = corrH != null && effectiveRaceHours >= corrH;
-                const isSelected = focus?.kind === 'case' && focus.id === row.id;
-                const thumbBroken = brokenThumbs.has(row.id);
-
-                return (
-                  <button
-                    key={row.id}
-                    type="button"
-                    className={`race-row ${isSelected ? 'on' : ''}`}
-                    data-race-row={row.id}
-                    onMouseEnter={() => setHover({ kind: 'case', id: row.id })}
-                    onMouseLeave={() => setHover(null)}
-                    onClick={(e) => select({ kind: 'case', id: row.id }, e.currentTarget)}
-                    onDoubleClick={() => onSelectCase(row.file)}
-                  >
-                    <div className="race-story-cell">
-                      <span className="race-thumb">
-                        {row.image && !thumbBroken ? (
-                          <img
-                            src={assetUrl(row.image)}
-                            alt=""
-                            onError={() => setBrokenThumbs((prev) => new Set([...prev, row.id]))}
-                          />
-                        ) : (
-                          <span className="race-thumb-fallback">{row.num}</span>
-                        )}
-                      </span>
-                      <span className="rm-sign">{row.num}</span>
-                      <span className="race-story-meta">
-                        <span className="race-title" lang="fr">
-                          {row.title}
-                        </span>
-                        <span className="race-sub">
-                          {fmtMs(row.seedMs, { year: true, time: false })}
-                          {row.hasCut && <span className="race-cut-pill">✂ Cut</span>}
-                          {row.sharedActors > 0 && <span className="race-hub-pill">{row.sharedActors} shared</span>}
-                        </span>
-                      </span>
-                    </div>
-
-                    <div className="race-track-cell" aria-hidden="true">
-                      {model.race.ticksHours.map((h) => (
-                        <i key={h} className="race-gridline" style={{ left: `${(h / maxRaceHours) * 100}%` }} />
-                      ))}
-                      <i className="race-playhead-line" style={{ left: `${(effectiveRaceHours / maxRaceHours) * 100}%` }} />
-                      <div className="race-rail" />
-                      <div className={`race-bar ${noted ? 'noted' : ''}`} style={{ width: `${barPct}%` }} />
-                      {noted && corrH != null ? (
-                        <span className="race-cap noted" style={{ left: `${Math.min(98, (corrH / maxRaceHours) * 100)}%` }}>
-                          <i className="race-cap-sq" />
-                          <span>{formatGap(row.correctionMs!)}</span>
-                        </span>
-                      ) : (
-                        effectiveRaceHours > 0.2 && (
-                          <span className="race-cap running" style={{ left: `${Math.min(96, barPct)}%` }}>
-                            Unchecked
-                          </span>
-                        )
-                      )}
-                    </div>
-
-                    <div className="race-views-cell">{row.views > 0 ? fmtCompact(row.views) : '—'}</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <VigieDock
-            id="map-race"
-            className="eco-dock"
-            line={vigieLine}
-            mood={vigieMood}
-            moves={raceMoves}
-            compact={Boolean(card && focusCase)}
-            onReady={(api) => (vigieHome.current = api.home)}
-          />
-
-          {card && focusCase && (
-            <div ref={cardRef} className="gv-card dock" style={{ maxHeight: wrapH - 24 }} role="dialog" aria-label={focusCase.title}>
-              <button
-                type="button"
-                className="rm-x"
-                aria-label="Close"
-                onClick={() => {
-                  setCard(null);
-                  setFocus(null);
-                  lastTriggerRef.current?.focus();
-                  lastTriggerRef.current = null;
-                }}
-              >
-                ✕
-              </button>
-              {focusCase.image && !brokenThumbs.has(focusCase.id) && (
-                <img
-                  className="gv-card-img"
-                  src={assetUrl(focusCase.image)}
-                  alt=""
-                  onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
-                />
-              )}
-              <div className="gv-card-b">
-                <div className="gv-card-head">
-                  <span className="rm-sign">{num(focusCase.id)}</span>
-                  {focusCase.cutFrom && <span className="rm-sign cut">✂ CONTEXT CUT</span>}
-                </div>
-                <h3 lang="fr">{focusCase.title}</h3>
-                <p className="gv-meta">
-                  {focusCase.nodeCount} accounts and sources · {focusCase.route.journeyMs != null ? formatGap(focusCase.route.journeyMs) : '—'} journey
-                  {focusCase.correctionMs != null ? ` · Note shown after ${formatGap(focusCase.correctionMs)}` : ''}
-                </p>
-                <p className="gv-note" lang="fr">
-                  <b>COMMUNITY NOTE</b> {focusCase.route.noteText}
-                </p>
-                <button type="button" className="rm-tb primary gv-open" onClick={() => onSelectCase(focusCase.file)}>
-                  Follow this story in Case View ›
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       ) : (
         <div className="gv-wrap" ref={wrapRef}>
@@ -1588,6 +1336,7 @@ export function UniverseView({
           </svg>
 
           {/* what the map shows: findings computed from the data; each lights its part of the map */}
+          {!hideFindings && (
           <div className={`eco-findings ${collapsed ? 'collapsed' : ''}`} aria-label="What the map shows">
             <button type="button" className="eco-f-head" aria-expanded={!collapsed} onClick={() => setCollapsed((c) => !c)}>
               Three things to notice
@@ -1612,6 +1361,7 @@ export function UniverseView({
               ))}
             </div>
           </div>
+          )}
 
           <div className="eco-zoom-bar" role="group" aria-label="Map zoom controls">
             <button type="button" aria-label="Zoom in" title="Zoom in (+)" onClick={() => zoomStep(0.75)}>

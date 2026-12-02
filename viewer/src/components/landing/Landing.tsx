@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { buildRoute, formatGap } from '../../routemap/buildRoute';
+import { buildRoute } from '../../routemap/buildRoute';
 import { buildEcosystem, type EcoModel, type EcosystemFile } from '../../universe/ecosystem';
 import type { CaseGraph } from '../../types';
 import { MiniMap } from './MiniMap';
 import { StampDesk } from './StampDesk';
+import { Translated } from './Translated';
+import { EngineDiagram } from './EngineDiagram';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
 import { assetUrl } from '../../assetUrl';
 import '../routemap/routemap.css';
@@ -17,32 +19,48 @@ interface LandingProps {
   availableFiles: string[];
   /** Called with the point the hand-off should grow from (the button's centre). */
   onExplore: (from?: { x: number; y: number }) => void;
-  onOpenHero: () => void;
   onPlay: () => void;
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HERO = 'fr-006';
 
-/* what Vigie says and how it feels, station by station */
-const BEATS: { at: string; text: string; mood: VigieMood; tone: string }[] = [
-  { at: 'hero', text: 'Hi! Follow me', mood: 'curious', tone: '' },
-  { at: 'step-0', text: '18 drones · Novgorod', mood: 'curious', tone: '' },
-  { at: 'step-1', text: '“Attack on Putin’s home”', mood: 'twisted', tone: 'cut' },
-  { at: 'step-2', text: 'Note: 18 drones reported', mood: 'noted', tone: 'note' },
-  { at: 'step-3', text: 'One story of many', mood: 'curious', tone: '' },
-  { at: 'race', text: 'Waiting for a Note…', mood: 'following', tone: '' },
-  { at: 'how', text: 'Three parts, one line', mood: 'curious', tone: '' },
-  { at: 'go', text: 'Your turn!', mood: 'inviting', tone: 'ink' },
+/* the guide is drawn once at hero size and scaled down to whatever spot it stands on */
+const BIG = 190;
+const TALL = BIG * 0.9;
+
+/**
+ * Where Vigie stands, what it looks at and says, section by section. Every stop is a spot the
+ * layout keeps empty for it (beside a heading, under a step's text, next to the stamp desk, on the
+ * closing board), so the guide moves left and right with the page and never covers anything.
+ */
+const STOPS: { id: string; line: string; mood: VigieMood; tone: string; spot: string; look?: string }[] = [
+  { id: 'hero', line: 'Hi! I’m Vigie.\nScroll, I’ll show you around.', mood: 'curious', tone: 'big', spot: '.ld-hero-spot' },
+  { id: 'how', line: 'Come explore with me!', mood: 'curious', tone: '', spot: '[data-spot="how"]', look: '.ld-how-head h2' },
+  { id: 'step-0', line: '', mood: 'curious', tone: '', spot: '[data-spot="step-0"]', look: '.ld-card.tg' },
+  { id: 'step-1', line: '', mood: 'twisted', tone: 'cut', spot: '[data-spot="step-1"]', look: '.ld-card.x' },
+  { id: 'step-2', line: '', mood: 'noted', tone: 'note', spot: '[data-spot="step-2"]', look: '.ld-card.note' },
+  { id: 'switch', line: 'Join the game!', mood: 'inviting', tone: '', spot: '[data-spot="switch"]', look: '.sd' },
+  { id: 'engine', line: '', mood: 'inviting', tone: '', spot: '[data-spot="engine"]' },
+  { id: 'go', line: 'Your turn!', mood: 'inviting', tone: 'ink', spot: '.ld-board-spot' },
 ];
 
-export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: LandingProps) {
+type Place = { x: number; y: number; s: number };
+
+export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const guideRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const sayRef = useRef<HTMLDivElement>(null);
   const [graphs, setGraphs] = useState<{ file: string; graph: CaseGraph }[]>([]);
   const [eco, setEco] = useState<EcosystemFile | null>(null);
   const [model, setModel] = useState<EcoModel | null>(null);
-  const [beat, setBeat] = useState(0);
-  const [step, setStep] = useState(0);
+  const [stop, setStop] = useState(0);
+  const [arrived, setArrived] = useState(0);
+  const [look, setLook] = useState<Element | null>(null);
+  const [step, setStep] = useState(-1);
+  /** the last story step the reader has scrolled far enough into to read its posts in English */
+  const [read, setRead] = useState(-1);
   /* Vigie reacts to what the pointer is on: the twisted claim, the Note, the buttons */
   const [react, setReact] = useState<{ mood: VigieMood; el: HTMLElement } | null>(null);
   const notice = (mood: VigieMood) => ({
@@ -82,23 +100,22 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
   }, [eco, graphs]);
 
   /* the race: for each real story, how long until its Note was shown, and how often it had been seen */
-  const race = useMemo(() => {
-    const rows = graphs
-      .map(({ graph: g }) => {
-        const r = buildRoute(g);
-        const seed = r.stops.find((s) => s.noted);
-        const shown = r.stops.find((s) => s.kind === 'shown');
-        return seed && shown ? { id: g.case.id, title: g.case.title, ms: shown.timeMs - seed.timeMs, views: seed.node?.metrics.views ?? 0 } : null;
-      })
-      .filter((x): x is { id: string; title: string; ms: number; views: number } => x !== null)
-      .sort((a, b) => a.ms - b.ms);
-    const seen = rows.filter((r) => r.views > 0).sort((a, b) => b.views - a.views)[0];
-    return { rows, max: Math.max(1, ...rows.map((r) => r.ms)), seen };
-  }, [graphs]);
+  const race = useMemo(
+    () =>
+      graphs
+        .map(({ graph: g }) => {
+          const r = buildRoute(g);
+          const seed = r.stops.find((s) => s.noted);
+          const shown = r.stops.find((s) => s.kind === 'shown');
+          return seed && shown ? { id: g.case.id, title: g.case.title, ms: shown.timeMs - seed.timeMs, views: seed.node?.metrics.views ?? 0 } : null;
+        })
+        .filter((x): x is { id: string; title: string; ms: number; views: number } => x !== null),
+    [graphs]
+  );
   const realCount = eco ? eco.nodes.filter((n) => !n.synthetic).length : null;
-  const stories = race.rows.length;
+  const stories = race.length;
 
-  /* hero entrance: copy rises, the token lands on its line */
+  /* hero entrance: the copy rises, Vigie pops up beside it and says hello */
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || reduceMotion()) return;
@@ -106,19 +123,19 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
       gsap
         .timeline({ delay: 0.15, defaults: { ease: 'power3.out' } })
         .from('.ld-hero-copy > *', { opacity: 0, y: 16, duration: 0.6, stagger: 0.08 })
-        .from('.ld-hero-stub', { scaleY: 0, transformOrigin: '50% 0%', duration: 0.6, ease: 'power2.inOut' }, 0.3)
-        .from('.ld-hero-token', { opacity: 0, y: -30, duration: 0.6, ease: 'back.out(1.6)' }, 0.35)
-        .from('.ld-bubble', { opacity: 0, scale: 0.92, transformOrigin: '0% 100%', duration: 0.35 }, 0.8);
+        .from('.ld-guide-in', { opacity: 0, scale: 0.6, y: 16, transformOrigin: '50% 100%', duration: 0.7, ease: 'back.out(1.8)' }, 0.3)
+        .from('.ld-say-t', { opacity: 0, scale: 0.92, transformOrigin: '30% 100%', duration: 0.35 }, 0.8)
+        .from('.ld-scroll-cue', { opacity: 0, y: -6, duration: 0.5 }, 1.1);
     }, root);
     return () => ctx.revert();
   }, []);
 
-  /* scroll: steps drive the story art, sections reveal, the token rides its line */
+  /* scroll: the story steps drive the art and its translations, the guide's stops change, sections reveal */
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || !graphs.length) return;
     const ctx = gsap.context(() => {
-      [0, 1, 2, 3].forEach((i) => {
+      [0, 1, 2].forEach((i) => {
         ScrollTrigger.create({
           trigger: `[data-section="step-${i}"]`,
           scroller: root,
@@ -126,31 +143,124 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
           end: 'bottom 62%',
           onToggle: (self) => self.isActive && setStep(i),
         });
-      });
-      BEATS.forEach((b, i) => {
+        // the post is read in its own language first; scrolling on into the step translates it
         ScrollTrigger.create({
-          trigger: `[data-section="${b.at}"]`,
+          trigger: `[data-section="step-${i}"]`,
           scroller: root,
-          start: 'top 55%',
-          end: 'bottom 55%',
-          onToggle: (self) => self.isActive && setBeat(i),
+          start: 'top 30%',
+          onEnter: () => setRead((r) => Math.max(r, i)),
+          onLeaveBack: () => setRead(i - 1),
+        });
+      });
+      // each stop holds until the next one reaches the same line, so the guide is never between stops
+      STOPS.forEach((s, i) => {
+        const next = STOPS[i + 1];
+        ScrollTrigger.create({
+          trigger: `[data-guide="${s.id}"]`,
+          scroller: root,
+          start: i === 0 ? 'top top' : 'top 55%',
+          ...(next ? { endTrigger: `[data-guide="${next.id}"]`, end: 'top 55%' } : { end: 'max' }),
+          onToggle: (self) => self.isActive && setStop(i),
         });
       });
       if (reduceMotion()) return;
       gsap.utils.toArray<HTMLElement>('.ld-reveal').forEach((el) => {
         gsap.from(el, { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: el, scroller: root, start: 'top 88%' } });
       });
-      ScrollTrigger.batch('.ld-bar', {
-        scroller: root,
-        start: 'top 92%',
-        once: true,
-        onEnter: (els) => gsap.from(els, { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, ease: 'power3.out', stagger: 0.05 }),
-      });
     }, root);
     return () => ctx.revert();
   }, [graphs.length]);
 
-  const b = BEATS[beat];
+  /* ── the guide: one Vigie that walks the reader through the page, spot to spot ── */
+  const stopRef = useRef(stop);
+  const cur = useRef<Place>({ x: 0, y: 0, s: 1 });
+  const flight = useRef<gsap.core.Tween | null>(null);
+
+  const target = (i: number): Place | null => {
+    const r = rootRef.current?.querySelector(STOPS[i].spot)?.getBoundingClientRect();
+    if (!r || !r.width) return null;
+    return { x: r.left + r.width / 2, y: r.bottom, s: r.width / BIG };
+  };
+
+  const place = (p: Place, tilt = 0) => {
+    const guide = guideRef.current;
+    const body = bodyRef.current;
+    const say = sayRef.current;
+    if (!guide || !body || !say) return;
+    cur.current = p;
+    gsap.set(guide, { x: p.x, y: p.y });
+    gsap.set(body, { scale: p.s, rotation: tilt });
+    const w = say.offsetWidth;
+    const h = TALL * p.s;
+    // a big Vigie talks from above its head; a small one talks beside itself, into its empty spot
+    const sx = p.s > 0.6 ? -w / 2 + 30 * p.s : (BIG / 2) * p.s + 10;
+    const edge = 8;
+    const fit = Math.min(Math.max(sx, edge - p.x), window.innerWidth - edge - w - p.x);
+    gsap.set(say, { x: fit, y: p.s > 0.6 ? -h - 10 : -h * 0.62 });
+  };
+
+  // a stop changed: glide there on a low arc, leaning into the move, retargeting every frame
+  useEffect(() => {
+    stopRef.current = stop;
+    const root = rootRef.current;
+    const st = STOPS[stop];
+    setLook(st.look ? root?.querySelector(st.look) ?? null : null);
+    flight.current?.kill();
+    const to0 = target(stop);
+    if (!to0) return;
+    if (reduceMotion()) {
+      place(to0);
+      setArrived(stop);
+      return;
+    }
+    const from = { ...cur.current };
+    const dist = Math.hypot(to0.x - from.x, to0.y - from.y);
+    const dir = Math.sign(to0.x - from.x);
+    const lift = Math.min(70, 20 + dist * 0.08);
+    const p = { t: 0 };
+    flight.current = gsap.to(p, {
+      t: 1,
+      duration: Math.min(1.15, 0.7 + dist / 1800),
+      ease: 'power3.inOut',
+      onUpdate: () => {
+        const to = target(stop) ?? to0;
+        const arc = Math.sin(Math.PI * p.t);
+        place({ x: from.x + (to.x - from.x) * p.t, y: from.y + (to.y - from.y) * p.t - arc * lift, s: from.s + (to.s - from.s) * p.t }, arc * dir * 9);
+      },
+      onComplete: () => {
+        flight.current = null;
+        setArrived(stop);
+      },
+    });
+    return () => {
+      flight.current?.kill();
+      flight.current = null;
+    };
+  }, [stop]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // between moves, stand on the spot, every frame: spots scroll with the page, and the Meet Vigie spot is animated
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const follow = () => {
+      if (flight.current) return;
+      const t = target(stopRef.current);
+      if (t) place(t);
+    };
+    follow();
+    gsap.ticker.add(follow);
+    return () => gsap.ticker.remove(follow);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // a new line changes the bubble's width: re-seat it
+  useLayoutEffect(() => {
+    if (flight.current) return;
+    const t = target(stopRef.current);
+    if (t) place(t);
+  }, [stop]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const st = STOPS[stop];
+  const atHero = stop === 0;
+  const mood = st.mood;
   const explore = (e: React.MouseEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     onExplore({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
@@ -168,191 +278,167 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
       title: 'Someone puts the context back.',
       body: 'X users can attach a Community Note to a post: context written and rated by other users. One was added under a post that quoted the claim, citing the ministry’s own report: only 18 drones in the region.',
     },
-    {
-      title: 'Now zoom out.',
-      body:
-        realCount != null
-          ? `That was one crowd. Here are all ${stories || 11} stories we traced, and the ${realCount} accounts and sources behind them. Some accounts turn up in more than one story.`
-          : `That was one crowd. Here are all ${stories || 11} stories we traced, and the accounts and sources behind them.`,
-    },
   ];
 
   return (
-    <div className="ld-root" ref={rootRef}>
-      {/* the story token travels with you in a pill at the bottom edge, clear of the copy */}
-      <div className="ld-pill" aria-hidden="true">
-        <Vigie mood={react?.mood ?? b.mood} watch={react?.el} size={34} />
-        <span key={beat} className={`ld-chip ${b.tone}`}>
-          {b.text}
-        </span>
+    <div className="ld-root" ref={rootRef} data-landed={arrived === stop ? st.id : undefined}>
+      {/* the guide: rides above the page, standing on the spot each section keeps for it */}
+      <div className="ld-guide" ref={guideRef} aria-hidden="true">
+        <div className="ld-guide-body" ref={bodyRef}>
+          <div className="ld-guide-in">
+            <Vigie
+              mood={react?.mood ?? mood}
+              watch={react?.el ?? look}
+              size={BIG}
+              idle={atHero}
+              tone={st.id === 'go' && arrived === stop ? 'light' : 'bleu'}
+            />
+          </div>
+        </div>
+        <div className={`ld-guide-say ${st.line ? '' : 'hush'}`} ref={sayRef}>
+          <span key={stop} className={`ld-say-t ${st.tone}`}>
+            {st.line}
+          </span>
+        </div>
       </div>
 
       <div className="ld-page">
         <i className="ld-line" aria-hidden="true" />
 
-        {/* ── hero ── */}
-        <section className="ld-hero" data-section="hero">
+        {/* ── hero: fills the first screen; Vigie says hello; the rest starts when you scroll ── */}
+        <section className="ld-hero" data-guide="hero">
           <div className="ld-hero-copy">
             <h1>Rumours change as they travel. We follow them.</h1>
             <p className="ld-lead">
               We map how a story changes as it moves from Telegram to X to the press, and show exactly where it was twisted. We never ask anyone, human or AI, to judge what is true.
             </p>
-            <div className="ld-ctas">
-              <button className="ld-btn primary" onClick={explore} {...notice('inviting')}>
-                Open the map <span aria-hidden="true">›</span>
-              </button>
-              <button className="ld-btn" onClick={onOpenHero} {...notice('curious')}>
-                Follow one story
-              </button>
-            </div>
           </div>
           <div className="ld-hero-side">
-            <div className="ld-bubble">
-              Hi! I’m a story.
-              <br />
-              Watch what happens to me.
-            </div>
-            <div className="ld-hero-token">
-              <Vigie mood={react?.mood ?? 'curious'} watch={react?.el} size={190} idle />
-            </div>
-            <span className="ld-hero-stub" aria-hidden="true">
-              <span className="ld-hero-sign">TELEGRAM</span>
-            </span>
+            <span className="ld-hero-spot" aria-hidden="true" />
           </div>
+          <span className="ld-scroll-cue" aria-hidden="true">
+            Scroll to see how it works
+            <svg viewBox="0 0 16 16" width="16" height="16">
+              <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
         </section>
 
-        {/* ── one story, told in four steps; the art builds, then zooms out to the whole map ── */}
-        <section className="ld-story" aria-label="One story, step by step">
-          <span className="ld-stn">ONE STORY</span>
-          <div className="ld-steps">
-            {STEPS.map((s, i) => (
-              <div key={i} className={`ld-step ${step === i ? 'on' : ''}`} data-section={`step-${i}`}>
-                <span className="ld-step-n">{i + 1}</span>
-                <h2>{s.title}</h2>
-                <p>{s.body}</p>
-                {i === 3 && (
-                  <div className="ld-step-ctas">
-                    <button className="ld-btn primary" onClick={explore} {...notice('inviting')}>
-                      Open the map <span aria-hidden="true">›</span>
-                    </button>
-                    <button className="ld-btn" onClick={onOpenHero} {...notice('curious')}>
-                      Follow story 06
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <figure className={`ld-art s${step}`} aria-label="Case 06: a ministry report on Telegram returns on X as an assassination claim, then a Community Note adds the context">
-            <div className="ld-cards">
-              <svg className="ld-lines" viewBox="0 0 460 520" aria-hidden="true">
-                <path className="ld-draw cut" pathLength={1} d="M 120 128 L 120 236 Q 120 262 146 262 L 210 262" />
-                <path className="ld-draw note" pathLength={1} d="M 330 372 L 330 430 Q 330 452 308 452 L 270 452" />
-              </svg>
-              <div className="ld-card tg">
-                <div className="ld-who">
-                  <span className="rm-av dark">MO</span>mod_russia <small>Telegram · 29 Dec 04:44</small>
-                </div>
-                <p lang="ru">
-                  …перехвачены 89 украинских БПЛА: <b>18 – над Новгородской областью</b>…
-                </p>
-                <p className="ld-trans">89 drones intercepted, 18 over the Novgorod region.</p>
-              </div>
-              <div className="ld-cutsign" {...notice('twisted')}>CONTEXT CUT · 10.6 h</div>
-              <div className="ld-card x">
-                <div className="ld-thumb">
-                  <img src={assetUrl('/media/x_2005660173562716404.jpg')} alt="" />
-                </div>
-                <div className="ld-cb">
-                  <div className="ld-who">
-                    <span className="rm-av">#1</span>Compte X #1 <small>X · 15:20</small>
-                  </div>
-                  <p lang="fr">
-                    L’Ukraine aurait tenté d’<span className="ld-added" {...notice('twisted')}>ASSASSINER</span> Vladimir Poutine…
-                  </p>
-                </div>
-                <span className="ld-alias-note">“Compte X #1”: an account under 10,000 followers, never named</span>
-              </div>
-              <div className="ld-card note" {...notice('noted')}>
-                <div className="ld-nh">COMMUNITY NOTE</div>
-                <p lang="fr">« Le ministère n’a communiqué que sur 18 drones dans la région. »</p>
-              </div>
-            </div>
-            <div className="ld-mapview">{model && <MiniMap model={model} focus={HERO} />}</div>
-            <figcaption>
-              <span className="ld-key">
-                <i className="solid" />
-                quoted or cited
-              </span>
-              <span className="ld-key">
-                <i className="dashed" />
-                uncertain, marked as such
-              </span>
-              <span className="ld-key-src">Case 06, 29–31 Dec 2025</span>
-            </figcaption>
-          </figure>
-        </section>
-
-        {/* ── the race ── */}
-        {stories > 0 && (
-          <section className="ld-section" data-section="race">
-            <span className="ld-stn">THE RACE</span>
-            <div className="ld-head ld-reveal">
-              <h2>The correction arrives hours after the post.</h2>
-              <p>
-                For each of our {stories} stories: how long until a Community Note appeared under the post that spread the claim
-                {race.seen ? `, and how often that post had been seen when we collected it. The most-seen one: ${race.seen.views.toLocaleString('en-US')} views.` : '.'}
-              </p>
-            </div>
-            <div className="ld-race ld-reveal" role="list">
-              {race.rows.map((r) => (
-                <div className="ld-race-row" role="listitem" key={r.id}>
-                  <span className="rm-sign">{r.id.replace('fr-', '')}</span>
-                  <span className="ld-race-title" lang="fr">
-                    {r.title}
-                    {r.views > 0 && <small> · {Math.round(r.views / 1000)}k views</small>}
-                  </span>
-                  <span className="ld-track">
-                    <i className="ld-bar" style={{ width: `${Math.max(4, (r.ms / race.max) * 100)}%` }} />
-                  </span>
-                  <b>{formatGap(r.ms)}</b>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* ── how it works ── */}
-        <section className="ld-section" data-section="how">
+        {/* ── 1. how it works: three parts, the Observatory told through one story ── */}
+        <section className="ld-section ld-how" data-section="how">
           <span className="ld-stn">HOW IT WORKS</span>
-          <div className="ld-head ld-reveal">
-            <h2>Three parts, one line.</h2>
-            <p>Machines draft the map, people check the links machines are unsure about, and a guard keeps the people honest.</p>
+          <div className="ld-row ld-reveal" data-guide="how">
+            <div className="ld-head ld-how-head">
+              <h2>Three parts, one line.</h2>
+              <p>Machines draft the map, people check the links machines are unsure about, and a guard keeps the people honest.</p>
+            </div>
+            <div className="ld-spot-zone">
+              <span className="ld-spot" data-spot="how" />
+            </div>
           </div>
           <ol className="ld-stations">
-            <li className="ld-station ld-reveal">
+            <li className="ld-station">
               <span className="ld-stop" aria-hidden="true" />
-              <div>
-                <h3>
-                  <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
-                    <path d="M 8 30 L 18 14 L 30 22 L 34 8" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                    <circle cx="8" cy="30" r="4" fill="#fff" stroke="#1C1C1C" strokeWidth="2.5" />
-                    <circle cx="18" cy="14" r="4" fill="#fff" stroke="#1C1C1C" strokeWidth="2.5" />
-                    <circle cx="30" cy="22" r="4.5" fill="#1C1C1C" />
-                    <rect x="30.5" y="4.5" width="7" height="7" fill="#12925F" />
-                  </svg>
-                  The Observatory
-                </h3>
-                <p>
-                  Traces each rumour from its first post to the Community Note: who quoted whom, which article or channel it came from, and where the context was cut.
-                  {realCount != null ? ` Today: ${stories} French stories and ${realCount} accounts and sources.` : ''}
-                </p>
+              <div className="ld-station-body">
+                <div className="ld-reveal">
+                  <h3>
+                    <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
+                      <path d="M 8 30 L 18 14 L 30 22 L 34 8" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
+                      <circle cx="8" cy="30" r="4" fill="#fff" stroke="#1C1C1C" strokeWidth="2.5" />
+                      <circle cx="18" cy="14" r="4" fill="#fff" stroke="#1C1C1C" strokeWidth="2.5" />
+                      <circle cx="30" cy="22" r="4.5" fill="#1C1C1C" />
+                      <rect x="30.5" y="4.5" width="7" height="7" fill="#12925F" />
+                    </svg>
+                    The Observatory
+                  </h3>
+                  <p>
+                    Traces each rumour from its first post to the Community Note: who quoted whom, which article or channel it came from, and where the context was cut.
+                    {realCount != null ? ` Today we have ${stories} French stories and ${realCount} accounts and sources.` : ''} Here is one of them.
+                  </p>
+                </div>
+
+                {/* one story, told in three steps; the art stays pinned beside them and builds */}
+                <div className="ld-story" aria-label="One story, step by step">
+                  <div className="ld-steps">
+                    {STEPS.map((s, i) => (
+                      <div key={i} className={`ld-step ${step === i ? 'on' : ''}`} data-section={`step-${i}`} data-guide={`step-${i}`}>
+                        <span className="ld-step-n">{i + 1}</span>
+                        <h4>{s.title}</h4>
+                        <p>{s.body}</p>
+                        <span className="ld-spot" data-spot={`step-${i}`} />
+                      </div>
+                    ))}
+                  </div>
+
+                  <figure className={`ld-art s${step}`} aria-label="Case 06: a ministry report on Telegram returns on X as an assassination claim, then a Community Note adds the context">
+                    <div className="ld-cards">
+                      <svg className="ld-lines" viewBox="0 0 460 560" aria-hidden="true">
+                        <path className="ld-draw cut" pathLength={1} d="M 120 128 L 120 236 Q 120 262 146 262 L 210 262" />
+                        <path className="ld-draw note" pathLength={1} d="M 330 402 L 330 496 Q 330 518 308 518 L 270 518" />
+                      </svg>
+                      <div className="ld-card tg">
+                        <div className="ld-who">
+                          <span className="rm-av dark">MO</span>mod_russia <small>Telegram · 29 Dec 04:44</small>
+                        </div>
+                        <p className="ld-msg">
+                          <Translated
+                            from="ru"
+                            badge="tag"
+                            on={read >= 0}
+                            english={
+                              <>
+                                …89 Ukrainian drones intercepted: <b>18 over the Novgorod region</b>…
+                              </>
+                            }
+                          >
+                            …перехвачены 89 украинских БПЛА: <b>18 – над Новгородской областью</b>…
+                          </Translated>
+                        </p>
+                      </div>
+                      <div className="ld-cutsign" {...notice('twisted')}>
+                        CONTEXT CUT
+                      </div>
+                      <div className="ld-card x">
+                        <div className="ld-thumb">
+                          <img src={assetUrl('/media/x_2005660173562716404.jpg')} alt="" />
+                        </div>
+                        <div className="ld-cb">
+                          <div className="ld-who">
+                            <span className="rm-av">#1</span>Compte X #1 <small>X · 15:20</small>
+                          </div>
+                          <p>
+                            <Translated
+                              from="fr"
+                              badge="tag"
+                              on={read >= 1}
+                              english={
+                                <>
+                                  Ukraine allegedly tried to <span className="ld-added" {...notice('twisted')}>ASSASSINATE</span> Vladimir Putin…
+                                </>
+                              }
+                            >
+                              L’Ukraine aurait tenté d’<span className="ld-added" {...notice('twisted')}>ASSASSINER</span> Vladimir Poutine…
+                            </Translated>
+                          </p>
+                          <span className="ld-alias-note">“Compte X #1”: an account under 10,000 followers, never named</span>
+                        </div>
+                      </div>
+                      <div className="ld-card note" {...notice('noted')}>
+                        <div className="ld-nh">COMMUNITY NOTE</div>
+                        <p>
+                          <Translated from="fr" badge="tag" on={read >= 2} english="“The ministry only reported 18 drones in the region.”">
+                            « Le ministère n’a communiqué que sur 18 drones dans la région. »
+                          </Translated>
+                        </p>
+                      </div>
+                    </div>
+                  </figure>
+                </div>
               </div>
             </li>
-            <li className="ld-station ld-reveal">
+            <li className="ld-station ld-reveal" data-guide="switch">
               <span className="ld-stop" aria-hidden="true" />
-              <div>
+              <div className="ld-station-body">
                 <h3>
                   <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
                     <rect x="15" y="4" width="10" height="14" rx="2" fill="#1C1C1C" />
@@ -362,47 +448,45 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
                   Vigie Switchboard
                 </h3>
                 <p>A 90-second daily game. Compare two posts and stamp what happened between them. You pick everyday topics; nobody asks for your politics. Try one:</p>
-                <StampDesk />
+                <div className="ld-row">
+                  <StampDesk />
+                  <div className="ld-spot-zone">
+                    <span className="ld-spot" data-spot="switch" />
+                  </div>
+                </div>
               </div>
             </li>
-            <li className="ld-station ld-reveal">
+            <li className="ld-station" data-guide="engine">
               <span className="ld-stop" aria-hidden="true" />
-              <div>
-                <h3>
-                  <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="12" cy="14" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                    <circle cx="28" cy="14" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                    <circle cx="20" cy="27" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                    <path d="M 16 27 l 3 3 l 6 -6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  The Vigie engine
-                </h3>
-                <p>
-                  A link only counts once enough separate groups confirm it. Accounts that move in lockstep count as one voice, and decoy stories expose bots that click blindly. In our simulation, 200 coordinated fake accounts could not push a hoax through.
-                </p>
-                <p className="ld-label">Simulation with synthetic accounts.</p>
+              <div className="ld-station-body">
+                <div className="ld-row ld-reveal">
+                  <div>
+                    <h3>
+                      <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="12" cy="14" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
+                        <circle cx="28" cy="14" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
+                        <circle cx="20" cy="27" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
+                        <path d="M 16 27 l 3 3 l 6 -6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      The Vigie engine
+                    </h3>
+                    <p>
+                      Vigie extension spots stories where people read and sends the pairs it is unsure about to the Switchboard. Vigie guard then checks the people who stamp them, so that only links that separate groups agree on reach the map.
+                    </p>
+                  </div>
+                </div>
+                <EngineDiagram />
               </div>
             </li>
           </ol>
-          <div className="ld-ledger ld-reveal">
-            <span className="ld-ledger-h">Running today</span>
-            <span className="ld-yes">{stories || 11} traced stories</span>
-            <span className="ld-yes">the ecosystem map</span>
-            <span className="ld-yes">the Switchboard game</span>
-            <span className="ld-yes">the Vigie replay (simulated)</span>
-            <span className="ld-ledger-h next">Next</span>
-            <span className="ld-soon">Météo Narrative</span>
-            <span className="ld-soon">live feeds</span>
-            <span className="ld-soon">a town-hall pilot</span>
-          </div>
         </section>
 
-        {/* ── go: the map itself, with a station board beside it ── */}
-        <section className="ld-go" data-section="go">
+        {/* ── 3. the map itself, with a station board beside it ── */}
+        <section className="ld-go" data-section="go" data-guide="go">
           <span className="ld-stn">THE MAP</span>
           <div className="ld-board ld-reveal">
-            <Vigie mood={react?.mood ?? 'inviting'} watch={react?.el} size={70} tone="light" />
-            <h2>This is the map.</h2>
+            <span className="ld-board-spot" aria-hidden="true" />
+            <h2>It is your turn.</h2>
             <dl className="ld-counts">
               <div>
                 <dt>stories</dt>

@@ -13,17 +13,18 @@ import type { CaseGraph } from './types';
 import { Vigie } from './components/mascot/Vigie';
 import { GuardView } from './components/guard/GuardView';
 import { ExtensionView } from './components/extension/ExtensionView';
+import { ObservatoryView } from './components/observatory/ObservatoryView';
 import { assetUrl } from './assetUrl';
 
-type AppMode = 'landing' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard' | 'extension';
+type AppMode = 'landing' | 'observatory' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard' | 'extension';
 
 function parseLocation(): { mode: AppMode; lens: MapLens } {
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
   const lensParam = params.get('lens');
-  const lens: MapLens = lensParam === 'race' || lensParam === 'ai' ? lensParam : 'network';
+  const lens: MapLens = lensParam === 'ai' ? lensParam : 'network';
   if (view === 'ai-field') return { mode: 'universe', lens: 'ai' };
-  if (view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard' || view === 'extension') {
+  if (view === 'observatory' || view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard' || view === 'extension') {
     return { mode: view, lens };
   }
   return { mode: 'landing', lens };
@@ -63,7 +64,7 @@ export default function App() {
       url.searchParams.delete('lens');
     } else {
       url.searchParams.set('view', appMode);
-      if (appMode === 'universe') url.searchParams.set('lens', mapLens);
+      if (appMode === 'universe' || appMode === 'observatory') url.searchParams.set('lens', mapLens);
       else url.searchParams.delete('lens');
     }
     const nextSearch = url.searchParams.toString();
@@ -191,25 +192,43 @@ export default function App() {
           <span className="w-6 h-6 rounded-full border-[5px] border-[#1C1C1C] shrink-0" aria-hidden="true" />
           <span className="text-[17px] font-bold truncate hidden sm:inline">Narrative Observatory</span>
         </button>
-        <nav aria-label="Surfaces" className={`flex items-center self-stretch gap-1 min-w-0 overflow-x-auto ${appMode === 'landing' ? 'hidden' : ''}`}>
+        <nav aria-label="Surfaces" className="flex items-center self-stretch gap-1 min-w-0 overflow-x-auto overflow-y-hidden">
+          {tab('observatory', 'Observatory', appMode === 'observatory')}
           {tab('universe', 'Map', appMode === 'universe')}
           {tab('case', 'Cases', appMode === 'case' || appMode === 'ai-case')}
           {tab('switchboard', 'Switchboard', appMode === 'switchboard')}
           {tab('guard', 'Vigie guard', appMode === 'guard')}
           {tab('extension', 'Vigie extension', appMode === 'extension')}
         </nav>
-        <div className="ml-auto flex items-center gap-2 shrink-0 min-w-0">
-          {appMode === 'landing' && (
-            <button onClick={() => setAppMode('universe')} className="press h-9 px-4 rounded-[4px] bg-[#1C1C1C] text-white text-[15px] font-bold cursor-pointer">
-              Open the map ›
-            </button>
-          )}
-        </div>
       </header>
 
       <main className="flex-1 flex min-h-0 overflow-hidden relative">
         {appMode === 'landing' ? (
-          <Landing availableFiles={availableFiles} onExplore={explore} onOpenHero={() => openCase(HERO_CASE_ID)} onPlay={() => setAppMode('switchboard')} />
+          <Landing availableFiles={availableFiles} onExplore={explore} onPlay={() => setAppMode('switchboard')} />
+        ) : appMode === 'observatory' ? (
+          <>
+            <ObservatoryView
+              availableFiles={availableFiles}
+              lens={mapLens}
+              onLensChange={setMapLens}
+              userSubmissions={aiSubmissions}
+              onAddSubmission={addAiSubmission}
+              onRemoveSubmission={removeAiSubmission}
+              onOpenSwitchboard={() => setAppMode('switchboard')}
+              onOpenSubmitter={(caseId) => setCaseSubmitter({ open: true, caseId })}
+            />
+            {caseSubmitter.open && aiAtlas && (
+              <AiFeedSubmitter
+                atlas={aiAtlas}
+                defaultCaseId={caseSubmitter.caseId}
+                onClose={() => setCaseSubmitter({ open: false })}
+                onPublishSubmission={(sub) => {
+                  addAiSubmission(sub);
+                  setCaseSubmitter({ open: false });
+                }}
+              />
+            )}
+          </>
         ) : appMode === 'universe' ? (
           <UniverseView
             availableFiles={availableFiles}

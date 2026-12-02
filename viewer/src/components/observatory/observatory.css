@@ -1,0 +1,86 @@
+/* Observatory: one search on top, hot topics on the left, the map or one story on the right. Tokens: DESIGN.md. */
+.obs-root {
+  --rm-ground: #FFFFFF; --rm-rail: #F4F4F2; --rm-ink: #1C1C1C; --rm-mute: #5E5E5E; --rm-rule: #DEDED9; --rm-spread: #9C9C97;
+  --rm-note: #12925F; --rm-note-text: #0E7C55; --rm-cut: #D7261E; --rm-kept: #FFE58A; --rm-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  background: #fff; color: var(--rm-ink); font-family: Barlow, system-ui, sans-serif;
+}
+.obs-root button { font: inherit; color: inherit; }
+.obs-root :focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 2px; }
+
+/* left column, top: the one search (with the map's help and legend while the map is shown) */
+.obs-bar { grid-column: 1; grid-row: 1; position: relative; z-index: 15; min-width: 0; padding: 14px 12px 10px 16px; border-right: 1px solid var(--rm-rule); }
+.obs-tools { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.obs-tools .eco-search { flex: 1 0 100%; }
+.obs-tools .eco-search input { width: 100%; height: 38px; padding: 0 14px 0 36px; border-radius: 19px; font-size: 15px; background: var(--rm-rail) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.6' fill='none' stroke='%235E5E5E' stroke-width='1.8'/%3E%3Cpath d='M10.5 10.5 L14 14' stroke='%235E5E5E' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 13px 50% / 15px no-repeat; border-color: transparent; }
+.obs-tools .eco-search input:focus { background-color: #fff; border-color: var(--rm-ink); }
+.obs-tools .eco-results { top: 44px; width: min(420px, 90vw); }
+.obs-tools .eco-key { margin-left: 0; }
+
+/* left: hot topics */
+.obs-list { grid-column: 1; grid-row: 2; min-height: 0; overflow-y: auto; padding: 8px 12px 24px 16px; border-right: 1px solid var(--rm-rule); }
+.obs-list-head { padding: 0 6px 10px; }
+.obs-list-head h2 { margin: 0; display: flex; align-items: center; gap: 6px; font: 700 24px/1.05 'Barlow Condensed', sans-serif; }
+.obs-flame { color: #E8590C; fill: #FFB347; }
+.obs-list ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.obs-topic { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 6px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; transition: background-color 150ms ease, transform 160ms var(--rm-ease); }
+.obs-topic:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .obs-topic:hover { background: var(--rm-rail); } }
+.obs-topic.on { background: var(--rm-ink); color: #fff; }
+.obs-thumb { position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--rm-rail); box-shadow: 0 0 0 2px var(--rm-ink); }
+.obs-topic.on .obs-thumb { box-shadow: 0 0 0 2px #fff; }
+.obs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.obs-thumb b { position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); padding: 0 4px; border-radius: 3px 3px 0 0; background: var(--rm-ink); color: #fff; font: 700 11px/14px 'Barlow Condensed', sans-serif; letter-spacing: .03em; }
+.obs-topic-text { min-width: 0; display: grid; gap: 2px; }
+.obs-topic-title { font-weight: 600; font-size: 14.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.obs-topic-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12.5px; color: var(--rm-mute); }
+.obs-topic.on .obs-topic-meta { color: #CFCFCA; }
+.obs-fire { display: inline-flex; align-items: center; gap: 0; color: #E8590C; }
+.obs-fire svg { fill: #FFB347; }
+.obs-topic.on .obs-fire { color: #FF8A3D; }
+.obs-cut { font: 700 11px/16px 'Barlow Condensed', sans-serif; font-style: normal; letter-spacing: .03em; padding: 0 5px; border-radius: 3px; background: var(--rm-cut); color: #fff; }
+
+/* right: the map, or one story */
+.obs-main { grid-column: 2; grid-row: 1 / -1; position: relative; min-width: 0; min-height: 0; display: flex; }
+.obs-map, .obs-case { flex: 1; min-width: 0; min-height: 0; display: flex; }
+.obs-map[hidden] { display: none; }
+/* the map starts right under the top bar: no title above its Network / Vigie AI switch */
+.obs-map .rm-root { padding-top: 10px; }
+.obs-map .uv-toolbar { margin-top: 0; }
+.obs-case { animation: obsIn 260ms var(--rm-ease) backwards; }
+@keyframes obsIn { from { opacity: 0; transform: translateY(6px); } }
+.obs-loading { margin: auto; color: var(--rm-mute); }
+
+@media (max-width: 900px) {
+  .obs-root { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  .obs-bar { padding: 8px 12px; border-right: 0; }
+  .obs-list { grid-row: 2; border-right: 0; border-bottom: 1px solid var(--rm-rule); overflow-x: auto; overflow-y: hidden; padding: 8px 12px; }
+  .obs-list-head { display: none; }
+  .obs-list ol { grid-auto-flow: column; grid-auto-columns: 230px; }
+  .obs-main { grid-column: 1; grid-row: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obs-case { animation: none; }
+  .obs-topic { transition: background-color 150ms ease; }
+}
+
+/* the story's "Open the map" sits where its journey totals were */
+.rm-open-map { align-self: flex-start; margin-top: 2px; gap: 6px; height: 38px; padding: 0 16px; font-size: 15px !important; }
+
+/* the story inside the Observatory: Vigie beside the reading switch; the timeline scrolls both ways */
+.obs-case .rm-switch { flex-wrap: nowrap; }
+.obs-case .rm-switch > .case-switch { flex: none; }
+.obs-case .case-switch button { white-space: nowrap; }
+.obs-case .rm-switch > :last-child { min-width: 0; }
+.obs-case .rm-wrap { overflow-y: auto; }
+
+/* a slimmer row: switch and Vigie's bubble on one line, with the bubble's line and chips side by side */
+.obs-case .case-switch button { height: 30px; padding: 0 12px; font-size: 16px; }
+.obs-case .vd.inline .vd-say { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin-bottom: 0; padding: 4px 6px 4px 12px; }
+.obs-case .vd.inline .vd-say p { white-space: nowrap; font-size: 14px; }
+.obs-case .vd.inline .vd-chips { flex-wrap: nowrap; margin-top: 0; gap: 4px; }
+.obs-case .vd.inline .vd-chip { height: 28px; padding: 0 9px; font-size: 13.5px; }
+.obs-case .vd.inline .vd-me svg { width: 40px; height: 36px; }
+
+/* What Vigie found: its timeline scrolls up and down too, so the bottom row is never cut */
+.obs-case .aic-wrap { overflow-y: auto; }
