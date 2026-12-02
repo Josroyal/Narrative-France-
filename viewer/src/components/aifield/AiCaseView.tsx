@@ -31,6 +31,7 @@ import { CaseLayerSwitch, CaseTitlePicker } from '../CaseLayerSwitch';
 import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { VolunteerCheck } from './VolunteerCheck';
 import { linkStatus, STATUS_SENTENCE } from '../../aifield/linkStatus';
+import { assetUrl } from '../../assetUrl';
 import './aiCase.css';
 
 export interface AiCaseViewProps {
@@ -329,7 +330,7 @@ function SourceCard({
             <div className={`aic-cb ${stop.image ? 'aic-press-row' : ''}`}>
               {stop.image && (
                 <div className="aic-thumb aic-press-thumb">
-                  <img src={`/${stop.image}`} alt="" loading="lazy" />
+                  <img src={assetUrl(stop.image)} alt="" loading="lazy" />
                 </div>
               )}
               <p className="aic-press-hl" lang={stop.lang}>
@@ -417,7 +418,7 @@ function TargetCard({
       <div className="aic-card-surface">
         {stop.image && (
           <div className="aic-thumb aic-tgt-thumb">
-            <img src={`/${stop.image}`} alt="" loading="lazy" />
+            <img src={assetUrl(stop.image)} alt="" loading="lazy" />
           </div>
         )}
         <div className="aic-cb">
@@ -745,7 +746,7 @@ function TransferSheet({
 
             {src?.image && (
               <div className="aic-sh-photo">
-                <img src={`/${src.image}`} alt="" />
+                <img src={assetUrl(src.image)} alt="" />
               </div>
             )}
 
@@ -803,7 +804,7 @@ function TransferSheet({
 
             {tgt?.image && (
               <div className="aic-sh-photo">
-                <img src={`/${tgt.image}`} alt="" />
+                <img src={assetUrl(tgt.image)} alt="" />
               </div>
             )}
 
@@ -1051,7 +1052,7 @@ export function AiCaseView({
   useEffect(() => {
     let live = true;
     Promise.all([
-      fetch('/ai/ai_atlas.json').then((r) => {
+      fetch(assetUrl('/ai/ai_atlas.json')).then((r) => {
         if (!r.ok) throw new Error('missing');
         return r.json() as Promise<AiAtlasData>;
       }),
@@ -1074,7 +1075,7 @@ export function AiCaseView({
   useEffect(() => {
     if (!caseId) return;
     let live = true;
-    fetch(`/exports/${caseId}.graph.json`)
+    fetch(assetUrl(`/exports/${caseId}.graph.json`))
       .then((r) => (r.ok ? r.json() : null))
       .then((g: CaseGraph | null) => {
         if (live) setGraph(g);

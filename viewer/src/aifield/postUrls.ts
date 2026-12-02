@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
+import { assetUrl } from '../assetUrl';
 
 /** Post id → original URL, read once from the case exports (the AI atlas does not carry URLs). */
 let cache: Promise<Map<string, string>> | null = null;
 
 function loadPostUrls(): Promise<Map<string, string>> {
-  cache ??= fetch('/exports/index.json')
+  cache ??= fetch(assetUrl('/exports/index.json'))
     .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
     .then((files) =>
       Promise.all(
         files.map((f) =>
-          fetch(`/exports/${f}`)
+          fetch(assetUrl(`/exports/${f}`))
             .then((r) => r.json())
             .then((g: { nodes: { data?: { id: string; url?: string | null }; id?: string; url?: string | null }[] }) =>
               g.nodes.map((n) => n.data ?? n).filter((d): d is { id: string; url: string } => Boolean(d.id && d.url))

@@ -28,6 +28,7 @@ import {
   rubberband,
   signalRadius,
 } from '../../aifield/physics';
+import { assetUrl } from '../../assetUrl';
 import type {
   AiAtlasData,
   AiCaseMeta,
@@ -2861,7 +2862,7 @@ export function AiFieldStage({
                     />
                     {h.image && (
                       <image
-                        href={`/${h.image}`}
+                        href={assetUrl(h.image)}
                         x={-24}
                         y={-24}
                         width={48}
@@ -3051,7 +3052,7 @@ export function AiFieldStage({
           style={{ left: hoverCardPos.x, top: hoverCardPos.y }}
           role="tooltip"
         >
-          {hoverThumb && <img className="af-hc-thumb" src={`/${hoverThumb}`} alt="" />}
+          {hoverThumb && <img className="af-hc-thumb" src={assetUrl(hoverThumb)} alt="" />}
           <div className="af-hc-body">
             <div className="af-hc-top">
               <span className={`af-hc-stamp ${hoverSemantic?.tone === 'note' ? 'note' : hoverSemantic?.tone === 'cut' ? 'cut' : hoveredSignal.relation === 'UNRELATED' ? 'unrelated' : hoverSemantic?.tone === 'muted' ? 'unlabeled' : STAMP_TONE[hoveredSignal.relation]}`}>

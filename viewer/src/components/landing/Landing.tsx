@@ -7,6 +7,7 @@ import type { CaseGraph } from '../../types';
 import { MiniMap } from './MiniMap';
 import { StampDesk } from './StampDesk';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
+import { assetUrl } from '../../assetUrl';
 import '../routemap/routemap.css';
 import './landing.css';
 
@@ -54,7 +55,7 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
     let live = true;
     Promise.all(
       availableFiles.map((f) =>
-        fetch(`/exports/${f}`)
+        fetch(assetUrl(`/exports/${f}`))
           .then((r) => r.json())
           .then((graph: CaseGraph) => ({ file: f, graph }))
           .catch(() => null)
@@ -65,7 +66,7 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
     };
   }, [availableFiles]);
   useEffect(() => {
-    fetch('/exports/ecosystem.json')
+    fetch(assetUrl('/exports/ecosystem.json'))
       .then((r) => r.json())
       .then(setEco)
       .catch(() => setEco(null));
@@ -261,7 +262,7 @@ export function Landing({ availableFiles, onExplore, onOpenHero, onPlay }: Landi
               <div className="ld-cutsign" {...notice('twisted')}>CONTEXT CUT · 10.6 h</div>
               <div className="ld-card x">
                 <div className="ld-thumb">
-                  <img src="/media/x_2005660173562716404.jpg" alt="" />
+                  <img src={assetUrl('/media/x_2005660173562716404.jpg')} alt="" />
                 </div>
                 <div className="ld-cb">
                   <div className="ld-who">

@@ -2,6 +2,7 @@
    Nothing here is typed in by hand: if a piece is missing, deriveFilmData throws. */
 import type { AiAtlasData } from '../../../aifield/types';
 import type { VigieEvent, VigieRun } from '../../../vigie/types';
+import { assetUrl } from '../../../assetUrl';
 
 export interface FilmDot {
   id: string;
@@ -153,7 +154,7 @@ export function deriveFilmData(run: VigieRun, naive: VigieRun, atlas: AiAtlasDat
 
 export async function loadFilmData(): Promise<FilmData> {
   const get = async <T,>(url: string): Promise<T> => {
-    const r = await fetch(url);
+    const r = await fetch(assetUrl(url));
     if (!r.ok) throw new Error(`Guard film: ${url} returned ${r.status}`);
     return (await r.json()) as T;
   };

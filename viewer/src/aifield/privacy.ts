@@ -1,4 +1,5 @@
 import type { AiAtlasData, AiExtendedPlatform, AiPostLite, AiSignalItem } from './types';
+import { assetUrl } from '../assetUrl';
 
 const ALIAS_RE = /^Compte\s+(?:X|Telegram|Instagram|Facebook|TikTok)\s+#\d+$/i;
 
@@ -17,7 +18,7 @@ function isExistingAlias(author: string): boolean {
 export async function fetchPublicXHandles(): Promise<Set<string>> {
   const out = new Set<string>();
   try {
-    const res = await fetch('/exports/ecosystem.json');
+    const res = await fetch(assetUrl('/exports/ecosystem.json'));
     if (!res.ok) return out;
     const eco = (await res.json()) as {
       nodes?: Array<{

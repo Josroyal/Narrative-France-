@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } f
 import gsap from 'gsap';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
 import { loadExtData, type ExtData } from './data';
+import { assetUrl } from '../../assetUrl';
 import './extension.css';
 
 /* Vigie in your browser: a concept story, told on one sticky browser window while you scroll.
@@ -272,7 +273,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                         </div>
                       </header>
                       <p lang="fr">{marked(data.post.text.slice(0, 230), data.post.spans, s.panel === 'words')}</p>
-                      {data.post.image && <img src={`/${data.post.image}`} alt="" />}
+                      {data.post.image && <img src={assetUrl(data.post.image)} alt="" />}
                       <footer>
                         {data.post.views > 0 && <span><b>{data.post.views.toLocaleString('en-US')}</b> views</span>}
                         {data.post.likes > 0 && <span><b>{data.post.likes.toLocaleString('en-US')}</b> likes</span>}
@@ -302,7 +303,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                     <article className="xv-news">
                       <small>{data.article.domain}</small>
                       <h3>{data.article.title}</h3>
-                      {data.article.image && <img src={`/${data.article.image}`} alt="" />}
+                      {data.article.image && <img src={assetUrl(data.article.image)} alt="" />}
                       <div className="xv-skel" />
                       <div className="xv-skel short" />
                     </article>

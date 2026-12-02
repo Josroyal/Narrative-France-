@@ -25,6 +25,7 @@ import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { AiEditorialDossier } from './AiEditorialDossier';
 import { AiFeedSubmitter } from './AiFeedSubmitter';
 import { AiFieldStage } from './AiFieldStage';
+import { assetUrl } from '../../assetUrl';
 import './aifield.css';
 
 export interface AiFieldViewProps {
@@ -174,7 +175,7 @@ export function AiFieldView({
   useEffect(() => {
     let live = true;
     Promise.all([
-      fetch('/ai/ai_atlas.json').then((r) => {
+      fetch(assetUrl('/ai/ai_atlas.json')).then((r) => {
         if (!r.ok) throw new Error('missing');
         return r.json() as Promise<AiAtlasData>;
       }),

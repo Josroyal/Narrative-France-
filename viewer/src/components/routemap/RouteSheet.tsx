@@ -1,6 +1,7 @@
 import type { Segment } from '../../caseAnnotations';
 import { avatarLabel, formatGap, type RouteModel, type Stop } from '../../routemap/buildRoute';
 import { fmtStopTime } from './format';
+import { assetUrl } from '../../assetUrl';
 
 /** The stops a reader can step through: the route, with the context cut as its own stop. */
 export function routeKeys(model: RouteModel): string[] {
@@ -183,7 +184,7 @@ function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
     <>
       <Top sign={LANE_SIGN[stop.kind]} time={fmtStopTime(stop)} />
       <div className={`rm-sh-body ${n.image ? 'img' : ''}`}>
-        {n.image && <img src={`/${n.image}`} alt="" />}
+        {n.image && <img src={assetUrl(n.image)} alt="" />}
         <div>
           <div className="rm-sh-who">
             <span className={`rm-av ${stop.noted || stop.kind === 'telegram' ? 'dark' : ''}`}>{avatarLabel(n.author)}</span>

@@ -12,6 +12,7 @@ import { HERO_CASE_ID } from './caseAnnotations';
 import type { CaseGraph } from './types';
 import { Vigie } from './components/mascot/Vigie';
 import { GuardView } from './components/guard/GuardView';
+import { assetUrl } from './assetUrl';
 
 type AppMode = 'landing' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard';
 
@@ -79,7 +80,7 @@ export default function App() {
     if (!caseSubmitter.open || aiAtlas) return;
     let live = true;
     Promise.all([
-      fetch('/ai/ai_atlas.json').then((r) => (r.ok ? (r.json() as Promise<AiAtlasData>) : null)),
+      fetch(assetUrl('/ai/ai_atlas.json')).then((r) => (r.ok ? (r.json() as Promise<AiAtlasData>) : null)),
       fetchPublicXHandles(),
     ])
       .then(([rawAtlas, publicHandles]) => {
@@ -128,7 +129,7 @@ export default function App() {
 
   // Discover exported cases, and their titles for the case picker
   useEffect(() => {
-    fetch('/exports/index.json')
+    fetch(assetUrl('/exports/index.json'))
       .then((r) => (r.ok ? r.json() : []))
       .then((list: string[]) => {
         if (!Array.isArray(list) || list.length === 0) return;
@@ -136,7 +137,7 @@ export default function App() {
         setSelectedFile((prev) => prev ?? list.find((f) => f === `${HERO_CASE_ID}.graph.json`) ?? list[0]);
         Promise.all(
           list.map((f) =>
-            fetch(`/exports/${f}`)
+            fetch(assetUrl(`/exports/${f}`))
               .then((r) => r.json())
               .then((g: CaseGraph) => [f, g.case.title] as const)
               .catch(() => [f, f.replace('.graph.json', '')] as const)
@@ -150,7 +151,7 @@ export default function App() {
   useEffect(() => {
     if (!selectedFile) return;
     let live = true;
-    fetch(`/exports/${selectedFile}`)
+    fetch(assetUrl(`/exports/${selectedFile}`))
       .then((r) => r.json())
       .then((g: CaseGraph) => live && setGraph(g))
       .catch(() => live && setGraph(null));

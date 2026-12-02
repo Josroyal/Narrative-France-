@@ -19,6 +19,7 @@ import { AiFieldView } from './aifield/AiFieldView';
 import './routemap/routemap.css';
 import './universe.css';
 import { Vigie, type VigieMood } from './mascot/Vigie';
+import { assetUrl } from '../assetUrl';
 
 export type MapLens = 'network' | 'race' | 'ai';
 
@@ -215,7 +216,7 @@ export function UniverseView({
   useEffect(() => {
     let live = true;
     setLoadError(false);
-    fetch('/exports/ecosystem.json')
+    fetch(assetUrl('/exports/ecosystem.json'))
       .then((r) => {
         if (!r.ok) throw new Error('missing');
         return r.json() as Promise<EcosystemFile>;
@@ -237,7 +238,7 @@ export function UniverseView({
     let live = true;
     Promise.all(
       availableFiles.map((file) =>
-        fetch(`/exports/${file}`)
+        fetch(assetUrl(`/exports/${file}`))
           .then((r) => (r.ok ? r.json() : null))
           .then((graph: CaseGraph | null) => (graph ? { file, graph } : null))
           .catch(() => null)
@@ -1286,7 +1287,7 @@ export function UniverseView({
                       <span className="race-thumb">
                         {row.image && !thumbBroken ? (
                           <img
-                            src={`/${row.image}`}
+                            src={assetUrl(row.image)}
                             alt=""
                             onError={() => setBrokenThumbs((prev) => new Set([...prev, row.id]))}
                           />
@@ -1360,7 +1361,7 @@ export function UniverseView({
               {focusCase.image && !brokenThumbs.has(focusCase.id) && (
                 <img
                   className="gv-card-img"
-                  src={`/${focusCase.image}`}
+                  src={assetUrl(focusCase.image)}
                   alt=""
                   onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
                 />
@@ -1462,7 +1463,7 @@ export function UniverseView({
                   </text>
                   <g transform="translate(0,-40)">
                     <circle r={26} fill="#fff" stroke="#1C1C1C" strokeWidth={3} />
-                    {c.image && <image href={`/${c.image}`} x={-24} y={-24} width={48} height={48} preserveAspectRatio="xMidYMid slice" clipPath={`url(#eco-clip-${c.id})`} />}
+                    {c.image && <image href={assetUrl(c.image)} x={-24} y={-24} width={48} height={48} preserveAspectRatio="xMidYMid slice" clipPath={`url(#eco-clip-${c.id})`} />}
                     {c.cutFrom && (
                       <g transform="translate(20,-20)">
                         <rect x={-10} y={-10} width={20} height={20} rx={3} fill="#D7261E" />
@@ -1559,7 +1560,7 @@ export function UniverseView({
                   {focusCase.image && !brokenThumbs.has(focusCase.id) && (
                     <img
                       className="gv-card-img"
-                      src={`/${focusCase.image}`}
+                      src={assetUrl(focusCase.image)}
                       alt=""
                       onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
                     />

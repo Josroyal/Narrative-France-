@@ -8,6 +8,7 @@ import { postUrlFor, usePostUrls } from '../../aifield/postUrls';
 import type { AiCaseMeta, AiPlatform, AiPostLite, AiSignalItem, AiStamp, AiVerificationState } from '../../aifield/types';
 import { VolunteerCheck } from './VolunteerCheck';
 import { linkStatus, STATUS_SHORT } from '../../aifield/linkStatus';
+import { assetUrl } from '../../assetUrl';
 import './compareSheet.css';
 
 /* One link the AI suggests, read like Case View's Compare sheet:
@@ -92,7 +93,7 @@ function Side({ post, author, platform, spans, url, fallbackMetrics }: {
         <span className="cs-when">{when(post?.createdIso)}</span>
       </div>
       <div className={`cs-read ${long && !open ? 'short' : ''}`}>
-        {img && <img src={`/${img}`} alt="" loading="lazy" onError={() => setBroken(true)} />}
+        {img && <img src={assetUrl(img)} alt="" loading="lazy" onError={() => setBroken(true)} />}
         <p lang="fr">{text ? highlight(text, spans) : 'The text of this post was not saved.'}</p>
       </div>
       {long && (

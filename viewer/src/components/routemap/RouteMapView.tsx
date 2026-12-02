@@ -9,6 +9,7 @@ import './routemap.css';
 import { useTour, type TourStep } from '../tour/Tour';
 import { CaseLayerSwitch, CaseTitlePicker } from '../CaseLayerSwitch';
 import { VigieDock, type VigieMove } from '../vigie/VigieDock';
+import { assetUrl } from '../../assetUrl';
 
 const CARD_W: Record<Stop['kind'], number> = { telegram: 270, x: 220, press: 230, note: 210, shown: 160 };
 const cardWidth = (s: Stop) => (s.noted ? 250 : CARD_W[s.kind]);
@@ -112,7 +113,7 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
         <div className={`rm-cb ${n.image ? 'rm-press-row' : ''}`}>
           {n.image && (
             <div className="rm-thumb rm-press-thumb">
-              <img src={`/${n.image}`} alt="" />
+              <img src={assetUrl(n.image)} alt="" />
             </div>
           )}
           <p style={{ margin: 0, fontWeight: 600, WebkitLineClamp: 3 }}>{n.title.replace(/\s+-\s+[^-]+$/, '')}</p>
@@ -125,7 +126,7 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
     <div {...common} aria-label={`Open the post by ${stop.name}`}>
       {n.image && (
         <div className="rm-thumb" style={{ height: 84 }}>
-          <img src={`/${n.image}`} alt="" />
+          <img src={assetUrl(n.image)} alt="" />
         </div>
       )}
       <div className="rm-cb">

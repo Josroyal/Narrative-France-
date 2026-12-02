@@ -2,6 +2,7 @@ import { buildRoute, formatGap } from '../../routemap/buildRoute';
 import type { CaseGraph } from '../../types';
 import type { AiAtlasData } from '../../aifield/types';
 import { fetchPublicXHandles, sanitizeAtlasForPrivacy } from '../../aifield/privacy';
+import { assetUrl } from '../../assetUrl';
 
 /* Every figure the extension story shows is read from the case export and Vigie's link atlas at load.
    Only the extension itself, the Instagram post and the reminder are invented, and say so on screen. */
@@ -27,8 +28,8 @@ function need<T>(v: T | null | undefined, what: string): T {
 
 export async function loadExtData(caseId = 'fr-006'): Promise<ExtData> {
   const [graph, rawAtlas, publicHandles] = await Promise.all([
-    fetch(`/exports/${caseId}.graph.json`).then((r) => r.json() as Promise<CaseGraph>),
-    fetch('/ai/ai_atlas.json').then((r) => r.json() as Promise<AiAtlasData>),
+    fetch(assetUrl(`/exports/${caseId}.graph.json`)).then((r) => r.json() as Promise<CaseGraph>),
+    fetch(assetUrl('/ai/ai_atlas.json')).then((r) => r.json() as Promise<AiAtlasData>),
     fetchPublicXHandles(),
   ]);
   // accounts under 10k followers are shown under their alias, as everywhere else in the app

@@ -5,6 +5,7 @@ import {
 } from '../../aifield/buildAiRoute';
 import { deriveVerificationState } from '../../aifield/physics';
 import { isValidHttpUrl } from '../../aifield/privacy';
+import { assetUrl } from '../../assetUrl';
 import { AiCompareSheet } from './AiCompareSheet';
 import type {
   AiAtlasData,
@@ -402,7 +403,7 @@ export function AiEditorialDossier({
               <div className="af-story-photo">
                 {heroImg ? (
                   <img
-                    src={`/${heroImg}`}
+                    src={assetUrl(heroImg)}
                     alt=""
                     onError={() => handleImgError(heroImg)}
                   />
@@ -482,7 +483,7 @@ export function AiEditorialDossier({
                     <span className={`af-link-thumb sm ${thumb ? 'img' : `plat-${sig.sourcePlatform}`}`}>
                       {thumb ? (
                         <img
-                          src={`/${thumb}`}
+                          src={assetUrl(thumb)}
                           alt=""
                           loading="lazy"
                           onError={() => handleImgError(thumb)}
