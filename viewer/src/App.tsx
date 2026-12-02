@@ -12,9 +12,10 @@ import { HERO_CASE_ID } from './caseAnnotations';
 import type { CaseGraph } from './types';
 import { Vigie } from './components/mascot/Vigie';
 import { GuardView } from './components/guard/GuardView';
+import { ExtensionView } from './components/extension/ExtensionView';
 import { assetUrl } from './assetUrl';
 
-type AppMode = 'landing' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard';
+type AppMode = 'landing' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard' | 'extension';
 
 function parseLocation(): { mode: AppMode; lens: MapLens } {
   const params = new URLSearchParams(window.location.search);
@@ -22,7 +23,7 @@ function parseLocation(): { mode: AppMode; lens: MapLens } {
   const lensParam = params.get('lens');
   const lens: MapLens = lensParam === 'race' || lensParam === 'ai' ? lensParam : 'network';
   if (view === 'ai-field') return { mode: 'universe', lens: 'ai' };
-  if (view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard') {
+  if (view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard' || view === 'extension') {
     return { mode: view, lens };
   }
   return { mode: 'landing', lens };
@@ -175,8 +176,9 @@ export default function App() {
     <button
       onClick={() => setAppMode(mode)}
       aria-current={active ? 'page' : undefined}
-      className={`press shrink-0 px-3 py-1.5 rounded-[4px] font-['Barlow_Condensed'] text-[16px] font-semibold cursor-pointer ${active ? 'bg-[#1C1C1C] text-white' : 'text-[#5E5E5E] hover:text-[#1C1C1C]'
-        }`}
+      className={`press shrink-0 h-14 px-3 border-b-2 font-['Barlow_Condensed'] text-[17px] font-semibold cursor-pointer ${
+        active ? 'border-[#1C1C1C] text-[#1C1C1C]' : 'border-transparent text-[#5E5E5E] hover:text-[#1C1C1C]'
+      }`}
     >
       {label}
     </button>
@@ -189,55 +191,18 @@ export default function App() {
           <span className="w-6 h-6 rounded-full border-[5px] border-[#1C1C1C] shrink-0" aria-hidden="true" />
           <span className="text-[17px] font-bold truncate hidden sm:inline">Narrative Observatory</span>
         </button>
-        <nav aria-label="Surfaces" className={`flex items-center gap-1.5 min-w-0 overflow-x-auto ${appMode === 'landing' ? 'hidden' : ''}`}>
+        <nav aria-label="Surfaces" className={`flex items-center self-stretch gap-1 min-w-0 overflow-x-auto ${appMode === 'landing' ? 'hidden' : ''}`}>
           {tab('universe', 'Map', appMode === 'universe')}
           {tab('case', 'Cases', appMode === 'case' || appMode === 'ai-case')}
           {tab('switchboard', 'Switchboard', appMode === 'switchboard')}
           {tab('guard', 'Vigie guard', appMode === 'guard')}
+          {tab('extension', 'Vigie extension', appMode === 'extension')}
         </nav>
         <div className="ml-auto flex items-center gap-2 shrink-0 min-w-0">
           {appMode === 'landing' && (
             <button onClick={() => setAppMode('universe')} className="press h-9 px-4 rounded-[4px] bg-[#1C1C1C] text-white text-[15px] font-bold cursor-pointer">
               Open the map ›
             </button>
-          )}
-          {(appMode === 'case' || appMode === 'ai-case') && (
-            <div className="inline-flex p-0.5 gap-0.5 border border-[#DEDED9] rounded-[6px] bg-[#F4F4F2] shrink-0" role="tablist" aria-label="Case layer">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={appMode === 'case'}
-                onClick={() => setAppMode('case')}
-                className={`press h-7 px-2.5 rounded-[4px] font-['Barlow_Condensed'] text-[14px] font-semibold cursor-pointer ${appMode === 'case' ? 'bg-[#1C1C1C] text-white' : 'text-[#5E5E5E] hover:text-[#1C1C1C]'
-                  }`}
-              >
-                Verified
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={appMode === 'ai-case'}
-                onClick={() => openAiCase(selectedFile?.replace('.graph.json', '') ?? HERO_CASE_ID)}
-                className={`press h-7 px-2.5 rounded-[4px] font-['Barlow_Condensed'] text-[14px] font-semibold cursor-pointer ${appMode === 'ai-case' ? 'bg-[#1C1C1C] text-white' : 'text-[#5E5E5E] hover:text-[#1C1C1C]'
-                  }`}
-              >
-                AI Bridges
-              </button>
-            </div>
-          )}
-          {appMode === 'case' && availableFiles.length > 0 && (
-            <select
-              value={selectedFile ?? ''}
-              onChange={(e) => setSelectedFile(e.target.value)}
-              aria-label="Case"
-              className="h-[34px] max-w-[180px] sm:max-w-[340px] border border-[#DEDED9] rounded-[4px] px-2.5 bg-[#F4F4F2] text-[15px] font-semibold cursor-pointer"
-            >
-              {availableFiles.map((f) => (
-                <option key={f} value={f}>
-                  {f.replace('.graph.json', '').replace('fr-', '')} · {titles[f] ?? f.replace('.graph.json', '')}
-                </option>
-              ))}
-            </select>
           )}
         </div>
       </header>
@@ -285,10 +250,19 @@ export default function App() {
           </>
         ) : appMode === 'switchboard' ? (
           <SwitchboardView />
+        ) : appMode === 'extension' ? (
+          <ExtensionView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : appMode === 'guard' ? (
           <GuardView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : graph ? (
-          <RouteMapView key={graph.case.id} graph={graph} />
+          <RouteMapView
+            key={graph.case.id}
+            graph={graph}
+            stories={availableFiles.map((f) => ({ value: f, label: titles[f] ?? f.replace('.graph.json', '') }))}
+            currentStory={selectedFile ?? undefined}
+            onPickStory={setSelectedFile}
+            onOpenAi={() => openAiCase(graph.case.id)}
+          />
         ) : (
           <div className="m-auto flex flex-col items-center gap-2 text-[#5E5E5E]">
             <Vigie mood="following" size={64} />

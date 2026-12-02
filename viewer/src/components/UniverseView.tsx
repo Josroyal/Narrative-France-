@@ -18,8 +18,11 @@ import type { AiUserSubmission } from '../aifield/types';
 import { AiFieldView } from './aifield/AiFieldView';
 import './routemap/routemap.css';
 import './universe.css';
+import { useTour, type TourStep } from './tour/Tour';
+import { HERO_CASE_ID } from '../caseAnnotations';
 import { Vigie, type VigieMood } from './mascot/Vigie';
 import { assetUrl } from '../assetUrl';
+import { VigieDock, type VigieMove } from './vigie/VigieDock';
 
 export type MapLens = 'network' | 'race' | 'ai';
 
@@ -42,6 +45,12 @@ type RaceSort = 'chronological' | 'slowest';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const NETWORK_TOUR: TourStep[] = [
+  { target: `[data-pin="${HERO_CASE_ID}"]`, title: 'Each picture is one story', body: 'A misleading post that later got a Community Note. The grey cloud around it is everyone who shared or answered it.' },
+  { target: '.eco-findings', title: 'Start with these facts', body: 'Click one and the map lights up the accounts behind it. Click a story’s picture to open it.' },
+  { target: '[aria-label="Map lens"]', title: 'Three ways to look', body: 'Network: who spread what. Correction Race: how long each story ran before a Note. Vigie AI: the links Vigie found between posts.' },
+];
+const SHOWN_FINDINGS = ['recurring', 'speed', 'cut'];
 const PANEL = 316;
 
 /** A safe viewBox framing `b` inside the available viewport, never inverting on small screens. */
@@ -100,7 +109,7 @@ function roleText(n: EcoNode, cases: EcoCase[]): string {
   if (n.noted) parts.push(`Posted the noted claim in story ${num(n.home)}`);
   if (n.origin) parts.push(`Started the chain in story ${num(n.home)}`);
   if (n.notesBacked) parts.push(`Cited by ${n.notesBacked} Community ${n.notesBacked === 1 ? 'Note' : 'Notes'}`);
-  if (n.interchange) parts.push(`Interchange hub across ${n.cases.length} stories`);
+  if (n.interchange) parts.push(`In ${n.cases.length} stories`);
   else if (n.recurring) parts.push(`Appears in ${n.cases.length} stories`);
   if (!parts.length) parts.push(n.kind === 'web' ? `Linked in “${short(title(n.home), 40)}”` : `Quoted or replied in story ${num(n.home)}`);
   return parts.join(' · ');
@@ -173,6 +182,7 @@ export function UniverseView({
   const [caption, setCaption] = useState<string | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [show, setShow] = useState({ public: true, private: true, sources: true, hubs: true, synthetic: false });
+  const [keyOpen, setKeyOpen] = useState(false);
 
   // Search combobox state
   const [query, setQuery] = useState('');
@@ -333,7 +343,7 @@ export function UniverseView({
   const vigieOn = hover ?? focus;
   const FINDING_MOOD: Record<string, VigieMood> = { cut: 'twisted', speed: 'noted', sources: 'noted', synthetic: 'following', recurring: 'following' };
   const FINDING_LINE: Record<string, string> = {
-    recurring: 'Double-ringed Interchange Hubs cross multiple stories.',
+    recurring: 'Double rings mark accounts that spread several stories.',
     sources: 'Community Notes lean on these shared sources.',
     speed: 'How long the Note took to catch up.',
     reach: 'The largest audience behind a noted post.',
@@ -374,7 +384,7 @@ export function UniverseView({
     }
     if (hover?.kind === 'finding') return FINDING_LINE[hover.id] ?? 'This part lights up on the map.';
     if (hoverCase) return `Story ${num(hoverCase.id)}: ${hoverCase.title}. Click to follow it.`;
-    return caption ?? 'Hover an Interchange Hub, story pin, or finding to trace connections.';
+    return caption ?? 'Click a story’s picture to follow how it spread.';
   }, [lens, hoverCase, raceStatus, effectiveRaceHours, hover, caption]);
 
   const vigieWatch =
@@ -568,7 +578,7 @@ export function UniverseView({
     const tell = () => {
       if (!hero || touched.current) return;
       setFocus({ kind: 'case', id: hero.id });
-      setCaption(`Story ${num(hero.id)} · ${hero.title}. Follow its path or hover any Interchange Hub.`);
+      setCaption(`Story ${num(hero.id)} · ${hero.title}. Click any story’s picture to follow another.`);
     };
     const release = () => {
       if (touched.current) return;
@@ -827,6 +837,89 @@ export function UniverseView({
     [select, camera]
   );
 
+  // Vigie's guided moves: each does what the screen already can, and names where Vigie should fly
+  const vigieHome = useRef<() => void>(() => {});
+  const networkMoves = useMemo<VigieMove[]>(() => {
+    if (!model) return [];
+    const out: VigieMove[] = [];
+    const cutFinding = model.findings.find((f) => f.id === 'cut');
+    const cutCase = model.cases.find((c) => c.cutFrom);
+    if (cutFinding && cutCase)
+      out.push({
+        id: 'cut',
+        label: 'Show me the cut',
+        line: 'Here the story lost its context, crossing from Telegram to X.',
+        mood: 'twisted',
+        run: () => {
+          showFinding(cutFinding);
+          return `[data-pin="${CSS.escape(cutCase.id)}"]`;
+        },
+      });
+    if (caseById.has(HERO_CASE_ID))
+      out.push({
+        id: 'hero',
+        label: `Follow story ${num(HERO_CASE_ID)}`,
+        line: 'Start with this one. Open it to follow every stop.',
+        mood: 'inviting',
+        run: () => {
+          select({ kind: 'case', id: HERO_CASE_ID });
+          return '.gv-card';
+        },
+      });
+    const recurring = model.findings.find((f) => f.id === 'recurring');
+    if (recurring)
+      out.push({
+        id: 'recurring',
+        label: 'Who spreads the most?',
+        line: 'These accounts turn up in more than one story.',
+        mood: 'following',
+        run: () => {
+          setCollapsed(false);
+          showFinding(recurring);
+          return '.eco-f.on';
+        },
+      });
+    return out;
+  }, [model, caseById, select, showFinding]);
+  const slowestRow = model?.race.rows.reduce<(typeof model.race.rows)[number] | null>(
+    (a, r) => (r.correctionMs != null && (!a || (a.correctionMs ?? 0) < r.correctionMs) ? r : a),
+    null
+  );
+  const raceMoves: VigieMove[] = [
+    {
+      id: 'play',
+      label: 'Play the race',
+      line: 'Watch each story run until its Note appears.',
+      mood: 'following',
+      stay: true,
+      run: () => {
+        setRaceHours(0);
+        setRacePlaying(true);
+        return null;
+      },
+    },
+    ...(slowestRow
+      ? [
+          {
+            id: 'slowest',
+            label: 'Which story ran longest?',
+            line: 'This one ran the longest before a Note caught up.',
+            mood: 'curious' as VigieMood,
+            run: () => {
+              select({ kind: 'case', id: slowestRow.id });
+              document.querySelector(`[data-race-row="${CSS.escape(slowestRow.id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+              return '.gv-card';
+            },
+          },
+        ]
+      : []),
+  ];
+  // Vigie comes home when what it showed is cleared, or the lens changes
+  useEffect(() => {
+    if (!focus) vigieHome.current();
+  }, [focus]);
+  useEffect(() => () => vigieHome.current(), [lens]);
+
   const selectRef = useRef(select);
   selectRef.current = select;
 
@@ -878,11 +971,11 @@ export function UniverseView({
               onKeyDown={
                 kb
                   ? (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      selectRef.current({ kind: 'node', id: n.id }, e.currentTarget);
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectRef.current({ kind: 'node', id: n.id }, e.currentTarget);
+                      }
                     }
-                  }
                   : undefined
               }
             >
@@ -1025,6 +1118,8 @@ export function UniverseView({
     );
   }
 
+  const tour = useTour('map-network', NETWORK_TOUR, lens === 'network' && Boolean(model));
+
   if (!model) {
     return (
       <div className="rm-root uv-empty">
@@ -1049,17 +1144,14 @@ export function UniverseView({
       <div className="rm-head">
         <div className="rm-title">
           <h1>
-            {lens === 'network' && `${realAccountsCount} accounts and sources, ${model.cases.length} stories`}
-            {lens === 'race' && `The Correction Race — ${model.cases.length} French stories`}
-            {lens === 'ai' && `AI Draft Layer — candidate bridges across ${model.cases.length} stories`}
+            {lens === 'network' && `${model.cases.length} stories and the ${realAccountsCount} accounts that spread them`}
+            {lens === 'race' && `How long each story ran before a Community Note`}
+            {lens === 'ai' && `Links Vigie found between posts`}
           </h1>
           <div className="rm-sub">
-            {lens === 'network' &&
-              `Plan du réseau: ${hubCount} double-ringed Interchange Hubs connect multiple stories; private X accounts (<10k) stay unnamed dots.`}
-            {lens === 'race' &&
-              'From first viral claim (0 h) to Community Note shown. Solid black = unchecked circulation; green cap = Note live.'}
-            {lens === 'ai' &&
-              'Candidate cross-platform links drafted by embeddings & dual LLMs — unverified hypotheses awaiting Switchboard review.'}
+            {lens === 'network' && 'Each grey cloud is the crowd around one story. Click a story’s picture to follow it.'}
+            {lens === 'race' && 'Each black bar is a story spreading with no context. It turns green when a Community Note appears.'}
+            {lens === 'ai' && 'Suggestions only: a person checks each one. Click a story to see its links.'}
           </div>
         </div>
         <div className="rm-total">
@@ -1069,13 +1161,13 @@ export function UniverseView({
               <strong>{model.race.medianMs != null ? formatGap(model.race.medianMs) : '—'} median</strong>
               {fmtCompact(model.race.totalViews)} reported views across noted posts
             </>
-          ) : (
+          ) : lens === 'network' ? (
             <>
               {model.cases.length > 0 ? `${fmtMs(firstSeedMs, { year: true, time: false })} – ${fmtMs(lastSeedMs, { year: true, time: false })}` : '—'}
-              <strong>{model.links.filter((l) => !l.synthetic).length} verified links</strong>
-              {model.meta.private} private X accounts unnamed · {hubCount} interchange hubs
+              <strong>{model.links.filter((l) => !l.synthetic).length} links</strong>
+              between accounts, seen by the collector
             </>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -1088,7 +1180,7 @@ export function UniverseView({
             Correction Race
           </button>
           <button type="button" role="tab" aria-selected={lens === 'ai'} className={lens === 'ai' ? 'on' : ''} onClick={() => onLensChange('ai')}>
-            AI Draft
+            Vigie AI
           </button>
         </div>
 
@@ -1109,7 +1201,7 @@ export function UniverseView({
                   setQuery(e.target.value);
                   setSearchOpen(true);
                 }}
-                placeholder="Find story, hub, source…"
+                placeholder="Find a story, source or account"
                 aria-label="Search the map"
                 onKeyDown={(e) => {
                   if (e.key === 'ArrowDown' && results.length) {
@@ -1153,7 +1245,14 @@ export function UniverseView({
               )}
             </div>
 
-            <div className="rm-legend gv-legend eco-filters" aria-label="Legend and filters">
+            {tour.button}
+            <div className="eco-key">
+              <button type="button" className="rm-tb" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
+                What the shapes mean
+              </button>
+              {keyOpen && (
+            <div className="rm-legend gv-legend eco-filters eco-key-pop" aria-label="Legend and filters">
+              <span className="eco-key-hint">Click a row to show or hide it on the map.</span>
               <span className="eco-legend-key">
                 <i className="eco-k noted" />
                 Noted claim
@@ -1164,7 +1263,7 @@ export function UniverseView({
               </span>
               <button type="button" aria-pressed={show.hubs} onClick={() => setShow((v) => ({ ...v, hubs: !v.hubs }))}>
                 <i className="eco-k hub" />
-                Interchange hubs ({hubCount})
+                In several stories ({hubCount})
               </button>
               <button type="button" aria-pressed={show.public} onClick={() => setShow((v) => ({ ...v, public: !v.public }))}>
                 <i className="eco-k public" />
@@ -1172,7 +1271,7 @@ export function UniverseView({
               </button>
               <button type="button" aria-pressed={show.private} onClick={() => setShow((v) => ({ ...v, private: !v.private }))}>
                 <i className="eco-k private" />
-                Private dots
+                Private account (never named)
               </button>
               <button type="button" aria-pressed={show.sources} onClick={() => setShow((v) => ({ ...v, sources: !v.sources }))}>
                 <i className="eco-k src" />
@@ -1182,8 +1281,10 @@ export function UniverseView({
               {model.meta.synthetic > 0 && (
                 <button type="button" aria-pressed={show.synthetic} onClick={() => setShow((v) => ({ ...v, synthetic: !v.synthetic }))}>
                   <i className="eco-k synth" />
-                  Scale (+{model.meta.synthetic.toLocaleString('en-US')} sim)
+                  Made-up, for scale
                 </button>
+              )}
+            </div>
               )}
             </div>
           </>
@@ -1278,6 +1379,7 @@ export function UniverseView({
                     key={row.id}
                     type="button"
                     className={`race-row ${isSelected ? 'on' : ''}`}
+                    data-race-row={row.id}
                     onMouseEnter={() => setHover({ kind: 'case', id: row.id })}
                     onMouseLeave={() => setHover(null)}
                     onClick={(e) => select({ kind: 'case', id: row.id }, e.currentTarget)}
@@ -1336,12 +1438,15 @@ export function UniverseView({
             </div>
           </div>
 
-          <div className="eco-guide race-guide">
-            <Vigie mood={vigieMood} size={56} />
-            <div className="eco-caption" role="status" aria-live="polite">
-              {vigieLine}
-            </div>
-          </div>
+          <VigieDock
+            id="map-race"
+            className="eco-dock"
+            line={vigieLine}
+            mood={vigieMood}
+            moves={raceMoves}
+            compact={Boolean(card && focusCase)}
+            onReady={(api) => (vigieHome.current = api.home)}
+          />
 
           {card && focusCase && (
             <div ref={cardRef} className="gv-card dock" style={{ maxHeight: wrapH - 24 }} role="dialog" aria-label={focusCase.title}>
@@ -1485,11 +1590,11 @@ export function UniverseView({
           {/* what the map shows: findings computed from the data; each lights its part of the map */}
           <div className={`eco-findings ${collapsed ? 'collapsed' : ''}`} aria-label="What the map shows">
             <button type="button" className="eco-f-head" aria-expanded={!collapsed} onClick={() => setCollapsed((c) => !c)}>
-              What the map shows
+              Three things to notice
               <span aria-hidden="true">{collapsed ? '+' : '–'}</span>
             </button>
             <div className="eco-f-list" hidden={collapsed}>
-              {model.findings.map((f) => (
+              {model.findings.filter((f) => SHOWN_FINDINGS.includes(f.id)).map((f) => (
                 <button
                   key={f.id}
                   type="button"
@@ -1520,13 +1625,16 @@ export function UniverseView({
             </button>
           </div>
 
-          {/* Vigie guides the map from the bottom edge */}
-          <div className="eco-guide">
-            <Vigie mood={vigieMood} watch={vigieWatch} size={60} />
-            <div className="eco-caption" role="status" aria-live="polite">
-              {vigieLine}
-            </div>
-          </div>
+          {/* Vigie's dock: what you are looking at, and what it can show you */}
+          <VigieDock
+            id="map-network"
+            className="eco-dock"
+            line={vigieLine}
+            mood={vigieMood}
+            watch={vigieWatch}
+            moves={networkMoves}
+            onReady={(api) => (vigieHome.current = api.home)}
+          />
 
           {card && (focusNode || focusCase) && (
             <div
@@ -1558,13 +1666,13 @@ export function UniverseView({
               {focusCase ? (
                 <>
                   {focusCase.image && !brokenThumbs.has(focusCase.id) && (
-                    <img
-                      className="gv-card-img"
-                      src={assetUrl(focusCase.image)}
-                      alt=""
-                      onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
-                    />
-                  )}
+                <img
+                  className="gv-card-img"
+                  src={assetUrl(focusCase.image)}
+                  alt=""
+                  onError={() => setBrokenThumbs((prev) => new Set([...prev, focusCase.id]))}
+                />
+              )}
                   <div className="gv-card-b">
                     <div className="gv-card-head">
                       <span className="rm-sign">{num(focusCase.id)}</span>
@@ -1572,8 +1680,7 @@ export function UniverseView({
                     </div>
                     <h3 lang="fr">{focusCase.title}</h3>
                     <p className="gv-meta">
-                      {focusCase.nodeCount} accounts and sources · {focusCase.route.journeyMs != null ? formatGap(focusCase.route.journeyMs) : '—'} journey
-                      {focusCase.correctionMs != null ? ` · Note shown after ${formatGap(focusCase.correctionMs)}` : ''}
+                      {focusCase.correctionMs != null ? `Spread for ${formatGap(focusCase.correctionMs)} before a Community Note appeared` : `${focusCase.nodeCount} accounts and sources`}
                     </p>
                     <p className="gv-note" lang="fr">
                       <b>COMMUNITY NOTE</b> {focusCase.route.noteText}
@@ -1593,7 +1700,7 @@ export function UniverseView({
                         : focusNode.public
                           ? 'Public account on X'
                           : 'Private account on X'}
-                    {focusNode.interchange ? ' · Interchange hub' : ''}
+                    {focusNode.interchange ? ' · in several stories' : ''}
                   </span>
                   <h3>{focusNode.name}</h3>
                   <p className="gv-meta">
@@ -1623,6 +1730,7 @@ export function UniverseView({
           )}
         </div>
       )}
+      {tour.layer}
     </div>
   );
 }
