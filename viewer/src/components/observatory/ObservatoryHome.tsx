@@ -6,6 +6,7 @@ import { formatGap } from '../../routemap/buildRoute';
 import { assetUrl } from '../../assetUrl';
 import { Vigie } from '../mascot/Vigie';
 import { CATEGORIES } from './categories';
+import { storyScore } from './storySearch';
 import { useLang, useT, useTitleTranslator } from '../../i18n/i18n';
 import { Title } from '../../i18n/PostTranslation';
 
@@ -141,9 +142,21 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
   const rank = useMemo(() => new Map(hot.map((c, i) => [c.id, i])), [hot]);
   const top5 = hot.slice(0, 5);
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return hot.filter((c) => c.title.toLowerCase().includes(q) || titleOf(c.title).toLowerCase().includes(q)).slice(0, 6);
+    if (query.trim().length < 2) return [];
+    return hot
+      .map((c) => ({
+        c,
+        score: storyScore(query, [
+          { text: c.title, weight: 1 },
+          { text: titleOf(c.title), weight: 1 },
+          { text: c.noteText, weight: 0.5 },
+          { text: titleOf(c.noteText), weight: 0.5 },
+        ]),
+      }))
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score) // ties keep the hot order
+      .slice(0, 6)
+      .map((r) => r.c);
   }, [hot, query, titleOf]);
   useEffect(() => setActive(0), [query]);
   const showResults = focused && query.trim().length >= 2;
