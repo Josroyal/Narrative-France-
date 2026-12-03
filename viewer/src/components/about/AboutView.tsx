@@ -41,10 +41,6 @@ const QA: { q: string; a: string }[] = [
     a: 'With Vigie guard: votes that arrive through one invite chain count once, so a coordinated group cannot outvote independent volunteers. In this demo the volunteers are simulated.',
   },
   {
-    q: 'Which AI does it use?',
-    a: 'Open-weight models served by Albert, the French State’s AI platform: bge-m3 embeddings compare what two posts mean, and language models label each link.',
-  },
-  {
     q: 'Where does the data come from?',
     a: 'From 11 real French stories, each ending in a Community Note: public posts on X and Telegram and articles from news sites. Small accounts are shown as aliases.',
   },

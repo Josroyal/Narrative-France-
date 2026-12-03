@@ -297,8 +297,8 @@ export function buildRoute(graph: CaseGraph): RouteModel {
     if (i === 0) return;
     const a = route[i - 1];
     const len = elbowLength(a.x, a.y, s.x, s.y);
-    const isCut = cut && a.id === cut.fromId && s.id === cut.toId;
-    const kind: Leg['kind'] = s.kind === 'note' || s.kind === 'shown' ? 'note' : isCut ? 'cut' : 'line';
+    // a context cut is drawn as a plain line: the Telegram post still leads into X, without the red cut
+    const kind: Leg['kind'] = s.kind === 'note' || s.kind === 'shown' ? 'note' : 'line';
     const gap = s.timeMs - a.timeMs;
     const horizontal = Math.abs(s.x - a.x);
     const leg: Leg = {
@@ -311,13 +311,8 @@ export function buildRoute(graph: CaseGraph): RouteModel {
       d0: total,
       d1: total + len,
       label: formatGap(gap),
-      pill: isCut ? null : horizontal > 110 ? { x: (a.x + s.x) / 2 + (a.y === s.y ? 0 : CORNER / 2), y: s.y } : { x: a.x, y: (a.y + s.y) / 2 },
+      pill: horizontal > 110 ? { x: (a.x + s.x) / 2 + (a.y === s.y ? 0 : CORNER / 2), y: s.y } : { x: a.x, y: (a.y + s.y) / 2 },
     };
-    if (isCut) {
-      const vy = (a.y + s.y) / 2;
-      leg.sign = { x: a.x, y: vy };
-      leg.cutAt = Math.abs(vy - a.y) - 34;
-    }
     legs.push(leg);
     total += len;
     s.d = total;
@@ -444,7 +439,7 @@ export function buildRoute(graph: CaseGraph): RouteModel {
     noteText,
     noteSources,
     sourceCount,
-    annotation,
+    annotation: { ...annotation, cut: undefined },
     links,
   };
 }

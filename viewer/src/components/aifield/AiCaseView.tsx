@@ -2,7 +2,7 @@ import { currentLang, translate, useLang, usePostText, useT } from '../../i18n/i
 import { Title, TranslatedTag } from '../../i18n/PostTranslation';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import gsap from 'gsap';
-import { Map as MapIcon } from 'lucide-react';
+import { Map as MapIcon, Search } from 'lucide-react';
 import {
   buildAiRoute,
   excerptAroundSpans,
@@ -97,31 +97,6 @@ function domainOf(url: string): string {
 }
 
 /* ── Drawn SVG icons (consistent 1.8px stroke, zero emoji) ── */
-function PlayIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-      <path d="M2.5 1.8 L10.2 6 L2.5 10.2 Z" />
-    </svg>
-  );
-}
-
-function PauseIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-      <rect x="2.2" y="1.8" width="2.7" height="8.4" rx="0.6" />
-      <rect x="7.1" y="1.8" width="2.7" height="8.4" rx="0.6" />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true">
-      <path d="M7 2.5 V11.5 M2.5 7 H11.5" />
-    </svg>
-  );
-}
-
 function CheckIcon({ size = 12 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -273,6 +248,9 @@ function SourceCard({
   const post = usePostText(stop.text);
   const cleanText = post.shown.replace(/\s+/g, ' ').trim();
   const textLang = post.from ? undefined : stop.lang;
+  // a press headline is translated too: its own translation, else the first line of the translated article
+  const head = usePostText(stop.headline ?? '');
+  const headline = head.from ? head.shown : post.from ? post.shown.split('\n')[0].trim() || cleanText : stop.headline ?? cleanText;
 
   return (
     <div
@@ -310,7 +288,7 @@ function SourceCard({
               </div>
             </div>
             <div className="aic-tg-bubble">
-              <p lang={textLang}>{cleanText}</p>
+              <p className="aic-src-copy" lang={textLang}>{cleanText}</p>
             </div>
             {stop.views > 0 && (
               <div className="aic-meta-bar">
@@ -338,8 +316,8 @@ function SourceCard({
                   <img src={assetUrl(stop.image)} alt="" loading="lazy" />
                 </div>
               )}
-              <p className="aic-press-hl" lang={stop.lang}>
-                {stop.headline ?? cleanText}
+              <p className="aic-press-hl" lang={head.from || post.from ? undefined : stop.lang}>
+                {headline}
               </p>
             </div>
             <div className="aic-meta-bar aic-meta-split">
@@ -370,7 +348,7 @@ function SourceCard({
               {stop.isUserSubmission && <span className="aic-live-tag">{tx('LIVE')}</span>}
             </div>
             <div className="aic-cb">
-              <p lang={textLang}>{cleanText}</p>
+              <p className="aic-src-copy" lang={textLang}>{cleanText}</p>
             </div>
           </>
         )}
@@ -1023,7 +1001,7 @@ function NoteBenchmarkSheet({
 const AI_CASE_TOUR: TourStep[] = [
   { target: '.aic-stage-shell', title: 'What Vigie found for one story', body: 'Top line: the original sources. Bottom line: posts on X. Each line between them is a link Vigie found.' },
   { target: '.aic-legend', title: 'What the lines mean', body: 'Colour says what kind of link: red, the post changed the wording; green, it corrects the claim. Dashed: no person has checked it yet. Click any line to compare the two posts.' },
-  { target: '.aic-tb.primary', title: 'Watch it happen', body: 'Replay shows the sources, then Vigie’s search, then the posts, step by step.' },
+  { target: '.rm-scrub', title: 'Watch it happen', body: 'The links build up when the story opens: the sources, then Vigie’s search, then the posts. Drag the time bar, or ask Vigie to replay it.' },
 ];
 
 const AI_CASE_SHEET_TOUR: TourStep[] = [
@@ -1493,19 +1471,6 @@ export function AiCaseView({
     }
   };
 
-  const handlePauseToggle = () => {
-    const tl = tlRef.current;
-    if (!tl) return;
-    if (tl.paused()) {
-      if (tl.progress() >= 0.99) tl.restart();
-      else tl.play();
-      setIsPaused(false);
-    } else {
-      tl.pause();
-      setIsPaused(true);
-    }
-  };
-
   const tour = useTour('ai-case', AI_CASE_TOUR, loadState === 'ready');
   const sheetTour = useTour('ai-case-sheet', AI_CASE_SHEET_TOUR, loadState === 'ready' && sheetBridgeId != null);
 
@@ -1522,20 +1487,35 @@ export function AiCaseView({
   useEffect(() => {
     if (!sheetBridgeId) vigieHome.current();
   }, [sheetBridgeId]);
-  const vigieMoves: VigieMove[] = [];
-  const twistBridge = model?.bridges.filter((b) => b.relation === 'TWISTED_IT').sort((a, b) => b.confidence - a.confidence)[0];
-  if (twistBridge)
+  /* the legend sits top right; when a card is under it there and the top-left corner is clear, it moves left */
+  const legendRef = useRef<HTMLDivElement>(null);
+  const [legendLeft, setLegendLeft] = useState(false);
+  useLayoutEffect(() => {
+    const lg = legendRef.current;
+    const wrap = wrapRef.current;
+    const stage = stageRef.current;
+    if (!lg || !wrap || !stage) return;
+    const W = wrap.getBoundingClientRect();
+    const L = lg.getBoundingClientRect();
+    const cards = Array.from(stage.querySelectorAll<HTMLElement>('.aic-card'), (c) => c.getBoundingClientRect());
+    const covers = (left: number) => cards.some((r) => r.left < left + L.width && r.right > left && r.top < L.bottom && r.bottom > L.top);
+    setLegendLeft(covers(W.right - 26 - L.width) && !covers(W.left + 12));
+  }, [model, scale]);
+
+  /* Vigie's bubble holds this view's controls, as on the Verified route */
+  const vigieMoves: VigieMove[] = [
+    { id: 'help', label: 'How to read this', line: '', mood: 'curious', stay: true, run: () => ((sheetBridgeId ? sheetTour : tour).start(), null) },
+    { id: 'replay', label: 'Replay', line: '', mood: 'following', stay: true, run: () => (handleReplay(), null) },
+  ];
+  if (model)
     vigieMoves.push({
-      id: 'twist',
-      label: 'Show me a changed wording',
-      line: 'This post repeats its source but changes the words.',
-      mood: 'twisted',
-      run: () => {
-        openBridgeSheet(twistBridge.id);
-        return '.aic-sheet';
-      },
+      id: 'show-all',
+      label: showAll ? tx('Show the main {n}', { n: model.bridges.length }) : tx('Show all'),
+      line: '',
+      mood: 'curious',
+      stay: true,
+      run: () => (setShowAll((v) => !v), null),
     });
-  vigieMoves.push({ id: 'replay', label: 'Replay', line: '', mood: 'following', stay: true, run: () => (handleReplay(), null) });
 
   if (loadState === 'loading') {
     return (
@@ -1582,6 +1562,7 @@ export function AiCaseView({
             <VigieDock
               id="case-vigie"
               inline
+              pinned
               line={sheetBridgeId ? 'Here it is. Close it when you are done.' : 'What I found for this story.'}
               mood={sheetBridgeId ? 'following' : 'inviting'}
               moves={vigieMoves}
@@ -1589,15 +1570,11 @@ export function AiCaseView({
               onReady={(api) => (vigieHome.current = api.home)}
             />
 
-            {onOpenSubmitter && (
-              <button
-                type="button"
-                className="aic-btn"
-                onClick={() => onOpenSubmitter(model.caseId)}
-              >
-                <PlusIcon /> {tx('Try your own post')}
-              </button>
-            )}
+            {/* placeholder for a later feature: adding a source by hand. It does nothing yet. */}
+            <form className="aic-source-search" role="search" onSubmit={(e) => e.preventDefault()}>
+              <Search size={16} strokeWidth={2.2} aria-hidden="true" />
+              <input type="search" placeholder={tx('Enter a new source')} aria-label={tx('Enter a new source')} />
+            </form>
 
             {model.otherCaseSubmissionIds.length > 0 && (
               <button
@@ -1616,83 +1593,47 @@ export function AiCaseView({
         </button>
       </header>
 
-      {/* ── Dual-Purpose Toolbar: Scrubbable Replay + 4-State Connection Sandbox ── */}
-      <div className="aic-toolbar">
-        <div className="aic-tb-group aic-replay-group">
-          <button type="button" className="aic-tb primary" onClick={handleReplay}>
-            <PlayIcon /> {tx('Replay')}
-          </button>
-          <button
-            type="button"
-            className="aic-tb icon-only"
-            aria-label={isPaused ? 'Play discovery replay' : 'Pause discovery replay'}
-            onClick={handlePauseToggle}
-          >
-            {isPaused ? <PlayIcon /> : <PauseIcon />}
-          </button>
-          <input
-            ref={scrubRef}
-            className="aic-scrub"
-            type="range"
-            min={0}
-            max={1000}
-            defaultValue={1000}
-            aria-label={tx('Replay progress')}
-            onInput={(e) => {
-              const tl = tlRef.current;
-              if (!tl) return;
-              tl.pause();
-              setIsPaused(true);
-              tl.progress(Number((e.target as HTMLInputElement).value) / 1000);
-            }}
-          />
-          <span className="aic-phase-badge">
-            {tx(replayPhase === 1
-              ? '1 · Sources'
-              : replayPhase === 2
-                ? '2 · Vigie searches'
-                : replayPhase === 3
-                  ? '3 · Posts'
-                  : '4 · Volunteers')}
-          </span>
-          <button
-            type="button"
-            className={`aic-tb ${showAll ? 'active-ink' : ''}`}
-            onClick={() => setShowAll((v) => !v)}
-            title={tx('Show every link Vigie found, including the weak ones')}
-          >
-            {showAll ? tx('Show the main {n}', { n: model.bridges.length }) : tx('Show all {n}', { n: model.totalCaseSignals })}
-          </button>
-        </div>
-
-        {/* Synchronized Vigie Sim toggle + Non-interactive 4-State Legend */}
-        <div className="aic-tb-group aic-demo-bar">
-          <button type="button" className="tour-help" onClick={() => (sheetBridgeId ? sheetTour.start() : tour.start())}>
-            {tx('How to read this')}
-          </button>
-          <div className="aic-legend" aria-label={tx('What the lines mean')}>
-            {(['TWISTED_IT', 'CALLS_IT_OUT', 'SAME_STORY'] as const).map((k) => (
-              <span key={k} className="aic-legend-item">
-                <i className="aic-k-line" style={{ borderColor: KIND_COLOR[k] }} />
-                <span>{tx(KIND_LABEL[k] ?? '')}</span>
-              </span>
-            ))}
-            <span className="aic-legend-item">
-              <i className="aic-k-line" style={{ borderColor: '#9C9C97' }} />
-              <span>{tx('Same topic')}</span>
-            </span>
-            <span className="aic-legend-item">
-              <i className="aic-k-line dashed" />
-              <span>{tx('Not checked by a person yet')}</span>
-            </span>
-          </div>
-        </div>
+      {/* the time bar on its own row, as on the Verified route */}
+      <div className="rm-toolbar">
+        <input
+          ref={scrubRef}
+          className="rm-scrub"
+          type="range"
+          min={0}
+          max={1000}
+          defaultValue={1000}
+          aria-label={tx('Replay progress')}
+          onInput={(e) => {
+            const tl = tlRef.current;
+            if (!tl) return;
+            tl.pause();
+            setIsPaused(true);
+            tl.progress(Number((e.target as HTMLInputElement).value) / 1000);
+          }}
+        />
       </div>
 
       {/* ── Main Horizontal Transit Stage Shell ── */}
       <div className="aic-stage-shell">
+        {/* what the lines mean, always in the tree's top-right corner, as on the Verified route */}
+        <div ref={legendRef} className={`aic-legend aic-legend-corner ${legendLeft ? 'left' : ''}`} role="note" aria-label={tx('What the lines mean')}>
+          {(['TWISTED_IT', 'CALLS_IT_OUT', 'SAME_STORY'] as const).map((k) => (
+            <span key={k} className="aic-legend-item">
+              <i className="aic-k-line" style={{ borderColor: KIND_COLOR[k] }} />
+              <span>{tx(KIND_LABEL[k] ?? '')}</span>
+            </span>
+          ))}
+          <span className="aic-legend-item">
+            <i className="aic-k-line" style={{ borderColor: '#9C9C97' }} />
+            <span>{tx('Same topic')}</span>
+          </span>
+          <span className="aic-legend-item">
+            <i className="aic-k-line dashed" />
+            <span>{tx('Not checked by a person yet')}</span>
+          </span>
+        </div>
         <div className="aic-wrap" ref={wrapRef}>
-          <div className="aic-sizer" style={{ width: model.width * scale, height: model.height * scale }}>
+          <div className="aic-sizer" style={{ width: model.width * scale, height: model.height * scale, marginLeft: 0 }}>
             <div
               className="aic-stage"
               ref={stageRef}

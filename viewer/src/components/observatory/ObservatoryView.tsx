@@ -51,6 +51,8 @@ export function ObservatoryView({
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [cases, setCases] = useState<EcoCase[]>([]);
   const [open, setOpen] = useState<Open | null>(null);
+  /* the story the reader left for the map: the map offers the way back to it */
+  const [returnTo, setReturnTo] = useState<Open | null>(null);
   const [graph, setGraph] = useState<CaseGraph | null>(null);
   const [hoverStory, setHoverStory] = useState<string | null>(null);
   const landed = useRef(false);
@@ -74,6 +76,13 @@ export function ObservatoryView({
   }, []);
   // the map hands over story files on double-click, and story ids elsewhere
   const openFromMap = useCallback((fileOrId: string) => openStory(fileOrId.replace(/\.graph\.json$/, '')), [openStory]);
+  // leaving a story for the map keeps it, so the map can lead back to it
+  const showMap = useCallback(() => {
+    setOpen((prev) => {
+      if (prev) setReturnTo(prev);
+      return null;
+    });
+  }, []);
 
   // the Observatory opens on its most-seen story; after that, the reader decides
   useEffect(() => {
@@ -101,11 +110,11 @@ export function ObservatoryView({
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('[role="dialog"]')) return;
-      setOpen(null);
+      showMap();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, showMap]);
 
   const topics = useMemo(
     () => (category.live ? cases.filter((c) => categoryOfCase(c.id) === category.id).sort((a, b) => (b.seedMs ?? 0) - (a.seedMs ?? 0)) : []),
@@ -174,7 +183,6 @@ export function ObservatoryView({
                   <span className="obs-topic-meta">
                     {c.seedMs != null && fmtMs(c.seedMs, { year: true, time: false })}
                     {c.views > 0 && ` · ${tr('{n} views', { n: compact(c.views) })}`}
-                    {c.cutFrom && <i className="obs-cut">{tr('Context cut')}</i>}
                   </span>
                 </span>
               </button>
@@ -205,7 +213,8 @@ export function ObservatoryView({
             hidden={Boolean(open)}
             onCases={setCases}
             onOpenStory={openStory}
-            onShowMap={() => setOpen(null)}
+            onShowMap={showMap}
+            backTo={!open && returnTo ? { title: byId.get(returnTo.id)?.title ?? '', onBack: () => setOpen(returnTo) } : null}
             hideHeader
             hideFindings
             hoverStory={hoverStory}
@@ -219,7 +228,7 @@ export function ObservatoryView({
                 key={graph.case.id}
                 graph={graph}
                 onOpenAi={() => openStory(open.id, 'ai')}
-                onOpenMap={() => setOpen(null)}
+                onOpenMap={showMap}
               />
             </div>
           ) : (
@@ -233,7 +242,7 @@ export function ObservatoryView({
               initialSignalId={open.signalId ?? null}
               userSubmissions={userSubmissions}
               onOpenField={() => {
-                setOpen(null);
+                showMap();
                 onLensChange('ai');
               }}
               onOpenDeterministicCase={(id) => openStory(id, 'route')}

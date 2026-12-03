@@ -329,6 +329,7 @@ export const FR: Record<string, string> = {
 
   // Observatory story view
   'All categories': 'Toutes les catégories',
+  'Back to': 'Retour à',
   'Hide the topics panel': 'Masquer le panneau des sujets',
   'Show the {c} topics': 'Afficher les sujets : {c}',
   'Context cut': 'Contexte coupé',
@@ -363,6 +364,7 @@ export const FR: Record<string, string> = {
   'Open the map': 'Ouvrir la carte',
   'Have a look at all the topics': 'Jetez un œil à tous les sujets',
   'Have a look at all the Vigie links': 'Jetez un œil à tous les liens de Vigie',
+  'Enter a new source': 'Ajouter une nouvelle source',
   'Journey time': 'Durée du trajet',
   '1 context cut': '1 coupure de contexte',
   '{n} platform': '{n} plateforme',
@@ -383,8 +385,8 @@ export const FR: Record<string, string> = {
   'Read left to right. Each card is a real post, each line a platform, and the label on a line is the time in between.':
     'Lisez de gauche à droite. Chaque carte est un vrai post, chaque ligne une plateforme, et l’étiquette sur une ligne indique le temps écoulé.',
   'Click any card to read it': 'Cliquez sur une carte pour la lire',
-  'A red line marks where context was cut. Green is the Community Note that put it back.':
-    'Une ligne rouge marque où le contexte a été coupé. Le vert, c’est la Note de la communauté qui l’a rétabli.',
+  'Green is the Community Note that put the context back.':
+    'Le vert, c’est la Note de la communauté qui a rétabli le contexte.',
   'Watch it happen': 'Regardez-la se propager',
   'The journey plays when the story opens. Drag the time bar, or ask Vigie to replay it.': 'Le trajet se joue à l’ouverture de l’histoire. Faites glisser la barre du temps, ou demandez à Vigie de le rejouer.',
 
@@ -804,7 +806,7 @@ export const FR: Record<string, string> = {
   '3 · Posts': '3 · Posts',
   '4 · Volunteers': '4 · Bénévoles',
   'Show the main {n}': 'Afficher les {n} principaux',
-  'Show all {n}': 'Tout afficher ({n})',
+  'Show all': 'Tout afficher',
   '3 · Posts arrive. Red marks where the wording changed.': '3 · Les posts arrivent. Le rouge marque où la formulation a changé.',
   '3 · The posts that repeat them arrive on the bottom line.': '3 · Les posts qui les reprennent arrivent sur la ligne du bas.',
   '4 · Volunteers confirm the strongest links (simulated).': '4 · Les bénévoles confirment les liens les plus solides (simulation).',
@@ -840,7 +842,7 @@ export const FR: Record<string, string> = {
   'Show me a confirmed link (simulated)': 'Montre-moi un lien confirmé (simulation)',
   'Separate groups of volunteers agreed on this one.': 'Des groupes de bénévoles distincts sont d’accord sur celui-ci.',
   'Here it is. Close it when you are done.': 'Le voici. Fermez-le quand vous avez fini.',
-  'What I found for this story.': 'Ce que j’ai trouvé pour cette histoire.',
+  'What I found for this story.': 'Ce que j’ai trouvé.',
   'Click a story to see the links I found.': 'Cliquez sur une histoire pour voir les liens que j’ai trouvés.',
   'Which links need a person?': 'Quels liens demandent une personne ?',
   'I’m not sure about these. People check them in Switchboard.': 'Je ne suis pas sûre de ceux-là. Des personnes les vérifient dans Switchboard.',
@@ -853,8 +855,8 @@ export const FR: Record<string, string> = {
     'Combien de liens Vigie a trouvés pour cette histoire, et combien de ces posts modifient la formulation de leur source.',
   'Colour says what kind of link: red, the post changed the wording; green, it corrects the claim. Dashed: no person has checked it yet. Click any line to compare the two posts.':
     'La couleur indique le type de lien : rouge, le post a modifié la formulation ; vert, il corrige l’affirmation. Pointillé : personne ne l’a encore vérifié. Cliquez sur une ligne pour comparer les deux posts.',
-  'Replay shows the sources, then Vigie’s search, then the posts, step by step.':
-    'La relecture montre les sources, puis la recherche de Vigie, puis les posts, étape par étape.',
+  'The links build up when the story opens: the sources, then Vigie’s search, then the posts. Drag the time bar, or ask Vigie to replay it.':
+    'Les liens se construisent à l’ouverture de l’histoire : les sources, puis la recherche de Vigie, puis les posts. Faites glisser la barre du temps, ou demandez à Vigie de les rejouer.',
   'Which two posts': 'Quels deux posts',
   'Where the link starts and ends, the kind of link, and the time between them.': 'Où le lien commence et finit, le type de lien, et le temps écoulé entre les deux.',
   'What Vigie thinks': 'Ce que pense Vigie',
@@ -1316,8 +1318,6 @@ export const FR: Record<string, string> = {
   'Citizens, in Switchboard: a short daily game where you stamp pairs of posts as Same story, Twisted, Calls it out or Unrelated. Each stamp is one vote.': 'Les citoyens, dans Switchboard : un court jeu quotidien où l’on tamponne des paires de posts « Même histoire », « Déformé », « Le dénonce » ou « Sans rapport ». Chaque tampon compte pour une voix.',
   'How do you stop fake accounts from gaming the votes?': 'Comment empêcher les faux comptes de truquer les votes ?',
   'With Vigie guard: votes that arrive through one invite chain count once, so a coordinated group cannot outvote independent volunteers. In this demo the volunteers are simulated.': 'Avec Vigie garde : les votes qui arrivent par une même chaîne d’invitations ne comptent qu’une fois, donc un groupe coordonné ne peut pas l’emporter sur des bénévoles indépendants. Dans cette démo, les bénévoles sont simulés.',
-  'Which AI does it use?': 'Quelle IA utilise-t-il ?',
-  'Open-weight models served by Albert, the French State’s AI platform: bge-m3 embeddings compare what two posts mean, and language models label each link.': 'Des modèles ouverts servis par Albert, la plateforme d’IA de l’État : les embeddings bge-m3 comparent le sens de deux posts, et des modèles de langage qualifient chaque lien.',
   'Where does the data come from?': 'D’où viennent les données ?',
   'From 11 real French stories, each ending in a Community Note: public posts on X and Telegram and articles from news sites. Small accounts are shown as aliases.': 'De 11 histoires françaises réelles, chacune aboutissant à une Note de la communauté : des posts publics sur X et Telegram et des articles de sites d’information. Les petits comptes apparaissent sous un alias.',
   'What makes the network durable?': 'Qu’est-ce qui rend le réseau durable ?',

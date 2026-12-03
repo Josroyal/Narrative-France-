@@ -48,6 +48,8 @@ interface VigieDockProps {
   inline?: boolean;
   /** keeps its place but shows nothing (e.g. while Vigie rides a replay elsewhere) */
   resting?: boolean;
+  /** the moves are the screen's own controls: always shown, and clicking Vigie does not fold them away */
+  pinned?: boolean;
   /** hands the screen a way to send Vigie home on its own events (close, reset, lens change) */
   onReady?: (api: { home: () => void }) => void;
 }
@@ -56,7 +58,7 @@ interface VigieDockProps {
  * Vigie's home on a screen: Vigie, what it is telling you, and the moves it can show you.
  * Picking a move flies Vigie to the result; a dashed footprint keeps its place while it is away.
  */
-export function VigieDock({ id, line, mood, watch = null, moves, compact = false, inline = false, resting = false, className = '', onReady }: VigieDockProps) {
+export function VigieDock({ id, line, mood, watch = null, moves, compact = false, inline = false, resting = false, pinned = false, className = '', onReady }: VigieDockProps) {
   const tx = useT();
   const tourOpen = useAnyTourOpen();
   const narrow = useNarrow();
@@ -85,7 +87,7 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
   }, [away]);
 
   const small = compact || narrow;
-  const showChips = open && !compact && moves.length > 0;
+  const showChips = (open || pinned) && !compact && moves.length > 0;
 
   return (
     <div className={`vd ${small ? 'small' : ''} ${inline ? 'inline' : ''} ${resting ? 'resting' : ''} ${className}`} hidden={tourOpen}>
@@ -100,7 +102,7 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
               className="vd-me"
               aria-expanded={showChips}
               aria-label={tx(showChips ? 'Hide what Vigie can show you' : 'Ask Vigie what to look at')}
-              onClick={toggle}
+              onClick={pinned ? undefined : toggle}
               disabled={compact}
             >
               <Vigie mood={mood} watch={watch} size={small ? 44 : inline ? 52 : 72} />

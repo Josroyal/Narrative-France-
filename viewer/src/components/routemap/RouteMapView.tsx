@@ -182,7 +182,7 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
       </div>
       {reachPct > 0 && (
         <div className="rm-reach" aria-hidden="true">
-          <span className={m.views >= 250_000 ? 'high' : ''} style={{ width: `${reachPct}%` }} />
+          <span style={{ width: `${reachPct}%` }} />
         </div>
       )}
     </div>
@@ -191,7 +191,7 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
 
 const CASE_TOUR: TourStep[] = [
   { target: '.rm-wrap', title: 'One story, start to finish', body: 'Read left to right. Each card is a real post, each line a platform, and the label on a line is the time in between.' },
-  { target: '.rm-card', title: 'Click any card to read it', body: 'A red line marks where context was cut. Green is the Community Note that put it back.' },
+  { target: '.rm-card', title: 'Click any card to read it', body: 'Green is the Community Note that put the context back.' },
   { target: '.rm-scrub', title: 'Watch it happen', body: 'The journey plays when the story opens. Drag the time bar, or ask Vigie to replay it.' },
 ];
 
@@ -712,6 +712,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               <VigieDock
                 id="case-verified"
                 inline
+                pinned
                 // while the journey plays Vigie stays here and watches it; its face follows the beats
                 line={sheet ? t('Here it is. Close the card when you are done.') : t('One story, start to finish.')}
                 mood={sheet ? 'following' : playing ? vigieMood : 'inviting'}
