@@ -483,7 +483,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 </section>
 
 <!-- ===================== 5 · LIVE · CASE VIEW ===================== -->
-<section class="slide" id="s-live-case" data-station="Case" data-live="/?view=case" data-say="Watch the cut." data-mood="curious">
+<section class="slide" id="s-live-case" data-station="Case" data-live="../?view=case" data-say="Watch the cut." data-mood="curious">
   <div class="live-head"><div><span class="kicker live">Live · Case View</span><h2 class="h3">One real case: Telegram to X.</h2></div>
     <p class="lead">Russia’s defence ministry posts a drone count. Ten and a half hours later, French X calls it an assassination attempt. Then the Community Note.</p></div>
   <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Case View · 006 Valdaï</span><span class="tag">LIVE</span></div>
@@ -500,7 +500,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 </section>
 
 <!-- ===================== 7 · LIVE · SWITCHBOARD ===================== -->
-<section class="slide" id="s-live-game" data-station="Game" data-live="/?view=switchboard" data-say="Your turn." data-mood="noted">
+<section class="slide" id="s-live-game" data-station="Game" data-live="../?view=switchboard" data-say="Your turn." data-mood="noted">
   <div class="live-head"><div><span class="kicker live">Live · Vigie Switchboard</span><h2 class="h3">A 90-second daily game.</h2></div>
     <p class="lead">Two posts, four stamps: same story, twisted, calls it out, unrelated. No true or false button; nobody asks for your politics.</p></div>
   <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Vigie Switchboard</span><span class="tag">LIVE</span></div>
@@ -509,7 +509,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 </section>
 
 <!-- ===================== 8 · LIVE · VIGIE GUARD ===================== -->
-<section class="slide" id="s-live-guard" data-station="Guard" data-live="/?view=guard" data-say="Same door." data-mood="following">
+<section class="slide" id="s-live-guard" data-station="Guard" data-live="../?view=guard" data-say="Same door." data-mood="following">
   <div class="live-head"><div><span class="kicker live">Live · Vigie guard</span><h2 class="h3">What if someone rigs the game?</h2></div>
     <p class="lead">200 fake accounts push a post telling Lyon not to drink its tap water. Three rules stop them. Simulated accounts.</p></div>
   <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Vigie guard</span><span class="tag">LIVE</span></div>
@@ -996,7 +996,7 @@ document.addEventListener('keydown', (e) => {
      Loads after the controller; the first slide is replayed once ready.
      =========================================== -->
 <script type="module">
-import { gsap } from '/vendor/gsap.module.js';
+import { gsap } from '../vendor/gsap.module.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
@@ -1012,7 +1012,7 @@ document.head.appendChild(style);
 /* ── data, loaded once ── */
 const data = {};
 const load = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-const ready = Promise.all([load('/ai/ai_atlas.json'), load('/exports/fr-006.graph.json')]).then(([atlas, valdai]) => { data.atlas = atlas; data.valdai = valdai; });
+const ready = Promise.all([load('../ai/ai_atlas.json'), load('../exports/fr-006.graph.json')]).then(([atlas, valdai]) => { data.atlas = atlas; data.valdai = valdai; });
 
 /* ── Vigie on the line ── */
 const narrator = $('#narrator');
