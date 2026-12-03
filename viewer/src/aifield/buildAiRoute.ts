@@ -181,8 +181,11 @@ export const STAMP_LABEL: Record<AiStamp, string> = {
 
 export function semanticBadgeFor(
   relation: AiStamp,
-  confidence: number
+  confidence: number,
+  /** Vigie's two readings disagree: say so instead of showing one of them */
+  disputed = false
 ): { label: string; tone: 'cut' | 'note' | 'ink' | 'muted' } {
+  if (disputed) return { label: 'UNSURE', tone: 'muted' };
   if (relation === 'TWISTED_IT') return { label: 'WORDING CHANGED', tone: 'cut' };
   if (relation === 'CALLS_IT_OUT') return { label: 'CALLS OUT', tone: 'note' };
   if (relation === 'SAME_STORY') return { label: 'SAME STORY', tone: 'ink' };

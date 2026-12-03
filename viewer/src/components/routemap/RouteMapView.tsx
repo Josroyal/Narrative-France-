@@ -9,6 +9,9 @@ import { Vigie, type VigieMood } from '../mascot/Vigie';
 import './routemap.css';
 import { useTour, type TourStep } from '../tour/Tour';
 import { CaseLayerSwitch, CaseTitlePicker } from '../CaseLayerSwitch';
+import { LinkLegend } from '../LinkLegend';
+import { verifiedLinkOf } from '../../aifield/communityRoutes';
+import { BadgeCheck } from 'lucide-react';
 import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { assetUrl } from '../../assetUrl';
 import { useLang, usePostText, useT } from '../../i18n/i18n';
@@ -201,7 +204,8 @@ interface RouteMapViewProps {
   stories?: { value: string; label: string }[];
   currentStory?: string;
   onPickStory?: (value: string) => void;
-  onOpenAi?: () => void;
+  /** opens What Vigie found; with a link id, on that link */
+  onOpenAi?: (linkId?: string) => void;
   /** Observatory: an "Open the map" button takes the place of the journey totals; the subtitle goes,
    *  and "How to read this" moves into Vigie's bubble */
   onOpenMap?: () => void;
@@ -404,6 +408,8 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
       }
       tl.addLabel('end', '+=0.6');
       beats.end = tl.labels.end;
+      // the link readers verified lights up last: the route is what they confirmed
+      if (stage.querySelector('[data-verified]')) tl.from('[data-verified]', { opacity: 0, duration: 0.5 }, 'end');
       tl.to('[data-token]', { opacity: 0, duration: 0.3 }, 'end');
       if (chip) tl.to('[data-chip]', { opacity: 0, duration: 0.3 }, 'end');
       if (cut) tl.from('[data-cuthint]', { opacity: 0, x: -6, duration: 0.3 }, '<');
@@ -687,6 +693,19 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
   };
   const H = model.height;
   const W = model.width;
+  // the verified link: up from its source on the press line, along under the X line, up into its post
+  const verified = verifiedLinkOf(graph.case.id);
+  const vLink = (() => {
+    const a = verified && model.stops.find((s) => s.id === verified.sourceId);
+    const b = verified && model.stops.find((s) => s.id === verified.targetId);
+    const xLane = model.lanes.find((l) => l.id === 'x');
+    if (!a || !b || !xLane) return null;
+    const y = xLane.y + 136;
+    const r = 14;
+    const dir = b.x >= a.x ? 1 : -1;
+    const d = `M ${a.x} ${a.y - 16} L ${a.x} ${y + r} Q ${a.x} ${y} ${a.x + dir * r} ${y} L ${b.x - dir * r} ${y} Q ${b.x} ${y} ${b.x} ${y - r} L ${b.x} ${b.y + 16}`;
+    return { d, px: (a.x + b.x) / 2, py: y };
+  })();
 
   return (
     <div className="rm-root">
@@ -708,7 +727,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
           )}
           {onOpenAi && (
             <div className="rm-switch">
-              <CaseLayerSwitch active="verified" onVerified={() => {}} onAi={onOpenAi} />
+              <CaseLayerSwitch active="verified" onVerified={() => {}} onAi={() => onOpenAi()} />
               <VigieDock
                 id="case-verified"
                 inline
@@ -759,12 +778,8 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
 
       <div className="rm-canvas">
       {/* what the lines mean, always in the timeline's top-right corner */}
-      <div className="rm-legend rm-legend-corner" role="note" aria-label={t('Legend')}>
-        <span><i className="rm-ln" />{t('Platform line')}</span>
-        <span><i className="rm-ln spread" />{t('Reactions')}</span>
-        <span><i className="rm-ln note" />{t('Community Note')}</span>
-        <span><i className="rm-ln cited" />{t('Cited, not reposted')}</span>
-        {cut && <span><i className="rm-ln cut" />{t('Context cut')}</span>}
+      <div className="rm-legend rm-legend-corner" role="note" aria-label={t('What the lines mean')}>
+        <LinkLegend verified={Boolean(verifiedLinkOf(graph.case.id))} />
       </div>
       <div className="rm-wrap" ref={wrapRef}>
         <div className="rm-sizer" style={{ width: W * scale, height: H * scale }}>
@@ -829,6 +844,10 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                   strokeLinejoin="round"
                 />
               ))}
+              {/* the link readers verified in What Vigie found: the same green line, here between its two stops */}
+              {vLink && (
+                <path data-verified d={vLink.d} fill="none" stroke="#12925F" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+              )}
               {model.legs.map(
                 (l) =>
                   l.pill && (
@@ -951,6 +970,20 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               </g>
             </svg>
 
+            {vLink && verified && (
+              <button
+                type="button"
+                data-verified
+                className="rm-verified-pill"
+                style={{ left: vLink.px, top: vLink.py }}
+                onClick={() => onOpenAi?.(verified.linkId)}
+                disabled={!onOpenAi}
+                aria-label={t('Verified by {n} readers. Open this link in What Vigie found', { n: verified.readers })}
+              >
+                <BadgeCheck size={15} strokeWidth={2.4} aria-hidden="true" />
+                {t('Verified by {n} readers', { n: verified.readers })}
+              </button>
+            )}
             {model.stops.map((s) => (
               <StopCard key={s.id} model={model} stop={s} dim={dimId(s.id)} onOpen={openSheet} onHover={setHover} />
             ))}

@@ -2114,7 +2114,7 @@ export function AiFieldStage({
     ? stateBySignalId.get(hoveredSignal.id) ?? 'unverified_ai'
     : null;
   const hoverSemantic = hoveredSignal
-    ? semanticBadgeFor(hoveredSignal.relation, hoveredSignal.confidence)
+    ? semanticBadgeFor(hoveredSignal.relation, hoveredSignal.confidence, hoveredSignal.disputed)
     : null;
   // Floating Mini Post-It Cards for Radial Bloom leaves and Semantic Zoom-In
   const hoveredSignalId = hover?.kind === 'signal' ? hover.id : null;
@@ -2268,7 +2268,7 @@ export function AiFieldStage({
     ? stateBySignalId.get(focusedSigObj.id) ?? 'unverified_ai'
     : null;
   const focusedWireSemantic = focusedSigObj
-    ? semanticBadgeFor(focusedSigObj.relation, focusedSigObj.confidence)
+    ? semanticBadgeFor(focusedSigObj.relation, focusedSigObj.confidence, focusedSigObj.disputed)
     : null;
 
   const renderWireGroup = (list: WireSpec[], isAmbient: boolean) =>
@@ -2957,7 +2957,7 @@ export function AiFieldStage({
       {miniCards.length > 0 && (
         <div className="af-mini-postits" aria-label={tx('Post snippets')}>
           {miniCards.map((mc) => {
-            const sem = semanticBadgeFor(mc.signal.relation, mc.signal.confidence);
+            const sem = semanticBadgeFor(mc.signal.relation, mc.signal.confidence, mc.signal.disputed);
             return (
               <button
                 key={`pi:${mc.id}`}

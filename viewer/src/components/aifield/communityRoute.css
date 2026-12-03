@@ -1,0 +1,278 @@
+/* ── What readers built: a verified link (green, as the user asked) and a Verified route still to make ── */
+
+.cr-verified {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 2px solid var(--aic-note);
+  border-radius: 10px;
+  background: var(--aic-note-tint);
+  animation: crIn 300ms var(--aic-ease) both;
+}
+.cr-v-head {
+  display: flex;
+  padding-right: 26px; /* clear of the panel's close button */
+  align-items: flex-start;
+  gap: 12px 14px;
+  flex-wrap: wrap;
+}
+.cr-v-head > svg {
+  flex: none;
+  color: var(--aic-note);
+  margin-top: 1px;
+}
+.cr-v-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.cr-v-text h3 {
+  margin: 0 0 4px;
+  font: 700 28px/1.05 'Barlow Condensed', 'Barlow', sans-serif;
+  color: var(--aic-note-text);
+}
+.cr-v-text p {
+  margin: 0;
+  font: 500 15px/1.4 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.cr-v-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cr-v-cat i {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  color: #FFFFFF;
+  font: 700 12px/1 'Barlow Condensed', sans-serif;
+  font-style: normal;
+}
+.aic-root .cr-v-route {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 16px;
+  border: 2px solid var(--aic-note);
+  border-radius: 4px;
+  background: var(--aic-note);
+  color: #FFFFFF;
+  font: 700 18px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--aic-ease), background-color 150ms ease;
+}
+.aic-root .cr-v-route:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .aic-root .cr-v-route:hover {
+    background: var(--aic-note-text);
+  }
+}
+
+.cr-v-people {
+  padding-top: 12px;
+  border-top: 1px solid rgba(18, 146, 95, 0.28);
+}
+.cr-v-people h4 {
+  margin: 0 0 10px;
+  font: 700 13px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aic-note-text);
+}
+.cr-v-people ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cr-v-people li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgba(18, 146, 95, 0.35);
+  border-radius: 999px;
+  background: #FFFFFF;
+  animation: crIn 260ms var(--aic-ease) both;
+}
+.cr-v-av {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--aic-note);
+  color: #FFFFFF;
+  font: 700 12px/1 'Barlow Condensed', sans-serif;
+}
+.cr-v-who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.cr-v-who b {
+  font: 600 14px/1.1 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.cr-v-who small {
+  font: 500 12px/1.2 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+.cr-v-people li.cr-v-more {
+  padding: 5px 12px;
+  border-style: dashed;
+  background: transparent;
+  font: 600 14px/28px 'Barlow', sans-serif;
+  color: var(--aic-note-text);
+}
+.cr-v-join {
+  margin: 12px 0 0;
+  font: 500 15px/1.4 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.aic-root .cr-v-join button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 15px/1.4 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cr-verified :is(button):focus-visible {
+  outline: 2px solid var(--aic-ink);
+  outline-offset: 2px;
+}
+
+/* the Verified route readers haven't made yet */
+.cr-pending {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 32px 22px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 10px;
+  background: var(--aic-ground);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  cursor: default;
+  animation: aicSheetIn 280ms var(--aic-ease) forwards;
+}
+.cr-pending:focus {
+  outline: none;
+}
+.cr-p-vigie {
+  margin-bottom: 4px;
+}
+.cr-pending h2 {
+  margin: 0;
+  font: 700 32px/1.05 'Barlow Condensed', 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  text-wrap: balance;
+}
+.cr-pending p {
+  margin: 0;
+  max-width: 40ch;
+  font: 500 16px/1.45 'Barlow', sans-serif;
+  color: var(--aic-mute);
+  text-wrap: pretty;
+}
+.aic-root .cr-p-cta {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 6px;
+  background: var(--aic-ink);
+  color: #FFFFFF;
+  font: 700 24px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--aic-ease), background-color 150ms ease;
+}
+.aic-root .cr-p-cta:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .aic-root .cr-p-cta:hover {
+    background: #000000;
+  }
+}
+.cr-pending p.cr-p-done {
+  color: var(--aic-ink);
+  font-weight: 600;
+}
+.aic-root .cr-p-later {
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  font: 600 15px/1 'Barlow', sans-serif;
+  color: var(--aic-mute);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .aic-root .cr-p-later:hover {
+    color: var(--aic-ink);
+  }
+}
+.cr-pending button:focus-visible {
+  outline: 2px solid var(--aic-ink);
+  outline-offset: 3px;
+}
+
+@keyframes crIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .cr-verified {
+    padding: 14px;
+  }
+  .cr-v-text h3 {
+    font-size: 24px;
+  }
+  .aic-root .cr-v-route {
+    width: 100%;
+    justify-content: center;
+  }
+  .cr-pending {
+    padding: 24px 18px 16px;
+  }
+  .cr-pending h2 {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-verified,
+  .cr-v-people li,
+  .cr-pending {
+    animation: none;
+  }
+  .aic-root .cr-v-route:active,
+  .aic-root .cr-p-cta:active {
+    transform: none;
+  }
+}

@@ -7,7 +7,7 @@ import gsap from 'gsap';
  * It is a small GSAP rig (body, echo, eyes, brows, tick) that acts out a mood and keeps an eye on
  * the pointer. Red only ever means the context was cut; green only means a Community Note.
  */
-export type VigieMood = 'curious' | 'twisted' | 'following' | 'noted' | 'inviting';
+export type VigieMood = 'curious' | 'twisted' | 'following' | 'noted' | 'inviting' | 'sad';
 
 const BLEU = '#000091';
 const CUT = '#E1000F';
@@ -85,6 +85,7 @@ export function Vigie({ mood, size = 64, tone = 'bleu', idle = false, watch = nu
       to(arcs, { opacity: 0, duration: 0.15 });
       to(brows, { opacity: 0, duration: 0.15 });
       to(tick, { opacity: 0, scale: 0.6, duration: 0.15 });
+      to(body, { y: 0, duration: 0.3 });
     };
     const d = (t: number) => (reduce ? 0 : t);
     const act = (m: VigieMood) => {
@@ -119,6 +120,15 @@ export function Vigie({ mood, size = 64, tone = 'bleu', idle = false, watch = nu
         to(echo, { x: 0, y: 0, rotation: 0, duration: d(0.7), ease: 'elastic.out(1, 0.45)' });
         to(tick, { opacity: 1, scale: 1, duration: d(0.4), delay: d(0.25), ease: 'back.out(3)' });
         hop(0.35);
+      } else if (m === 'sad') {
+        // worried brows, eyes down, slumped: something is missing
+        to(pills, { scaleY: 0.75, duration: d(0.3) });
+        to(eyes, { y: 2.5, duration: d(0.4) });
+        to(brows, { opacity: 1, duration: 0.2 });
+        fromTo(browL, { rotation: 0 }, { rotation: -24, y: 1, svgOrigin: '28.5 21', duration: d(0.35) });
+        fromTo(browR, { rotation: 0 }, { rotation: 24, y: 1, svgOrigin: '35.5 21', duration: d(0.35) });
+        to(body, { rotation: 6, y: 3, duration: d(0.6), ease: 'power2.out' });
+        to(echo, { x: 3, y: 7, rotation: 3, duration: d(0.7), ease: 'power2.out' });
       } else {
         // inviting: a little bounce, as if to say "this way"
         to(body, { rotation: -4, duration: d(0.4) });

@@ -1,0 +1,569 @@
+/* ── Reader vote on a link ("Do you agree with Vigie's reading?") ──
+   The panel's centre: ink frame on the band, signage type, drawn icons.
+   The four category colours never mean right or wrong, and always come with a letter and a label. */
+
+.lv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 10px;
+  background: var(--aic-band);
+}
+
+/* step 1: the question and the two answers */
+.lv-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.lv-ask-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.lv-q {
+  margin: 0;
+  font: 700 28px/1.05 'Barlow Condensed', 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  text-wrap: balance;
+}
+.lv-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  font: 500 14px/1.3 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+.lv-reading-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--aic-ink);
+}
+.lv-reading-pct b {
+  font: 700 16px/1 'Barlow Condensed', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--aic-ink);
+}
+.lv-provisional {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1.25px dashed var(--aic-mute);
+  border-radius: 4px;
+  font: 600 12.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--aic-mute);
+}
+
+.lv-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font: 700 19px/1 'Barlow Condensed', sans-serif;
+}
+.lv-mark.sm {
+  width: 22px;
+  height: 22px;
+  font-size: 14px;
+}
+
+.lv-yn {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+.lv .lv-yn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 132px;
+  height: 56px;
+  padding: 0 22px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 4px;
+  background: var(--aic-ground);
+  color: var(--aic-ink);
+  font: 700 22px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--aic-ease), background-color 150ms ease, color 150ms ease;
+}
+.lv .lv-yn-btn:active {
+  transform: scale(0.97);
+}
+.lv .lv-yn-btn[aria-pressed='true'] {
+  background: var(--aic-ink);
+  color: #FFFFFF;
+}
+@media (hover: hover) {
+  .lv .lv-yn-btn:hover {
+    background: var(--aic-rail);
+  }
+  .lv .lv-yn-btn[aria-pressed='true']:hover {
+    background: #000000;
+  }
+}
+
+/* step 2: what changed */
+.lv-why {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--aic-rule);
+  min-width: 0;
+  animation: lvUnfold 260ms var(--aic-ease) both;
+}
+.lv-why-q {
+  float: left; /* lets the legend sit inside the fieldset's flow */
+  width: 100%;
+  margin: 0 0 2px;
+  padding: 0;
+  font: 700 21px/1.1 'Barlow Condensed', 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.lv-options {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.lv-opt {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--aic-rule);
+  border-radius: 8px;
+  background: var(--aic-ground);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--aic-ease);
+}
+.lv-opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.lv-opt:active:not(.is-vigie) {
+  transform: scale(0.985);
+}
+.lv-opt.on {
+  border: 2px solid var(--lv-c);
+  padding: 11.5px 13.5px;
+  background: var(--lv-t);
+}
+.lv-opt:has(input:focus-visible) {
+  outline: 2px solid var(--aic-ink);
+  outline-offset: 2px;
+}
+.lv-opt.is-vigie {
+  cursor: not-allowed;
+  border-style: dashed;
+  background: var(--aic-rail);
+}
+.lv-opt.is-vigie .lv-mark,
+.lv-opt.is-vigie .lv-opt-def {
+  opacity: 0.55;
+}
+@media (hover: hover) {
+  .lv-opt:not(.on):not(.is-vigie):hover {
+    border-color: var(--lv-c);
+  }
+}
+.lv-opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.lv-opt-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font: 700 16px/1.2 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.lv-opt-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--aic-ink);
+  color: #FFFFFF;
+  font: 600 12.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+}
+.lv-opt-def {
+  font: 400 13.5px/1.4 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+
+.lv-comment {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 500 13.5px/1.3 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.lv-comment textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 10px 18px;
+  border: 1.5px solid var(--aic-rule);
+  border-radius: 8px;
+  background: var(--aic-ground);
+  font: 400 14.5px/1.4 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  caret-color: var(--aic-ink);
+  resize: vertical;
+}
+.lv-comment textarea:focus-visible {
+  outline: 2px solid var(--aic-ink);
+  outline-offset: 1px;
+  border-color: var(--aic-ink);
+}
+.lv-comment small {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font: 600 12px/1 'Barlow Condensed', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--aic-mute);
+}
+
+.lv-why-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lv-hint {
+  font: 500 13px/1.3 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+.lv .lv-submit,
+.lv-src .lv-src-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 120px;
+  padding: 0 20px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 4px;
+  background: var(--aic-ink);
+  color: #FFFFFF;
+  font: 700 19px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--aic-ease), background-color 150ms ease;
+}
+.lv .lv-submit:active:not(:disabled),
+.lv-src .lv-src-add:active {
+  transform: scale(0.97);
+}
+.lv .lv-submit:disabled {
+  border-color: var(--aic-rule);
+  background: var(--aic-rail);
+  color: var(--aic-mute);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .lv .lv-submit:not(:disabled):hover,
+  .lv-src .lv-src-add:hover {
+    background: #000000;
+  }
+}
+
+/* step 3: thank you / already answered */
+.lv-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* focus lands here only so screen readers start at the thank-you; the frame is already the .lv border */
+.lv .lv-result:focus {
+  outline: none;
+  box-shadow: none;
+}
+.lv-result.is-new {
+  animation: lvUnfold 300ms var(--aic-ease) both;
+}
+.lv-thanks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lv-thanks-text {
+  margin: 0;
+  font: 700 26px/1.1 'Barlow Condensed', 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  text-wrap: balance;
+}
+.lv-said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font: 500 14.5px/1.3 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+.lv-said-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--aic-ink);
+}
+:is(.lv, .lv-src) .lv-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 14px/1.3 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+}
+.lv .lv-next {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 4px;
+  background: var(--aic-ground);
+  color: var(--aic-ink);
+  font: 700 18px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--aic-ease), background-color 150ms ease;
+}
+.lv .lv-next:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .lv .lv-next:hover {
+    background: var(--aic-rail);
+  }
+}
+
+.lv :is(button, a):focus-visible,
+.lv-src :is(button, input):focus-visible {
+  outline: 2px solid var(--aic-ink);
+  outline-offset: 2px;
+}
+
+/* the "Add a source" box, right under the thank-you once the reader has answered */
+.lv-src {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--aic-ink);
+  border-radius: 10px;
+  background: var(--aic-ground);
+  animation: lvUnfold 300ms var(--aic-ease) 120ms both;
+}
+.lv-src-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+.lv-src-head h3 {
+  margin: 0;
+  font: 700 19px/1.1 'Barlow Condensed', sans-serif;
+  color: var(--aic-ink);
+}
+.lv-src-story {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 13.5px/1.3 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+.lv-src-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lv-src-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 22px;
+  background: var(--aic-ground);
+  font: 400 14.5px 'Barlow', sans-serif;
+  color: var(--aic-ink);
+  caret-color: var(--aic-ink);
+}
+.lv-src-row input::placeholder {
+  color: var(--aic-mute);
+}
+.lv-src-row input[aria-invalid='true'] {
+  border-style: dashed;
+}
+.lv-src .lv-src-add {
+  min-width: 84px;
+}
+.lv-src-msg {
+  margin: 0;
+  font: 500 13.5px/1.3 'Barlow', sans-serif;
+  color: var(--aic-ink);
+}
+.lv-src-msg:empty {
+  display: none;
+}
+.lv-all-done {
+  margin-left: auto;
+  font: 500 14px/1.3 'Barlow', sans-serif;
+  color: var(--aic-mute);
+}
+
+@keyframes lvUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lv {
+    padding: 14px;
+  }
+  .lv-q {
+    font-size: 24px;
+  }
+  .lv-yn {
+    width: 100%;
+  }
+  .lv .lv-yn-btn {
+    flex: 1;
+    min-width: 0;
+  }
+  .lv-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lv .lv-next,
+  .lv-all-done {
+    margin-left: 0;
+  }
+  .lv-src {
+    padding: 10px 14px;
+  }
+  .lv-src-row {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .lv-src-row input {
+    flex: 1 1 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-why,
+  .lv-result.is-new {
+    animation: none;
+  }
+  .lv-src {
+    animation: lvFade 200ms ease both;
+  }
+  .lv .lv-yn-btn:active,
+  .lv-opt:active,
+  .lv .lv-submit:active,
+  .lv-src .lv-src-add:active,
+  .lv .lv-next:active {
+    transform: none;
+  }
+}
+@keyframes lvFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* an unsure link opens straight on the options: no divider above them */
+.lv-why.is-first {
+  padding-top: 0;
+  border-top: 0;
+  animation: none;
+}
+
+/* links Vigie is unsure about, or hasn't read: the banner invites, the options come on click */
+.lv .lv-play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--aic-ink);
+  border-radius: 6px;
+  background: var(--aic-ink);
+  color: #FFFFFF;
+  font: 700 22px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 160ms var(--aic-ease), background-color 150ms ease;
+}
+.lv .lv-play:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .lv .lv-play:hover {
+    background: #000000;
+  }
+}
+.lv-or {
+  font-weight: 500;
+  color: var(--aic-mute);
+}
+@media (max-width: 640px) {
+  .lv .lv-play {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv .lv-play:active {
+    transform: none;
+  }
+}

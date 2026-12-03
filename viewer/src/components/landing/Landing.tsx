@@ -512,7 +512,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
             <p>{tx('Pick any story and follow it from its first post to the Community Note.')}</p>
             <div className="ld-board-ctas">
               <button className="ld-btn primary big" onClick={explore} {...notice('inviting')}>
-                {tx('Open the map')} <span aria-hidden="true">›</span>
+                {tx('Open the Observatory')} <span aria-hidden="true">›</span>
               </button>
               <button className="ld-btn big" onClick={onPlay} {...notice('curious')}>
                 {tx('Play today’s shift')}

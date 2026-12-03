@@ -8,8 +8,10 @@ import type { CaseGraph } from '../../types';
 import { fmtMs } from '../routemap/format';
 import { assetUrl } from '../../assetUrl';
 import { ObservatoryHome } from './ObservatoryHome';
+import { StoryCurtain } from './StoryCurtain';
 import { CATEGORIES, categoryOfCase } from './categories';
 import { useT } from '../../i18n/i18n';
+import { routeNeedsReaders } from '../../aifield/communityRoutes';
 import { Title } from '../../i18n/PostTranslation';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import './observatory.css';
@@ -33,7 +35,8 @@ interface ObservatoryViewProps {
   onOpenSubmitter: (caseId?: string) => void;
 }
 
-type Open = { id: string; layer: 'route' | 'ai'; signalId?: string | null };
+/** `sheet`: open that link's panel on arrival */
+type Open = { id: string; layer: 'route' | 'ai'; signalId?: string | null; sheet?: boolean };
 
 const compact = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
 
@@ -69,10 +72,31 @@ export function ObservatoryView({
   const byId = useMemo(() => new Map(cases.map((c) => [c.id, c])), [cases]);
   const fileOf = (id: string) => byId.get(id)?.file ?? `${id}.graph.json`;
 
-  // a story opens in the reading you were already using (Verified route by default)
-  const openStory = useCallback((id: string, layer?: Open['layer'], signalId?: string | null) => {
+  // a story opens on What Vigie found; the Verified route comes after, as the result. A story whose
+  // Verified route readers haven't made yet never opens on it.
+  // Opening a story from the Observatory home plays the landing's curtain: the circle closes first, then
+  // the story is built behind it (building it holds the page still for a moment, which would freeze the
+  // circle), then it fades. Inside the Observatory, stories open straight away.
+  const [curtain, setCurtain] = useState<{ key: number; target: Open; fromHome: boolean; covered: boolean } | null>(null);
+  const curtainRef = useRef(curtain);
+  curtainRef.current = curtain;
+  const [aiReadyFor, setAiReadyFor] = useState<string | null>(null);
+  const go = useCallback((target: Open, fromHome = false) => {
     setHoverStory(null);
-    setOpen((prev) => ({ id, layer: layer ?? prev?.layer ?? 'route', signalId }));
+    setCurtain({ key: Date.now(), target, fromHome, covered: false });
+  }, []);
+  const onCovered = useCallback(() => {
+    const c = curtainRef.current;
+    if (!c) return;
+    if (c.fromHome) setHome(false);
+    setOpen(c.target);
+    setCurtain({ ...c, covered: true });
+  }, []);
+  const endCurtain = useCallback(() => setCurtain(null), []);
+
+  const openStory = useCallback((id: string, layer?: Open['layer'], signalId?: string | null, sheet = false) => {
+    setHoverStory(null);
+    setOpen({ id, layer: routeNeedsReaders(id) ? 'ai' : layer ?? 'ai', signalId, sheet });
   }, []);
   // the map hands over story files on double-click, and story ids elsewhere
   const openFromMap = useCallback((fileOrId: string) => openStory(fileOrId.replace(/\.graph\.json$/, '')), [openStory]);
@@ -88,7 +112,7 @@ export function ObservatoryView({
   useEffect(() => {
     if (landed.current || !hot.length) return;
     landed.current = true;
-    setOpen((prev) => prev ?? { id: hot[0].id, layer: 'route' });
+    setOpen((prev) => prev ?? { id: hot[0].id, layer: 'ai' });
   }, [hot]);
 
   // the verified route needs the story's graph
@@ -104,6 +128,18 @@ export function ObservatoryView({
       live = false;
     };
   }, [open?.id, open?.layer]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const storyReady =
+    open?.layer === 'route' ? graph?.case.id === open.id : open?.layer === 'ai' ? aiReadyFor === open.id : false;
+  const curtainEl = curtain && (
+    <StoryCurtain
+      key={curtain.key}
+      title={byId.get(curtain.target.id)?.title ?? ''}
+      ready={curtain.covered && storyReady}
+      onOpened={onCovered}
+      onDone={endCurtain}
+    />
+  );
 
   // Esc closes a story and brings the map back, unless a dialog inside the story is handling it
   useEffect(() => {
@@ -121,23 +157,27 @@ export function ObservatoryView({
     [cases, category.id, category.live]
   );
 
+  // the curtain stays the same element across home → story, so it never restarts
   if (home) {
     return (
-      <ObservatoryHome
-        availableFiles={availableFiles}
-        initialCategory={categoryId}
-        onOpenStory={(id, cat) => {
-          setCategoryId(cat);
-          landed.current = true;
-          setOpen({ id, layer: 'route' });
-          setHome(false);
-        }}
-      />
+      <>
+        <ObservatoryHome
+          availableFiles={availableFiles}
+          initialCategory={categoryId}
+          onOpenStory={(id, cat) => {
+            setCategoryId(cat);
+            landed.current = true;
+            go({ id, layer: 'ai' }, true);
+          }}
+        />
+        {curtainEl}
+      </>
     );
   }
   const current = open ? byId.get(open.id) : undefined;
 
   return (
+    <>
     <div className={`obs-root ${folded ? 'folded' : ''} ${open ? 'has-open' : ''}`}>
       <div className="obs-bar">
         <button type="button" className="obs-home" onClick={() => setHome(true)}>
@@ -227,7 +267,7 @@ export function ObservatoryView({
               <RouteMapView
                 key={graph.case.id}
                 graph={graph}
-                onOpenAi={() => openStory(open.id, 'ai')}
+                onOpenAi={(linkId) => openStory(open.id, 'ai', linkId ?? null, Boolean(linkId))}
                 onOpenMap={showMap}
               />
             </div>
@@ -240,6 +280,8 @@ export function ObservatoryView({
             <AiCaseView
               initialCaseId={open.id}
               initialSignalId={open.signalId ?? null}
+              openLinkId={open.sheet ? open.signalId ?? null : null}
+              onReady={setAiReadyFor}
               userSubmissions={userSubmissions}
               onOpenField={() => {
                 showMap();
@@ -254,5 +296,7 @@ export function ObservatoryView({
         )}
       </main>
     </div>
+    {curtainEl}
+    </>
   );
 }

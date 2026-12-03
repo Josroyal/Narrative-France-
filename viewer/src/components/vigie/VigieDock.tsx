@@ -50,8 +50,8 @@ interface VigieDockProps {
   resting?: boolean;
   /** the moves are the screen's own controls: always shown, and clicking Vigie does not fold them away */
   pinned?: boolean;
-  /** hands the screen a way to send Vigie home on its own events (close, reset, lens change) */
-  onReady?: (api: { home: () => void }) => void;
+  /** hands the screen a way to send Vigie home on its own events (close, reset, lens change), or out on a move of its own */
+  onReady?: (api: { home: () => void; fly: (move: VigieMove) => void }) => void;
 }
 
 /**
@@ -76,8 +76,8 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
   useEffect(() => {
-    onReadyRef.current?.({ home });
-  }, [home]);
+    onReadyRef.current?.({ home, fly });
+  }, [home, fly]);
   // keyboard users land back on Vigie when it comes home
   const meRef = useRef<HTMLButtonElement>(null);
   const wasAway = useRef(false);

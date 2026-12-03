@@ -8,13 +8,10 @@ import {
   excerptAroundSpans,
   formatAxisUtc,
   formatCompactNumber,
-  formatEditorialTimeGap,
   formatShortUtc,
   highlightTwistedSpans,
   isReplyPost,
   PLATFORM_LABEL,
-  semanticBadgeFor,
-  STAMP_LABEL,
   type AiRouteBridge,
   type AiRouteModel,
   type AiRouteStop,
@@ -30,8 +27,13 @@ import type { CaseGraph } from '../../types';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
 import { useTour, type TourStep } from '../tour/Tour';
 import { CaseLayerSwitch, CaseTitlePicker } from '../CaseLayerSwitch';
+import { LinkLegend } from '../LinkLegend';
 import { VigieDock, type VigieMove } from '../vigie/VigieDock';
-import { VolunteerCheck } from './VolunteerCheck';
+import { useAnyTourOpen } from '../vigie/tourState';
+import { AddSourceBar, LinkVote } from './LinkVote';
+import { voteStore } from '../../aifield/voteStore';
+import { isVerifiedLink, routeNeedsReaders, verifiedLinkOf, withVerifiedLinks } from '../../aifield/communityRoutes';
+import { RoutePendingCard, VerifiedBand } from './CommunityRoute';
 import { linkStatus, STATUS_SENTENCE } from '../../aifield/linkStatus';
 import { assetUrl } from '../../assetUrl';
 import './aiCase.css';
@@ -39,6 +41,10 @@ import './aiCase.css';
 export interface AiCaseViewProps {
   initialCaseId?: string | null;
   initialSignalId?: string | null;
+  /** open this link's panel on arrival (from the verified link on the Verified route) */
+  openLinkId?: string | null;
+  /** called with the story's id once it can be shown */
+  onReady?: (caseId: string) => void;
   userSubmissions?: AiUserSubmission[];
   onOpenField: () => void;
   onOpenDeterministicCase: (caseId: string) => void;
@@ -122,9 +128,13 @@ function ExternalIcon() {
 }
 
 /* Line colour by kind of link (the same key as the AI Draft map) */
-const KIND_COLOR: Partial<Record<string, string>> = { TWISTED_IT: '#D7261E', CALLS_IT_OUT: '#12925F', SAME_STORY: '#1C1C1C' };
-const KIND_TONE: Partial<Record<string, 'cut' | 'note' | 'ink'>> = { TWISTED_IT: 'cut', CALLS_IT_OUT: 'note', SAME_STORY: 'ink' };
-const KIND_LABEL: Partial<Record<string, string>> = { TWISTED_IT: 'Wording changed', CALLS_IT_OUT: 'Calls out', SAME_STORY: 'Same story' };
+const KIND_COLOR: Partial<Record<string, string>> = { TWISTED_IT: '#D7261E', CALLS_IT_OUT: '#12925F', SAME_STORY: '#1C1C1C', UNSURE: '#5E5E5E', VERIFIED: '#12925F' };
+const KIND_TONE: Partial<Record<string, 'cut' | 'note' | 'ink' | 'muted'>> = { TWISTED_IT: 'cut', CALLS_IT_OUT: 'note', SAME_STORY: 'ink', UNSURE: 'muted', VERIFIED: 'note' };
+const KIND_LABEL: Partial<Record<string, string>> = { TWISTED_IT: 'Wording changed', CALLS_IT_OUT: 'Calls out', SAME_STORY: 'Same story', UNSURE: 'Unsure', VERIFIED: 'Verified by readers' };
+/** a link readers verified is drawn as such; a link whose two readings disagree is drawn as "Unsure",
+ *  never as one of the two readings */
+const linkKind = (br: { id: string; relation: string; disputed: boolean }) =>
+  isVerifiedLink(br.id) ? 'VERIFIED' : br.disputed ? 'UNSURE' : br.relation;
 
 /* ── Inline highlighted text with verbatim Kept Yellow twisted_spans ── */
 function HighlightedText({ text, spans }: { text: string; spans: string[] }) {
@@ -464,17 +474,14 @@ function TargetCard({
   );
 }
 
-function formatTechnique(raw: string): string {
-  const s = raw.trim().replace(/_/g, ' ');
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
-}
-
-function relationDotTone(rel: string | null | undefined): 'cut' | 'note' | 'ink' | 'muted' {
-  if (rel === 'TWISTED_IT') return 'cut';
-  if (rel === 'CALLS_IT_OUT') return 'note';
-  if (rel === 'SAME_STORY') return 'ink';
-  return 'muted';
-}
+/* Vigie's readings in sentence case, for the link panel */
+const READING_LABEL: Record<AiStamp, string> = {
+  TWISTED_IT: 'Wording changed',
+  CALLS_IT_OUT: 'Calls out',
+  SAME_STORY: 'Same story',
+  UNRELATED: 'Unrelated',
+  UNLABELED: 'Topic match',
+};
 
 /* ── 2-Tier Visual Signal Studio Modal ── */
 function TransferSheet({
@@ -483,16 +490,16 @@ function TransferSheet({
   reduced,
   onSelectBridge,
   onClose,
-  onOpenSwitchboard,
-  onOpenDeterministicCase,
+  onOpenRoute,
+  freshPoll = false,
 }: {
   model: AiRouteModel;
   bridge: AiRouteBridge;
   reduced: boolean;
   onSelectBridge: (bridgeId: string) => void;
   onClose: () => void;
-  onOpenSwitchboard: () => void;
-  onOpenDeterministicCase: (caseId: string) => void;
+  onOpenRoute: () => void;
+  freshPoll?: boolean;
 }) {
   const tx = useT();
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -503,11 +510,16 @@ function TransferSheet({
   const { lang: readerLang } = useLang();
   const [expandSrc, setExpandSrc] = useState(false);
   const [expandTgt, setExpandTgt] = useState(false);
+  // the "Add a source" box belongs to the link that was just voted on
+  const [sourceBarFor, setSourceBarFor] = useState<string | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setShowOrigSrc(false);
     setExpandSrc(false);
     setExpandTgt(false);
+    // each link opens on its poll
+    bodyRef.current?.scrollTo({ top: 0 });
   }, [bridge.id]);
 
   const src = model.sourceStops.find((s) => s.id === bridge.sourceId);
@@ -517,16 +529,15 @@ function TransferSheet({
   const idx = model.bridges.findIndex((b) => b.id === bridge.id);
   const prev = idx > 0 ? model.bridges[idx - 1] : null;
   const next = idx >= 0 && idx < model.bridges.length - 1 ? model.bridges[idx + 1] : null;
-  const timeGap = formatEditorialTimeGap(
-    src?.createdIso ?? bridge.sourceCreatedIso,
-    tgt?.createdIso ?? bridge.targetCreatedIso,
-    bridge.deltaTMs
-  );
-  const semantic = semanticBadgeFor(bridge.relation, bridge.confidence);
-  const status = linkStatus(eff.state, bridge.vigieStatus);
+  // "Next link" in the poll: the next link of this story the reader hasn't answered, wrapping round
+  // (read on every render, so a vote just saved is already counted)
+  const nextToAnswer =
+    [...model.bridges.slice(idx + 1), ...model.bridges.slice(0, Math.max(0, idx))].find((b) => !voteStore.get(b.id) && !isVerifiedLink(b.id)) ?? null;
+  const verified = isVerifiedLink(bridge.id) ? verifiedLinkOf(model.caseId) : null;
+  const status = verified ? 'confirmed' : linkStatus(eff.state, bridge.vigieStatus);
 
   const stateBorderClass =
-    eff.state === 'consensus'
+    eff.state === 'consensus' || verified
       ? 'state-consensus'
       : status === 'blocked'
         ? 'state-contested'
@@ -554,19 +565,11 @@ function TransferSheet({
   const outerOffset = Number((outerCirc * (1 - pctClamped / 100)).toFixed(2));
   // Color the % ring strictly by human verification state so unverified guesses never look confirmed green
   const gaugeColor = { confirmed: '#12925F', blocked: '#D7261E', split: '#1C1C1C', weak: '#9C9C97', open: '#1C1C1C' }[status];
-  const stateChipLabel = tx(STATUS_SENTENCE[status]);
+  const stateChipLabel = verified ? tx('Checked by readers: it holds.') : tx(STATUS_SENTENCE[status]);
 
   // Instrument 2: Dual-model comparison & framing techniques
-  const hasModelJudgment = Boolean(bridge.mediumRelation || bridge.largeRelation);
-  const primaryLabel = bridge.mediumRelation
-    ? STAMP_LABEL[bridge.mediumRelation as AiStamp] ?? bridge.mediumRelation
-    : 'Topic match';
-  const secondLabel = bridge.largeRelation
-    ? STAMP_LABEL[bridge.largeRelation as AiStamp] ?? bridge.largeRelation
-    : 'Not escalated';
-  const cleanTechniques = bridge.techniques
-    .map(formatTechnique)
-    .filter((t) => t.length > 0 && t.toLowerCase() !== 'none');
+  const primaryLabel = bridge.mediumRelation ? READING_LABEL[bridge.mediumRelation as AiStamp] ?? bridge.mediumRelation : 'Topic match';
+  const secondLabel = bridge.largeRelation ? READING_LABEL[bridge.largeRelation as AiStamp] ?? bridge.largeRelation : 'Topic match';
 
   // Tier 2 Right Card: Relative Viral Reach
   const maxCaseEngagement = Math.max(1, ...model.targetStops.map((s) => s.engagement || s.views || 0));
@@ -583,136 +586,76 @@ function TransferSheet({
       aria-modal="true"
       aria-labelledby="aic-sheet-title"
     >
-      <div className="aic-sh-top">
-        <span className="aic-sign">{PLATFORM_LABEL[bridge.sourcePlatform]}</span>
-        <span className="aic-arrow-sep" aria-hidden="true">
-          {timeGap?.isNonCausal ? '↔' : '→'}
-        </span>
-        <span className="aic-sign">{PLATFORM_LABEL[bridge.targetPlatform]}</span>
-        {status === 'split' ? (
-          <span className="aic-sign tone-muted">{tx('TWO READINGS')}</span>
-        ) : (
-          bridge.relation !== 'UNRELATED' && <span className={`aic-sign tone-${semantic.tone}`}>{tx(semantic.label)}</span>
-        )}
-        {timeGap && <span className="aic-sh-lag">{timeGap.label}</span>}
-        <button
-          type="button"
-          className="aic-sh-case-btn"
-          title={tx('Open manually curated Case View')}
-          onClick={() => onOpenDeterministicCase(model.caseId)}
-        >
-          {tx('Compare in Case View ›')}
-        </button>
-        <button className="aic-x" onClick={onClose} aria-label={tx('Close bridge comparison')}>
-          <CrossIcon size={15} />
-        </button>
-      </div>
+      <button className="aic-x aic-sheet-x" onClick={onClose} aria-label={tx('Close bridge comparison')}>
+        <CrossIcon size={15} />
+      </button>
 
       <h2 id="aic-sheet-title" className="aic-sr-only">
         {tx('Link comparison from')} {src?.displayAuthor ?? bridge.sourceAuthor} {tx('to')} {tgt?.displayAuthor ?? bridge.targetAuthor}
       </h2>
 
-      <div className="aic-sh-studio-body">
-        {/* TIER 1: Full-Width Visual Telemetry Band */}
-        <section className={`aic-studio-hero ${!reduced ? 'is-live' : ''}`} aria-label={tx('AI signal telemetry')}>
-          {/* Instrument 1: Dual Concentric Radial Match Gauge */}
-          <div className="aic-hero-card aic-hero-gauge">
-            <svg className="aic-gauge-svg" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
-              <circle cx="38" cy="38" r="31" fill="none" stroke="#ECECE8" strokeWidth="6" />
-              <circle
-                cx="38"
-                cy="38"
-                r="31"
-                fill="none"
-                stroke={gaugeColor}
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={outerCirc.toFixed(2)}
-                strokeDashoffset={outerOffset}
-                transform="rotate(-90 38 38)"
-                className="aic-gauge-arc"
-              />
-              <text x="38" y="39" textAnchor="middle" dominantBaseline="central" className="aic-gauge-val">
-                {pctClamped}%
-              </text>
-            </svg>
-            <div className="aic-gauge-meta">
-              <span className="aic-hero-eyebrow">{tx('How sure is Vigie?')}</span>
-              <span className={`aic-hero-pill st-${eff.state}`}>{stateChipLabel}</span>
-            </div>
-          </div>
+      <div ref={bodyRef} className="aic-sh-studio-body">
+        {/* A link readers already verified shows who did it; any other opens on the poll, where readers
+            say how Vigie read it. Votes never change Vigie's % or reading */}
+        {verified ? (
+          <VerifiedBand
+            link={verified}
+            onOpenRoute={onOpenRoute}
+            onNext={nextToAnswer ? () => onSelectBridge(nextToAnswer.id) : null}
+          />
+        ) : (
+          <LinkVote
+            key={bridge.id}
+            linkId={bridge.id}
+            relation={bridge.relation}
+            disputed={bridge.disputed}
+            readings={bridge.disputed ? [primaryLabel, secondLabel] : undefined}
+            fresh={freshPoll}
+            confidencePct={pctClamped}
+            hasNext={Boolean(nextToAnswer)}
+            onNext={() => nextToAnswer && onSelectBridge(nextToAnswer.id)}
+            onVoted={() => setSourceBarFor(bridge.id)}
+          />
+        )}
+        {sourceBarFor === bridge.id && (
+          <AddSourceBar caseId={model.caseId} storyTitle={model.title} onDismiss={() => setSourceBarFor(null)} />
+        )}
 
-          {/* Instrument 2: Dual-AI Verdict Visualizer & Editorial Takeaway */}
-          <div className="aic-hero-card aic-hero-models">
-            <span className="aic-hero-eyebrow">{bridge.disputed ? 'Vigie read it two ways' : 'What Vigie read'}</span>
-            {hasModelJudgment ? (
-              <div className="aic-model-compare">
-                <div className="aic-model-chip" title={tx('Mistral-24B classification')}>
-                  <small>{bridge.disputed ? 'One reading' : 'First reading'}</small>
-                  <strong>
-                    <i className={`aic-mc-dot tone-${relationDotTone(bridge.mediumRelation)}`} aria-hidden="true" />
-                    {primaryLabel}
-                  </strong>
-                </div>
-                <span
-                  className={`aic-model-bridge ${
-                    bridge.disputed ? 'split' : bridge.largeRelation ? 'agree' : 'idle'
-                  }`}
-                  title={
-                    bridge.disputed
-                      ? 'Vigie’s two readings disagreed'
-                      : bridge.largeRelation
-                        ? 'Models agreed'
-                        : 'The second reading runs on links that need it'
-                  }
-                  aria-label={bridge.disputed ? 'Models disagreed' : bridge.largeRelation ? 'Models agreed' : 'Single model'}
-                >
-                  {bridge.disputed ? 'or' : bridge.largeRelation ? 'and' : '·'}
-                </span>
-                <div className={`aic-model-chip ${!bridge.largeRelation ? 'muted' : ''}`} title={tx('gpt-oss-120b second opinion')}>
-                  <small>{bridge.disputed ? 'Other reading' : 'Second reading'}</small>
-                  <strong>
-                    <i className={`aic-mc-dot tone-${relationDotTone(bridge.largeRelation)}`} aria-hidden="true" />
-                    {secondLabel}
-                  </strong>
-                </div>
-              </div>
-            ) : (
-              <div className="aic-stage1-pill">{tx('Matched by topic only, not read closely yet')}</div>
-            )}
-            {bridge.disputed && (
-              <p className="aic-hero-verdict">
-                {tx(status === 'confirmed' ? 'Volunteers settled it (simulated).' : 'They don’t match, so people decide which is right.')}
-              </p>
-            )}
+        {/* Vigie's confidence and its reading, in one short band */}
+        <section className={`aic-hero-compact ${!reduced ? 'is-live' : ''}`} aria-label={tx('What Vigie read')}>
+          <svg className="aic-gauge-svg" width="56" height="56" viewBox="0 0 76 76" aria-hidden="true">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="#ECECE8" strokeWidth="7" />
+            <circle
+              cx="38"
+              cy="38"
+              r="31"
+              fill="none"
+              stroke={gaugeColor}
+              strokeWidth="7"
+              strokeLinecap="round"
+              strokeDasharray={outerCirc.toFixed(2)}
+              strokeDashoffset={outerOffset}
+              transform="rotate(-90 38 38)"
+              className="aic-gauge-arc"
+            />
+            <text x="38" y="39" textAnchor="middle" dominantBaseline="central" className="aic-gauge-val">
+              {pctClamped}%
+            </text>
+          </svg>
+          <div className="aic-hc-text">
+            <p className="aic-hc-line">
+              <b>{tx('How sure is Vigie?')}</b> {stateChipLabel}
+            </p>
             {bridge.framingShift && <p className="aic-hero-takeaway">{bridge.framingShift}</p>}
-            {cleanTechniques.length > 0 && (
-              <div className="aic-tech-chips">
-                {cleanTechniques.slice(0, 3).map((tech) => (
-                  <span key={tech} className="aic-tech-chip">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
-
         </section>
-
-        {/* Volunteers: the same panel as the Compare sheet, so a link's status reads the same everywhere */}
-        <div className="aic-volunteers">
-          <VolunteerCheck signal={bridge} status={status} />
-          <button type="button" className="aic-btn primary aic-quorum-cta" onClick={onOpenSwitchboard}>
-            {tx('Check it in Switchboard ›')}
-          </button>
-        </div>
 
         {/* TIER 2: Spacious 2-Column Visual Post Comparison */}
         <div className="aic-compare-grid">
           {/* Left Card: Source Post A */}
           <article className="aic-post-card source">
             <div className="aic-post-top">
-              <span className="aic-hero-eyebrow">{tx('SOURCE')}</span>
+              <span className="aic-hero-eyebrow">{tx('POST 1 · SOURCE')}</span>
               {hasTranslation && (
                 <div className="aic-lang-seg" role="group" aria-label={tx('Source language')}>
                   <button
@@ -793,7 +736,7 @@ function TransferSheet({
           {/* Right Card: Social Post B */}
           <article className="aic-post-card target">
             <div className="aic-post-top">
-              <span className="aic-hero-eyebrow">{tx('SOCIAL POST')}</span>
+              <span className="aic-hero-eyebrow">{tx('POST 2 · SOCIAL POST')}</span>
               <div className="aic-post-chips">
                 {isReplyPost(tgt?.text) && <span className="aic-reply-tag">{tx('Reply')}</span>}
                 {tgt?.author.startsWith('Compte ') && <span className="aic-alias-tag">alias (&lt;10k)</span>}
@@ -893,7 +836,7 @@ function TransferSheet({
               <button
                 key={b.id}
                 type="button"
-                className={`aic-rdot st-${st} ${b.relation === 'TWISTED_IT' ? 'twisted' : ''} ${isCur ? 'on' : ''}`}
+                className={`aic-rdot st-${st} ${b.relation === 'TWISTED_IT' && !b.disputed ? 'twisted' : ''} ${isCur ? 'on' : ''}`}
                 aria-label={`${b.sourceAuthor} to ${b.targetAuthor}, ${Math.round(b.confidence * 100)}%`}
                 aria-current={isCur ? 'step' : undefined}
                 title={`${b.sourceAuthor} → ${b.targetAuthor} (${Math.round(b.confidence * 100)}%)`}
@@ -1013,10 +956,11 @@ const AI_CASE_SHEET_TOUR: TourStep[] = [
 export function AiCaseView({
   initialCaseId,
   initialSignalId,
+  openLinkId = null,
+  onReady,
   userSubmissions = [],
   onOpenField,
   onOpenDeterministicCase,
-  onOpenSwitchboard,
   onOpenSubmitter,
   plainTitle = false,
 }: AiCaseViewProps) {
@@ -1032,6 +976,11 @@ export function AiCaseView({
   const [spotlightId, setSpotlightId] = useState<string | null>(initialSignalId ?? null);
   const [sheetBridgeId, setSheetBridgeId] = useState<string | null>(null);
   const [noteSheetOpen, setNoteSheetOpen] = useState(false);
+  const [routeAskOpen, setRouteAskOpen] = useState(false);
+  /* "Help make it": the link to check is first shown on the map, with an "Open this link" button on it */
+  const [gameId, setGameId] = useState<string | null>(null);
+  /* the link "Help make it" sent the reader to: its poll opens fresh, even if they answered it before */
+  const [freshPollId, setFreshPollId] = useState<string | null>(null);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
 
   const [replayPhase, setReplayPhase] = useState<1 | 2 | 3 | 4>(4);
@@ -1079,7 +1028,7 @@ export function AiCaseView({
     ])
       .then(([rawAtlas, publicHandles]) => {
         if (!live) return;
-        setAtlas(sanitizeAtlasForPrivacy(rawAtlas, publicHandles));
+        setAtlas(withVerifiedLinks(sanitizeAtlasForPrivacy(rawAtlas, publicHandles)));
         setLoadState('ready');
       })
       .catch(() => {
@@ -1134,6 +1083,9 @@ export function AiCaseView({
   useEffect(() => {
     setSheetBridgeId(null);
     setNoteSheetOpen(false);
+    setRouteAskOpen(false);
+    setGameId(null);
+    setFreshPollId(null);
     setHoverKey(null);
   }, [caseId]);
 
@@ -1176,9 +1128,10 @@ export function AiCaseView({
 
   // Hover focus dimming
   const keepSet = useMemo(() => {
-    if (!hoverKey || !model || sheetBridgeId || noteSheetOpen) return null;
-    return new Set([hoverKey, ...(model.connectedByStop[hoverKey] ?? [])]);
-  }, [hoverKey, model, sheetBridgeId, noteSheetOpen]);
+    const key = hoverKey ?? gameId;
+    if (!key || !model || sheetBridgeId || noteSheetOpen) return null;
+    return new Set([key, ...(model.connectedByStop[key] ?? [])]);
+  }, [hoverKey, gameId, model, sheetBridgeId, noteSheetOpen]);
 
   const isDimmed = (id: string) => Boolean(keepSet && !keepSet.has(id));
 
@@ -1414,6 +1367,21 @@ export function AiCaseView({
     [settleReplay]
   );
 
+  // ready (or failed: the error screen shows instead) once the links can be drawn
+  useEffect(() => {
+    if (model) onReady?.(model.caseId);
+    else if (loadState === 'error') onReady?.(caseId);
+  }, [model, loadState, caseId, onReady]);
+
+  // arriving from the verified link on the Verified route: open that link's panel once
+  const openedLinkRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!model || !openLinkId || openedLinkRef.current === openLinkId) return;
+    if (!model.bridges.some((b) => b.id === openLinkId)) return;
+    openedLinkRef.current = openLinkId;
+    openBridgeSheet(openLinkId);
+  }, [model, openLinkId, openBridgeSheet]);
+
   const openStopBridge = useCallback(
     (stop: AiRouteStop) => {
       if (!model) return;
@@ -1476,6 +1444,7 @@ export function AiCaseView({
 
   /* Vigie: during a replay it rides the axis; at rest it waits in its dock with moves */
   const vigieHome = useRef<() => void>(() => {});
+  const tourOpen = useAnyTourOpen();
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const t = window.setInterval(() => {
@@ -1485,8 +1454,20 @@ export function AiCaseView({
     return () => window.clearInterval(t);
   }, []);
   useEffect(() => {
-    if (!sheetBridgeId) vigieHome.current();
+    // opening or closing a link brings Vigie home (it may be perched on the link it pointed at)
+    vigieHome.current();
+  }, [sheetBridgeId, routeAskOpen, gameId]);
+
+  /* the game's link: opening any link ends it; arriving on it brings it into view, then its button */
+  useEffect(() => {
+    if (sheetBridgeId) setGameId(null);
   }, [sheetBridgeId]);
+  useEffect(() => {
+    if (!gameId) return;
+    const pill = document.querySelector(`[data-wire-pill="${CSS.escape(gameId)}"]`);
+    pill?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    document.querySelector<HTMLElement>('.aic-play')?.focus({ preventScroll: true });
+  }, [gameId]);
   /* the legend sits top right; when a card is under it there and the top-left corner is clear, it moves left */
   const legendRef = useRef<HTMLDivElement>(null);
   const [legendLeft, setLegendLeft] = useState(false);
@@ -1539,6 +1520,16 @@ export function AiCaseView({
   }
 
   const activeSheetBridge = sheetBridgeId ? model.bridges.find((b) => b.id === sheetBridgeId) ?? null : null;
+  // readers haven't made this story's Verified route yet: its tab asks them to help instead
+  const routeLocked = routeNeedsReaders(model.caseId);
+  // "Help make it" asks about the link Vigie is least sure of: the first it read two ways, else the first
+  // the reader hasn't answered, else the first link
+  const gameTarget =
+    model.bridges.find((b) => b.disputed && !isVerifiedLink(b.id)) ??
+    model.bridges.find((b) => !voteStore.get(b.id) && !isVerifiedLink(b.id)) ??
+    model.bridges.find((b) => !isVerifiedLink(b.id)) ??
+    null;
+  const hasVerified = Boolean(verifiedLinkOf(model.caseId));
   const spotlightBridge = model.bridges.find((b) => b.id === spotlightId) ?? model.bridges[0] ?? null;
 
   return (
@@ -1558,16 +1549,29 @@ export function AiCaseView({
             )}
           </h1>
           <div className="aic-head-controls">
-            <CaseLayerSwitch active="ai" onVerified={() => onOpenDeterministicCase(model.caseId)} onAi={() => {}} />
+            <CaseLayerSwitch
+              active="ai"
+              verifiedLocked={routeLocked}
+              onVerified={() => (routeLocked ? setRouteAskOpen(true) : onOpenDeterministicCase(model.caseId))}
+              onAi={() => {}}
+            />
             <VigieDock
               id="case-vigie"
               inline
               pinned
-              line={sheetBridgeId ? 'Here it is. Close it when you are done.' : 'What I found for this story.'}
+              line={
+                sheetBridgeId
+                  ? 'Here it is. Close it when you are done.'
+                  : gameId
+                    ? 'Here is one of my links. Did I read it right?'
+                    : 'What I found for this story.'
+              }
               mood={sheetBridgeId ? 'following' : 'inviting'}
               moves={vigieMoves}
               compact={Boolean(sheetBridgeId)}
-              onReady={(api) => (vigieHome.current = api.home)}
+              onReady={(api) => {
+                vigieHome.current = api.home;
+              }}
             />
 
             {/* placeholder for a later feature: adding a source by hand. It does nothing yet. */}
@@ -1617,20 +1621,7 @@ export function AiCaseView({
       <div className="aic-stage-shell">
         {/* what the lines mean, always in the tree's top-right corner, as on the Verified route */}
         <div ref={legendRef} className={`aic-legend aic-legend-corner ${legendLeft ? 'left' : ''}`} role="note" aria-label={tx('What the lines mean')}>
-          {(['TWISTED_IT', 'CALLS_IT_OUT', 'SAME_STORY'] as const).map((k) => (
-            <span key={k} className="aic-legend-item">
-              <i className="aic-k-line" style={{ borderColor: KIND_COLOR[k] }} />
-              <span>{tx(KIND_LABEL[k] ?? '')}</span>
-            </span>
-          ))}
-          <span className="aic-legend-item">
-            <i className="aic-k-line" style={{ borderColor: '#9C9C97' }} />
-            <span>{tx('Same topic')}</span>
-          </span>
-          <span className="aic-legend-item">
-            <i className="aic-k-line dashed" />
-            <span>{tx('Not checked by a person yet')}</span>
-          </span>
+          <LinkLegend verified={hasVerified} />
         </div>
         <div className="aic-wrap" ref={wrapRef}>
           <div className="aic-sizer" style={{ width: model.width * scale, height: model.height * scale, marginLeft: 0 }}>
@@ -1801,7 +1792,7 @@ export function AiCaseView({
                           y1={br.curveY}
                           x2={br.pillX}
                           y2={br.pillY}
-                          stroke={KIND_COLOR[br.relation] ?? '#9C9C97'}
+                          stroke={KIND_COLOR[linkKind(br)] ?? '#9C9C97'}
                           strokeWidth={1.2}
                           strokeDasharray="2 3"
                           opacity={0.7}
@@ -1814,9 +1805,9 @@ export function AiCaseView({
                         data-wire-main={br.id}
                         d={br.d}
                         fill="none"
-                        stroke={KIND_COLOR[br.relation] ?? '#9C9C97'}
-                        strokeWidth={eff.state === 'consensus' ? (isSpot ? 5 : 4) : isSpot ? 3.8 : 2.8}
-                        strokeDasharray={eff.state === 'consensus' ? undefined : '9 6'}
+                        stroke={KIND_COLOR[linkKind(br)] ?? '#9C9C97'}
+                        strokeWidth={isVerifiedLink(br.id) ? (isSpot ? 8 : 7) : eff.state === 'consensus' ? (isSpot ? 5 : 4) : isSpot ? 3.8 : 2.8}
+                        strokeDasharray={eff.state === 'consensus' || isVerifiedLink(br.id) ? undefined : '9 6'}
                         strokeLinecap="round"
                         pointerEvents="none"
                       />
@@ -1938,9 +1929,10 @@ export function AiCaseView({
                 const pctClamped = Math.max(0, Math.min(100, eff.confidencePct));
                 const dashOffset = Number((ringCirc * (1 - pctClamped / 100)).toFixed(2));
 
-                const ringColor = KIND_COLOR[br.relation] ?? '#9C9C97';
-                const tagTone = KIND_TONE[br.relation] ?? 'muted';
-                const pillTag = KIND_LABEL[br.relation] ? tx(KIND_LABEL[br.relation]!) : null;
+                const kind = linkKind(br);
+                const ringColor = KIND_COLOR[kind] ?? '#9C9C97';
+                const tagTone = KIND_TONE[kind] ?? 'muted';
+                const pillTag = KIND_LABEL[kind] ? tx(KIND_LABEL[kind]!) : null;
 
                 return (
                   <button
@@ -1948,7 +1940,7 @@ export function AiCaseView({
                     type="button"
                     data-wire-pill={br.id}
                     aria-label={`${eff.confidencePct}% ${pillTag ?? 'topic match'}, ${br.sourceAuthor} to ${br.targetAuthor}`}
-                    className={`aic-wire-pill st-${eff.state} ${isSpot ? 'is-spotlight' : ''} ${dim ? 'aic-dim' : ''}`}
+                    className={`aic-wire-pill st-${eff.state} ${isSpot ? 'is-spotlight' : ''} ${dim ? 'aic-dim' : ''} ${br.id === gameId ? 'is-nudged' : ''} ${kind === 'VERIFIED' ? 'is-verified' : ''}`}
                     style={{ left: br.pillX, top: br.pillY }}
                     onClick={(e) => openBridgeSheet(br.id, e.currentTarget)}
                     onMouseEnter={() => setHoverKey(br.id)}
@@ -1972,13 +1964,28 @@ export function AiCaseView({
                     <b className="aic-wp-pct">{eff.confidencePct}%</b>
                     {pillTag && (
                       <span className={`aic-wp-tag tone-${tagTone}`}>
-                        {eff.state === 'consensus' && <CheckIcon size={10} />}
+                        {(eff.state === 'consensus' || kind === 'VERIFIED') && <CheckIcon size={10} />}
                         {pillTag}
                       </span>
                     )}
                   </button>
                 );
               })}
+
+              {/* the game starts from the link it is about */}
+              {(() => {
+                const g = gameId ? model.bridges.find((b) => b.id === gameId) : null;
+                return g ? (
+                  <button
+                    type="button"
+                    className="aic-play"
+                    style={{ left: g.pillX, top: g.pillY + 26 }}
+                    onClick={() => openBridgeSheet(g.id)}
+                  >
+                    {tx('Open this link')} <span aria-hidden="true">›</span>
+                  </button>
+                ) : null;
+              })()}
 
               {/* Top-Track Source Cards */}
               {model.sourceStops.map((st) => (
@@ -2069,6 +2076,29 @@ export function AiCaseView({
         )}
 
         {/* Wide Horizontal Transfer Sheet Overlay (100% native resolution, never clipped by horizontal scroll) */}
+        {routeAskOpen && !activeSheetBridge && (
+          <div
+            className="aic-overlay"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setRouteAskOpen(false);
+            }}
+          >
+            <RoutePendingCard
+              onClose={() => setRouteAskOpen(false)}
+              onContribute={
+                gameTarget
+                  ? () => {
+                      setRouteAskOpen(false);
+                      settleReplay();
+                      setSpotlightId(gameTarget.id);
+                      setGameId(gameTarget.id);
+                      setFreshPollId(gameTarget.id);
+                    }
+                  : null
+              }
+            />
+          </div>
+        )}
         {(activeSheetBridge || noteSheetOpen) && (
           <div
             className="aic-overlay"
@@ -2086,8 +2116,8 @@ export function AiCaseView({
                   setSheetBridgeId(id);
                 }}
                 onClose={closeSheets}
-                onOpenSwitchboard={onOpenSwitchboard}
-                onOpenDeterministicCase={onOpenDeterministicCase}
+                onOpenRoute={() => onOpenDeterministicCase(model.caseId)}
+                freshPoll={activeSheetBridge.id === freshPollId}
               />
             )}
             {noteSheetOpen && (

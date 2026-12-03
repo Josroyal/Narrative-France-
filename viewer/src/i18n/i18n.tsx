@@ -139,4 +139,5 @@ export const LANG_NAMES: Record<string, { en: string; fr: string }> = {
   sv: { en: 'Swedish', fr: 'du suédois' },
   ro: { en: 'Romanian', fr: 'du roumain' },
   pl: { en: 'Polish', fr: 'du polonais' },
+  zh: { en: 'Chinese', fr: 'du chinois' },
 };

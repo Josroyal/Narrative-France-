@@ -270,3 +270,9 @@ button.oh-topic { width: 100%; cursor: pointer; }
 .oh-feature-top:empty { display: none; }
 .oh-topic .oh-card-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .oh-card-text { overflow: hidden; }
+
+/* opening a story: the landing's ink curtain, over the Observatory (under the top bar) */
+.sc-curtain { position: fixed; inset: 56px 0 0 0; z-index: 60; display: grid; place-items: center; background: #1C1C1C; }
+.sc-in { display: grid; justify-items: center; gap: 10px; max-width: min(560px, 86%); text-align: center; }
+.sc-label { color: #FFFFFF; font: 700 28px/1.1 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; }
+.sc-title { color: rgba(255, 255, 255, 0.72); font: 500 17px/1.35 Barlow, sans-serif; text-wrap: balance; }

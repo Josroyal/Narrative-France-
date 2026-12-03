@@ -469,7 +469,7 @@ export function AiEditorialDossier({
                 const pB = postMap.get(sig.targetId);
                 const thumbRaw = pA?.image || pB?.image || null;
                 const thumb = thumbRaw && !brokenImgs.has(thumbRaw) ? thumbRaw : null;
-                const st = semanticBadgeFor(sig.relation, sig.confidence);
+                const st = semanticBadgeFor(sig.relation, sig.confidence, sig.disputed);
                 const vState = deriveVerificationState(sig, grayLow, grayHigh, vigieOn);
                 const confPct = Math.round(sig.confidence * 100);
 

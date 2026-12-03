@@ -118,4 +118,7 @@
 .case-switch button[aria-selected='true'] { background: #1C1C1C; color: #FFFFFF; cursor: default; }
 @media (hover: hover) { .case-switch button[aria-selected='false']:hover { color: #1C1C1C; background: #FFFFFF; } }
 .case-switch button:focus-visible { outline: 2px solid #12925F; outline-offset: 2px; }
+/* a Verified route readers haven't built yet: still clickable, to say so */
+.case-switch button.is-locked { display: inline-flex; align-items: center; gap: 5px; color: #9C9C97; }
+.case-switch button.is-locked svg { flex: none; }
 .case-title-picker select { field-sizing: content; }

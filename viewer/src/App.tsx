@@ -114,9 +114,9 @@ export default function App() {
     setAppMode('ai-case');
   }, []);
 
-  /* the hand-off from the landing: a circle grows from the button, the map opens underneath */
+  /* the hand-off from the landing: a circle grows from the button, the Observatory opens underneath */
   const explore = useCallback((from?: { x: number; y: number }) => {
-    if (!from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setAppMode('universe');
+    if (!from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setAppMode('observatory');
     setCurtain(from);
   }, []);
   useLayoutEffect(() => {
@@ -128,7 +128,7 @@ export default function App() {
       .fromTo(el, { clipPath: `circle(0px at ${curtain.x}px ${curtain.y}px)` }, { clipPath: `circle(${r}px at ${curtain.x}px ${curtain.y}px)`, duration: 0.6, ease: 'power3.inOut' })
       // Vigie hops from the button into the middle of the growing circle
       .from(el.querySelector('.ld-curtain-in'), { x: curtain.x - window.innerWidth / 2, y: curtain.y - window.innerHeight / 2, scale: 0.5, opacity: 0, duration: 0.55, ease: 'back.out(1.6)' }, 0.1)
-      .call(() => setAppMode('universe'), undefined, 0.65)
+      .call(() => setAppMode('observatory'), undefined, 0.65)
       .to(el, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 0.95);
     return () => {
       tl.kill();
@@ -205,9 +205,6 @@ export default function App() {
         </button>
         <nav aria-label="Surfaces" className="flex items-center self-stretch gap-1 min-w-0 overflow-x-auto overflow-y-hidden">
           {tab('observatory', t('Observatory'), appMode === 'observatory')}
-          {tab('universe', t('Map'), appMode === 'universe')}
-          {tab('case', t('Cases'), appMode === 'case' || appMode === 'ai-case')}
-          {tab('switchboard', 'Switchboard', appMode === 'switchboard')}
           {tab('guard', t('Vigie guard'), appMode === 'guard')}
           {tab('extension', t('Vigie extension'), appMode === 'extension')}
           {tab('about', t('About us'), appMode === 'about')}
@@ -329,7 +326,7 @@ export default function App() {
         <div className="ld-curtain" ref={curtainRef} aria-hidden="true">
           <div className="ld-curtain-in">
             <Vigie mood="following" tone="light" size={84} />
-            <span>{t('Opening the map…')}</span>
+            <span>{t('Opening the Observatory…')}</span>
           </div>
         </div>
       )}

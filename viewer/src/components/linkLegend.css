@@ -1,0 +1,25 @@
+/* the shared key of What Vigie found and the Verified route */
+.lk-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 400 12.5px/1.2 Barlow, system-ui, sans-serif;
+  color: #5E5E5E;
+  white-space: nowrap;
+}
+.lk-item.is-verified {
+  font-weight: 700;
+  color: #0E7C55;
+}
+.lk-sw {
+  flex: none;
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 3px solid #1C1C1C;
+  border-radius: 2px;
+}
+.lk-sw.changed { border-top-color: #D7261E; }
+.lk-sw.note { border-top-color: #12925F; }
+.lk-sw.open { border-top: 3px dashed #9C9C97; }
+.lk-sw.verified { border-top: 6px solid #12925F; border-radius: 3px; }
