@@ -25,6 +25,7 @@ import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { AiEditorialDossier } from './AiEditorialDossier';
 import { AiFeedSubmitter } from './AiFeedSubmitter';
 import { AiFieldStage } from './AiFieldStage';
+import { AiCategoryMap } from './AiCategoryMap';
 import { assetUrl } from '../../assetUrl';
 import './aifield.css';
 
@@ -74,15 +75,15 @@ const STATE_ITEMS: { key: AiVerificationState; label: string; tip: string }[] = 
 
 const AI_TOUR: TourStep[] = [
   { title: 'Links Vigie found', body: 'Vigie reads the posts and suggests which ones repeat, twist or correct the same story. These are suggestions, not proof.' },
-  { target: '.af-root [data-pin="fr-006"]', title: 'Each picture is a story', body: 'A red ✂ means the story lost its context on the way. The small circles near it are posts Vigie linked to it. Click a picture to open the story.' },
+  { target: '.af-root .acm-cat[data-cat="politics"]', title: 'Each bubble is a category', body: 'The pictures around it are its stories. Click a bubble to open it: its stories sit where Vigie finds them alike.' },
   { target: '.af-legend-dock', title: 'Colours show the kind of link', body: 'Red: the post changed the wording. Green: it corrects the claim. Click one to show only that kind.' },
   { target: '.af-findings', title: 'Start here', body: 'Click a number to light up those links.' },
 ];
 
 const STORY_TOUR: TourStep[] = [
-  { target: '.af-bloom-layer > .af-bloom-ring:nth-of-type(2)', title: 'One story and the posts around it', body: 'The picture in the middle is the story. Each line leads to a post Vigie thinks is linked to it.' },
-  { target: '.af-bloom-key', title: 'Colour says what kind of link', body: 'Red: the post changed the wording. Green: it corrects the claim. Dashed: no person has checked it yet.' },
-  { target: '.af-mini-postit', title: 'Click a card to compare', body: 'You will see both texts side by side, with a link to each original.' },
+  { target: '.acm-story.open', title: 'One story, split into groups', body: 'Each dot is a post. Vigie put posts that say much the same thing in the same group, and drew a line where it thinks one post links to another.' },
+  { target: '.acm-story.open .acm-marks', title: 'Colour says what kind of link', body: 'Red: the post changed the wording. Green: it corrects the claim. A plain line: the same story, or a link no one has checked yet.' },
+  { target: '.acm-crumbs', title: 'Click a post to compare', body: 'You will see both texts side by side, with a link to each original. Back returns to the map.' },
 ];
 
 const COMPARE_TOUR: TourStep[] = [
@@ -602,7 +603,7 @@ export function AiFieldView({
         run: () => {
           setMode('ecosystem');
           setFocus({ kind: 'case', id: busiest });
-          return '.af-bloom-layer > .af-bloom-ring:nth-of-type(2)';
+          return '.acm-story.open';
         },
       });
     return out;
@@ -669,7 +670,7 @@ export function AiFieldView({
             </div>
             <div className="af-sub">
               {tx(mode === 'ecosystem'
-                ? 'Drag nodes or story pins freely · Zoom in for post-it cards · Click any story to bloom its connections radially.'
+                ? 'Each bubble is a category. Open one to see its stories, placed by what Vigie reads in them; open a story to see the groups of posts and the links Vigie proposed.'
                 : 'Left to right: how sure Vigie is. Only the middle band goes to people to check.')}
             </div>
           </div>
@@ -815,6 +816,22 @@ export function AiFieldView({
       </div>
 
       <div className="af-stage">
+        {mode === 'ecosystem' ? (
+          <AiCategoryMap
+            atlas={atlas}
+            activeCaseId={activeCaseIdForSubmitter}
+            focus={focus}
+            visibleIds={visibleIds}
+            spotlightSignalIds={spotlightSignalIds}
+            leftInset={leftInset}
+            topInset={topInset}
+            bottomInset={bottomInset}
+            fitNonce={fitNonce}
+            resetNonce={resetNonce}
+            onSelectFocus={handleSelectFocus}
+            onHoverFocus={setHover}
+          />
+        ) : (
         <AiFieldStage
           atlas={atlas}
           model={model}
@@ -838,6 +855,7 @@ export function AiFieldView({
           onHoverFocus={setHover}
           onThresholdsChange={handleThresholdsChange}
         />
+        )}
 
         <aside
           className={`af-findings ${collapsed ? 'collapsed' : ''}`}
@@ -1019,7 +1037,9 @@ export function AiFieldView({
             }}
             onRemoveSubmission={handleRemoveSubmission}
             onClose={() => {
-              setFocus(null);
+              // on the map, closing a comparison returns to the story it came from
+              const sig = focus?.kind === 'signal' && mode === 'ecosystem' ? model.signalById.get(focus.id) : undefined;
+              setFocus(sig ? { kind: 'case', id: sig.caseId } : null);
             }}
             onOpenCase={onOpenCase}
             onOpenAiCase={onOpenAiCase}
@@ -1040,7 +1060,7 @@ export function AiFieldView({
       <footer className="af-footbar">
         <span className="af-foot-hint">
           {tx(mode === 'ecosystem'
-            ? 'Click a story to see its links · scroll to zoom'
+            ? 'Click a category to open it · scroll to zoom, drag to move'
             : 'Click a dot to read the link')}
         </span>
         <span

@@ -135,6 +135,117 @@ def _compute_2d_from_embeddings(emb_matrix: np.ndarray) -> np.ndarray:
         return _normalize_2d(pca_k[:, :2])
 
 
+def _category_of_case(case_id: str) -> str:
+    """Same rule as `categoryOfCase` in viewer/src/components/observatory/categories.ts."""
+    return "tech" if case_id.startswith("tech-") else "politics"
+
+
+def _pca_2d(X: np.ndarray) -> np.ndarray:
+    """First two principal components (numpy SVD), with a fixed sign so rebuilds give the same picture."""
+    if len(X) < 3:
+        return np.zeros((len(X), 2))
+    Xc = X - X.mean(axis=0)
+    U, S, _ = np.linalg.svd(Xc, full_matrices=False)
+    out = U[:, :2] * S[:2]
+    for k in range(2):
+        if out[np.argmax(np.abs(out[:, k])), k] < 0:
+            out[:, k] *= -1
+    return out
+
+
+def _unit_disc(XY: np.ndarray, q: float = 95) -> np.ndarray:
+    """Centre 2-D points, scale so the q-th percentile radius is 1, and pull outliers onto the unit circle."""
+    if len(XY) == 0:
+        return XY
+    XY = XY - XY.mean(axis=0)
+    r = np.hypot(XY[:, 0], XY[:, 1])
+    s = float(np.percentile(r, q)) if len(XY) > 2 else float(r.max())
+    XY = XY / (s if s > 1e-9 else 1.0)
+    r = np.hypot(XY[:, 0], XY[:, 1])
+    far = r > 1
+    XY[far] /= r[far, None]
+    return XY
+
+
+def _add_category_map_geometry(
+    out_posts: List[Dict[str, Any]],
+    out_cases: List[Dict[str, Any]],
+    emb_matrix: np.ndarray,
+    id_to_emb_idx: Dict[str, int],
+) -> List[Dict[str, Any]]:
+    """Meaning geometry for the category map (unit scale; the viewer does the layout).
+
+    bge-m3 vectors share one strong direction, so raw cosines between stories all sit near 0.7–0.9.
+    Subtracting the mean vector first lets the real differences show.
+    - case mapX/mapY: where the story sits inside its category (classical MDS on 1 − centred cosine)
+    - post mx/my: where the post sits inside its story (PCA of that story's centred vectors)
+    - subcluster mx/my: where each AI group sits inside the opened story; post gx/gy: inside its group
+    Returns story pairs in the same category whose centred similarity is ≥ 0.25 ("stories the AI finds alike").
+    """
+    have = [p for p in out_posts if p["id"] in id_to_emb_idx]
+    if not have:
+        return []
+    E = np.asarray(emb_matrix[[id_to_emb_idx[p["id"]] for p in have]], dtype=np.float64)
+    E /= np.linalg.norm(E, axis=1, keepdims=True) + 1e-12
+    C = E - E.mean(axis=0)
+    row = {p["id"]: i for i, p in enumerate(have)}
+    by_case: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for p in have:
+        by_case[p["caseId"]].append(p)
+
+    centroid: Dict[str, np.ndarray] = {}
+    for cid, ps in by_case.items():
+        v = C[[row[p["id"]] for p in ps]].mean(axis=0)
+        centroid[cid] = v / (np.linalg.norm(v) + 1e-12)
+
+    for case in out_cases:
+        ps = by_case.get(case["id"], [])
+        case["mapX"], case["mapY"] = 0.0, 0.0
+        if not ps:
+            continue
+        X = C[[row[p["id"]] for p in ps]]
+        loc = _unit_disc(_pca_2d(X))
+        for p, (x, y) in zip(ps, loc):
+            p["mx"], p["my"] = round(float(x), 3), round(float(y), 3)
+        subs = [s for s in case["subclusters"] if any(p["subclusterId"] == s["id"] for p in ps)]
+        if len(subs) > 2:
+            sxy = _unit_disc(_pca_2d(np.array([X[[p["subclusterId"] == s["id"] for p in ps]].mean(axis=0) for s in subs])), q=100)
+        else:
+            sxy = np.array([[-1.0, 0.0], [1.0, 0.0]])[: len(subs)]
+        for s, (x, y) in zip(subs, sxy):
+            s["mx"], s["my"] = round(float(x), 3), round(float(y), 3)
+            members = [p for p in ps if p["subclusterId"] == s["id"]]
+            inner = _unit_disc(_pca_2d(X[[p["subclusterId"] == s["id"] for p in ps]])) if len(members) > 2 else np.zeros((len(members), 2))
+            for p, (gx, gy) in zip(members, inner):
+                p["gx"], p["gy"] = round(float(gx), 3), round(float(gy), 3)
+
+    bridges: List[Dict[str, Any]] = []
+    for cat in sorted({_category_of_case(c["id"]) for c in out_cases}):
+        ids = sorted(c["id"] for c in out_cases if _category_of_case(c["id"]) == cat and c["id"] in centroid)
+        if len(ids) > 1:
+            S = np.array([[float(centroid[a] @ centroid[b]) for b in ids] for a in ids])
+            D2 = np.clip(1 - S, 0, None) ** 2
+            J = np.eye(len(ids)) - 1.0 / len(ids)
+            w, V = np.linalg.eigh(-0.5 * J @ D2 @ J)
+            top = np.argsort(w)[::-1][:2]
+            xy = V[:, top] * np.sqrt(np.clip(w[top], 0, None))
+            for k in range(2):
+                if xy[np.argmax(np.abs(xy[:, k])), k] < 0:
+                    xy[:, k] *= -1
+            xy /= np.abs(xy).max() + 1e-9
+            pos = dict(zip(ids, xy))
+            for i, a in enumerate(ids):
+                for b in ids[i + 1:]:
+                    if S[i, ids.index(b)] >= 0.25:
+                        bridges.append({"a": a, "b": b, "sim": round(float(S[i, ids.index(b)]), 3)})
+        else:
+            pos = {cid: np.zeros(2) for cid in ids}
+        for case in out_cases:
+            if case["id"] in pos:
+                case["mapX"], case["mapY"] = round(float(pos[case["id"]][0]), 4), round(float(pos[case["id"]][1]), 4)
+    return bridges
+
+
 def _compute_2d_tfidf_fallback(texts: List[str]) -> Tuple[np.ndarray, np.ndarray]:
     """Fallback 2D layout + normalized vectors if 02_post_embeddings.npz is absent."""
     n = len(texts)
@@ -203,7 +314,7 @@ def _clean_note_text(raw_text: Any) -> Optional[str]:
 def _load_case_exports_enrichment(
     viewer_public_dir: Path,
 ) -> Tuple[Dict[str, Optional[str]], Dict[str, Optional[str]], Dict[Tuple[str, str], str], Dict[str, str]]:
-    """Read-only scan of `viewer/public/exports/fr-*.graph.json` for real images and Community Note text.
+    """Read-only scan of `viewer/public/exports/*.graph.json` for real images and Community Note text.
 
     Matches Universe's exact image selection priority (`viewer/src/universe/ecosystem.ts` + `buildRoute.ts`):
     1. Seed / noted post image (`role == 'seed'` -> `has_note and kind == 'post'` -> first X post)
@@ -219,7 +330,7 @@ def _load_case_exports_enrichment(
     if not exports_dir.is_dir():
         return case_images, case_notes, node_images_by_case_id, node_images_by_id
 
-    for graph_path in sorted(exports_dir.glob("fr-*.graph.json")):
+    for graph_path in sorted(exports_dir.glob("*.graph.json")):
         graph = _load_json(graph_path)
         case_obj = graph.get("case") or {}
         cid = str(case_obj.get("id") or graph_path.name.replace(".graph.json", ""))
@@ -348,7 +459,7 @@ def compile_ai_atlas(
         for pid in cl.get("post_ids") or []:
             post_subcluster[str(pid)] = str(cid_cl)
 
-    # Enrich with verified real photography + Community Note text from `viewer/public/exports/fr-*.graph.json`
+    # Enrich with verified real photography + Community Note text from `viewer/public/exports/*.graph.json`
     case_images, case_notes, node_images_by_case_id, node_images_by_id = _load_case_exports_enrichment(
         viewer_public_dir
     )
@@ -419,7 +530,7 @@ def compile_ai_atlas(
         cy = sum(y for _, y in pts) / len(pts)
         out_cases.append({
             "id": cid,
-            "num": cid.replace("fr-", ""),
+            "num": f"T{int(cid[5:])}" if cid.startswith("tech-") else cid.replace("fr-", ""),
             "title": str(crow.get("title") or cid),
             "image": case_images.get(cid),
             "noteText": case_notes.get(cid),
@@ -450,6 +561,8 @@ def compile_ai_atlas(
                 if sim >= 0.72:
                     case_similarities.append({"a": a, "b": b, "sim": round(sim, 4)})
         case_similarities.sort(key=lambda x: -x["sim"])
+
+    story_bridges = _add_category_map_geometry(out_posts, out_cases, emb_matrix, id_to_emb_idx) if emb_matrix is not None else []
 
     # 4. Merge 220 candidate links with 49 LLM-labeled items + Vigie M1/M2/M3 deterministic reconstruction
     labeled_by_id: Dict[str, Dict[str, Any]] = {str(x["candidate_id"]): x for x in labeled_edges}
@@ -637,6 +750,7 @@ def compile_ai_atlas(
         },
         "cases": out_cases,
         "caseSimilarities": case_similarities,
+        "storyBridges": story_bridges,
         "posts": out_posts,
         "signals": out_signals,
     }
@@ -674,7 +788,7 @@ def main() -> int:
         "--viewer-public",
         type=Path,
         default=DEFAULT_VIEWER_PUBLIC_DIR,
-        help="Path to `viewer/public/` containing `exports/fr-*.graph.json` and `media/`",
+        help="Path to `viewer/public/` containing `exports/*.graph.json` and `media/`",
     )
     args = parser.parse_args()
 

@@ -1,0 +1,98 @@
+/* The AI lens's category map (AiCategoryMap). Colours: ink, rules and the two meaning colours only
+   (red: the wording changed; green: calls the claim out). Labels keep one size on screen: the engine
+   sets --acm-inv (world units per screen pixel) and `.acm-s` groups scale by it. */
+
+.acm-wrap { position: absolute; inset: 0; }
+.acm-svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; --acm-inv: 1; }
+.acm-svg.panning { cursor: grabbing; }
+.acm-s { transform: scale(min(var(--acm-inv), 2.4)); }
+
+.acm-cat { cursor: pointer; outline: none; }
+.acm-encl { fill: #FFFFFF; stroke: #DEDED9; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: fill 300ms ease, stroke 300ms ease; }
+.acm-cat.live:not(.open):hover .acm-encl,
+.acm-cat.live:not(.open):focus-visible .acm-encl { stroke: #1C1C1C; }
+.acm-cat.live:not(.open):focus-visible .acm-encl { stroke-width: 2.5; }
+.acm-cat.open { cursor: default; }
+.acm-cat.open .acm-encl { fill: #F6F6F3; stroke: #1C1C1C; }
+.acm-cat.sample { cursor: default; }
+.acm-cat.sample .acm-encl { fill: none; stroke: #9C9C97; stroke-dasharray: 3 5; }
+
+.acm-icon { color: #1C1C1C; }
+.acm-cat.sample .acm-icon { color: #9C9C97; }
+.acm-name { font: 700 24px 'Barlow Condensed', sans-serif; fill: #1C1C1C; text-anchor: middle; }
+.acm-sub { font: 500 14px Barlow, sans-serif; fill: #5E5E5E; text-anchor: middle; }
+.acm-cat.sample .acm-name { font-size: 18px; fill: #5E5E5E; }
+.acm-cat.sample .acm-sub { font-size: 12px; }
+
+/* an open category's name plate sits on its edge, like a line sign */
+.acm-plate { fill: #1C1C1C; }
+.acm-sign-icon { color: #FFFFFF; }
+.acm-sign-name { font: 700 19px 'Barlow Condensed', sans-serif; fill: #FFFFFF; }
+.acm-sign-sub { font: 500 13px Barlow, sans-serif; fill: #C9C9C4; }
+.acm-x { cursor: pointer; outline: none; }
+.acm-x rect { fill: #3A3A3A; transition: fill 160ms ease; }
+.acm-x path { stroke: #FFFFFF; stroke-width: 1.8; stroke-linecap: round; }
+.acm-x:hover rect, .acm-x:focus-visible rect { fill: #5A5A5A; }
+.acm-x:focus-visible rect { stroke: #FFFFFF; stroke-width: 1.5; }
+
+.acm-bridge { stroke: #9C9C97; stroke-dasharray: 1 6; stroke-linecap: round; vector-effect: non-scaling-stroke; fill: none; }
+
+.acm-story { outline: none; transition: opacity 200ms ease; }
+.acm-body { fill: #FFFFFF; stroke: #DEDED9; stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke 160ms ease; }
+.acm-cat.open .acm-story:not(.open) { cursor: pointer; }
+.acm-cat.open .acm-story:not(.open):hover .acm-body,
+.acm-cat.open .acm-story:not(.open):focus-visible .acm-body { stroke: #1C1C1C; }
+.acm-cat.open .acm-story:not(.open):focus-visible .acm-body { stroke-width: 2.4; }
+.acm-story.open .acm-body { stroke: #1C1C1C; stroke-width: 1.5; }
+.acm-story.open .acm-pin, .acm-story.open .acm-lbl { cursor: pointer; }
+.acm-ring { fill: none; stroke: #1C1C1C; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.acm-noimg { fill: #ECECE8; }
+.acm-title { font: 600 13px Barlow, sans-serif; fill: #1C1C1C; text-anchor: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+.acm-cat.open .acm-title { stroke: #F6F6F3; }
+
+/* a finding lights the stories that hold its links */
+.acm-story.dim { opacity: 0.3; }
+.acm-story.lit .acm-ring { stroke-width: 3; }
+.acm-story.lit .acm-body { stroke: #1C1C1C; }
+
+.acm-sub-c { fill: #F6F6F3; stroke: #DEDED9; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.acm-sub-l text { font: 600 12px Barlow, sans-serif; fill: #5E5E5E; text-anchor: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+.acm-dot { fill: #1C1C1C; r: calc(2.3px * var(--acm-inv)); }
+.acm-story.open .acm-dot { cursor: pointer; r: calc(3px * var(--acm-inv)); }
+.acm-dot.hot { fill: #FFFFFF; stroke: #1C1C1C; stroke-width: 1.5px; vector-effect: non-scaling-stroke; r: calc(4.5px * var(--acm-inv)); }
+.acm-link { stroke: #1C1C1C; stroke-width: 0.8; vector-effect: non-scaling-stroke; opacity: 0.28; }
+.acm-link.lit, .acm-link.hot { opacity: 0.9; stroke-width: 1.6; }
+.acm-link.focus { opacity: 1; stroke-width: 2.4; }
+.acm-mk { pointer-events: none; }
+.acm-mk.cut { fill: #D7261E; }
+.acm-mk.note { fill: #12925F; }
+
+.acm-tip {
+  position: absolute; z-index: 6; pointer-events: none; max-width: 300px; padding: 8px 11px;
+  background: #1C1C1C; color: #FFFFFF; border-radius: 6px; font: 500 14px/1.35 Barlow, sans-serif;
+  opacity: 0; transform: translateY(4px); transition: opacity 120ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.acm-tip.on { opacity: 1; transform: none; }
+.acm-tip b { font-weight: 700; }
+.acm-tip .m { color: #C9C9C4; }
+
+.acm-crumbs {
+  position: absolute; z-index: 5; display: flex; align-items: center; gap: 10px; max-width: min(640px, calc(100% - 340px));
+  height: 40px; padding: 0 12px 0 4px; background: #FFFFFF; border: 1px solid #DEDED9; border-radius: 8px;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 180ms;
+}
+.acm-crumbs.on { opacity: 1; visibility: visible; transform: none; transition: opacity 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.acm-crumbs button {
+  flex: none; height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; cursor: pointer;
+  font: 600 15px Barlow, sans-serif; color: #1C1C1C; transition: background-color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.acm-crumbs button:hover { background: #F4F4F2; }
+.acm-crumbs button:active { transform: scale(0.97); }
+.acm-crumbs button:focus-visible { outline: 2px solid #1C1C1C; outline-offset: 1px; }
+.acm-where { min-width: 0; font: 600 15px Barlow, sans-serif; color: #1C1C1C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acm-where span { color: #5E5E5E; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .acm-tip, .acm-crumbs, .acm-crumbs.on { transform: none; transition: opacity 120ms ease; }
+}

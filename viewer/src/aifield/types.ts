@@ -43,6 +43,9 @@ export interface AiSubCluster {
   cx: number;
   cy: number;
   radius: number;
+  /** where this AI group sits inside its opened story on the category map (unit disc) */
+  mx?: number;
+  my?: number;
 }
 
 export interface AiCaseMeta {
@@ -57,6 +60,9 @@ export interface AiCaseMeta {
   centroidX: number;
   centroidY: number;
   subclusters: AiSubCluster[];
+  /** where the story sits inside its category on the category map (unit square) */
+  mapX?: number;
+  mapY?: number;
 }
 
 export interface AiPostLite {
@@ -76,6 +82,11 @@ export interface AiPostLite {
   sx: number;
   sy: number;
   subclusterId: string;
+  /** place inside its story (mx, my) and inside its AI group (gx, gy) on the category map (unit disc) */
+  mx?: number;
+  my?: number;
+  gx?: number;
+  gy?: number;
 }
 
 export interface AiSignalItem {
@@ -166,6 +177,8 @@ export interface AiAtlasData {
   meta: AiAtlasMeta;
   cases: AiCaseMeta[];
   caseSimilarities: AiCaseSimilarity[];
+  /** story pairs in one category whose bge-m3 vectors, centred, are alike (≥ 0.25) */
+  storyBridges?: AiCaseSimilarity[];
   posts: AiPostLite[];
   signals: AiSignalItem[];
 }

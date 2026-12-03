@@ -116,6 +116,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
   );
   const realCount = eco ? eco.nodes.filter((n) => !n.synthetic).length : null;
   const stories = race.length;
+  const techStories = race.filter((r) => r.id.startsWith('tech-')).length;
 
   /* hero entrance: the copy rises, Vigie pops up beside it and says hello */
   useLayoutEffect(() => {
@@ -355,7 +356,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                   </h3>
                   <p>
                     {tx('Traces each rumour from its first post to the Community Note: who quoted whom, which article or channel it came from, and where the context was cut.')}
-                    {realCount != null ? ` ${tx('Today we have {n} French stories and {a} accounts and sources.', { n: stories, a: realCount })}` : ''} {tx('Here is one of them.')}
+                    {realCount != null ? ` ${tx('Today we have {n} stories ({f} on French politics, {t} on global tech) and {a} accounts and sources.', { n: stories, f: stories - techStories, t: techStories, a: realCount })}` : ''} {tx('Here is one of them.')}
                   </p>
                 </div>
 
