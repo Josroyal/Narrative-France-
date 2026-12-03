@@ -24,6 +24,21 @@ EXPECTED_SYNDICATION_FIELDS = (
     "quote_count",
     "views",
 )
+_MEDIA_STATUS_RE = re.compile(r"https?://(?:x|twitter)\.com/[^/]+/status/(\d+)")
+
+
+def _extract_embedded_media_tweet_id(data: Dict[str, Any], tweet_id: str) -> Optional[str]:
+    """Return source tweet ID when a tweet embeds another tweet's video/media without quoted_tweet."""
+    own_id = str(tweet_id)
+    candidates = list(data.get("mediaDetails") or []) + list((data.get("entities") or {}).get("media") or [])
+    for item in candidates:
+        if not isinstance(item, dict):
+            continue
+        expanded = item.get("expanded_url") or ""
+        m = _MEDIA_STATUS_RE.search(expanded)
+        if m and m.group(1) != own_id:
+            return m.group(1)
+    return None
 
 
 def compute_syndication_token(tweet_id: str) -> str:
@@ -150,6 +165,10 @@ def parse_syndication_payload(
 
     quoted = data.get("quoted_tweet") or {}
     quoted_id = f"x:{quoted['id_str']}" if quoted.get("id_str") else None
+    if quoted_id is None:
+        media_src_tid = _extract_embedded_media_tweet_id(data, tweet_id)
+        if media_src_tid:
+            quoted_id = f"x:{media_src_tid}"
 
     reply_to_raw = data.get("in_reply_to_status_id_str")
     reply_to_id = f"x:{reply_to_raw}" if reply_to_raw else None

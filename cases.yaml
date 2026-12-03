@@ -89,3 +89,11 @@ cases:
     window_days_before: 7
     window_days_after: 14
     telegram_channels: []
+
+  - case_id: fr-012
+    title: "17 octobre : rumeur de tirs à balles réelles à l'Élysée"
+    seed_tweet_id: "2111553174452437294"
+    note_id: "2111571514160001216"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []

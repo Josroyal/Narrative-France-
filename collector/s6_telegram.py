@@ -42,14 +42,15 @@ def fetch_cited_telegram_posts(
     media_dir: Optional[Path] = None,
     download_media: bool = True,
 ) -> int:
-    """Fetch any specific t.me/<channel>/<msg_id> posts directly cited in the Note or tweets."""
+    """Fetch any specific t.me/<channel>/<msg_id> posts directly cited in the Note or seed/backward spine tweets."""
     case = get_case(conn, case_id)
     if not case:
         return 0
 
     all_urls: List[str] = list(json.loads(case.get("note_urls_json") or "[]"))
     for p in get_case_posts(conn, case_id):
-        all_urls.extend(json.loads(p.get("outbound_urls_json") or "[]"))
+        if p.get("discovered_by") in ("seed", "backward"):
+            all_urls.extend(json.loads(p.get("outbound_urls_json") or "[]"))
 
     refs = extract_telegram_msg_refs(all_urls)
     if not refs:

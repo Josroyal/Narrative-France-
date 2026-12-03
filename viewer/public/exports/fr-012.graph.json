@@ -1,0 +1,1431 @@
+{
+  "case": {
+    "id": "fr-012",
+    "title": "17 octobre : rumeur de tirs à balles réelles à l'Élysée",
+    "note": {
+      "text": "Aucune source officielle ou médiatique ne confirme des ordres de tirer à balles réelles si des manifestants entrent à l'Élysée. Un cortège sauvage s'en est approché mais a été repoussé avec des gaz lacrymogènes. L'usage des armes à feu reste limité à la légitime défense.  https://www.reuters.com/world/students-trade-unions-yellow-vests-set-protest-across-france-2026-10-17/ https://www.la-croix.com/societe/manifestation-du-17-octobre-appels-corteges-suivez-la-journee-de-mobilisation-20261017 https://www.theguardian.com/world/2026/oct/17/protests-france-high-prices-social-security-gilets-jaunes",
+      "created_iso": "2026-10-17T21:34:14Z",
+      "first_shown_iso": "2026-10-18T00:47:22Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2111553174452437294",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T20:21:22Z",
+      "created_ms": 1792268482000,
+      "title": "Alerte la police vient d'avoir des ordres très clair si les manifestants entre dans les palais de l'Élysée ils auront pour ordre de tirer a",
+      "text": "Alerte la police vient d'avoir des ordres très clair si les manifestants entre dans les palais de l'Élysée ils auront pour ordre de tirer a\n l'arme réelle \n\nDes massacres qui ressembleront probablement à la semaine sanglante de la commune qui avait fait 20 000 à 30 000 morts",
+      "author": "hediderange",
+      "metrics": {
+        "likes": 6081,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 391,
+        "views": 0
+      },
+      "image": "media/x_2111553174452437294.jpg",
+      "url": "https://x.com/hediderange/status/2111553174452437294",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:144c30409df6c381",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "reuters.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.reuters.com/world/students-trade-unions-yellow-vests-set-protest-across-france-2026-10-17/",
+      "has_note": false,
+      "discovery_order": 758,
+      "role": "origin"
+    },
+    {
+      "id": "web:c82396599482124c",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-10-17T00:00:00Z",
+      "created_ms": 1792195200000,
+      "title": "Manifestation du 17 octobre : bilan d’une journée de mobilisation et de violence",
+      "text": "Manifestation du 17 octobre : bilan d’une journée de mobilisation et de violence\n\n20h20 : Sébastien Lecornu préside une cellule interministérielle de crise à Beauvau\nLe Premier ministre Sébastien Lecornu présidait samedi soir la cellule interministérielle de crise, mise en place plus tôt dans la journée, pour faire le point sur les violences qui se poursuivent après les manifesta…",
+      "author": "la-croix.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_c82396599482124c.jpg",
+      "url": "https://www.la-croix.com/societe/manifestation-du-17-octobre-appels-corteges-suivez-la-journee-de-mobilisation-20261017",
+      "has_note": false,
+      "discovery_order": 759,
+      "role": "origin"
+    },
+    {
+      "id": "web:01c04dd74b40a491",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "theguardian.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.theguardian.com/world/2026/oct/17/protests-france-high-prices-social-security-gilets-jaunes",
+      "has_note": false,
+      "discovery_order": 760,
+      "role": "origin"
+    },
+    {
+      "id": "x:2111594750063300832",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T23:06:34Z",
+      "created_ms": 1792278394000,
+      "title": "Se le acaban las opciones al pendejo de París.",
+      "text": "Se le acaban las opciones al pendejo de París. \nViene la parte donde la gente muere.",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 10,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 186
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111594750063300832",
+      "has_note": false,
+      "discovery_order": 761,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111586109415395816",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:32:14Z",
+      "created_ms": 1792276334000,
+      "title": "Capitalism always reaches this point eventually.. history proves it",
+      "text": "Capitalism always reaches this point eventually.. history proves it",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 10,
+        "retweets": 2,
+        "quotes": 1,
+        "replies": 1,
+        "views": 886
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111586109415395816",
+      "has_note": false,
+      "discovery_order": 762,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111586359244726765",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:33:14Z",
+      "created_ms": 1792276394000,
+      "title": "Es lo que hará todo policía en un régimen cspitalista, disparar contra el pueblo. Pero si eso sucede, si se atreven a disparar y a matar a…",
+      "text": "Es lo que hará todo policía en un régimen cspitalista, disparar contra el pueblo. Pero si eso sucede, si se atreven a disparar y a matar a los hijos de los trabajadores, que se atengan a las consecuencias.",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 17,
+        "retweets": 11,
+        "quotes": 1,
+        "replies": 0,
+        "views": 422
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111586359244726765",
+      "has_note": false,
+      "discovery_order": 763,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111584487092175244",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:25:47Z",
+      "created_ms": 1792275947000,
+      "title": "French police given orders to use live ammo if protesters enter the Elysee Palace. (Bring GUILLOTINE!!) #france #paris #nantes #marseilles…",
+      "text": "French police given orders to use live ammo if protesters enter the Elysee Palace. (Bring GUILLOTINE!!) #france #paris #nantes #marseilles  #toulouse #grenoble #germany #berlin #belgium #tirana #bucharest  #england #ireland #quebec #toronto #trump #chicago #newyork #losangeles",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 3,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2135
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111584487092175244",
+      "has_note": false,
+      "discovery_order": 764,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111594814630453711",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T23:06:49Z",
+      "created_ms": 1792278409000,
+      "title": "Het verspreiden van claims over het gebruik van \"echte wapens\" (scherpe munitie) is een vaker voorkomende vorm van desinformatie tijdens pe…",
+      "text": "Het verspreiden van claims over het gebruik van \"echte wapens\" (scherpe munitie) is een vaker voorkomende vorm van desinformatie tijdens periodes van sociale onrust om de spanningen verder te laten escaleren.\nhttps://t.co/IVvMnc6ZMZ",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 6,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 227
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111594814630453711",
+      "has_note": false,
+      "discovery_order": 765,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111582882846367806",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:19:25Z",
+      "created_ms": 1792275565000,
+      "title": "Mira @TengoLapizeroS_",
+      "text": "Mira @TengoLapizeroS_ \nLo que decíamos antes\n\nParece que alguien si está organizando la cosa",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 8,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 300
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111582882846367806",
+      "has_note": false,
+      "discovery_order": 769,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111585974723444803",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:31:42Z",
+      "created_ms": 1792276302000,
+      "title": "Ahora si ¿eh Macron? Han quemado ayuntamientos, tiendas, viviendas, y la policía no ha intervenido. Pero cuando van a quemar tu palacio mie…",
+      "text": "Ahora si ¿eh Macron? Han quemado ayuntamientos, tiendas, viviendas, y la policía no ha intervenido. Pero cuando van a quemar tu palacio mientras tú estás en la ópera, entonces hay que abrir fuego. Ojalá arda tu palacio.",
+      "author": "BeatusAralar",
+      "metrics": {
+        "likes": 6,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 1,
+        "views": 835
+      },
+      "image": null,
+      "url": "https://x.com/BeatusAralar/status/2111585974723444803",
+      "has_note": false,
+      "discovery_order": 771,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111605713718128928",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T23:50:08Z",
+      "created_ms": 1792281008000,
+      "title": "I'll believe it when I see it.",
+      "text": "I'll believe it when I see it.",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 14,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 807
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111605713718128928",
+      "has_note": false,
+      "discovery_order": 772,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111607878930821262",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T23:58:44Z",
+      "created_ms": 1792281524000,
+      "title": "Varování:",
+      "text": "Varování:\nPolicie právě dostala velmi jasné rozkazy, že pokud manifestanti vstoupí do paláce na Élysejských polích, budou střílet ostrou municí.",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 3,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 98
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111607878930821262",
+      "has_note": false,
+      "discovery_order": 773,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111562596511834294",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T20:58:48Z",
+      "created_ms": 1792270728000,
+      "title": "👇🏴 #Elysee",
+      "text": "👇🏴 #Elysee",
+      "author": "freeanons",
+      "metrics": {
+        "likes": 8,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 2753
+      },
+      "image": null,
+      "url": "https://x.com/freeanons/status/2111562596511834294",
+      "has_note": false,
+      "discovery_order": 774,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111749198232064048",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-18T09:20:17Z",
+      "created_ms": 1792315217000,
+      "title": "È FAKE.",
+      "text": "È FAKE.\n\nLeggete le NdC e smettetela di diffondere a cazzo, DIO🐶!!!!",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 12,
+        "retweets": 3,
+        "quotes": 1,
+        "replies": 1,
+        "views": 820
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111749198232064048",
+      "has_note": false,
+      "discovery_order": 776,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111572322117464574",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:37:27Z",
+      "created_ms": 1792273047000,
+      "title": "If the French government murders children for wanting a better education thenentire world needs to revolt.",
+      "text": "If the French government murders children for wanting a better education thenentire world needs to revolt.",
+      "author": "Compte X #10",
+      "metrics": {
+        "likes": 188,
+        "retweets": 35,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1702
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111572322117464574",
+      "has_note": false,
+      "discovery_order": 779,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111568641481380305",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:22:49Z",
+      "created_ms": 1792272169000,
+      "title": "LEX TALIONIS, MY DEAR FRENCH COMRADES",
+      "text": "LEX TALIONIS, MY DEAR FRENCH COMRADES\n\nAVENGE THE COMMUNE\nAVENGE YOUR MUTILATED COMRADES, SOME OF WHOM ARE CHILDREN!\n\nTHEY WILL DEAL DEATH BECAUSE THEY KNOW THEIR OWN FOLLOWS IF DEATH WILL NOT STOP YOU",
+      "author": "Compte X #11",
+      "metrics": {
+        "likes": 49,
+        "retweets": 9,
+        "quotes": 0,
+        "replies": 0,
+        "views": 932
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111568641481380305",
+      "has_note": false,
+      "discovery_order": 780,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111591287132475803",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:52:48Z",
+      "created_ms": 1792277568000,
+      "title": "Pray for France and that the rest of the West opens its eyes.",
+      "text": "Pray for France and that the rest of the West opens its eyes.",
+      "author": "DanielleA34203",
+      "metrics": {
+        "likes": 8,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 292
+      },
+      "image": null,
+      "url": "https://x.com/DanielleA34203/status/2111591287132475803",
+      "has_note": false,
+      "discovery_order": 782,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111584635314725102",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:26:23Z",
+      "created_ms": 1792275983000,
+      "title": "Si se diese el caso de un asalto al Elíseo, la policía no dispararía ni una sola bala. Ni siquiera al aire.",
+      "text": "Si se diese el caso de un asalto al Elíseo, la policía no dispararía ni una sola bala. Ni siquiera al aire.\n\nDejarán que lo quemen y luego a llenarse de discursos vacíos tipo \"lo pagarán\" (el contribuyente francés, que verá aumentados sus impuestos)",
+      "author": "Compte X #12",
+      "metrics": {
+        "likes": 8,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 898
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111584635314725102",
+      "has_note": false,
+      "discovery_order": 785,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2111583054372221193",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:20:06Z",
+      "created_ms": 1792275606000,
+      "title": "@hediderange They should have already fired with real weapons. In America we just call them weapons.",
+      "text": "@hediderange They should have already fired with real weapons. In America we just call them weapons.",
+      "author": "Ciaomeow999",
+      "metrics": {
+        "likes": 111,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 5725
+      },
+      "image": null,
+      "url": "https://x.com/Ciaomeow999/status/2111583054372221193",
+      "has_note": false,
+      "discovery_order": 786,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111572638204326022",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:38:42Z",
+      "created_ms": 1792273122000,
+      "title": "@hediderange S'adressant aux peuples français!Le père de la révolution d'août 83, le président Thomas SANKARA disait ceci : le peuple franç…",
+      "text": "@hediderange S'adressant aux peuples français!Le père de la révolution d'août 83, le président Thomas SANKARA disait ceci : le peuple français et africain ont un ennemi commun ! Les dirigeants qui pillent bagnolent leur peuple !!! Soutien total aux peuples français !!! Seule, la lutte libère",
+      "author": "Compte X #13",
+      "metrics": {
+        "likes": 82,
+        "retweets": 13,
+        "quotes": 1,
+        "replies": 3,
+        "views": 11753
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111572638204326022",
+      "has_note": false,
+      "discovery_order": 787,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111576910421545290",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:55:41Z",
+      "created_ms": 1792274141000,
+      "title": "@hediderange Si il y a des mort",
+      "text": "@hediderange Si il y a des mort \nLa violence et le soulèvement atteindra des sommet que nous n'avons pas atteind depuis des dizaines d'années",
+      "author": "Compte X #14",
+      "metrics": {
+        "likes": 81,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 11639
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111576910421545290",
+      "has_note": false,
+      "discovery_order": 788,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111581830969262580",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:15:14Z",
+      "created_ms": 1792275314000,
+      "title": "@hediderange Why haven’t they fired when the average Frenchman was at risk of losing his life and livelihood?  Why is it just Macron who ge…",
+      "text": "@hediderange Why haven’t they fired when the average Frenchman was at risk of losing his life and livelihood?  Why is it just Macron who gets the strongest protection?  Is he le Roi?",
+      "author": "Adriezy1",
+      "metrics": {
+        "likes": 47,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 4507
+      },
+      "image": null,
+      "url": "https://x.com/Adriezy1/status/2111581830969262580",
+      "has_note": false,
+      "discovery_order": 789,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111568043960672263",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:20:27Z",
+      "created_ms": 1792272027000,
+      "title": "@hediderange #blocus #BlocusLycées #BlocusUniversités #Camarade https://t.co/i2aKaZ2eoT",
+      "text": "@hediderange #blocus #BlocusLycées #BlocusUniversités #Camarade https://t.co/i2aKaZ2eoT",
+      "author": "Compte X #15",
+      "metrics": {
+        "likes": 36,
+        "retweets": 6,
+        "quotes": 0,
+        "replies": 2,
+        "views": 11520
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111568043960672263",
+      "has_note": false,
+      "discovery_order": 790,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111577063157297312",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:56:17Z",
+      "created_ms": 1792274177000,
+      "title": "@hediderange Firing on Doctors and Engineers is the hallmark of a dictator.",
+      "text": "@hediderange Firing on Doctors and Engineers is the hallmark of a dictator.",
+      "author": "Compte X #16",
+      "metrics": {
+        "likes": 14,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 1,
+        "views": 5774
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111577063157297312",
+      "has_note": false,
+      "discovery_order": 791,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111571768272212253",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T21:35:15Z",
+      "created_ms": 1792272915000,
+      "title": "@hediderange Un'inchiesta di Fox News Digital ha rivelato che una rete transnazionale di organizzazioni comuniste e socialiste di estrema s…",
+      "text": "@hediderange Un'inchiesta di Fox News Digital ha rivelato che una rete transnazionale di organizzazioni comuniste e socialiste di estrema sinistra sta sfruttando le vivaci proteste studentesche in Francia per promuovere un'agenda politica e ideologica più ampia\nhttps://t.co/hLaNRpj2XV",
+      "author": "Compte X #17",
+      "metrics": {
+        "likes": 6,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 4,
+        "views": 7632
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111571768272212253",
+      "has_note": false,
+      "discovery_order": 792,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111578843660345409",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:03:22Z",
+      "created_ms": 1792274602000,
+      "title": "@hediderange Votre place est en prison",
+      "text": "@hediderange Votre place est en prison",
+      "author": "MalacarneK",
+      "metrics": {
+        "likes": 9,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2257
+      },
+      "image": null,
+      "url": "https://x.com/MalacarneK/status/2111578843660345409",
+      "has_note": false,
+      "discovery_order": 793,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111578764916191703",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:03:03Z",
+      "created_ms": 1792274583000,
+      "title": "@hediderange \"La République a de la chance, elle peut tirer sur le peuple!\" (Louis-Philippe).",
+      "text": "@hediderange \"La République a de la chance, elle peut tirer sur le peuple!\" (Louis-Philippe).\n\n\"On finira bien par restaurer la monarchie, un jour, contre la dictature et contre l'anarchie.\" (Eugène Ionesco).\n\nUn Roi sacré à Reims et vite pour vous sauver de la ruine.\n\nRespublica delenda est!",
+      "author": "Compte X #18",
+      "metrics": {
+        "likes": 2,
+        "retweets": 1,
+        "quotes": 1,
+        "replies": 1,
+        "views": 2454
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111578764916191703",
+      "has_note": false,
+      "discovery_order": 795,
+      "role": "reply"
+    },
+    {
+      "id": "x:2111535297116643677",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T19:10:19Z",
+      "created_ms": 1792264219000,
+      "title": "Fransa'da göstericiler Elysée sarayına girmeye çalışıyor eğer başarılı olurlarsa polise vur emri verildi.🔥🔥 https://t.co/17rfRTLEqY",
+      "text": "Fransa'da göstericiler Elysée sarayına girmeye çalışıyor eğer başarılı olurlarsa polise vur emri verildi.🔥🔥 https://t.co/17rfRTLEqY",
+      "author": "Compte X #19",
+      "metrics": {
+        "likes": 137,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 5,
+        "views": 0
+      },
+      "image": "media/x_2111553174452437294.jpg",
+      "url": "https://x.com/i/web/status/2111535297116643677",
+      "has_note": false,
+      "discovery_order": 800,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "x:2111541756030558351",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T19:35:59Z",
+      "created_ms": 1792265759000,
+      "title": "@Compte X #19 İşler git gide karışıyor",
+      "text": "@Compte X #19 İşler git gide karışıyor",
+      "author": "Compte X #20",
+      "metrics": {
+        "likes": 6,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1359
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2111541756030558351",
+      "has_note": false,
+      "discovery_order": 805,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2111553174452437294:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-18T01:42:38Z",
+      "created_ms": 1792287758000,
+      "title": "+10 shares",
+      "text": "+10 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 10,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2111553174452437294:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T23:16:03Z",
+      "created_ms": 1792278963000,
+      "title": "+5 replies",
+      "text": "+5 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 5,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2111535297116643677:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-17T22:26:51Z",
+      "created_ms": 1792276011000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2111535297116643677:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-10-19T07:20:03Z",
+      "created_ms": 1792394403000,
+      "title": "+4 replies",
+      "text": "+4 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 4,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2111535297116643677->x:2111553174452437294",
+      "source": "x:2111535297116643677",
+      "target": "x:2111553174452437294",
+      "type": "QUOTES",
+      "delta_t_ms": 4263000,
+      "confidence": 1.0,
+      "weight": 11.084
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111594750063300832",
+      "source": "x:2111553174452437294",
+      "target": "x:2111594750063300832",
+      "type": "QUOTES",
+      "delta_t_ms": 9912000,
+      "confidence": 1.0,
+      "weight": 4.479
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111586109415395816",
+      "source": "x:2111553174452437294",
+      "target": "x:2111586109415395816",
+      "type": "QUOTES",
+      "delta_t_ms": 7852000,
+      "confidence": 1.0,
+      "weight": 4.679
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111586359244726765",
+      "source": "x:2111553174452437294",
+      "target": "x:2111586359244726765",
+      "type": "QUOTES",
+      "delta_t_ms": 7912000,
+      "confidence": 1.0,
+      "weight": 5.637
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111584487092175244",
+      "source": "x:2111553174452437294",
+      "target": "x:2111584487092175244",
+      "type": "QUOTES",
+      "delta_t_ms": 7465000,
+      "confidence": 1.0,
+      "weight": 3.787
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111594814630453711",
+      "source": "x:2111553174452437294",
+      "target": "x:2111594814630453711",
+      "type": "QUOTES",
+      "delta_t_ms": 9927000,
+      "confidence": 1.0,
+      "weight": 3.641
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111582882846367806",
+      "source": "x:2111553174452437294",
+      "target": "x:2111582882846367806",
+      "type": "QUOTES",
+      "delta_t_ms": 7083000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111585974723444803",
+      "source": "x:2111553174452437294",
+      "target": "x:2111585974723444803",
+      "type": "QUOTES",
+      "delta_t_ms": 7820000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111605713718128928",
+      "source": "x:2111553174452437294",
+      "target": "x:2111605713718128928",
+      "type": "QUOTES",
+      "delta_t_ms": 12526000,
+      "confidence": 1.0,
+      "weight": 4.739
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111607878930821262",
+      "source": "x:2111553174452437294",
+      "target": "x:2111607878930821262",
+      "type": "QUOTES",
+      "delta_t_ms": 13042000,
+      "confidence": 1.0,
+      "weight": 3.471
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111562596511834294",
+      "source": "x:2111553174452437294",
+      "target": "x:2111562596511834294",
+      "type": "QUOTES",
+      "delta_t_ms": 2246000,
+      "confidence": 1.0,
+      "weight": 3.917
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111749198232064048",
+      "source": "x:2111553174452437294",
+      "target": "x:2111749198232064048",
+      "type": "QUOTES",
+      "delta_t_ms": 46735000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111572322117464574",
+      "source": "x:2111553174452437294",
+      "target": "x:2111572322117464574",
+      "type": "QUOTES",
+      "delta_t_ms": 4565000,
+      "confidence": 1.0,
+      "weight": 7.613
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111568641481380305",
+      "source": "x:2111553174452437294",
+      "target": "x:2111568641481380305",
+      "type": "QUOTES",
+      "delta_t_ms": 3687000,
+      "confidence": 1.0,
+      "weight": 6.141
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111591287132475803",
+      "source": "x:2111553174452437294",
+      "target": "x:2111591287132475803",
+      "type": "QUOTES",
+      "delta_t_ms": 9086000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "QUOTES:x:2111553174452437294->x:2111584635314725102",
+      "source": "x:2111553174452437294",
+      "target": "x:2111584635314725102",
+      "type": "QUOTES",
+      "delta_t_ms": 7501000,
+      "confidence": 1.0,
+      "weight": 4.138
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111583054372221193",
+      "source": "x:2111553174452437294",
+      "target": "x:2111583054372221193",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7124000,
+      "confidence": 1.0,
+      "weight": 6.69
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111572638204326022",
+      "source": "x:2111553174452437294",
+      "target": "x:2111572638204326022",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4640000,
+      "confidence": 1.0,
+      "weight": 6.69
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111576910421545290",
+      "source": "x:2111553174452437294",
+      "target": "x:2111576910421545290",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5659000,
+      "confidence": 1.0,
+      "weight": 6.4
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111581830969262580",
+      "source": "x:2111553174452437294",
+      "target": "x:2111581830969262580",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6832000,
+      "confidence": 1.0,
+      "weight": 5.846
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111568043960672263",
+      "source": "x:2111553174452437294",
+      "target": "x:2111568043960672263",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3545000,
+      "confidence": 1.0,
+      "weight": 5.781
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111577063157297312",
+      "source": "x:2111553174452437294",
+      "target": "x:2111577063157297312",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 5695000,
+      "confidence": 1.0,
+      "weight": 4.739
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111571768272212253",
+      "source": "x:2111553174452437294",
+      "target": "x:2111571768272212253",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4433000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111578843660345409",
+      "source": "x:2111553174452437294",
+      "target": "x:2111578843660345409",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6120000,
+      "confidence": 1.0,
+      "weight": 4.033
+    },
+    {
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111578764916191703",
+      "source": "x:2111553174452437294",
+      "target": "x:2111578764916191703",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6101000,
+      "confidence": 1.0,
+      "weight": 3.787
+    },
+    {
+      "id": "REPLIES_TO:x:2111535297116643677->x:2111541756030558351",
+      "source": "x:2111535297116643677",
+      "target": "x:2111541756030558351",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1540000,
+      "confidence": 1.0,
+      "weight": 3.641
+    },
+    {
+      "id": "NOTE_CITES:web:144c30409df6c381->x:2111553174452437294",
+      "source": "web:144c30409df6c381",
+      "target": "x:2111553174452437294",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 11.084
+    },
+    {
+      "id": "NOTE_CITES:web:c82396599482124c->x:2111553174452437294",
+      "source": "web:c82396599482124c",
+      "target": "x:2111553174452437294",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 73282000,
+      "confidence": 1.0,
+      "weight": 11.084
+    },
+    {
+      "id": "NOTE_CITES:web:01c04dd74b40a491->x:2111553174452437294",
+      "source": "web:01c04dd74b40a491",
+      "target": "x:2111553174452437294",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 11.084
+    },
+    {
+      "id": "ECHO:x:2111553174452437294->echo:x:2111553174452437294:shares",
+      "source": "x:2111553174452437294",
+      "target": "echo:x:2111553174452437294:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 19276000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2111553174452437294->echo:x:2111553174452437294:replies",
+      "source": "x:2111553174452437294",
+      "target": "echo:x:2111553174452437294:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10481000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2111535297116643677->echo:x:2111535297116643677:shares",
+      "source": "x:2111535297116643677",
+      "target": "echo:x:2111535297116643677:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 11792000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2111535297116643677->echo:x:2111535297116643677:replies",
+      "source": "x:2111535297116643677",
+      "target": "echo:x:2111535297116643677:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 130184000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2111553174452437294"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2111535297116643677"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111535297116643677->x:2111553174452437294"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:c82396599482124c"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:c82396599482124c->x:2111553174452437294"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:144c30409df6c381"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:144c30409df6c381->x:2111553174452437294"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:01c04dd74b40a491"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:01c04dd74b40a491->x:2111553174452437294"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2111541756030558351"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111535297116643677->x:2111541756030558351"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2111562596511834294"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111562596511834294"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2111568043960672263"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111568043960672263"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2111568641481380305"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111568641481380305"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2111571768272212253"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111571768272212253"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2111572322117464574"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111572322117464574"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2111572638204326022"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111572638204326022"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2111576910421545290"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111576910421545290"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2111577063157297312"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111577063157297312"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2111578764916191703"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111578764916191703"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2111578843660345409"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111578843660345409"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2111581830969262580"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111581830969262580"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2111582882846367806"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111582882846367806"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2111583054372221193"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2111553174452437294->x:2111583054372221193"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2111584487092175244"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111584487092175244"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2111584635314725102"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111584635314725102"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "echo:x:2111535297116643677:shares"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "ECHO:x:2111535297116643677->echo:x:2111535297116643677:shares"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2111585974723444803"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111585974723444803"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2111586109415395816"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111586109415395816"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2111586359244726765"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111586359244726765"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2111591287132475803"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111591287132475803"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2111594750063300832"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111594750063300832"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2111594814630453711"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111594814630453711"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "echo:x:2111553174452437294:replies"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "ECHO:x:2111553174452437294->echo:x:2111553174452437294:replies"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "x:2111605713718128928"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111605713718128928"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2111607878930821262"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111607878930821262"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "echo:x:2111553174452437294:shares"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "ECHO:x:2111553174452437294->echo:x:2111553174452437294:shares"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "x:2111749198232064048"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "QUOTES:x:2111553174452437294->x:2111749198232064048"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "echo:x:2111535297116643677:replies"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "ECHO:x:2111535297116643677->echo:x:2111535297116643677:replies"
+    }
+  ]
+}

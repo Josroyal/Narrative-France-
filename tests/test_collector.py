@@ -424,3 +424,113 @@ def test_parse_article_html_skips_pdf_and_js_wall():
 
     wall = parse_article_html("<html><title>This website requires JS enabled and cookies</title></html>", "https://x.fr/loi")
     assert wall["title"] == "" and wall["text"] == ""
+
+
+def test_parse_syndication_extracts_embedded_media_quote(tmp_path: Path):
+    conn = init_db(tmp_path / "obs.sqlite")
+    raw_dir = tmp_path / "raw"
+    upsert_case(
+        conn,
+        {
+            "case_id": "fr-vid",
+            "title": "Embedded Video Quote",
+            "seed_tweet_id": "2111553174452437294",
+            "language": "fr",
+            "status": "new",
+        },
+    )
+
+    post, _ = parse_syndication_payload(
+        conn,
+        "2111553174452437294",
+        {
+            "id_str": "2111553174452437294",
+            "created_at": "2026-10-17T20:21:22.000Z",
+            "text": "Alerte!",
+            "lang": "fr",
+            "favorite_count": 100,
+            "mediaDetails": [
+                {"expanded_url": "https://x.com/Fedai1453_/status/2111535297116643677/video/1"}
+            ],
+            "user": {"id_str": "u1", "screen_name": "hediderange", "name": "Hedi"},
+        },
+        case_id="fr-vid",
+        discovered_by="seed",
+        raw_dir=raw_dir,
+        download_media=False,
+    )
+    assert post is not None
+    assert post["quoted_id"] == "x:2111535297116643677"
+
+    own_post, _ = parse_syndication_payload(
+        conn,
+        "2111535297116643677",
+        {
+            "id_str": "2111535297116643677",
+            "created_at": "2026-10-17T19:10:00.000Z",
+            "text": "Original video",
+            "lang": "tr",
+            "favorite_count": 137,
+            "mediaDetails": [
+                {"expanded_url": "https://x.com/Fedai1453_/status/2111535297116643677/video/1"}
+            ],
+            "user": {"id_str": "u2", "screen_name": "Fedai1453_", "name": "Fedai"},
+        },
+        case_id="fr-vid",
+        discovered_by="backward",
+        raw_dir=raw_dir,
+        download_media=False,
+    )
+    assert own_post is not None
+    assert own_post["quoted_id"] is None
+
+
+def test_fetch_cited_telegram_ignores_forward_replies(tmp_path: Path, monkeypatch):
+    from collector.s6_telegram import fetch_cited_telegram_posts
+
+    conn = init_db(tmp_path / "obs.sqlite")
+    raw_dir = tmp_path / "raw"
+    upsert_case(
+        conn,
+        {
+            "case_id": "fr-tg",
+            "title": "Telegram Scope Test",
+            "seed_tweet_id": "5001",
+            "note_urls_json": ["https://t.me/note_chan/11"],
+            "language": "fr",
+            "status": "forward_done",
+        },
+    )
+    upsert_actor(conn, {"actor_id": "x:u1", "platform": "x", "handle": "u1", "display_name": "U1", "is_media_or_public": 1})
+    upsert_post(conn, {
+        "post_id": "x:5001", "platform": "x", "case_id": "fr-tg", "actor_id": "x:u1",
+        "url": "https://x.com/u1/status/5001", "created_ms": 1792268482000, "created_iso": "2026-10-17T20:21:22Z",
+        "text": "Seed", "outbound_urls_json": ["https://t.me/seed_chan/22"], "discovered_by": "seed",
+    })
+    upsert_post(conn, {
+        "post_id": "x:5002", "platform": "x", "case_id": "fr-tg", "actor_id": "x:u1",
+        "url": "https://x.com/u1/status/5002", "created_ms": 1792268500000, "created_iso": "2026-10-17T20:21:40Z",
+        "text": "Reply spam", "reply_to_id": "x:5001",
+        "outbound_urls_json": ["https://t.me/spam_chan/99"], "discovered_by": "forward_reply",
+    })
+
+    fetched_keys = []
+
+    def fake_cached_fetch(c, kind, key, fetch_fn, ext="html", raw_dir=None):
+        fetched_keys.append(key)
+        ch, msg = key.split(":msg_")
+        html = (
+            f'<div class="tgme_widget_message" data-post="{ch}/{msg}">'
+            f'<a class="tgme_widget_message_date"><time datetime="2026-10-17T18:00:00+00:00"></time></a>'
+            f'<div class="tgme_widget_message_text">Msg {ch}</div>'
+            f'<span class="tgme_widget_message_views">100</span></div>'
+        )
+        return "ok", html, f"raw/telegram/{ch}_{msg}.html"
+
+    monkeypatch.setattr("collector.s6_telegram.cached_fetch", fake_cached_fetch)
+    saved = fetch_cited_telegram_posts(conn, "fr-tg", raw_dir=raw_dir, download_media=False)
+    assert saved == 2
+    assert fetched_keys == ["note_chan:msg_11", "seed_chan:msg_22"]
+    assert get_post(conn, "tg:note_chan/11") is not None
+    assert get_post(conn, "tg:seed_chan/22") is not None
+    assert get_post(conn, "tg:spam_chan/99") is None
