@@ -60,8 +60,12 @@
   .obs-topic { transition: background-color 150ms ease; }
 }
 
-/* the story's "Open the map" sits where its journey totals were */
-.rm-open-map { align-self: flex-start; margin-top: 2px; gap: 6px; height: 38px; padding: 0 16px; font-size: 15px !important; }
+/* the story's map button sits where its journey totals were: an icon, its words on hover */
+.rm-open-map { position: relative; align-self: flex-start; margin-top: 2px; width: 42px; height: 38px; padding: 0 !important; justify-content: center; }
+.rm-open-map-tip { position: absolute; top: 50%; right: calc(100% + 8px); z-index: 40; padding: 6px 10px; border-radius: 6px; background: #111; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(3px, -50%); transition: opacity 150ms ease, transform 150ms ease; }
+.rm-open-map:hover .rm-open-map-tip,
+.rm-open-map:focus-visible .rm-open-map-tip { opacity: 1; transform: translate(0, -50%); }
+@media (prefers-reduced-motion: reduce) { .rm-open-map-tip { transition: none; transform: translate(0, -50%); } }
 
 /* the story inside the Observatory: Vigie beside the reading switch; the timeline scrolls both ways */
 .obs-case .rm-switch { flex-wrap: nowrap; }
@@ -77,6 +81,13 @@
 .obs-case .vd.inline .vd-chips { flex-wrap: nowrap; margin-top: 0; gap: 4px; }
 .obs-case .vd.inline .vd-chip { height: 28px; padding: 0 9px; font-size: 13.5px; }
 .obs-case .vd.inline .vd-me svg { width: 40px; height: 36px; }
+
+/* What Vigie found: title, reading switch and Vigie sit exactly where the Verified route has them */
+.obs-case .aic-root { padding-top: 14px; }
+/* the map icon button is the Verified route's own, so it needs that view's colours */
+.aic-root { --rm-ink: #1C1C1C; --rm-rule: #DEDED9; --rm-rail: #F4F4F2; --rm-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.obs-case .aic-head h1 { font-size: 30px; }
+.obs-case .aic-head-controls { margin-top: 10px; gap: 10px 14px; }
 
 /* What Vigie found: its timeline scrolls up and down too, so the bottom row is never cut */
 .obs-case .aic-wrap { overflow-y: auto; }

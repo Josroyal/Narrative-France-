@@ -27,14 +27,21 @@
 .rm-ln.cited { background: repeating-linear-gradient(90deg, var(--rm-note) 0 3px, transparent 3px 8px); }
 .rm-ln.cut { background: var(--rm-cut); }
 @media (max-width: 1280px) { .rm-legend { display: none; } }
+/* the timeline and its legend: a vertical key pinned in the top-right corner, just inside the scrollbar */
+.rm-canvas { position: relative; flex: 1; min-height: 0; display: flex; }
+.rm-canvas .rm-legend-corner { position: absolute; top: 14px; right: 26px; z-index: 20; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 9px 12px; white-space: nowrap; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--rm-rule); border-radius: 8px; font-size: 12.5px; pointer-events: none; }
+/* phones: no room for a column, so the key floats over the corner and wraps */
+@media (max-width: 700px) {
+  .rm-canvas .rm-legend-corner { position: absolute; top: 6px; right: 12px; z-index: 20; margin: 0; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 14px; max-width: calc(100% - 24px); padding: 5px 12px; background: rgba(255, 255, 255, 0.92); pointer-events: none; }
+}
 
 /* the map: scaled to the height, scrolls sideways */
 .rm-wrap { position: relative; flex: 1; min-height: 0; margin-top: 6px; overflow-x: auto; overflow-y: hidden; display: flex; }
-.rm-sizer { position: relative; flex: none; margin: 0 auto; }
+.rm-sizer { position: relative; flex: none; margin: 0; }
 .rm-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .rm-map { position: absolute; inset: 0; overflow: visible; }
 .rm-lane-sign { font: 600 15px 'Barlow Condensed', sans-serif; fill: #fff; letter-spacing: 0.02em; }
-.rm-axis { font: 500 13px Barlow, sans-serif; fill: var(--rm-mute); }
+.rm-axis { font: 500 15px Barlow, sans-serif; fill: var(--rm-mute); }
 .rm-clock { font: 600 14px 'Barlow Condensed', sans-serif; fill: #fff; }
 .rm-pill { font: 600 14px 'Barlow Condensed', sans-serif; fill: var(--rm-ink); }
 .rm-pill.note { fill: var(--rm-note-text); }
@@ -47,11 +54,6 @@
 .rm-st, .rm-spread { cursor: pointer; }
 .rm-fan-txt { font: 600 11px 'Barlow Condensed', sans-serif; fill: var(--rm-mute); }
 .rm-fan-btn { font: 400 14px Barlow, sans-serif; fill: var(--rm-ink); }
-.rm-impact { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: var(--rm-rail); border: 1px solid var(--rm-rule); font-size: 13px; color: var(--rm-mute); font-variant-numeric: tabular-nums; }
-.rm-impact b { color: var(--rm-ink); font-weight: 700; }
-.rm-impact-sub { color: var(--rm-mute); font-weight: 500; }
-.rm-impact-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rm-ink); flex: none; }
-.rm-impact.high .rm-impact-dot { background: var(--rm-cut); }
 .rm-dim { filter: opacity(0.2); transition: filter 200ms ease; }
 
 /* post cards */
@@ -177,8 +179,6 @@
 .rm-bub { background: var(--rm-rail); border-radius: 12px 12px 12px 3px; padding: 8px 11px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
 .rm-bub small { display: block; margin-top: 2px; color: var(--rm-mute); font-size: 13px; }
 /* Vigie travelling the route (replaces the plain token dot) */
-.rm-vigie { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 30; display: flex; align-items: flex-end; gap: 8px; }
-.rm-vigie-say { margin-bottom: 18px; padding: 6px 10px; background: #fff; border: 1.5px solid var(--rm-ink); border-radius: 10px 10px 10px 2px; font: 700 15px/1.2 'Barlow Condensed', sans-serif; white-space: nowrap; box-shadow: 0 8px 20px -14px rgba(0,0,0,.45); }
 
 /* the legend lives behind one button: first-time viewers see the map, not a key (shared by Map and Cases) */
 .eco-key { position: relative; margin-left: auto; }
@@ -188,12 +188,15 @@
 .rm-switch { margin-top: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
 
 /* During a replay Vigie rides the axis; at rest it waits in its dock instead */
-.rm-vigie.resting { opacity: 0; visibility: hidden; }
 .rm-root { position: relative; }
 
 /* a translated post: the tag hangs on the card's top edge, the card keeps its size */
 .rm-card { overflow: visible; }
 .rm-card > .rm-thumb:first-of-type { border-radius: 6.5px 6.5px 0 0; }
 .rm-card > .rm-nh { border-radius: 6.5px 6.5px 0 0; }
+/* a card wearing the tag grows a little at the top so the tag never sits on its first line of text */
+.rm-tl + .rm-nh { padding-top: 16px; }
+.rm-tl + .rm-cb { padding-top: 19px; }
+.rm-tl + .rm-plat { padding-top: 16px; }
 .rm-tl { position: absolute; z-index: 3; top: -11px; right: 8px; line-height: 0; pointer-events: none; }
 .rm-sh-text .tl-row { margin-top: 10px; }
