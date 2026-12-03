@@ -71,7 +71,7 @@ export function AboutView({ onPlay, onExplore }: Props) {
           <h1>{tx('Seven students, one network of vigilant citizens.')}</h1>
           <p>
             {tx(
-              'We are master’s students from École Polytechnique and HEC Paris. Narrative Observatory France is our project for the Disinformation & Democratic Sovereignty Hackathon, held at the initiative of the French Presidency.'
+              'We are master’s students from École Polytechnique, ENSAE, and HEC Paris. Narrative Observatory France is our project for the Disinformation & Democratic Sovereignty Hackathon, held at the initiative of the French Presidency.'
             )}
           </p>
         </div>
@@ -149,7 +149,7 @@ export function AboutView({ onPlay, onExplore }: Props) {
                 'We chose it because we believe a responsibly built AI can help citizens detect information manipulation together. It brings together our interests in AI ethics and public policy.'
               )}
             </p>
-            <p className="ab-ticket-meta">{tx('Adopt AI Artefact Hackathon · Disinformation & Democratic Sovereignty · next stop, the Grand Palais')}</p>
+            <p className="ab-ticket-meta">{tx('Adopt AI Artefact Hackathon · Disinformation & Democratic Sovereignty · Grand Palais, Paris')}</p>
           </div>
         </div>
       </section>

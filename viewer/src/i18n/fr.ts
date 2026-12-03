@@ -1282,7 +1282,7 @@ export const FR: Record<string, string> = {
   // About us
   'About us': 'À propos',
   'Seven students, one network of vigilant citizens.': 'Sept étudiants, un réseau de citoyens vigilants.',
-  'We are master’s students from École Polytechnique and HEC Paris. Narrative Observatory France is our project for the Disinformation & Democratic Sovereignty Hackathon, held at the initiative of the French Presidency.': 'Nous sommes étudiants en master à l’École polytechnique et à HEC Paris. Narrative Observatory France est notre projet pour le hackathon Désinformation et souveraineté démocratique, organisé à l’initiative de la présidence de la République.',
+  'We are master’s students from École Polytechnique, ENSAE, and HEC Paris. Narrative Observatory France is our project for the Disinformation & Democratic Sovereignty Hackathon, held at the initiative of the French Presidency.': 'Nous sommes étudiants en master à l’École polytechnique, à l’ENSAE et à HEC Paris. Narrative Observatory France est notre projet pour le hackathon Désinformation et souveraineté démocratique, organisé à l’initiative de la présidence de la République.',
   'The seven members of the team in front of the hackathon banner.': 'Les sept membres de l’équipe devant la bannière du hackathon.',
   'Three programmes, one team': 'Trois masters, une équipe',
   'Trustworthy and Responsible AI': 'IA de confiance et responsable',
@@ -1308,7 +1308,7 @@ export const FR: Record<string, string> = {
   'Challenge': 'Défi',
   'Building a durable citizen vigilance network': 'Bâtir un réseau de vigilance citoyen durable',
   'We chose it because we believe a responsibly built AI can help citizens detect information manipulation together. It brings together our interests in AI ethics and public policy.': 'Nous l’avons choisi parce que nous pensons qu’une IA construite de façon responsable peut aider les citoyens à détecter ensemble les manipulations de l’information. Il réunit nos intérêts pour l’éthique de l’IA et les politiques publiques.',
-  'Adopt AI Artefact Hackathon · Disinformation & Democratic Sovereignty · next stop, the Grand Palais': 'Hackathon Adopt AI Artefact · Désinformation et souveraineté démocratique · prochain arrêt, le Grand Palais',
+  'Adopt AI Artefact Hackathon · Disinformation & Democratic Sovereignty · Grand Palais, Paris': 'Hackathon Adopt AI Artefact · Désinformation et souveraineté démocratique · Grand Palais, Paris',
   'Questions & answers': 'Questions et réponses',
   'What is Narrative Observatory France?': 'Qu’est-ce que Narrative Observatory France ?',
   'It follows how a rumour travels: from its first post, often on Telegram, to X and the press, up to the Community Note. It shows where the wording was twisted or the context cut along the way.': 'Il suit le trajet d’une rumeur : de son premier post, souvent sur Telegram, jusqu’à X et la presse, puis jusqu’à la Note de la communauté. Il montre où les mots ont été déformés ou le contexte coupé en chemin.',
