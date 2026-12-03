@@ -21,6 +21,7 @@
 .eco-k.src.note { background: var(--rm-note); }
 .eco-k.synth { background: #fff; border: 1.5px dashed #8E8E89; }
 .eco-k.tg { border-radius: 1px; width: 9px; height: 9px; transform: rotate(45deg); background: var(--rm-ink); }
+.eco-k.tech { background: #fff; border: 2.5px solid #1D4ED8; }
 .eco-k.hub { width: 13px; height: 13px; background: #fff; border: 2px solid var(--rm-ink); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4.5px var(--rm-ink); }
 
 .gv-wrap { position: relative; flex: 1; min-height: 0; margin-top: 8px; border: 1px solid var(--rm-rule); border-radius: 8px; overflow: hidden; background: #fff; }
@@ -29,7 +30,9 @@
 
 /* map marks & smooth transit zones */
 .eco-hull { fill: #F6F6F3; stroke: #E2E2DC; stroke-width: 1.5; stroke-linejoin: round; transition: fill 200ms ease, opacity 200ms var(--rm-ease); }
+.eco-hull.tech { fill: #EFF6FF; stroke: #BFDBFE; }
 .eco-hull.lit { fill: #EFEFEA; stroke: #BDBDB6; }
+.eco-hull.tech.lit { fill: #DBEAFE; stroke: #93C5FD; }
 .eco-hull.eco-faint { opacity: 0.14; }
 .eco-link { stroke: #D6D6D1; stroke-width: 0.8; transition: opacity 180ms var(--rm-ease); }
 .eco-link.cross { stroke: #787872; stroke-width: 1.5; }

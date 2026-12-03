@@ -1142,6 +1142,10 @@ export function UniverseView({
           <i className="eco-k tg" />
           Telegram
         </span>
+        <span className="eco-legend-key">
+          <i className="eco-k tech" />
+          {t('Tech / AI story')}
+        </span>
         <button type="button" aria-pressed={show.hubs} onClick={() => setShow((v) => ({ ...v, hubs: !v.hubs }))}>
           <i className="eco-k hub" />
           {t('In several stories ({n})', { n: hubCount })}
@@ -1268,9 +1272,17 @@ export function UniverseView({
               ))}
             </defs>
 
-            {hulls.map((h) => (
-              <path key={h.id} className={`eco-hull ${litCases && !litCases.has(h.id) ? 'eco-faint' : ''} ${litCases?.has(h.id) ? 'lit' : ''}`} d={h.d} />
-            ))}
+            {hulls.map((h) => {
+              const hc = caseById.get(h.id);
+              const isTech = hc?.category === 'tech';
+              return (
+                <path
+                  key={h.id}
+                  className={`eco-hull ${isTech ? 'tech' : ''} ${litCases && !litCases.has(h.id) ? 'eco-faint' : ''} ${litCases?.has(h.id) ? 'lit' : ''}`}
+                  d={h.d}
+                />
+              );
+            })}
 
             <g className="eco-links">{linkEls}</g>
             <g className="eco-transfers">{transferEls}</g>
@@ -1336,8 +1348,16 @@ export function UniverseView({
                         />
                       );
                     })()}
-                    <circle r={26} fill="#fff" stroke="#1C1C1C" strokeWidth={3} />
+                    <circle r={26} fill="#fff" stroke={c.category === 'tech' ? '#1D4ED8' : '#1C1C1C'} strokeWidth={3} />
                     {c.image && <image href={assetUrl(c.image)} x={-24} y={-24} width={48} height={48} preserveAspectRatio="xMidYMid slice" clipPath={`url(#eco-clip-${c.id})`} />}
+                    {c.category === 'tech' && (
+                      <g transform="translate(-20,-20)">
+                        <rect x={-11} y={-9} width={22} height={18} rx={3} fill="#1D4ED8" />
+                        <text y={4} textAnchor="middle" className="gv-cut">
+                          AI
+                        </text>
+                      </g>
+                    )}
                     {c.cutFrom && (
                       <g transform="translate(20,-20)">
                         <rect x={-10} y={-10} width={20} height={20} rx={3} fill="#D7261E" />
@@ -1447,6 +1467,7 @@ export function UniverseView({
               )}
                   <div className="gv-card-b">
                     <div className="gv-card-head">
+                      {focusCase.category === 'tech' && <span className="rm-sign tech">{t('TECH · AI')}</span>}
                       {focusCase.cutFrom && <span className="rm-sign cut">✂ {t('CONTEXT CUT')}</span>}
                     </div>
                     <h3>

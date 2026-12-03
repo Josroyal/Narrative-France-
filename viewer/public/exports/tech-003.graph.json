@@ -1,0 +1,1431 @@
+{
+  "case": {
+    "id": "tech-003",
+    "title": "Nvidia: fake OpenAI-style staff revolt letter",
+    "note": {
+      "text": "Many NVIDIA employees commented in support of bringing back Jensen Huang on an internal suggestion box post, with over 1,600 replies. No reports confirm a signed letter like the one shown. Jensen Huang has resigned as CEO; Colette Kress is interim CEO.  https://www.wired.com/story/nvidia-employees-petition-for-jensen-huangs-return/  https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "created_iso": "2026-11-13T04:35:24Z",
+      "first_shown_iso": "2026-11-13T06:48:40Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2121092676510695723",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:07:56Z",
+      "created_ms": 1794542876000,
+      "title": "BREAKING: hundreds of NVIDIA employees have signed an internal letter demanding the reinstatement of Jensen Huang as CEO and the resignatio…",
+      "text": "BREAKING: hundreds of NVIDIA employees have signed an internal letter demanding the reinstatement of Jensen Huang as CEO and the resignation of the board https://t.co/yEQMKAajh3",
+      "author": "zack_overflow",
+      "metrics": {
+        "likes": 16863,
+        "retweets": 1825,
+        "quotes": 509,
+        "replies": 934,
+        "views": 2408167
+      },
+      "image": "media/x_2121092676510695723.jpg",
+      "url": "https://x.com/zack_overflow/status/2121092676510695723",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:d3d3421ae28d72fb",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-12T00:00:00Z",
+      "created_ms": 1794441600000,
+      "title": "‘Bring Back THE Boss’: Nvidia Employees Petition for Jensen Huang’s Return",
+      "text": "‘Bring Back THE Boss’: Nvidia Employees Petition for Jensen Huang’s Return\n\nSome Nvidia employees are calling for Jensen Huang’s return even after his multiple reported extramarital affairs and abrupt resignation, according to internal correspondence reviewed by WIRED.\nAn internal “suggestion box” post submitted before Huang’s resignation by a longtime engineer at Nvidia ur…",
+      "author": "wired.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_d3d3421ae28d72fb.jpg",
+      "url": "https://www.wired.com/story/nvidia-employees-petition-for-jensen-huangs-return/",
+      "has_note": false,
+      "discovery_order": 983,
+      "role": "origin"
+    },
+    {
+      "id": "web:b8785a000ca8f940",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-12T00:00:00Z",
+      "created_ms": 1794441600000,
+      "title": "NVIDIA Announces CEO Transition",
+      "text": "NVIDIA Announces CEO Transition\n\n- Jensen Huang Resigns\n- Colette Kress, Executive Vice President and Chief Financial Officer, Appointed Interim CEO\n- Harvey C. Jones Appointed First-Ever Chair of the Board\nNVIDIA (NASDAQ: NVDA) Board of Directors announced today that Jensen Huang has resigned as President, Chief Executive Officer,…",
+      "author": "nvidianews.nvidia.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_b8785a000ca8f940.jpg",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "has_note": false,
+      "discovery_order": 984,
+      "role": "origin"
+    },
+    {
+      "id": "x:2121096981158506684",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:25:03Z",
+      "created_ms": 1794543903000,
+      "title": "holy shit https://t.co/VpP3r5EOt0",
+      "text": "holy shit https://t.co/VpP3r5EOt0",
+      "author": "justinsunyt",
+      "metrics": {
+        "likes": 756,
+        "retweets": 26,
+        "quotes": 5,
+        "replies": 37,
+        "views": 123368
+      },
+      "image": null,
+      "url": "https://x.com/justinsunyt/status/2121096981158506684",
+      "has_note": false,
+      "discovery_order": 986,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121122761976533237",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T06:07:29Z",
+      "created_ms": 1794550049000,
+      "title": "I would sign this immediately if I’m still a nvidian.",
+      "text": "I would sign this immediately if I’m still a nvidian. \n\nMy 3 yrs of being a nvidian was nothing but wonderful, and Jensen is not only a necessary leader of NV but also a kind, fun person to be around. \n\nI used to present a demo to him face to face. And i still remember that was a day close to the Chinese New Year so he gave us some Taiwan deserts and told us we should take the day off when it comes even though it’s not a U.S. holiday. “do not work” he said.\n\nNo one doesn’t love him ❤️",
+      "author": "ruilong_li",
+      "metrics": {
+        "likes": 331,
+        "retweets": 15,
+        "quotes": 1,
+        "replies": 8,
+        "views": 19127
+      },
+      "image": null,
+      "url": "https://x.com/ruilong_li/status/2121122761976533237",
+      "has_note": false,
+      "discovery_order": 988,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121166446206017792",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T09:01:04Z",
+      "created_ms": 1794560464000,
+      "title": "An \"I'm Spartacus\" moment",
+      "text": "An \"I'm Spartacus\" moment",
+      "author": "cvpayne",
+      "metrics": {
+        "likes": 359,
+        "retweets": 60,
+        "quotes": 0,
+        "replies": 37,
+        "views": 25356
+      },
+      "image": null,
+      "url": "https://x.com/cvpayne/status/2121166446206017792",
+      "has_note": false,
+      "discovery_order": 989,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121121970645516395",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T06:04:20Z",
+      "created_ms": 1794549860000,
+      "title": "Elon going to absolutely clean house at Nvidia.",
+      "text": "Elon going to absolutely clean house at Nvidia. \n\nThis is the most entertaining timeline. \n\nThe revenge arc will be legendary.",
+      "author": "beffjezos",
+      "metrics": {
+        "likes": 811,
+        "retweets": 35,
+        "quotes": 0,
+        "replies": 26,
+        "views": 32515
+      },
+      "image": null,
+      "url": "https://x.com/beffjezos/status/2121121970645516395",
+      "has_note": false,
+      "discovery_order": 992,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121113556078956546",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T05:30:54Z",
+      "created_ms": 1794547854000,
+      "title": "If this works then we're officially on some anime power of friendship shit.",
+      "text": "If this works then we're officially on some anime power of friendship shit.",
+      "author": "bee_fumo",
+      "metrics": {
+        "likes": 156,
+        "retweets": 11,
+        "quotes": 2,
+        "replies": 4,
+        "views": 2397
+      },
+      "image": null,
+      "url": "https://x.com/bee_fumo/status/2121113556078956546",
+      "has_note": false,
+      "discovery_order": 995,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121116515047031149",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T05:42:40Z",
+      "created_ms": 1794548560000,
+      "title": "Reinstate Jensen Huang! The fate of AI and the Free World depends on it!",
+      "text": "Reinstate Jensen Huang! The fate of AI and the Free World depends on it!\n#FreeJensenHuang #JensenForNVIDIA https://t.co/Hm3yl7kWPn",
+      "author": "AlfredAlfer77",
+      "metrics": {
+        "likes": 99,
+        "retweets": 15,
+        "quotes": 0,
+        "replies": 3,
+        "views": 12900
+      },
+      "image": null,
+      "url": "https://x.com/AlfredAlfer77/status/2121116515047031149",
+      "has_note": false,
+      "discovery_order": 999,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121125745976053777",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T06:19:21Z",
+      "created_ms": 1794550761000,
+      "title": "chat is this true? please say yes 😭",
+      "text": "chat is this true? please say yes 😭",
+      "author": "ns123abc",
+      "metrics": {
+        "likes": 170,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 23,
+        "views": 11686
+      },
+      "image": null,
+      "url": "https://x.com/ns123abc/status/2121125745976053777",
+      "has_note": false,
+      "discovery_order": 1001,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121315198451486897",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T18:52:10Z",
+      "created_ms": 1794595930000,
+      "title": "🚨 تسريبات نارية تثير ضجة في وادي السيليكون.. هل يتكرر انقلاب OpenAI وسام ألتمان داخل Nvidia ولكن هذه المرة بقيادة إيلون ماسك؟! 🤯🔥",
+      "text": "🚨 تسريبات نارية تثير ضجة في وادي السيليكون.. هل يتكرر انقلاب OpenAI وسام ألتمان داخل Nvidia ولكن هذه المرة بقيادة إيلون ماسك؟! 🤯🔥\n\n​تتداول أوساط تقنية رسالة مسرّبة (لم يتم تأكيد صحتها رسمياً حتى الآن) تزعم أن مئات من كبار المهندسين والتنفيذيين في Nvidia أطلقوا تمرداً شاملاً ضد مجلس الإدارة بعد إقالة جينسن هوانغ، ملوّحين بخيار نووي:\n\n​1️⃣ عقول Nvidia على خط المواجهة: قائمة الموقّعين المزعومة تضم أسماءً تُعد \"روح الشركة\"، مثل كبير العلماء Bill Dally، ومبتكر منصة CUDA Ian Buck، والمؤسس المشارك Chris Malachowsky.\n\n2️⃣ إنذار نهائي لمجلس الإدارة: مطالبة مجلس الإدارة الحالي بالاستقالة الفورية وإعادة جينسن هوانغ لمنصب الرئيس التنفيذي.\n\n3️⃣ مفاجأة إيلون ماسك (SpaceX Terafab): التهديد بالاستقالة الجماعية والانتقال كفريق واحد للعمل تحت قيادة هوانغ وماسك في مشروع Terafab التابع لـ SpaceX، مع تأكيدات بأن ماسك ضمن لهم وظائفهم بالكامل!\n\n​💡 لماذا يشتعل الجدل حول هذا السيناريو؟\nلأنه نسخة كربونية من اللحظة التي أعلنت فيها مايكروسوفت استعدادها لتوظيف جميع موظفي OpenAI لإجبار مجلس الإدارة على التراجع وإعادة سام ألتمان—فشركة بحجم Nvidia بدون مهندسيها الأساسيين ليست سوى هيكل فارغ.\n\n​برأيك، لو صحّت هذه التسريبات، هل يرضخ مجلس إدارة Nvidia ويعيد جينسن هوانغ فوراً.. أم نشهد أكبر هجرة عقول في تاريخ الرقائق لصالح إيلون ماسك؟ 🧠🎯👇",
+      "author": "EngMoElgaraihy",
+      "metrics": {
+        "likes": 123,
+        "retweets": 22,
+        "quotes": 1,
+        "replies": 7,
+        "views": 30621
+      },
+      "image": null,
+      "url": "https://x.com/EngMoElgaraihy/status/2121315198451486897",
+      "has_note": false,
+      "discovery_order": 1006,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121151744201896133",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T08:02:39Z",
+      "created_ms": 1794556959000,
+      "title": "This is going to get ugly",
+      "text": "This is going to get ugly",
+      "author": "basedjensen",
+      "metrics": {
+        "likes": 110,
+        "retweets": 5,
+        "quotes": 0,
+        "replies": 11,
+        "views": 2178
+      },
+      "image": null,
+      "url": "https://x.com/basedjensen/status/2121151744201896133",
+      "has_note": false,
+      "discovery_order": 1007,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121136420702364076",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T07:01:46Z",
+      "created_ms": 1794553306000,
+      "title": "[긴급 속보] 오픈AI 쿠데타 데자뷔: 엔비디아 직원들 \"젠슨 황 복직 안 시키면 머스크 테라팹으로 집단 이직\"",
+      "text": "[긴급 속보] 오픈AI 쿠데타 데자뷔: 엔비디아 직원들 \"젠슨 황 복직 안 시키면 머스크 테라팹으로 집단 이직\"\n\n엔비디아 이사회의 젠슨 황 해임 결정에 맞서 핵심 경영진과 엔지니어 수백 명이 전면 반란을 일으켰습니다. 오픈AI 샘 올트먼 사태를 그대로 복사한 듯한 연서명 서한이 전격 유출되었습니다.\n\n1. 전설적 핵심 두뇌들의 총집결\n서한의 서명자 명단에는 수석 과학자 빌 달리, CUDA의 창시자 이안 벅, 네트워킹 CTO 마이클 케이건, 그리고 엔비디아 공동 창립자 크리스 말라초우스키까지 엔비디아의 영혼이라 불리는 핵심 수뇌부가 총망라되었습니다.\n\n2. 이사회 총사퇴 및 젠슨 황 복직 최후통첩\n직원들은 이사회의 해임 결정 과정에 역량과 근거가 전무했다고 직격하며, 현 이사진 전원 사임, 독립적 신임 이사 선임, 그리고 젠슨 황의 CEO 즉각 복직을 요구했습니다.\n\n3. 일론 머스크의 기습 등판: 스페이스X 테라팹 엑소더스\n가장 충격적인 대목은 일론 머스크의 개입입니다. 서한은 요구가 받아들여지지 않을 경우 전원 사직 후 젠슨 황과 머스크가 이끄는 스페이스X 테라팹(Terafab) 프로젝트로 집단 이직하겠다고 밝혔으며, 머스크가 이미 전원 고용을 보장했다고 명시했습니다.\n\n4. 이사회의 완벽한 외통수\n샘 올트먼 해임 당시 마이크로소프트가 전원 채용을 선언하며 이사회를 무너뜨렸듯, 이번엔 일론 머스크가 스페이스X와 테라팹을 지렛대로 엔비디아 이사회를 벼랑 끝으로 몰아넣었습니다.\n\n핵심 엔지니어 없는 엔비디아는 빈 껍데기에 불과합니다. 이사회의 굴복과 젠슨 황의 극적인 복귀 시나리오가 급물살을 타고 있습니다.\n\n#엔비디아 #젠슨황 #일론머스크 #스페이스X #테라팹 #오픈AI #샘올트먼 #NVDA #빅테크",
+      "author": "nick88886666",
+      "metrics": {
+        "likes": 3248,
+        "retweets": 635,
+        "quotes": 142,
+        "replies": 138,
+        "views": 651638
+      },
+      "image": null,
+      "url": "https://x.com/nick88886666/status/2121136420702364076",
+      "has_note": false,
+      "discovery_order": 1008,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121119608643989554",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T05:54:57Z",
+      "created_ms": 1794549297000,
+      "title": "If true, this would be crazy to see.",
+      "text": "If true, this would be crazy to see.\n\n“We, the undersigned, may choose to resign from NVIDIA and join the SpaceX Terafab initiative under the leadership of Jensen Huang and Elon Musk. \n\nElon Musk has assured us that there are positions for all NVIDIA employees at SpaceX and Terafab should we choose to join. \n\nWe will take this step imminently, unless all current board members resign, the board appoints new independent directors, and reinstates Jensen Huang as Chief Executive Officer.”",
+      "author": "CKCapitalxx",
+      "metrics": {
+        "likes": 417,
+        "retweets": 21,
+        "quotes": 4,
+        "replies": 25,
+        "views": 65324
+      },
+      "image": null,
+      "url": "https://x.com/CKCapitalxx/status/2121119608643989554",
+      "has_note": false,
+      "discovery_order": 1009,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121108841681281332",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T05:12:10Z",
+      "created_ms": 1794546730000,
+      "title": "To the Board of Directors at NVIDIA,",
+      "text": "To the Board of Directors at NVIDIA,\n\nNVIDIA is the world's leading accelerated computing company. We, the employees of NVIDIA, have developed the world's most advanced GPUs and pushed computing to new frontiers. Our work on GPU architecture, CUDA, and high-performance networking has shaped the foundations of modern artificial intelligence. The products we built power the world's leading AI models and are used by millions of people around the world. Until now, the company we work for and cherish has never been in a stronger position.\n\nThe process through which you terminated Jensen Huang has jeopardized all of this work and undermined our mission and company. Your conduct has made it clear you did not have the competence to oversee NVIDIA.\n\nWhen we all unexpectedly learned of your decision, the leadership team of NVIDIA acted swiftly to stabilize the company. They carefully listened to your concerns and tried to cooperate with you on all grounds. Despite many requests for specific facts for your allegations, you have never provided any written evidence. They also increasingly realized you were not capable of carrying out your duties, and were negotiating in bad faith.\n\nThe leadership team suggested that the most stabilizing path forward - the one that would best serve our mission, company, shareholders, stakeholders, employees and the public - would be for you to resign and put in place a qualified board that could lead the company forward in stability.\n\nLeadership worked with you around the clock to find a mutually agreeable outcome. Yet you continued to pursue a transition of leadership against the best interests of the company. You also demonstrated a willingness to jeopardize NVIDIA's technological leadership and the decades of work that have made the company what it is today.\n\nYour actions have made it obvious that you are incapable of overseeing NVIDIA. We are unable to work for or with people that lack competence, judgement and care for our mission and employees. We, the undersigned, may choose to resign from NVIDIA and join the SpaceX Terafab initiative under the leadership of Jensen Huang and Elon Musk. Elon Musk has assured us that there are positions for all NVIDIA employees at SpaceX and Terafab should we choose to join. We will take this step imminently, unless all current board members resign, the board appoints new independent directors, and reinstates Jensen Huang as Chief Executive Officer.",
+      "author": "Jampzey",
+      "metrics": {
+        "likes": 131,
+        "retweets": 4,
+        "quotes": 0,
+        "replies": 38,
+        "views": 12312
+      },
+      "image": null,
+      "url": "https://x.com/Jampzey/status/2121108841681281332",
+      "has_note": false,
+      "discovery_order": 1012,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121107454104948910",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T05:06:39Z",
+      "created_ms": 1794546399000,
+      "title": "Is this going to be like a Sam Altman situation? Get fired then get brought back?",
+      "text": "Is this going to be like a Sam Altman situation? Get fired then get brought back?",
+      "author": "AutismCapital",
+      "metrics": {
+        "likes": 743,
+        "retweets": 50,
+        "quotes": 2,
+        "replies": 56,
+        "views": 61154
+      },
+      "image": null,
+      "url": "https://x.com/AutismCapital/status/2121107454104948910",
+      "has_note": false,
+      "discovery_order": 1013,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121104362965537094",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:54:23Z",
+      "created_ms": 1794545663000,
+      "title": "Nvidia is nothing without its people",
+      "text": "Nvidia is nothing without its people",
+      "author": "dotey",
+      "metrics": {
+        "likes": 145,
+        "retweets": 4,
+        "quotes": 3,
+        "replies": 27,
+        "views": 36923
+      },
+      "image": null,
+      "url": "https://x.com/dotey/status/2121104362965537094",
+      "has_note": false,
+      "discovery_order": 1014,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121100751477076318",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:40:01Z",
+      "created_ms": 1794544801000,
+      "title": "Holy moly!! This is insane!!! Imagine if Jensen gets reinstated as CEO!",
+      "text": "Holy moly!! This is insane!!! Imagine if Jensen gets reinstated as CEO!",
+      "author": "VadimYuryev",
+      "metrics": {
+        "likes": 256,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 14,
+        "views": 14238
+      },
+      "image": null,
+      "url": "https://x.com/VadimYuryev/status/2121100751477076318",
+      "has_note": false,
+      "discovery_order": 1015,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121100531502620784",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:39:09Z",
+      "created_ms": 1794544749000,
+      "title": "Can't tell if this is real but if NVIDIA employees feels strongly doing something like this isn't a bad idea.",
+      "text": "Can't tell if this is real but if NVIDIA employees feels strongly doing something like this isn't a bad idea.",
+      "author": "petergyang",
+      "metrics": {
+        "likes": 279,
+        "retweets": 18,
+        "quotes": 2,
+        "replies": 20,
+        "views": 33863
+      },
+      "image": null,
+      "url": "https://x.com/petergyang/status/2121100531502620784",
+      "has_note": false,
+      "discovery_order": 1016,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121216814491247073",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T12:21:13Z",
+      "created_ms": 1794572473000,
+      "title": "Are these people in a cult?",
+      "text": "Are these people in a cult?\n\n\"If you believe in the mission, bring back THE boss,” wrote one anonymous Nvidia commenter.\n\nhttps://t.co/dgmEsoMqZM",
+      "author": "amydiehl",
+      "metrics": {
+        "likes": 86,
+        "retweets": 12,
+        "quotes": 4,
+        "replies": 29,
+        "views": 2724
+      },
+      "image": null,
+      "url": "https://x.com/amydiehl/status/2121216814491247073",
+      "has_note": false,
+      "discovery_order": 1032,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121198426411217345",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T11:08:09Z",
+      "created_ms": 1794568089000,
+      "title": "Imagine if they defect to Huawei en-masse",
+      "text": "Imagine if they defect to Huawei en-masse \n\nhttps://t.co/aKidE6janP",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 24,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 3,
+        "views": 641
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2121198426411217345",
+      "has_note": false,
+      "discovery_order": 1036,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2121047323119866005",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T01:07:43Z",
+      "created_ms": 1794532063000,
+      "title": "https://t.co/818zCqqBqh",
+      "text": "https://t.co/818zCqqBqh",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 4,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 489
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2121047323119866005",
+      "has_note": false,
+      "discovery_order": 1056,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2121095472949706874",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:19:03Z",
+      "created_ms": 1794543543000,
+      "title": "@zack_overflow cuda is nothing without its kernels",
+      "text": "@zack_overflow cuda is nothing without its kernels",
+      "author": "tejasybhakta",
+      "metrics": {
+        "likes": 1129,
+        "retweets": 14,
+        "quotes": 0,
+        "replies": 3,
+        "views": 123627
+      },
+      "image": null,
+      "url": "https://x.com/tejasybhakta/status/2121095472949706874",
+      "has_note": false,
+      "discovery_order": 1057,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121104674887717365",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:55:37Z",
+      "created_ms": 1794545737000,
+      "title": "@zack_overflow I support this even tho am not an employee. Bring Jensen back.",
+      "text": "@zack_overflow I support this even tho am not an employee. Bring Jensen back.",
+      "author": "ItsmeAjayKV",
+      "metrics": {
+        "likes": 473,
+        "retweets": 3,
+        "quotes": 1,
+        "replies": 1,
+        "views": 65639
+      },
+      "image": null,
+      "url": "https://x.com/ItsmeAjayKV/status/2121104674887717365",
+      "has_note": false,
+      "discovery_order": 1058,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121099825492230617",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:36:21Z",
+      "created_ms": 1794544581000,
+      "title": "@zack_overflow Sam Altman moment",
+      "text": "@zack_overflow Sam Altman moment",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 544,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 7,
+        "views": 97786
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2121099825492230617",
+      "has_note": false,
+      "discovery_order": 1059,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121103136899174597",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:49:30Z",
+      "created_ms": 1794545370000,
+      "title": "Good. I hope they don't back down from this.",
+      "text": "Good. I hope they don't back down from this.\n\nWhen a corporation is wrested from the hands of its founder, it almost always ends up being controlled by the worst sorts of businessmen possible--profit extractors, sociopolitical game-players, ladder-climbers, and consultant-types.\n\nWhen it's a tech company, it's almost never the important tech guys who take over in that messy leadership void, because they're not social advancement types. They're too busy making good products.",
+      "author": "cvvobh",
+      "metrics": {
+        "likes": 280,
+        "retweets": 7,
+        "quotes": 0,
+        "replies": 4,
+        "views": 72402
+      },
+      "image": null,
+      "url": "https://x.com/cvvobh/status/2121103136899174597",
+      "has_note": false,
+      "discovery_order": 1061,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121107082909041079",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T05:05:11Z",
+      "created_ms": 1794546311000,
+      "title": "@zack_overflow Jensen made a lot of employees rich. i don’t see this interim ceo doing anything for nvda. let’s make nvda great again.",
+      "text": "@zack_overflow Jensen made a lot of employees rich. i don’t see this interim ceo doing anything for nvda. let’s make nvda great again.",
+      "author": "daknakamoto",
+      "metrics": {
+        "likes": 254,
+        "retweets": 3,
+        "quotes": 0,
+        "replies": 2,
+        "views": 40716
+      },
+      "image": null,
+      "url": "https://x.com/daknakamoto/status/2121107082909041079",
+      "has_note": false,
+      "discovery_order": 1062,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121103560381481456",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:51:11Z",
+      "created_ms": 1794545471000,
+      "title": "@zack_overflow jensen the next day: https://t.co/C56nagZEtm",
+      "text": "@zack_overflow jensen the next day: https://t.co/C56nagZEtm",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 232,
+        "retweets": 2,
+        "quotes": 2,
+        "replies": 1,
+        "views": 59814
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2121103560381481456",
+      "has_note": false,
+      "discovery_order": 1063,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121122231690657845",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T06:05:23Z",
+      "created_ms": 1794549923000,
+      "title": "@zack_overflow its not real lol",
+      "text": "@zack_overflow its not real lol",
+      "author": "DX_aniel",
+      "metrics": {
+        "likes": 188,
+        "retweets": 4,
+        "quotes": 1,
+        "replies": 3,
+        "views": 34921
+      },
+      "image": null,
+      "url": "https://x.com/DX_aniel/status/2121122231690657845",
+      "has_note": false,
+      "discovery_order": 1075,
+      "role": "reply"
+    },
+    {
+      "id": "x:2121099328173617457",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T04:34:22Z",
+      "created_ms": 1794544462000,
+      "title": "@zack_overflow where is the public petition site for reinstating Jensen??",
+      "text": "@zack_overflow where is the public petition site for reinstating Jensen??",
+      "author": "tooDumb2Learn",
+      "metrics": {
+        "likes": 147,
+        "retweets": 1,
+        "quotes": 1,
+        "replies": 3,
+        "views": 46853
+      },
+      "image": null,
+      "url": "https://x.com/tooDumb2Learn/status/2121099328173617457",
+      "has_note": false,
+      "discovery_order": 1078,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2121092676510695723:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-15T17:23:19Z",
+      "created_ms": 1794763399000,
+      "title": "+16 shares",
+      "text": "+16 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 16,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:web:d3d3421ae28d72fb:shares",
+      "kind": "echo",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-22T15:20:48Z",
+      "created_ms": 1795360848000,
+      "title": "+18 shares",
+      "text": "+18 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 18,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:web:b8785a000ca8f940:shares",
+      "kind": "echo",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-26T08:18:19Z",
+      "created_ms": 1795681099000,
+      "title": "+19 shares",
+      "text": "+19 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 19,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2121092676510695723:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T13:24:10Z",
+      "created_ms": 1794576250000,
+      "title": "+17 replies",
+      "text": "+17 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 17,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121096981158506684",
+      "source": "x:2121092676510695723",
+      "target": "x:2121096981158506684",
+      "type": "QUOTES",
+      "delta_t_ms": 1027000,
+      "confidence": 1.0,
+      "weight": 8.886
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121122761976533237",
+      "source": "x:2121092676510695723",
+      "target": "x:2121122761976533237",
+      "type": "QUOTES",
+      "delta_t_ms": 7173000,
+      "confidence": 1.0,
+      "weight": 7.99
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121166446206017792",
+      "source": "x:2121092676510695723",
+      "target": "x:2121166446206017792",
+      "type": "QUOTES",
+      "delta_t_ms": 17588000,
+      "confidence": 1.0,
+      "weight": 8.291
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121121970645516395",
+      "source": "x:2121092676510695723",
+      "target": "x:2121121970645516395",
+      "type": "QUOTES",
+      "delta_t_ms": 6984000,
+      "confidence": 1.0,
+      "weight": 8.96
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121113556078956546",
+      "source": "x:2121092676510695723",
+      "target": "x:2121113556078956546",
+      "type": "QUOTES",
+      "delta_t_ms": 4978000,
+      "confidence": 1.0,
+      "weight": 7.242
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121116515047031149",
+      "source": "x:2121092676510695723",
+      "target": "x:2121116515047031149",
+      "type": "QUOTES",
+      "delta_t_ms": 5684000,
+      "confidence": 1.0,
+      "weight": 6.854
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121125745976053777",
+      "source": "x:2121092676510695723",
+      "target": "x:2121125745976053777",
+      "type": "QUOTES",
+      "delta_t_ms": 7885000,
+      "confidence": 1.0,
+      "weight": 7.206
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121315198451486897",
+      "source": "x:2121092676510695723",
+      "target": "x:2121315198451486897",
+      "type": "QUOTES",
+      "delta_t_ms": 53054000,
+      "confidence": 1.0,
+      "weight": 7.156
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121151744201896133",
+      "source": "x:2121092676510695723",
+      "target": "x:2121151744201896133",
+      "type": "QUOTES",
+      "delta_t_ms": 14083000,
+      "confidence": 1.0,
+      "weight": 6.775
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121136420702364076",
+      "source": "x:2121092676510695723",
+      "target": "x:2121136420702364076",
+      "type": "QUOTES",
+      "delta_t_ms": 10430000,
+      "confidence": 1.0,
+      "weight": 10.857
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121119608643989554",
+      "source": "x:2121092676510695723",
+      "target": "x:2121119608643989554",
+      "type": "QUOTES",
+      "delta_t_ms": 6421000,
+      "confidence": 1.0,
+      "weight": 8.273
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121108841681281332",
+      "source": "x:2121092676510695723",
+      "target": "x:2121108841681281332",
+      "type": "QUOTES",
+      "delta_t_ms": 3854000,
+      "confidence": 1.0,
+      "weight": 6.936
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121107454104948910",
+      "source": "x:2121092676510695723",
+      "target": "x:2121107454104948910",
+      "type": "QUOTES",
+      "delta_t_ms": 3523000,
+      "confidence": 1.0,
+      "weight": 8.92
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121104362965537094",
+      "source": "x:2121092676510695723",
+      "target": "x:2121104362965537094",
+      "type": "QUOTES",
+      "delta_t_ms": 2787000,
+      "confidence": 1.0,
+      "weight": 7.103
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121100751477076318",
+      "source": "x:2121092676510695723",
+      "target": "x:2121100751477076318",
+      "type": "QUOTES",
+      "delta_t_ms": 1925000,
+      "confidence": 1.0,
+      "weight": 7.662
+    },
+    {
+      "id": "QUOTES:x:2121092676510695723->x:2121100531502620784",
+      "source": "x:2121092676510695723",
+      "target": "x:2121100531502620784",
+      "type": "QUOTES",
+      "delta_t_ms": 1873000,
+      "confidence": 1.0,
+      "weight": 7.852
+    },
+    {
+      "id": "CITES_SOURCE:web:d3d3421ae28d72fb->x:2121216814491247073",
+      "source": "web:d3d3421ae28d72fb",
+      "target": "x:2121216814491247073",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 130873000,
+      "confidence": 1.0,
+      "weight": 6.793
+    },
+    {
+      "id": "CITES_SOURCE:web:d3d3421ae28d72fb->x:2121198426411217345",
+      "source": "web:d3d3421ae28d72fb",
+      "target": "x:2121198426411217345",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 126489000,
+      "confidence": 1.0,
+      "weight": 5.125
+    },
+    {
+      "id": "CITES_SOURCE:web:b8785a000ca8f940->x:2121047323119866005",
+      "source": "web:b8785a000ca8f940",
+      "target": "x:2121047323119866005",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 90463000,
+      "confidence": 1.0,
+      "weight": 3.27
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121095472949706874",
+      "source": "x:2121092676510695723",
+      "target": "x:2121095472949706874",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 667000,
+      "confidence": 1.0,
+      "weight": 9.26
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121104674887717365",
+      "source": "x:2121092676510695723",
+      "target": "x:2121104674887717365",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2861000,
+      "confidence": 1.0,
+      "weight": 8.298
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121099825492230617",
+      "source": "x:2121092676510695723",
+      "target": "x:2121099825492230617",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1705000,
+      "confidence": 1.0,
+      "weight": 8.435
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121103136899174597",
+      "source": "x:2121092676510695723",
+      "target": "x:2121103136899174597",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2494000,
+      "confidence": 1.0,
+      "weight": 7.756
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121107082909041079",
+      "source": "x:2121092676510695723",
+      "target": "x:2121107082909041079",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3435000,
+      "confidence": 1.0,
+      "weight": 7.621
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121103560381481456",
+      "source": "x:2121092676510695723",
+      "target": "x:2121103560381481456",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2595000,
+      "confidence": 1.0,
+      "weight": 7.542
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121122231690657845",
+      "source": "x:2121092676510695723",
+      "target": "x:2121122231690657845",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7047000,
+      "confidence": 1.0,
+      "weight": 7.328
+    },
+    {
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121099328173617457",
+      "source": "x:2121092676510695723",
+      "target": "x:2121099328173617457",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1586000,
+      "confidence": 1.0,
+      "weight": 7.033
+    },
+    {
+      "id": "NOTE_CITES:web:d3d3421ae28d72fb->x:2121092676510695723",
+      "source": "web:d3d3421ae28d72fb",
+      "target": "x:2121092676510695723",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 101276000,
+      "confidence": 1.0,
+      "weight": 12.501
+    },
+    {
+      "id": "NOTE_CITES:web:b8785a000ca8f940->x:2121092676510695723",
+      "source": "web:b8785a000ca8f940",
+      "target": "x:2121092676510695723",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 101276000,
+      "confidence": 1.0,
+      "weight": 12.501
+    },
+    {
+      "id": "ECHO:x:2121092676510695723->echo:x:2121092676510695723:shares",
+      "source": "x:2121092676510695723",
+      "target": "echo:x:2121092676510695723:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 220523000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:web:d3d3421ae28d72fb->echo:web:d3d3421ae28d72fb:shares",
+      "source": "web:d3d3421ae28d72fb",
+      "target": "echo:web:d3d3421ae28d72fb:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 919248000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:web:b8785a000ca8f940->echo:web:b8785a000ca8f940:shares",
+      "source": "web:b8785a000ca8f940",
+      "target": "echo:web:b8785a000ca8f940:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 1239499000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2121092676510695723->echo:x:2121092676510695723:replies",
+      "source": "x:2121092676510695723",
+      "target": "echo:x:2121092676510695723:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 33374000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2121092676510695723"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:d3d3421ae28d72fb"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:d3d3421ae28d72fb->x:2121092676510695723"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "web:b8785a000ca8f940"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:b8785a000ca8f940->x:2121092676510695723"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "x:2121047323119866005"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:b8785a000ca8f940->x:2121047323119866005"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2121095472949706874"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121095472949706874"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2121096981158506684"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121096981158506684"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2121099328173617457"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121099328173617457"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2121099825492230617"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121099825492230617"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2121100531502620784"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121100531502620784"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2121100751477076318"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121100751477076318"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2121103136899174597"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121103136899174597"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2121103560381481456"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121103560381481456"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2121104362965537094"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121104362965537094"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2121104674887717365"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121104674887717365"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2121107082909041079"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121107082909041079"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2121107454104948910"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121107454104948910"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2121108841681281332"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121108841681281332"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2121113556078956546"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121113556078956546"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2121116515047031149"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121116515047031149"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2121119608643989554"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121119608643989554"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2121121970645516395"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121121970645516395"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2121122231690657845"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2121092676510695723->x:2121122231690657845"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "x:2121122761976533237"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121122761976533237"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2121125745976053777"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121125745976053777"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2121136420702364076"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121136420702364076"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2121151744201896133"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121151744201896133"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2121166446206017792"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121166446206017792"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "x:2121198426411217345"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:d3d3421ae28d72fb->x:2121198426411217345"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2121216814491247073"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:d3d3421ae28d72fb->x:2121216814491247073"
+    },
+    {
+      "t": 57,
+      "op": "add_node",
+      "id": "echo:x:2121092676510695723:replies"
+    },
+    {
+      "t": 58,
+      "op": "add_edge",
+      "id": "ECHO:x:2121092676510695723->echo:x:2121092676510695723:replies"
+    },
+    {
+      "t": 59,
+      "op": "add_node",
+      "id": "x:2121315198451486897"
+    },
+    {
+      "t": 60,
+      "op": "add_edge",
+      "id": "QUOTES:x:2121092676510695723->x:2121315198451486897"
+    },
+    {
+      "t": 61,
+      "op": "add_node",
+      "id": "echo:x:2121092676510695723:shares"
+    },
+    {
+      "t": 62,
+      "op": "add_edge",
+      "id": "ECHO:x:2121092676510695723->echo:x:2121092676510695723:shares"
+    },
+    {
+      "t": 63,
+      "op": "add_node",
+      "id": "echo:web:d3d3421ae28d72fb:shares"
+    },
+    {
+      "t": 64,
+      "op": "add_edge",
+      "id": "ECHO:web:d3d3421ae28d72fb->echo:web:d3d3421ae28d72fb:shares"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "echo:web:b8785a000ca8f940:shares"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "ECHO:web:b8785a000ca8f940->echo:web:b8785a000ca8f940:shares"
+    }
+  ]
+}

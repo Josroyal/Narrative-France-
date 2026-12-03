@@ -1,0 +1,1655 @@
+{
+  "case": {
+    "id": "tech-001",
+    "title": "Jensen Huang: fake Trump tweet on the affair",
+    "note": {
+      "text": "The image is a parody meme, not a real tweet from Donald Trump. No such post exists on his account; his actual comments supported Jensen Huang, and the poster later called it &quot;just a meme.&quot;    https://x.com/digitalbladeca/status/2120690387790516377  https://x.com/AndrewB78004886/status/2120690344581058943  https://www.businessinsider.com/trump-reacts-jensen-huang-nvidia-alice-huang-affair-excuse-2026-11  https://news.ltn.com.tw/news/world/breakingnews/5635842  https://www.theguardian.com/technology/2026/nov/09/nvidia-jensen-huang-affair-trump-musk",
+      "created_iso": "2026-11-12T02:07:26Z",
+      "first_shown_iso": "2026-11-12T10:15:27Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2120689016198897691",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:23:56Z",
+      "created_ms": 1794446636000,
+      "title": "@elonmusk @zerohedge Indeed 😉 https://t.co/7mZVwMq9sK",
+      "text": "@elonmusk @zerohedge Indeed 😉 https://t.co/7mZVwMq9sK",
+      "author": "deba215",
+      "metrics": {
+        "likes": 982,
+        "retweets": 23,
+        "quotes": 5,
+        "replies": 29,
+        "views": 114565
+      },
+      "image": "media/x_2120689016198897691.jpg",
+      "url": "https://x.com/deba215/status/2120689016198897691",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "x:2120688743111971293",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:22:51Z",
+      "created_ms": 1794446571000,
+      "title": "@zerohedge That would be an honor",
+      "text": "@zerohedge That would be an honor",
+      "author": "elonmusk",
+      "metrics": {
+        "likes": 166310,
+        "retweets": 7975,
+        "quotes": 2469,
+        "replies": 4925,
+        "views": 10278675
+      },
+      "image": null,
+      "url": "https://x.com/elonmusk/status/2120688743111971293",
+      "has_note": false,
+      "discovery_order": 807,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120658425550135333",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T23:22:23Z",
+      "created_ms": 1794439343000,
+      "title": "Elon please hire Jensen",
+      "text": "Elon please hire Jensen",
+      "author": "zerohedge",
+      "metrics": {
+        "likes": 65340,
+        "retweets": 2166,
+        "quotes": 291,
+        "replies": 941,
+        "views": 5287982
+      },
+      "image": null,
+      "url": "https://x.com/zerohedge/status/2120658425550135333",
+      "has_note": false,
+      "discovery_order": 808,
+      "role": "patient_zero_x"
+    },
+    {
+      "id": "web:59b283a5aab908ef",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-09T00:00:00Z",
+      "created_ms": 1794182400000,
+      "title": "Trump backs Jensen Huang after Nvidia CEO confirmed his affair",
+      "text": "Trump backs Jensen Huang after Nvidia CEO confirmed his affair\n\nPresident Donald Trump backed Nvidia CEO Jensen Huang on Sunday after Huang said he had been unfaithful to his wife with a woman US intelligence reportedly suspects was a Chinese spy.\n\"I think he's an honorable guy,\" Trump told reporters on Sunday. \"I think he probably has an excuse for it. You have…",
+      "author": "businessinsider.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_59b283a5aab908ef.jpg",
+      "url": "https://www.businessinsider.com/trump-reacts-jensen-huang-nvidia-alice-huang-affair-excuse-2026-11",
+      "has_note": false,
+      "discovery_order": 809,
+      "role": "origin"
+    },
+    {
+      "id": "web:57eca47a0f474703",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-10T00:00:00Z",
+      "created_ms": 1794268800000,
+      "title": "川普與黃仁勳「臥室對話」曝光！網友惡搞間諜疑雲 連輝達晶片都成笑點 - 國際 - 自由時報電子報",
+      "text": "川普與黃仁勳「臥室對話」曝光！網友惡搞間諜疑雲 連輝達晶片都成笑點 - 國際 - 自由時報電子報\n\n川普與黃仁勳「臥室對話」曝光！網友惡搞間諜疑雲 連輝達晶片都成笑點\n社群平台X流傳一段網友虛構的川普與黃仁勳對話，將輝達晶片出口管制與緋聞疑雲寫成政治諷刺劇，截圖並被翻譯成中文在網路上流傳。（圖擷取自社群平台X） [Hashtags]\n輝達（Nvidia）執行長黃仁勳與中國女子交往、女方被指涉及間諜疑雲的事件，成為網友諷刺創作的題材。一段以美國總統川普與黃仁勳為主角的虛構電話對話，把兩人的私人風波、美中晶片競爭及關稅政策揉在一起，甚至將先進AI晶片機密寫成床笫之間的談話內容。\n社群平台X帳號「pobremillenial」近日發布這段英文諷刺劇本，並被翻譯成其他語言流傳。內容模擬川普打電話質問…",
+      "author": "news.ltn.com.tw",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_57eca47a0f474703.jpg",
+      "url": "https://news.ltn.com.tw/news/world/breakingnews/5635842",
+      "has_note": false,
+      "discovery_order": 810,
+      "role": "origin"
+    },
+    {
+      "id": "web:4f5b28778e3fbd57",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": null,
+      "created_ms": null,
+      "title": "Deleted or unavailable",
+      "text": "",
+      "author": "theguardian.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": null,
+      "url": "https://www.theguardian.com/technology/2026/nov/09/nvidia-jensen-huang-affair-trump-musk",
+      "has_note": false,
+      "discovery_order": 811,
+      "role": "origin"
+    },
+    {
+      "id": "x:2120692846798028916",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:39:09Z",
+      "created_ms": 1794447549000,
+      "title": "Elon and Jensen after Jensen joins SpaceX to run Terafab https://t.co/k28ow2hkBM",
+      "text": "Elon and Jensen after Jensen joins SpaceX to run Terafab https://t.co/k28ow2hkBM",
+      "author": "TrungTPhan",
+      "metrics": {
+        "likes": 4348,
+        "retweets": 494,
+        "quotes": 94,
+        "replies": 142,
+        "views": 365549
+      },
+      "image": null,
+      "url": "https://x.com/TrungTPhan/status/2120692846798028916",
+      "has_note": false,
+      "discovery_order": 813,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120815292255252950",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T09:45:43Z",
+      "created_ms": 1794476743000,
+      "title": "Elon Musk está dispuesto a contratar a Jensen Huang si lo despiden como CEO de NVIDIA: \"Sería un honor\"",
+      "text": "Elon Musk está dispuesto a contratar a Jensen Huang si lo despiden como CEO de NVIDIA: \"Sería un honor\"",
+      "author": "FinanzasArgy",
+      "metrics": {
+        "likes": 955,
+        "retweets": 19,
+        "quotes": 0,
+        "replies": 5,
+        "views": 30309
+      },
+      "image": null,
+      "url": "https://x.com/FinanzasArgy/status/2120815292255252950",
+      "has_note": false,
+      "discovery_order": 815,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120691498026979486",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:33:48Z",
+      "created_ms": 1794447228000,
+      "title": "Oh my God.",
+      "text": "Oh my God.\n\nWe might be so insanely back.",
+      "author": "beffjezos",
+      "metrics": {
+        "likes": 1500,
+        "retweets": 37,
+        "quotes": 5,
+        "replies": 34,
+        "views": 60015
+      },
+      "image": null,
+      "url": "https://x.com/beffjezos/status/2120691498026979486",
+      "has_note": false,
+      "discovery_order": 821,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120698071822815359",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:59:55Z",
+      "created_ms": 1794448795000,
+      "title": "On a serious note…",
+      "text": "On a serious note…\n\nIf the Nvidia board does cave to the media/government pressure and removes Jensen, Elon should 100% hire him at SpaceX as well as any employees who want to follow.",
+      "author": "Geiger_Capital",
+      "metrics": {
+        "likes": 3347,
+        "retweets": 131,
+        "quotes": 1,
+        "replies": 73,
+        "views": 83747
+      },
+      "image": null,
+      "url": "https://x.com/Geiger_Capital/status/2120698071822815359",
+      "has_note": false,
+      "discovery_order": 823,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120671984032108777",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T00:16:15Z",
+      "created_ms": 1794442575000,
+      "title": "Elon, you might have a once-in-a-generation opportunity here:",
+      "text": "Elon, you might have a once-in-a-generation opportunity here: \n\n> Hire Jensen (if NVIDIA fires him).\n> Put Jensen in charge of Terafab.\n> Give him the resources to build a world-class semiconductor powerhouse.\n> Challenge the dominance of TSMC, NVIDIA, and other semiconductor giants.\n> Accelerate Tesla’s AI, robotics, and autonomous driving ambitions.\n\nImagine Elon and Jensen building the next semiconductor empire together!\n\nThe most entertaining outcome is the most likely.",
+      "author": "Venu_7_",
+      "metrics": {
+        "likes": 14844,
+        "retweets": 803,
+        "quotes": 131,
+        "replies": 598,
+        "views": 746379
+      },
+      "image": null,
+      "url": "https://x.com/Venu_7_/status/2120671984032108777",
+      "has_note": false,
+      "discovery_order": 824,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120692915035152572",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:39:26Z",
+      "created_ms": 1794447566000,
+      "title": "If Elon hires Jensen for TeraFab it’s game over",
+      "text": "If Elon hires Jensen for TeraFab it’s game over",
+      "author": "Gfilche",
+      "metrics": {
+        "likes": 6422,
+        "retweets": 199,
+        "quotes": 15,
+        "replies": 125,
+        "views": 259483
+      },
+      "image": null,
+      "url": "https://x.com/Gfilche/status/2120692915035152572",
+      "has_note": false,
+      "discovery_order": 832,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120658823648309691",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T23:23:58Z",
+      "created_ms": 1794439438000,
+      "title": "How to add $500B to SpaceX market cap:",
+      "text": "How to add $500B to SpaceX market cap:",
+      "author": "Geiger_Capital",
+      "metrics": {
+        "likes": 4135,
+        "retweets": 177,
+        "quotes": 7,
+        "replies": 48,
+        "views": 81135
+      },
+      "image": null,
+      "url": "https://x.com/Geiger_Capital/status/2120658823648309691",
+      "has_note": false,
+      "discovery_order": 852,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120727270222356667",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T03:55:57Z",
+      "created_ms": 1794455757000,
+      "title": "They would literally fuck everyone in the office",
+      "text": "They would literally fuck everyone in the office",
+      "author": "aaalex",
+      "metrics": {
+        "likes": 1273,
+        "retweets": 17,
+        "quotes": 2,
+        "replies": 18,
+        "views": 36670
+      },
+      "image": null,
+      "url": "https://x.com/aaalex/status/2120727270222356667",
+      "has_note": false,
+      "discovery_order": 853,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120888881717612576",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T14:38:08Z",
+      "created_ms": 1794494288000,
+      "title": "It's a mistake for Nvidia to let Jensen resign.",
+      "text": "It's a mistake for Nvidia to let Jensen resign.",
+      "author": "cz_binance",
+      "metrics": {
+        "likes": 93052,
+        "retweets": 6693,
+        "quotes": 1277,
+        "replies": 5329,
+        "views": 4180683
+      },
+      "image": null,
+      "url": "https://x.com/cz_binance/status/2120888881717612576",
+      "has_note": false,
+      "discovery_order": 854,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120691875334017524",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:35:18Z",
+      "created_ms": 1794447318000,
+      "title": "Odds Jensen joins SPCX rising https://t.co/nn3py9yfhU",
+      "text": "Odds Jensen joins SPCX rising https://t.co/nn3py9yfhU",
+      "author": "zerohedge",
+      "metrics": {
+        "likes": 1187,
+        "retweets": 66,
+        "quotes": 13,
+        "replies": 73,
+        "views": 209886
+      },
+      "image": null,
+      "url": "https://x.com/zerohedge/status/2120691875334017524",
+      "has_note": false,
+      "discovery_order": 858,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121221185623171450",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T12:38:35Z",
+      "created_ms": 1794573515000,
+      "title": "Why would Jensen work for Elon?",
+      "text": "Why would Jensen work for Elon? \n\nWhen he can supply Elon. Raise billions overnight, poach Nvidia’s best engineers (which looks like will happily leave), and build a new chip giant.\n\nAnd here’s the real chokepoint: TSMC.\n\nImagine Jensen offers Morris Chang a stake in his new company. What if TSMC starts prioritizing Jensen over Nvidia?\n\nNvidia might have just created its own worst nightmare.",
+      "author": "Zac_labs",
+      "metrics": {
+        "likes": 3822,
+        "retweets": 131,
+        "quotes": 16,
+        "replies": 86,
+        "views": 217960
+      },
+      "image": null,
+      "url": "https://x.com/Zac_labs/status/2121221185623171450",
+      "has_note": false,
+      "discovery_order": 875,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2119762235702854133",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-09T12:01:14Z",
+      "created_ms": 1794225674000,
+      "title": "@elonmusk He probably has an excuse for it. That is what Trump thinks anyways :)",
+      "text": "@elonmusk He probably has an excuse for it. That is what Trump thinks anyways :)\n\nhttps://t.co/6ui3pRRJHr",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 3,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 76
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2119762235702854133",
+      "has_note": false,
+      "discovery_order": 887,
+      "role": "bridge"
+    },
+    {
+      "id": "x:2120694227554500819",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:44:39Z",
+      "created_ms": 1794447879000,
+      "title": "@elonmusk @zerohedge Cool. Elon can learn from Jensen how to make chips, and Jensen can learn from Elon how to have lots of kids without ge…",
+      "text": "@elonmusk @zerohedge Cool. Elon can learn from Jensen how to make chips, and Jensen can learn from Elon how to have lots of kids without getting into trouble 😊",
+      "author": "TreyHODL_TSLA",
+      "metrics": {
+        "likes": 9224,
+        "retweets": 174,
+        "quotes": 43,
+        "replies": 139,
+        "views": 807624
+      },
+      "image": null,
+      "url": "https://x.com/TreyHODL_TSLA/status/2120694227554500819",
+      "has_note": false,
+      "discovery_order": 913,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120692473869574456",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:37:40Z",
+      "created_ms": 1794447460000,
+      "title": "@elonmusk @zerohedge https://t.co/7oVMn8sIbq",
+      "text": "@elonmusk @zerohedge https://t.co/7oVMn8sIbq",
+      "author": "TalkMoreToday",
+      "metrics": {
+        "likes": 3839,
+        "retweets": 108,
+        "quotes": 9,
+        "replies": 24,
+        "views": 331470
+      },
+      "image": null,
+      "url": "https://x.com/TalkMoreToday/status/2120692473869574456",
+      "has_note": false,
+      "discovery_order": 914,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120689819793911884",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:27:08Z",
+      "created_ms": 1794446828000,
+      "title": "@elonmusk @zerohedge dream team https://t.co/1txcrUgU33",
+      "text": "@elonmusk @zerohedge dream team https://t.co/1txcrUgU33",
+      "author": "thesoragirls",
+      "metrics": {
+        "likes": 2597,
+        "retweets": 48,
+        "quotes": 1,
+        "replies": 13,
+        "views": 213526
+      },
+      "image": null,
+      "url": "https://x.com/thesoragirls/status/2120689819793911884",
+      "has_note": false,
+      "discovery_order": 915,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120702369855946835",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T02:17:00Z",
+      "created_ms": 1794449820000,
+      "title": "@elonmusk @zerohedge Let that sink in. https://t.co/JNj3swejcz",
+      "text": "@elonmusk @zerohedge Let that sink in. https://t.co/JNj3swejcz",
+      "author": "adamdoyle",
+      "metrics": {
+        "likes": 2208,
+        "retweets": 55,
+        "quotes": 1,
+        "replies": 12,
+        "views": 250815
+      },
+      "image": null,
+      "url": "https://x.com/adamdoyle/status/2120702369855946835",
+      "has_note": false,
+      "discovery_order": 916,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120706979438186840",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T02:35:19Z",
+      "created_ms": 1794450919000,
+      "title": "@elonmusk @biancoresearch @zerohedge Marco is standing by https://t.co/bVyUFEk7Sm",
+      "text": "@elonmusk @biancoresearch @zerohedge Marco is standing by https://t.co/bVyUFEk7Sm",
+      "author": "covfefe_is",
+      "metrics": {
+        "likes": 1898,
+        "retweets": 62,
+        "quotes": 12,
+        "replies": 28,
+        "views": 248192
+      },
+      "image": null,
+      "url": "https://x.com/covfefe_is/status/2120706979438186840",
+      "has_note": false,
+      "discovery_order": 917,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120695100338770429",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:48:07Z",
+      "created_ms": 1794448087000,
+      "title": "@elonmusk @zerohedge man that would be an insane power shift",
+      "text": "@elonmusk @zerohedge man that would be an insane power shift",
+      "author": "BillyM2k",
+      "metrics": {
+        "likes": 1740,
+        "retweets": 27,
+        "quotes": 0,
+        "replies": 22,
+        "views": 121081
+      },
+      "image": null,
+      "url": "https://x.com/BillyM2k/status/2120695100338770429",
+      "has_note": false,
+      "discovery_order": 918,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120691543262548136",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:33:59Z",
+      "created_ms": 1794447239000,
+      "title": "@elonmusk @zerohedge Omgggg",
+      "text": "@elonmusk @zerohedge Omgggg",
+      "author": "beffjezos",
+      "metrics": {
+        "likes": 1355,
+        "retweets": 15,
+        "quotes": 0,
+        "replies": 13,
+        "views": 93917
+      },
+      "image": null,
+      "url": "https://x.com/beffjezos/status/2120691543262548136",
+      "has_note": false,
+      "discovery_order": 919,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120695680008409218",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:50:25Z",
+      "created_ms": 1794448225000,
+      "title": "@elonmusk @zerohedge https://t.co/RKnxnurXvb",
+      "text": "@elonmusk @zerohedge https://t.co/RKnxnurXvb",
+      "author": "kellyocornell",
+      "metrics": {
+        "likes": 1348,
+        "retweets": 33,
+        "quotes": 3,
+        "replies": 32,
+        "views": 207281
+      },
+      "image": null,
+      "url": "https://x.com/kellyocornell/status/2120695680008409218",
+      "has_note": false,
+      "discovery_order": 920,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120688910204358710",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:23:31Z",
+      "created_ms": 1794446611000,
+      "title": "@elonmusk @zerohedge This would be the greatest duo in tech ever 😎🔥 https://t.co/aw3vF8u9I1",
+      "text": "@elonmusk @zerohedge This would be the greatest duo in tech ever 😎🔥 https://t.co/aw3vF8u9I1",
+      "author": "AdamLowisz",
+      "metrics": {
+        "likes": 948,
+        "retweets": 43,
+        "quotes": 2,
+        "replies": 15,
+        "views": 73617
+      },
+      "image": null,
+      "url": "https://x.com/AdamLowisz/status/2120688910204358710",
+      "has_note": false,
+      "discovery_order": 921,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120700958669963382",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T02:11:23Z",
+      "created_ms": 1794449483000,
+      "title": "@elonmusk @zerohedge https://t.co/fp8vA1xPCw",
+      "text": "@elonmusk @zerohedge https://t.co/fp8vA1xPCw",
+      "author": "zedsolar123",
+      "metrics": {
+        "likes": 1100,
+        "retweets": 18,
+        "quotes": 5,
+        "replies": 4,
+        "views": 159301
+      },
+      "image": null,
+      "url": "https://x.com/zedsolar123/status/2120700958669963382",
+      "has_note": false,
+      "discovery_order": 922,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120714880676463043",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T03:06:43Z",
+      "created_ms": 1794452803000,
+      "title": "@elonmusk @zerohedge Elon Please Buy Texas https://t.co/IbhhHDV84l",
+      "text": "@elonmusk @zerohedge Elon Please Buy Texas https://t.co/IbhhHDV84l",
+      "author": "Bluestown901",
+      "metrics": {
+        "likes": 1077,
+        "retweets": 45,
+        "quotes": 5,
+        "replies": 22,
+        "views": 94969
+      },
+      "image": null,
+      "url": "https://x.com/Bluestown901/status/2120714880676463043",
+      "has_note": false,
+      "discovery_order": 923,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120689808163176669",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:27:05Z",
+      "created_ms": 1794446825000,
+      "title": "@elonmusk @zerohedge https://t.co/o6gYyN0FrZ",
+      "text": "@elonmusk @zerohedge https://t.co/o6gYyN0FrZ",
+      "author": "D_forDegen",
+      "metrics": {
+        "likes": 1013,
+        "retweets": 22,
+        "quotes": 2,
+        "replies": 12,
+        "views": 133644
+      },
+      "image": null,
+      "url": "https://x.com/D_forDegen/status/2120689808163176669",
+      "has_note": false,
+      "discovery_order": 924,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120660032421560661",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T23:28:46Z",
+      "created_ms": 1794439726000,
+      "title": "@zerohedge Imagine Elon hires Jensen for Terafab",
+      "text": "@zerohedge Imagine Elon hires Jensen for Terafab",
+      "author": "nothingburger89",
+      "metrics": {
+        "likes": 1055,
+        "retweets": 12,
+        "quotes": 4,
+        "replies": 18,
+        "views": 109654
+      },
+      "image": null,
+      "url": "https://x.com/nothingburger89/status/2120660032421560661",
+      "has_note": false,
+      "discovery_order": 927,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120664266118398417",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T23:45:35Z",
+      "created_ms": 1794440735000,
+      "title": "@zerohedge Bro help bro https://t.co/ITsnjdb28w",
+      "text": "@zerohedge Bro help bro https://t.co/ITsnjdb28w",
+      "author": "BogusThought",
+      "metrics": {
+        "likes": 1053,
+        "retweets": 11,
+        "quotes": 1,
+        "replies": 3,
+        "views": 118910
+      },
+      "image": null,
+      "url": "https://x.com/BogusThought/status/2120664266118398417",
+      "has_note": false,
+      "discovery_order": 928,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2120689016198897691:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:39:51Z",
+      "created_ms": 1794447591000,
+      "title": "+1 shares",
+      "text": "+1 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120688743111971293:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-23T01:53:48Z",
+      "created_ms": 1795398828000,
+      "title": "+33 shares",
+      "text": "+33 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 33,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120671984032108777:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:37:42Z",
+      "created_ms": 1794447462000,
+      "title": "+1 replies",
+      "text": "+1 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120658425550135333:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-29T21:39:00Z",
+      "created_ms": 1795988340000,
+      "title": "+29 shares",
+      "text": "+29 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 29,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120888881717612576:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T01:42:01Z",
+      "created_ms": 1794534121000,
+      "title": "+1 replies",
+      "text": "+1 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120689016198897691:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T03:01:30Z",
+      "created_ms": 1794538890000,
+      "title": "+25 replies",
+      "text": "+25 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 25,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120688743111971293:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T01:27:45Z",
+      "created_ms": 1794446865000,
+      "title": "+2 replies",
+      "text": "+2 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 2,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120658425550135333:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-12T16:03:41Z",
+      "created_ms": 1794499421000,
+      "title": "+12 replies",
+      "text": "+12 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 12,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120689016198897691",
+      "source": "x:2120688743111971293",
+      "target": "x:2120689016198897691",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 65000,
+      "confidence": 1.0,
+      "weight": 9.146
+    },
+    {
+      "id": "REPLIES_TO:x:2120658425550135333->x:2120688743111971293",
+      "source": "x:2120658425550135333",
+      "target": "x:2120688743111971293",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7228000,
+      "confidence": 1.0,
+      "weight": 14.868
+    },
+    {
+      "id": "QUOTES:x:2120688743111971293->x:2120692846798028916",
+      "source": "x:2120688743111971293",
+      "target": "x:2120692846798028916",
+      "type": "QUOTES",
+      "delta_t_ms": 978000,
+      "confidence": 1.0,
+      "weight": 10.997
+    },
+    {
+      "id": "QUOTES:x:2120688743111971293->x:2120815292255252950",
+      "source": "x:2120688743111971293",
+      "target": "x:2120815292255252950",
+      "type": "QUOTES",
+      "delta_t_ms": 30172000,
+      "confidence": 1.0,
+      "weight": 9.092
+    },
+    {
+      "id": "QUOTES:x:2120688743111971293->x:2120691498026979486",
+      "source": "x:2120688743111971293",
+      "target": "x:2120691498026979486",
+      "type": "QUOTES",
+      "delta_t_ms": 657000,
+      "confidence": 1.0,
+      "weight": 9.609
+    },
+    {
+      "id": "QUOTES:x:2120688743111971293->x:2120698071822815359",
+      "source": "x:2120688743111971293",
+      "target": "x:2120698071822815359",
+      "type": "QUOTES",
+      "delta_t_ms": 2224000,
+      "confidence": 1.0,
+      "weight": 10.512
+    },
+    {
+      "id": "QUOTES:x:2120688743111971293->x:2120692915035152572",
+      "source": "x:2120688743111971293",
+      "target": "x:2120692915035152572",
+      "type": "QUOTES",
+      "delta_t_ms": 995000,
+      "confidence": 1.0,
+      "weight": 11.218
+    },
+    {
+      "id": "QUOTES:x:2120658425550135333->x:2120658823648309691",
+      "source": "x:2120658425550135333",
+      "target": "x:2120658823648309691",
+      "type": "QUOTES",
+      "delta_t_ms": 95000,
+      "confidence": 1.0,
+      "weight": 10.756
+    },
+    {
+      "id": "QUOTES:x:2120658425550135333->x:2120727270222356667",
+      "source": "x:2120658425550135333",
+      "target": "x:2120727270222356667",
+      "type": "QUOTES",
+      "delta_t_ms": 16414000,
+      "confidence": 1.0,
+      "weight": 9.399
+    },
+    {
+      "id": "QUOTES:x:2120658425550135333->x:2120691875334017524",
+      "source": "x:2120658425550135333",
+      "target": "x:2120691875334017524",
+      "type": "QUOTES",
+      "delta_t_ms": 7975000,
+      "confidence": 1.0,
+      "weight": 9.436
+    },
+    {
+      "id": "QUOTES:x:2120658425550135333->x:2121221185623171450",
+      "source": "x:2120658425550135333",
+      "target": "x:2121221185623171450",
+      "type": "QUOTES",
+      "delta_t_ms": 134172000,
+      "confidence": 1.0,
+      "weight": 10.659
+    },
+    {
+      "id": "CITES_SOURCE:web:59b283a5aab908ef->x:2119762235702854133",
+      "source": "web:59b283a5aab908ef",
+      "target": "x:2119762235702854133",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 43274000,
+      "confidence": 1.0,
+      "weight": 3.025
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120694227554500819",
+      "source": "x:2120688743111971293",
+      "target": "x:2120694227554500819",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1308000,
+      "confidence": 1.0,
+      "weight": 11.598
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120692473869574456",
+      "source": "x:2120688743111971293",
+      "target": "x:2120692473869574456",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 889000,
+      "confidence": 1.0,
+      "weight": 10.646
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120689819793911884",
+      "source": "x:2120688743111971293",
+      "target": "x:2120689819793911884",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 257000,
+      "confidence": 1.0,
+      "weight": 10.19
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120702369855946835",
+      "source": "x:2120688743111971293",
+      "target": "x:2120702369855946835",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 3249000,
+      "confidence": 1.0,
+      "weight": 10.025
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120706979438186840",
+      "source": "x:2120688743111971293",
+      "target": "x:2120706979438186840",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4348000,
+      "confidence": 1.0,
+      "weight": 9.893
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120695100338770429",
+      "source": "x:2120688743111971293",
+      "target": "x:2120695100338770429",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1516000,
+      "confidence": 1.0,
+      "weight": 9.742
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120691543262548136",
+      "source": "x:2120688743111971293",
+      "target": "x:2120691543262548136",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 668000,
+      "confidence": 1.0,
+      "weight": 9.458
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120695680008409218",
+      "source": "x:2120688743111971293",
+      "target": "x:2120695680008409218",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1654000,
+      "confidence": 1.0,
+      "weight": 9.487
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120688910204358710",
+      "source": "x:2120688743111971293",
+      "target": "x:2120688910204358710",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 40000,
+      "confidence": 1.0,
+      "weight": 9.143
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120700958669963382",
+      "source": "x:2120688743111971293",
+      "target": "x:2120700958669963382",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 2912000,
+      "confidence": 1.0,
+      "weight": 9.254
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120714880676463043",
+      "source": "x:2120688743111971293",
+      "target": "x:2120714880676463043",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 6232000,
+      "confidence": 1.0,
+      "weight": 9.283
+    },
+    {
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120689808163176669",
+      "source": "x:2120688743111971293",
+      "target": "x:2120689808163176669",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 254000,
+      "confidence": 1.0,
+      "weight": 9.167
+    },
+    {
+      "id": "REPLIES_TO:x:2120658425550135333->x:2120660032421560661",
+      "source": "x:2120658425550135333",
+      "target": "x:2120660032421560661",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 383000,
+      "confidence": 1.0,
+      "weight": 9.195
+    },
+    {
+      "id": "REPLIES_TO:x:2120658425550135333->x:2120664266118398417",
+      "source": "x:2120658425550135333",
+      "target": "x:2120664266118398417",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1392000,
+      "confidence": 1.0,
+      "weight": 9.182
+    },
+    {
+      "id": "NOTE_CITES:web:59b283a5aab908ef->x:2120689016198897691",
+      "source": "web:59b283a5aab908ef",
+      "target": "x:2120689016198897691",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 264236000,
+      "confidence": 1.0,
+      "weight": 9.146
+    },
+    {
+      "id": "NOTE_CITES:web:57eca47a0f474703->x:2120689016198897691",
+      "source": "web:57eca47a0f474703",
+      "target": "x:2120689016198897691",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 177836000,
+      "confidence": 1.0,
+      "weight": 9.146
+    },
+    {
+      "id": "NOTE_CITES:web:4f5b28778e3fbd57->x:2120689016198897691",
+      "source": "web:4f5b28778e3fbd57",
+      "target": "x:2120689016198897691",
+      "type": "NOTE_CITES",
+      "delta_t_ms": null,
+      "confidence": 1.0,
+      "weight": 9.146
+    },
+    {
+      "id": "ECHO:x:2120689016198897691->echo:x:2120689016198897691:shares",
+      "source": "x:2120689016198897691",
+      "target": "echo:x:2120689016198897691:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 955000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120688743111971293->echo:x:2120688743111971293:shares",
+      "source": "x:2120688743111971293",
+      "target": "echo:x:2120688743111971293:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 952257000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120671984032108777->echo:x:2120671984032108777:replies",
+      "source": "x:2120671984032108777",
+      "target": "echo:x:2120671984032108777:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 4887000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120658425550135333->echo:x:2120658425550135333:shares",
+      "source": "x:2120658425550135333",
+      "target": "echo:x:2120658425550135333:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 1548997000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120888881717612576->echo:x:2120888881717612576:replies",
+      "source": "x:2120888881717612576",
+      "target": "echo:x:2120888881717612576:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 39833000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120689016198897691->echo:x:2120689016198897691:replies",
+      "source": "x:2120689016198897691",
+      "target": "echo:x:2120689016198897691:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 92254000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120688743111971293->echo:x:2120688743111971293:replies",
+      "source": "x:2120688743111971293",
+      "target": "echo:x:2120688743111971293:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 294000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120658425550135333->echo:x:2120658425550135333:replies",
+      "source": "x:2120658425550135333",
+      "target": "echo:x:2120658425550135333:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 60078000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2120689016198897691"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "x:2120688743111971293"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120689016198897691"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "x:2120658425550135333"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120658425550135333->x:2120688743111971293"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "web:59b283a5aab908ef"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:59b283a5aab908ef->x:2120689016198897691"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "web:57eca47a0f474703"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:57eca47a0f474703->x:2120689016198897691"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "web:4f5b28778e3fbd57"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:4f5b28778e3fbd57->x:2120689016198897691"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2119762235702854133"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "CITES_SOURCE:web:59b283a5aab908ef->x:2119762235702854133"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2120658823648309691"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120658425550135333->x:2120658823648309691"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2120660032421560661"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120658425550135333->x:2120660032421560661"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2120664266118398417"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120658425550135333->x:2120664266118398417"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2120671984032108777"
+    },
+    {
+      "t": 20,
+      "op": "add_node",
+      "id": "x:2120688910204358710"
+    },
+    {
+      "t": 21,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120688910204358710"
+    },
+    {
+      "t": 22,
+      "op": "add_node",
+      "id": "x:2120689808163176669"
+    },
+    {
+      "t": 23,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120689808163176669"
+    },
+    {
+      "t": 24,
+      "op": "add_node",
+      "id": "x:2120689819793911884"
+    },
+    {
+      "t": 25,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120689819793911884"
+    },
+    {
+      "t": 26,
+      "op": "add_node",
+      "id": "echo:x:2120688743111971293:replies"
+    },
+    {
+      "t": 27,
+      "op": "add_edge",
+      "id": "ECHO:x:2120688743111971293->echo:x:2120688743111971293:replies"
+    },
+    {
+      "t": 28,
+      "op": "add_node",
+      "id": "x:2120691498026979486"
+    },
+    {
+      "t": 29,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120688743111971293->x:2120691498026979486"
+    },
+    {
+      "t": 30,
+      "op": "add_node",
+      "id": "x:2120691543262548136"
+    },
+    {
+      "t": 31,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120691543262548136"
+    },
+    {
+      "t": 32,
+      "op": "add_node",
+      "id": "x:2120691875334017524"
+    },
+    {
+      "t": 33,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120658425550135333->x:2120691875334017524"
+    },
+    {
+      "t": 34,
+      "op": "add_node",
+      "id": "x:2120692473869574456"
+    },
+    {
+      "t": 35,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120692473869574456"
+    },
+    {
+      "t": 36,
+      "op": "add_node",
+      "id": "echo:x:2120671984032108777:replies"
+    },
+    {
+      "t": 37,
+      "op": "add_edge",
+      "id": "ECHO:x:2120671984032108777->echo:x:2120671984032108777:replies"
+    },
+    {
+      "t": 38,
+      "op": "add_node",
+      "id": "x:2120692846798028916"
+    },
+    {
+      "t": 39,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120688743111971293->x:2120692846798028916"
+    },
+    {
+      "t": 40,
+      "op": "add_node",
+      "id": "x:2120692915035152572"
+    },
+    {
+      "t": 41,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120688743111971293->x:2120692915035152572"
+    },
+    {
+      "t": 42,
+      "op": "add_node",
+      "id": "echo:x:2120689016198897691:shares"
+    },
+    {
+      "t": 43,
+      "op": "add_edge",
+      "id": "ECHO:x:2120689016198897691->echo:x:2120689016198897691:shares"
+    },
+    {
+      "t": 44,
+      "op": "add_node",
+      "id": "x:2120694227554500819"
+    },
+    {
+      "t": 45,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120694227554500819"
+    },
+    {
+      "t": 46,
+      "op": "add_node",
+      "id": "x:2120695100338770429"
+    },
+    {
+      "t": 47,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120695100338770429"
+    },
+    {
+      "t": 48,
+      "op": "add_node",
+      "id": "x:2120695680008409218"
+    },
+    {
+      "t": 49,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120695680008409218"
+    },
+    {
+      "t": 50,
+      "op": "add_node",
+      "id": "x:2120698071822815359"
+    },
+    {
+      "t": 51,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120688743111971293->x:2120698071822815359"
+    },
+    {
+      "t": 52,
+      "op": "add_node",
+      "id": "x:2120700958669963382"
+    },
+    {
+      "t": 53,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120700958669963382"
+    },
+    {
+      "t": 54,
+      "op": "add_node",
+      "id": "x:2120702369855946835"
+    },
+    {
+      "t": 55,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120702369855946835"
+    },
+    {
+      "t": 56,
+      "op": "add_node",
+      "id": "x:2120706979438186840"
+    },
+    {
+      "t": 57,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120706979438186840"
+    },
+    {
+      "t": 58,
+      "op": "add_node",
+      "id": "x:2120714880676463043"
+    },
+    {
+      "t": 59,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120688743111971293->x:2120714880676463043"
+    },
+    {
+      "t": 60,
+      "op": "add_node",
+      "id": "x:2120727270222356667"
+    },
+    {
+      "t": 61,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120658425550135333->x:2120727270222356667"
+    },
+    {
+      "t": 62,
+      "op": "add_node",
+      "id": "x:2120815292255252950"
+    },
+    {
+      "t": 63,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120688743111971293->x:2120815292255252950"
+    },
+    {
+      "t": 64,
+      "op": "add_node",
+      "id": "x:2120888881717612576"
+    },
+    {
+      "t": 65,
+      "op": "add_node",
+      "id": "echo:x:2120658425550135333:replies"
+    },
+    {
+      "t": 66,
+      "op": "add_edge",
+      "id": "ECHO:x:2120658425550135333->echo:x:2120658425550135333:replies"
+    },
+    {
+      "t": 67,
+      "op": "add_node",
+      "id": "echo:x:2120888881717612576:replies"
+    },
+    {
+      "t": 68,
+      "op": "add_edge",
+      "id": "ECHO:x:2120888881717612576->echo:x:2120888881717612576:replies"
+    },
+    {
+      "t": 69,
+      "op": "add_node",
+      "id": "echo:x:2120689016198897691:replies"
+    },
+    {
+      "t": 70,
+      "op": "add_edge",
+      "id": "ECHO:x:2120689016198897691->echo:x:2120689016198897691:replies"
+    },
+    {
+      "t": 71,
+      "op": "add_node",
+      "id": "x:2121221185623171450"
+    },
+    {
+      "t": 72,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120658425550135333->x:2121221185623171450"
+    },
+    {
+      "t": 73,
+      "op": "add_node",
+      "id": "echo:x:2120688743111971293:shares"
+    },
+    {
+      "t": 74,
+      "op": "add_edge",
+      "id": "ECHO:x:2120688743111971293->echo:x:2120688743111971293:shares"
+    },
+    {
+      "t": 75,
+      "op": "add_node",
+      "id": "echo:x:2120658425550135333:shares"
+    },
+    {
+      "t": 76,
+      "op": "add_edge",
+      "id": "ECHO:x:2120658425550135333->echo:x:2120658425550135333:shares"
+    }
+  ]
+}

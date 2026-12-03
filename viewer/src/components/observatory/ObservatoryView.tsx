@@ -8,7 +8,7 @@ import type { CaseGraph } from '../../types';
 import { fmtMs } from '../routemap/format';
 import { assetUrl } from '../../assetUrl';
 import { ObservatoryHome } from './ObservatoryHome';
-import { CATEGORIES } from './categories';
+import { CATEGORIES, categoryOfCase } from './categories';
 import { useT } from '../../i18n/i18n';
 import { Title } from '../../i18n/PostTranslation';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
@@ -108,8 +108,8 @@ export function ObservatoryView({
   }, [open]);
 
   const topics = useMemo(
-    () => (category.live ? [...cases].sort((a, b) => (b.seedMs ?? 0) - (a.seedMs ?? 0)) : []),
-    [cases, category.live]
+    () => (category.live ? cases.filter((c) => categoryOfCase(c.id) === category.id).sort((a, b) => (b.seedMs ?? 0) - (a.seedMs ?? 0)) : []),
+    [cases, category.id, category.live]
   );
 
   if (home) {

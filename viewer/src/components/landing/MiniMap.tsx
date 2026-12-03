@@ -61,9 +61,9 @@ export function MiniMap({ model, focus, className = '' }: { model: EcoModel; foc
           <g key={`p:${h.id}`} transform={`translate(${h.pin.x},${h.pin.y - 26})`} className={`mm-pin ${focus && h.id !== focus ? 'dim' : ''}`}>
             <circle r={22} fill="#fff" stroke="#1C1C1C" strokeWidth={3} />
             {k.image && <image href={assetUrl(k.image)} x={-20} y={-20} width={40} height={40} preserveAspectRatio="xMidYMid slice" clipPath={`url(#mm-clip-${k.id})`} />}
-            <rect x={-15} y={18} width={30} height={18} rx={3} fill="#1C1C1C" />
+            <rect x={-15} y={18} width={30} height={18} rx={3} fill={k.category === 'tech' ? '#1D4ED8' : '#1C1C1C'} />
             <text y={31.5} textAnchor="middle" className="mm-badge">
-              {k.id.replace('fr-', '')}
+              {k.id.startsWith('tech-') ? `T${Number(k.id.slice(5))}` : k.id.replace('fr-', '')}
             </text>
           </g>
         );
