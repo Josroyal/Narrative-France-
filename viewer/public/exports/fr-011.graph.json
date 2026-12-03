@@ -44,10 +44,10 @@
       "author": "PorcherThomas",
       "metrics": {
         "likes": 54,
-        "retweets": 0,
-        "quotes": 0,
+        "retweets": 6,
+        "quotes": 7,
         "replies": 7,
-        "views": 0
+        "views": 36849
       },
       "image": null,
       "url": "https://x.com/PorcherThomas/status/2113358752019558750",
@@ -947,7 +947,7 @@
       "type": "REPLIES_TO",
       "delta_t_ms": 1000,
       "confidence": 1.0,
-      "weight": 5.908
+      "weight": 6.425
     },
     {
       "id": "REPLIES_TO:x:2113358746860884268->x:2113358750115635242",

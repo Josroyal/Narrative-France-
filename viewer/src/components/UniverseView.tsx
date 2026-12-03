@@ -1317,10 +1317,25 @@ export function UniverseView({
                 }}
               >
                 <g className="eco-pin-body">
-                  <text y={-74} textAnchor="middle" className="eco-pin-title">
+                  <text y={-76} textAnchor="middle" className="eco-pin-title">
                     {short(titleOf(c.title), 30)}
                   </text>
                   <g transform="translate(0,-40)">
+                    {c.views > 0 && (() => {
+                      const haloR = Math.min(40, 28 + Math.max(0, Math.log10(c.views) - 4.5) * 5.5);
+                      const hot = c.views >= 500_000 || Boolean(c.cutFrom);
+                      return (
+                        <circle
+                          r={haloR}
+                          fill={hot ? '#D7261E' : '#1C1C1C'}
+                          fillOpacity={hot ? 0.10 : 0.05}
+                          stroke={hot ? '#D7261E' : '#1C1C1C'}
+                          strokeOpacity={hot ? 0.34 : 0.20}
+                          strokeWidth={1.5}
+                          pointerEvents="none"
+                        />
+                      );
+                    })()}
                     <circle r={26} fill="#fff" stroke="#1C1C1C" strokeWidth={3} />
                     {c.image && <image href={assetUrl(c.image)} x={-24} y={-24} width={48} height={48} preserveAspectRatio="xMidYMid slice" clipPath={`url(#eco-clip-${c.id})`} />}
                     {c.cutFrom && (
@@ -1332,6 +1347,11 @@ export function UniverseView({
                       </g>
                     )}
                   </g>
+                  {(c.views > 0 || c.correctionMs != null) && (
+                    <text y={-1} textAnchor="middle" className="eco-pin-sub">
+                      {[c.views > 0 ? viewsText(c.views) : '', c.correctionMs != null ? formatGap(c.correctionMs) : ''].filter(Boolean).join(' · ')}
+                    </text>
+                  )}
                 </g>
               </g>
             ))}
@@ -1432,8 +1452,34 @@ export function UniverseView({
                     <h3>
                       <Title text={focusCase.title} />
                     </h3>
+                    {(focusCase.views > 0 || focusCase.interactions > 0) && (
+                      <div className="gv-metrics">
+                        {focusCase.views > focusCase.seedMetrics.views && focusCase.seedMetrics.views > 0 ? (
+                          <span>
+                            <b>{viewsText(focusCase.views)}</b> {t('combined views')}{' '}
+                            {t('({n} on noted post)', { n: viewsText(focusCase.seedMetrics.views) })}
+                          </span>
+                        ) : focusCase.views > 0 ? (
+                          <span><b>{viewsText(focusCase.views)}</b> {t('views')}</span>
+                        ) : null}
+                        {focusCase.seedMetrics.retweets > 0 && (
+                          <span><b>{viewsText(focusCase.seedMetrics.retweets)}</b> {t('reposts')}</span>
+                        )}
+                        {focusCase.seedMetrics.quotes > 0 && (
+                          <span><b>{viewsText(focusCase.seedMetrics.quotes)}</b> {t('quotes')}</span>
+                        )}
+                        {focusCase.seedMetrics.replies > 0 && (
+                          <span><b>{viewsText(focusCase.seedMetrics.replies)}</b> {t('replies')}</span>
+                        )}
+                        {focusCase.seedMetrics.likes > 0 && (
+                          <span><b>{viewsText(focusCase.seedMetrics.likes)}</b> {t('likes')}</span>
+                        )}
+                      </div>
+                    )}
                     <p className="gv-meta">
                       {focusCase.correctionMs != null ? t('Spread for {t} before a Community Note appeared', { t: formatGap(focusCase.correctionMs) }) : t('{n} accounts and sources', { n: focusCase.nodeCount })}
+                      {' · '}
+                      {t('{n} mapped accounts & sources', { n: focusCase.nodeCount })}
                     </p>
                     <p className="gv-note">
                       <b>{t('COMMUNITY NOTE')}</b> <Title text={focusCase.route.noteText} />

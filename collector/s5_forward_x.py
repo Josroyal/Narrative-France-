@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import random
 import sqlite3
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 from collector import ROOT_DIR, load_config, resolve_path
@@ -72,6 +72,124 @@ def _twscrape_tweet_to_dict(tweet: Any) -> Dict[str, Any]:
     return json.loads(json.dumps(tweet, default=str))
 
 
+def _extract_twscrape_metrics(tdict: Dict[str, Any]) -> Dict[str, int]:
+    """Extract normalized engagement metrics from a twscrape tweet dict."""
+    return {
+        "likes": int(tdict.get("likeCount") or tdict.get("favorite_count") or 0),
+        "retweets": int(tdict.get("retweetCount") or tdict.get("retweet_count") or 0),
+        "quotes": int(tdict.get("quoteCount") or tdict.get("quote_count") or 0),
+        "replies": int(tdict.get("replyCount") or tdict.get("conversation_count") or 0),
+        "views": int(tdict.get("viewCount") or tdict.get("views") or 0),
+    }
+
+
+def _enrich_quoted_post_and_actor(
+    conn: sqlite3.Connection,
+    quoted_tweet: Dict[str, Any],
+    case_id: Optional[str],
+    raw_ref: Optional[str] = None,
+) -> Tuple[bool, bool]:
+    """Backfill missing metrics and actor follower metadata on an existing post from a twscrape tweet dict."""
+    if not isinstance(quoted_tweet, dict):
+        return False, False
+    qid = str(quoted_tweet.get("id") or quoted_tweet.get("id_str") or "")
+    if not qid:
+        return False, False
+    post_id = f"x:{qid}"
+    post = get_post(conn, post_id)
+    if not post or (case_id is not None and post.get("case_id") != case_id):
+        return False, False
+
+    post_updated = False
+    existing_metrics = json.loads(post.get("metrics_json") or "{}")
+    if existing_metrics.get("status") != "missing":
+        new_metrics = _extract_twscrape_metrics(quoted_tweet)
+        merged = {
+            k: max(int(existing_metrics.get(k) or 0), int(new_metrics.get(k) or 0))
+            for k in ("likes", "retweets", "quotes", "replies", "views")
+        }
+        if any(merged[k] != int(existing_metrics.get(k) or 0) for k in merged):
+            conn.execute(
+                "UPDATE posts SET metrics_json = ? WHERE post_id = ?",
+                (json.dumps(merged, ensure_ascii=False), post_id),
+            )
+            post_updated = True
+
+    actor_updated = False
+    actor_id = post.get("actor_id")
+    qu = quoted_tweet.get("user") or {}
+    if actor_id and isinstance(qu, dict):
+        actor = conn.execute("SELECT * FROM actors WHERE actor_id = ?", (actor_id,)).fetchone()
+        if actor:
+            followers = qu.get("followersCount")
+            if followers is None:
+                followers = qu.get("followers_count")
+            cfg = load_config()
+            threshold = int(cfg["export"]["private_account_follower_threshold"])
+            old_followers = actor["followers"]
+            new_followers = (
+                max(int(old_followers or 0), int(followers))
+                if followers is not None
+                else old_followers
+            )
+            is_public = 1 if (
+                actor["is_media_or_public"]
+                or (new_followers is not None and int(new_followers) >= threshold)
+                or qu.get("verified")
+                or qu.get("blue")
+            ) else 0
+            if new_followers != old_followers or is_public != int(actor["is_media_or_public"] or 0):
+                conn.execute(
+                    "UPDATE actors SET followers = ?, is_media_or_public = ? WHERE actor_id = ?",
+                    (new_followers, is_public, actor_id),
+                )
+                actor_updated = True
+
+    if post_updated or actor_updated:
+        conn.commit()
+    return post_updated, actor_updated
+
+
+def backfill_metrics_from_raw(
+    conn: sqlite3.Connection,
+    raw_dir: Optional[Path] = None,
+) -> Tuple[int, int]:
+    """Re-scan cached twscrape JSONs on disk to backfill metrics and followers on existing posts/actors."""
+    if raw_dir is None:
+        cfg = load_config()
+        raw_dir = resolve_path(cfg["paths"]["raw_dir"])
+
+    updated_posts = 0
+    updated_actors = 0
+    for kind in ("twscrape_search", "twscrape_detail"):
+        folder = raw_dir / kind
+        if not folder.exists():
+            continue
+        for json_path in sorted(folder.glob("*.json")):
+            try:
+                items = json.loads(json_path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(items, list):
+                continue
+            for tw in items:
+                if not isinstance(tw, dict):
+                    continue
+                p_upd, a_upd = _enrich_quoted_post_and_actor(conn, tw, case_id=None)
+                if p_upd:
+                    updated_posts += 1
+                if a_upd:
+                    updated_actors += 1
+                qt = tw.get("quotedTweet") or tw.get("quoted_tweet") or {}
+                if isinstance(qt, dict) and qt:
+                    qp_upd, qa_upd = _enrich_quoted_post_and_actor(conn, qt, case_id=None)
+                    if qp_upd:
+                        updated_posts += 1
+                    if qa_upd:
+                        updated_actors += 1
+    return updated_posts, updated_actors
+
+
 def store_twscrape_tweet(
     conn: sqlite3.Connection,
     tdict: Dict[str, Any],
@@ -134,19 +252,14 @@ def store_twscrape_tweet(
     quoted_id = None
     if isinstance(quoted_tweet, dict) and (quoted_tweet.get("id") or quoted_tweet.get("id_str")):
         quoted_id = f"x:{quoted_tweet.get('id') or quoted_tweet.get('id_str')}"
+        _enrich_quoted_post_and_actor(conn, quoted_tweet, case_id, raw_ref=raw_ref)
     elif tdict.get("quotedTweetId"):
         quoted_id = f"x:{tdict['quotedTweetId']}"
 
     reply_to = tdict.get("inReplyToTweetId") or tdict.get("in_reply_to_status_id_str")
     reply_to_id = f"x:{reply_to}" if reply_to else None
 
-    metrics = {
-        "likes": int(tdict.get("likeCount") or tdict.get("favorite_count") or 0),
-        "retweets": int(tdict.get("retweetCount") or tdict.get("retweet_count") or 0),
-        "quotes": int(tdict.get("quoteCount") or tdict.get("quote_count") or 0),
-        "replies": int(tdict.get("replyCount") or tdict.get("conversation_count") or 0),
-        "views": int(tdict.get("viewCount") or tdict.get("views") or 0),
-    }
+    metrics = _extract_twscrape_metrics(tdict)
 
     media_urls: List[str] = []
     media = tdict.get("media") or {}

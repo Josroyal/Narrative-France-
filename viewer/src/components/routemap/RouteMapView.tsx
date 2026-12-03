@@ -19,6 +19,8 @@ const CardTag = ({ from }: { from: string | null }) => (from ? <span className="
 const CARD_W: Record<Stop['kind'], number> = { telegram: 270, x: 220, press: 230, note: 210, shown: 160 };
 const cardWidth = (s: Stop) => (s.noted ? 250 : CARD_W[s.kind]);
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtCompact = (n: number) =>
+  n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${n >= 10_000 ? Math.round(n / 1_000) : (n / 1_000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
 
 function cardLeft(model: RouteModel, s: Stop): number {
   const w = cardWidth(s);
@@ -133,6 +135,18 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
     );
   }
   const m = n.metrics;
+  const reachPct = m.views > 0
+    ? Math.round(Math.min(100, Math.max(8, ((Math.log10(Math.max(1000, m.views)) - 3) / 3.3) * 100)))
+    : 0;
+  const fullSummary = [
+    m.views ? `${m.views.toLocaleString('en-US')} ${t('views')}` : '',
+    m.retweets ? `${m.retweets.toLocaleString('en-US')} ${t('reposts')}` : '',
+    m.quotes ? `${m.quotes.toLocaleString('en-US')} ${t('quotes')}` : '',
+    m.replies ? `${m.replies.toLocaleString('en-US')} ${t('replies')}` : '',
+    m.likes ? `${m.likes.toLocaleString('en-US')} ${t('likes')}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return (
     <div {...common} aria-label={t('Open the post by {name}', { name: stop.name })}>
       <CardTag from={post.from} />
@@ -149,19 +163,27 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
           <span className="rm-t">{fmtHM(stop.timeMs)}</span>
         </div>
         <p style={{ WebkitLineClamp: n.image ? 2 : 3 }}>{post.shown}</p>
-        <div className="rm-m">
+        <div className="rm-m" title={fullSummary}>
           {m.views ? (
-            <>
-              <b data-count={m.views}>{fmtN(m.views)}</b> {t('views')}
-            </>
+            <span className="rm-m-lead">
+              <b data-count={m.views} data-compact="1">{fmtCompact(m.views)}</b> {t('views')}
+            </span>
           ) : (
-            <>
-              ♥ <b data-count={m.likes}>{fmtN(m.likes)}</b>
-            </>
+            <span className="rm-m-lead">
+              ♥ <b data-count={m.likes} data-compact="1">{fmtCompact(m.likes)}</b>
+            </span>
           )}
-          {m.replies ? ` · ${t('{n} replies', { n: fmtN(m.replies) })}` : ''}
+          {m.retweets > 0 && <span className="rm-m-stat">↻{fmtCompact(m.retweets)}</span>}
+          {m.quotes > 0 && <span className="rm-m-stat">❝{fmtCompact(m.quotes)}</span>}
+          {m.replies > 0 && <span className="rm-m-stat">💬{fmtCompact(m.replies)}</span>}
+          {m.views > 0 && m.likes > 0 && <span className="rm-m-stat">♥{fmtCompact(m.likes)}</span>}
         </div>
       </div>
+      {reachPct > 0 && (
+        <div className="rm-reach" aria-hidden="true">
+          <span className={m.views >= 250_000 ? 'high' : ''} style={{ width: `${reachPct}%` }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -308,7 +330,21 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
         stage.querySelectorAll<HTMLElement>(`${card(s.id)} [data-count]`).forEach((b) => {
           const o = { v: 0 };
           const end = Number(b.dataset.count);
-          tl.fromTo(o, { v: 0 }, { v: end, duration: 0.9, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US'); } }, '<0.1');
+          const compact = b.dataset.compact === '1';
+          tl.fromTo(
+            o,
+            { v: 0 },
+            {
+              v: end,
+              duration: 0.9,
+              ease: 'power2.out',
+              onUpdate: () => {
+                const v = Math.round(o.v);
+                b.textContent = compact ? fmtCompact(v) : v.toLocaleString('en-US');
+              },
+            },
+            '<0.1'
+          );
         });
         if (model.spreads.some((sp) => sp.stopId === s.id)) {
           const sel = `[data-spread="${CSS.escape(s.id)}"]`;
@@ -681,6 +717,30 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               Follow the story from its first post to the Community Note. Click any stop to open it.
             </div>
           )}
+          {(model.totalViews > 0 || model.seedViews > 0) && (() => {
+            const headlineViews = model.totalViews || model.seedViews;
+            const showCombined = model.totalViews > model.seedViews && model.seedViews > 0;
+            const highReach = headlineViews >= 500_000 || model.seedViews >= 250_000;
+            return (
+              <div className={`rm-impact ${highReach ? 'high' : ''}`}>
+                <span className="rm-impact-dot" aria-hidden="true" />
+                <span>
+                  <b>{fmtCompact(headlineViews)}</b> {t(showCombined ? 'combined views' : 'views')}
+                  {showCombined && (
+                    <span className="rm-impact-sub"> {t('({n} on noted post)', { n: fmtCompact(model.seedViews) })}</span>
+                  )}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span><b>{fmtCompact(model.seedInteractions)}</b> {t('interactions')}</span>
+                {model.exposureMs != null && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span><b>{formatGap(model.exposureMs)}</b> {t('until Note')}</span>
+                  </>
+                )}
+              </div>
+            );
+          })()}
           {onOpenAi && (
             <div className="rm-switch">
               <CaseLayerSwitch active="verified" onVerified={() => {}} onAi={onOpenAi} />
@@ -858,6 +918,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               {model.spreads.map((sp) => {
                 const s = model.stops.find((st) => st.id === sp.stopId)!;
                 const bx = s.x + 8;
+                const pillW = 148;
                 return (
                   <g
                     key={`sp:${sp.stopId}`}
@@ -865,7 +926,10 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                     className={`rm-spread ${dimId(sp.stopId) ? 'rm-dim' : ''}`}
                     tabIndex={0}
                     role="button"
-                    aria-label={`Show the ${sp.total} reactions to ${s.name}`}
+                    aria-label={t('Show {n} quotes & replies to {name}', {
+                      n: fmtCompact(sp.realTotal),
+                      name: s.name,
+                    })}
                     onClick={() => openSheet(`spread:${sp.stopId}`)}
                     onKeyDown={pressKeyHandler(() => openSheet(`spread:${sp.stopId}`))}
                   >
@@ -885,12 +949,12 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                       );
                     })}
                     <g className="rm-fan-b">
-                      <rect className="rm-btnbg" x={bx} y={s.y + 74} width={104} height={30} rx={15} fill="#fff" stroke="#1C1C1C" strokeWidth={1.5} />
-                      <text x={bx + 52} y={s.y + 94} textAnchor="middle" className="rm-fan-btn">
+                      <rect className="rm-btnbg" x={bx} y={s.y + 74} width={pillW} height={30} rx={15} fill="#fff" stroke="#1C1C1C" strokeWidth={1.5} />
+                      <text x={bx + pillW / 2} y={s.y + 94} textAnchor="middle" className="rm-fan-btn">
                         <tspan fontWeight={700} fontSize={15}>
-                          +{sp.total}
+                          {fmtCompact(sp.realTotal)}
                         </tspan>{' '}
-                        reactions
+                        {t('quotes & replies')}
                       </text>
                     </g>
                   </g>

@@ -21,10 +21,10 @@
       "author": "hediderange",
       "metrics": {
         "likes": 6081,
-        "retweets": 0,
-        "quotes": 0,
+        "retweets": 1595,
+        "quotes": 119,
         "replies": 391,
-        "views": 0
+        "views": 504477
       },
       "image": "media/x_2111553174452437294.jpg",
       "url": "https://x.com/hediderange/status/2111553174452437294",
@@ -665,10 +665,10 @@
       "author": "Compte X #19",
       "metrics": {
         "likes": 137,
-        "retweets": 0,
-        "quotes": 0,
+        "retweets": 20,
+        "quotes": 2,
         "replies": 5,
-        "views": 0
+        "views": 439532
       },
       "image": "media/x_2111553174452437294.jpg",
       "url": "https://x.com/i/web/status/2111535297116643677",
@@ -800,7 +800,7 @@
       "type": "QUOTES",
       "delta_t_ms": 4263000,
       "confidence": 1.0,
-      "weight": 11.084
+      "weight": 11.59
     },
     {
       "id": "QUOTES:x:2111553174452437294->x:2111594750063300832",
@@ -1034,7 +1034,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": null,
       "confidence": 1.0,
-      "weight": 11.084
+      "weight": 11.59
     },
     {
       "id": "NOTE_CITES:web:c82396599482124c->x:2111553174452437294",
@@ -1043,7 +1043,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 73282000,
       "confidence": 1.0,
-      "weight": 11.084
+      "weight": 11.59
     },
     {
       "id": "NOTE_CITES:web:01c04dd74b40a491->x:2111553174452437294",
@@ -1052,7 +1052,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": null,
       "confidence": 1.0,
-      "weight": 11.084
+      "weight": 11.59
     },
     {
       "id": "ECHO:x:2111553174452437294->echo:x:2111553174452437294:shares",

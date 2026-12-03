@@ -83,6 +83,7 @@
 .gv-badge { font: 700 15px 'Barlow Condensed', sans-serif; fill: #fff; stroke: none !important; }
 .gv-cut { font: 700 12px Barlow, sans-serif; fill: #fff; stroke: none !important; }
 .eco-pin-title { font: 700 21px 'Barlow Condensed', sans-serif; fill: var(--rm-ink); }
+.eco-pin-sub { font: 700 13px 'Barlow Condensed', sans-serif; fill: var(--rm-mute); font-variant-numeric: tabular-nums; }
 
 /* findings: flat white card per DESIGN.md (no frosted glass) */
 .eco-findings { position: absolute; left: 12px; top: 12px; width: 292px; max-height: calc(100% - 24px); overflow-y: auto; display: grid; gap: 4px; padding: 10px; background: #fff; border: 1.5px solid var(--rm-ink); border-radius: 8px; box-shadow: 0 12px 28px -18px rgba(0,0,0,.35); z-index: 4; }
@@ -125,6 +126,8 @@
 .gv-card h3 { margin: 0; font: 700 21px/1.1 'Barlow Condensed', sans-serif; padding-right: 28px; }
 .gv-kind { font: 600 12px 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--rm-mute); }
 .gv-meta { margin: 6px 0 0; font-size: 13.5px; color: var(--rm-mute); }
+.gv-metrics { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 7px; padding: 5px 8px; border-radius: 5px; background: var(--rm-rail); font-size: 12.5px; color: var(--rm-mute); font-variant-numeric: tabular-nums; }
+.gv-metrics b { color: var(--rm-ink); font-weight: 700; }
 .gv-note { margin: 8px 0 0; font-size: 14px; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; border-top: 1px solid var(--rm-rule); padding-top: 7px; }
 .gv-note b { font: 700 12px 'Barlow Condensed', sans-serif; letter-spacing: .04em; color: var(--rm-note-text); }
 .gv-open { margin-top: 12px; }

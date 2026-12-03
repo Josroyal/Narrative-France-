@@ -21,10 +21,10 @@
       "author": "SoyonsPrecisGv",
       "metrics": {
         "likes": 114,
-        "retweets": 0,
-        "quotes": 0,
+        "retweets": 39,
+        "quotes": 53,
         "replies": 144,
-        "views": 0
+        "views": 129965
       },
       "image": "media/x_2107020806572163199.jpg",
       "url": "https://x.com/SoyonsPrecisGv/status/2107020806572163199",
@@ -988,7 +988,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 375081000,
       "confidence": 1.0,
-      "weight": 6.719
+      "weight": 7.95
     },
     {
       "id": "NOTE_CITES:web:c8856b5297ae00f6->x:2107020806572163199",
@@ -997,7 +997,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 288681000,
       "confidence": 1.0,
-      "weight": 6.719
+      "weight": 7.95
     },
     {
       "id": "NOTE_CITES:web:fa443c92cf14f147->x:2107020806572163199",
@@ -1006,7 +1006,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 29481000,
       "confidence": 1.0,
-      "weight": 6.719
+      "weight": 7.95
     },
     {
       "id": "ECHO:x:2107020806572163199->echo:x:2107020806572163199:shares",

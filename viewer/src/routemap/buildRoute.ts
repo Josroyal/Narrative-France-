@@ -50,14 +50,24 @@ export interface SpreadPost {
   author: string;
   text: string;
   kind: 'quote' | 'reply';
+  likes: number;
+  views: number;
 }
 
 export interface Spread {
   stopId: string;
+  /** Number of child reactions captured in the graph sample (quotes + replies + collapsed echoes). */
   total: number;
   quotes: number;
   replies: number;
   shares: number;
+  /** Real public quotes + replies from X post metrics, or total if unavailable. */
+  realTotal: number;
+  realReposts: number;
+  realQuotes: number;
+  realReplies: number;
+  realLikes: number;
+  realViews: number;
   avatars: string[];
   posts: SpreadPost[];
 }
@@ -88,6 +98,10 @@ export interface RouteModel {
   routeLength: number;
   journeyMs: number | null;
   platformCount: number;
+  seedViews: number;
+  totalViews: number;
+  seedInteractions: number;
+  exposureMs: number | null;
   noteText: string;
   noteSources: string[];
   sourceCount: number;
@@ -351,6 +365,14 @@ export function buildRoute(graph: CaseGraph): RouteModel {
     }
     const totalReactions = quotes + replies + shares;
     if (totalReactions === 0) continue;
+    const m = s.node?.metrics;
+    const realReposts = m?.retweets ?? 0;
+    const realQuotes = m?.quotes ?? 0;
+    const realReplies = m?.replies ?? 0;
+    const realLikes = m?.likes ?? 0;
+    const realViews = m?.views ?? 0;
+    const realResponses = realQuotes + realReplies;
+    const realTotal = realResponses > 0 ? Math.max(realResponses, totalReactions) : totalReactions;
     posts.sort((a, b) => engagement(b.n) - engagement(a.n));
     spreads.push({
       stopId: s.id,
@@ -358,11 +380,23 @@ export function buildRoute(graph: CaseGraph): RouteModel {
       quotes,
       replies,
       shares,
+      realTotal,
+      realReposts,
+      realQuotes,
+      realReplies,
+      realLikes,
+      realViews,
       avatars: posts.slice(0, 5).map((p) => avatarLabel(p.n.author)),
       posts: posts
         .filter((p) => (p.n.text || p.n.title).trim())
-        .slice(0, 3)
-        .map((p) => ({ author: p.n.author, text: (p.n.text || p.n.title).trim(), kind: p.kind })),
+        .slice(0, 10)
+        .map((p) => ({
+          author: p.n.author,
+          text: (p.n.text || p.n.title).trim(),
+          kind: p.kind,
+          likes: p.n.metrics?.likes ?? 0,
+          views: p.n.metrics?.views ?? 0,
+        })),
     });
   }
 
@@ -377,6 +411,16 @@ export function buildRoute(graph: CaseGraph): RouteModel {
 
   const first = route[0]?.timeMs;
   const last = route[route.length - 1]?.timeMs;
+  const seedMetrics = seed?.metrics;
+  const seedViews = seedMetrics?.views ?? 0;
+  const totalViews = graph.nodes
+    .filter((n) => n.platform === 'x' && n.kind === 'post')
+    .reduce((acc, n) => acc + (n.metrics?.views ?? 0), 0);
+  const seedInteractions = seedMetrics
+    ? (seedMetrics.likes ?? 0) + (seedMetrics.retweets ?? 0) + (seedMetrics.quotes ?? 0) + (seedMetrics.replies ?? 0)
+    : 0;
+  const seedTimeMs = seed ? timeOf(seed.time_iso) : null;
+  const exposureMs = seedTimeMs != null && shownMs != null && shownMs > seedTimeMs ? shownMs - seedTimeMs : null;
 
   return {
     caseId: graph.case.id,
@@ -393,6 +437,10 @@ export function buildRoute(graph: CaseGraph): RouteModel {
     routeLength: total,
     journeyMs: first != null && last != null ? last - first : null,
     platformCount: new Set(stops.filter((s) => s.kind !== 'shown').map((s) => (s.kind === 'note' ? 'x' : s.kind))).size,
+    seedViews,
+    totalViews,
+    seedInteractions,
+    exposureMs,
     noteText,
     noteSources,
     sourceCount,

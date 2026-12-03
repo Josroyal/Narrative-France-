@@ -21,10 +21,10 @@
       "author": "SanteNutriFR",
       "metrics": {
         "likes": 3561,
-        "retweets": 0,
-        "quotes": 0,
+        "retweets": 1666,
+        "quotes": 67,
         "replies": 154,
-        "views": 0
+        "views": 89543
       },
       "image": "media/x_2118606814355026066.jpg",
       "url": "https://x.com/SanteNutriFR/status/2118606814355026066",
@@ -1048,7 +1048,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 176801401000,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "NOTE_CITES:web:1c8207a03cb7c6df->x:2118606814355026066",
@@ -1057,7 +1057,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 209460601000,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "NOTE_CITES:web:a48a86cdac4232a1->x:2118606814355026066",
@@ -1066,7 +1066,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": null,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "NOTE_CITES:web:4afa451596024979->x:2118606814355026066",
@@ -1075,7 +1075,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 57137401000,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "NOTE_CITES:web:73b00df3350b14a3->x:2118606814355026066",
@@ -1084,7 +1084,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": null,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "NOTE_CITES:web:9647e64b686b51b7->x:2118606814355026066",
@@ -1093,7 +1093,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 164187001000,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "NOTE_CITES:web:28c0bcd3ba773d2a->x:2118606814355026066",
@@ -1102,7 +1102,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 35191801000,
       "confidence": 1.0,
-      "weight": 10.496
+      "weight": 11.254
     },
     {
       "id": "ECHO:x:2118606814355026066->echo:x:2118606814355026066:shares",

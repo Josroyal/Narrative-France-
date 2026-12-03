@@ -21,10 +21,10 @@
       "author": "EmmanuelMacron",
       "metrics": {
         "likes": 6097,
-        "retweets": 0,
-        "quotes": 0,
+        "retweets": 876,
+        "quotes": 618,
         "replies": 3692,
-        "views": 0
+        "views": 1965102
       },
       "image": "media/x_2113697799166648667.jpg",
       "url": "https://x.com/EmmanuelMacron/status/2113697799166648667",
@@ -1002,7 +1002,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 460664600000,
       "confidence": 1.0,
-      "weight": 11.087
+      "weight": 11.598
     },
     {
       "id": "NOTE_CITES:web:2f97011e1aed3f2e->x:2113697799166648667",
@@ -1011,7 +1011,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 460664600000,
       "confidence": 1.0,
-      "weight": 11.087
+      "weight": 11.598
     },
     {
       "id": "NOTE_CITES:web:db4389b642458187->x:2113697799166648667",
@@ -1020,7 +1020,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": null,
       "confidence": 1.0,
-      "weight": 11.087
+      "weight": 11.598
     },
     {
       "id": "NOTE_CITES:web:89ec60dd16edc201->x:2113697799166648667",
@@ -1029,7 +1029,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": null,
       "confidence": 1.0,
-      "weight": 11.087
+      "weight": 11.598
     },
     {
       "id": "NOTE_CITES:web:12a70e2a9e38e1a5->x:2113697799166648667",
@@ -1038,7 +1038,7 @@
       "type": "NOTE_CITES",
       "delta_t_ms": 238098200000,
       "confidence": 1.0,
-      "weight": 11.087
+      "weight": 11.598
     },
     {
       "id": "ECHO:x:2113697799166648667->echo:x:2113697799166648667:shares",

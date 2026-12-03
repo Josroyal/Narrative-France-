@@ -80,6 +80,8 @@ export interface EcoCase extends EcoCaseRaw {
   cutFrom: string | null;
   correctionMs: number | null;
   views: number;
+  interactions: number;
+  seedMetrics: { views: number; likes: number; retweets: number; quotes: number; replies: number };
   nodeCount: number;
   noteSourcesCount: number;
   noteText: string;
@@ -187,7 +189,20 @@ export function buildEcosystem(file: EcosystemFile, graphs: { file: string; grap
       const cut = CASE_ANNOTATIONS[c.id]?.cut;
       const cutFrom = cut ? file.nodes.find((n) => n.kind === 'telegram' && n.cases.includes(c.id))?.id ?? null : null;
       const maxViews = graph.nodes.reduce((m, gn) => Math.max(m, gn.metrics?.views ?? 0), 0);
+      const totalViews = graph.nodes
+        .filter((gn) => gn.platform === 'x' && gn.kind === 'post')
+        .reduce((acc, gn) => acc + (gn.metrics?.views ?? 0), 0);
       const nodeCount = file.nodes.filter((n) => !n.synthetic && n.cases.includes(c.id)).length;
+      const sm = seed?.metrics;
+      const seedViews = sm?.views || maxViews;
+      const seedMetrics = {
+        views: seedViews,
+        likes: sm?.likes ?? 0,
+        retweets: sm?.retweets ?? 0,
+        quotes: sm?.quotes ?? 0,
+        replies: sm?.replies ?? 0,
+      };
+      const interactions = seedMetrics.likes + seedMetrics.retweets + seedMetrics.quotes + seedMetrics.replies;
       return {
         ...c,
         file: f,
@@ -197,7 +212,9 @@ export function buildEcosystem(file: EcosystemFile, graphs: { file: string; grap
         hero: c.id === HERO_CASE_ID,
         cutFrom,
         correctionMs: c.seedMs && c.noteShownMs ? c.noteShownMs - c.seedMs : null,
-        views: seed?.metrics?.views || maxViews,
+        views: totalViews || seedViews,
+        interactions,
+        seedMetrics,
         nodeCount,
         noteSourcesCount: c.noteSources.length,
         noteText: route.noteText ?? '',

@@ -170,6 +170,7 @@ function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
   if (m.views) items.push([m.views, 'views']);
   if (m.likes) items.push([m.likes, 'likes']);
   if (m.retweets) items.push([m.retweets, 'reposts']);
+  if (m.quotes) items.push([m.quotes, 'quotes']);
   if (m.replies && stop.kind !== 'press') items.push([m.replies, 'replies']);
   if (prev) items.push([formatGap(stop.timeMs - prev.timeMs), t('after {name}', { name: prev.name })]);
   const sub = [
@@ -296,22 +297,35 @@ function CutBody({ model }: { model: RouteModel }) {
 
 function SpreadBody({ model, stopId }: { model: RouteModel; stopId: string }) {
   const tx = useT();
+  const { lang } = useLang();
   const sp = model.spreads.find((s) => s.stopId === stopId)!;
   const stop = model.stops.find((s) => s.id === stopId)!;
+  const hasRealMetrics = sp.realViews > 0 || sp.realReposts > 0 || sp.realQuotes > 0 || sp.realReplies > 0 || sp.realLikes > 0;
+  const metricItems: [number | string, string][] = hasRealMetrics
+    ? [
+        ...(sp.realViews ? [[sp.realViews, 'views'] as [number, string]] : []),
+        ...(sp.realReposts ? [[sp.realReposts, sp.realReposts === 1 ? 'repost' : 'reposts'] as [number, string]] : []),
+        ...(sp.realQuotes ? [[sp.realQuotes, sp.realQuotes === 1 ? 'quote' : 'quotes'] as [number, string]] : []),
+        ...(sp.realReplies ? [[sp.realReplies, sp.realReplies === 1 ? 'reply' : 'replies'] as [number, string]] : []),
+        ...(sp.realLikes ? [[sp.realLikes, 'likes'] as [number, string]] : []),
+      ]
+    : [
+        [sp.total, 'reactions'],
+        [sp.quotes, sp.quotes === 1 ? 'quote' : 'quotes'],
+        [sp.replies, sp.replies === 1 ? 'reply' : 'replies'],
+        [sp.shares, sp.shares === 1 ? 'share' : 'shares'],
+      ];
+  const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
   return (
     <>
       <Top sign="REACTIONS" tone="spread" time={tx('to {name}', { name: stop.name })} />
       <h2 id="rm-sheet-title" className="rm-sr-only">
-        {tx('{n} reactions to {name}', { n: sp.total, name: stop.name })}
+        {tx('Show {n} quotes & replies to {name}', { n: sp.realTotal.toLocaleString(locale), name: stop.name })}
       </h2>
-      <Metrics
-        items={[
-          [sp.total, 'reactions'],
-          [sp.quotes, sp.quotes === 1 ? 'quote' : 'quotes'],
-          [sp.replies, sp.replies === 1 ? 'reply' : 'replies'],
-          [sp.shares, sp.shares === 1 ? 'share' : 'shares'],
-        ]}
-      />
+      <Metrics items={metricItems} />
+      <div className="rm-rp-head">
+        {tx('Top quotes & replies')} · {tx('showing {n} of {total}', { n: sp.posts.length, total: sp.realTotal.toLocaleString(locale) })}
+      </div>
       <div className="rm-replies">
         {sp.posts.map((p, i) => (
           <div className="rm-rp" key={i}>
@@ -319,14 +333,16 @@ function SpreadBody({ model, stopId }: { model: RouteModel; stopId: string }) {
             <div className="rm-bub">
               <PostBody text={p.text} max={220} compactTag />
               <small>
-                {p.author.startsWith('Compte ') ? p.author : `@${p.author}`} · {p.kind}
+                {p.author.startsWith('Compte ') ? p.author : `@${p.author}`} · {tx(p.kind)}
+                {p.likes > 0 ? ` · ♥ ${p.likes.toLocaleString(locale)}` : ''}
+                {p.views > 0 ? ` · ${p.views.toLocaleString(locale)} ${tx('views')}` : ''}
               </small>
             </div>
           </div>
         ))}
       </div>
       <div className="rm-sh-link rm-pad">
-        {tx('Showing {n} of {total}. Accounts under 10k followers are shown as aliases.', { n: sp.posts.length, total: sp.total })}
+        {tx('Accounts under 10k followers are shown as aliases.')}
       </div>
     </>
   );

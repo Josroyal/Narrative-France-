@@ -534,3 +534,79 @@ def test_fetch_cited_telegram_ignores_forward_replies(tmp_path: Path, monkeypatc
     assert get_post(conn, "tg:note_chan/11") is not None
     assert get_post(conn, "tg:seed_chan/22") is not None
     assert get_post(conn, "tg:spam_chan/99") is None
+
+
+def test_store_twscrape_tweet_enriches_quoted_post_and_actor(tmp_path: Path):
+    from collector.s5_forward_x import store_twscrape_tweet
+
+    conn = init_db(tmp_path / "obs.sqlite")
+    raw_dir = tmp_path / "raw"
+    upsert_case(
+        conn,
+        {
+            "case_id": "fr-enrich",
+            "title": "Enrich Quoted Seed",
+            "seed_tweet_id": "6001",
+            "language": "fr",
+            "status": "backward_done",
+        },
+    )
+
+    # Seed hydrated via syndication: missing views, retweets, quotes, and followers
+    parse_syndication_payload(
+        conn,
+        "6001",
+        {
+            "id_str": "6001",
+            "created_at": "2026-10-17T20:00:00.000Z",
+            "text": "Seed claim",
+            "lang": "fr",
+            "favorite_count": 500,
+            "conversation_count": 40,
+            "entities": {"urls": []},
+            "user": {"id_str": "u_seed", "screen_name": "seed_acct", "name": "Seed"},
+        },
+        case_id="fr-enrich",
+        discovered_by="seed",
+        raw_dir=raw_dir,
+        download_media=False,
+    )
+
+    # Now a quote tweet from twscrape arrives containing the full quotedTweet object
+    store_twscrape_tweet(
+        conn,
+        {
+            "id": 6002,
+            "date": "2026-10-17T21:00:00+00:00",
+            "rawContent": "Quoting seed",
+            "lang": "fr",
+            "likeCount": 12,
+            "retweetCount": 3,
+            "quoteCount": 0,
+            "replyCount": 1,
+            "viewCount": 900,
+            "user": {"id": 999, "username": "quoter", "displayname": "Quoter", "followersCount": 200},
+            "quotedTweet": {
+                "id": 6001,
+                "likeCount": 505,
+                "retweetCount": 120,
+                "quoteCount": 35,
+                "replyCount": 42,
+                "viewCount": 85000,
+                "user": {"id": "u_seed", "username": "seed_acct", "followersCount": 25000, "verified": False},
+            },
+        },
+        case_id="fr-enrich",
+        discovered_by="forward_quote",
+        raw_dir=raw_dir,
+        download_media=False,
+    )
+
+    seed = get_post(conn, "x:6001")
+    assert seed is not None
+    m = json.loads(seed["metrics_json"])
+    assert m == {"likes": 505, "retweets": 120, "quotes": 35, "replies": 42, "views": 85000}
+
+    actor = conn.execute("SELECT followers, is_media_or_public FROM actors WHERE actor_id = 'x:u_seed'").fetchone()
+    assert actor["followers"] == 25000
+    assert actor["is_media_or_public"] == 1
