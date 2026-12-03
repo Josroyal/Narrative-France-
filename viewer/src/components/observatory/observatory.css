@@ -60,8 +60,12 @@
   .obs-topic { transition: background-color 150ms ease; }
 }
 
-/* the story's "Open the map" sits where its journey totals were */
-.rm-open-map { align-self: flex-start; margin-top: 2px; gap: 6px; height: 38px; padding: 0 16px; font-size: 15px !important; }
+/* the story's map button sits where its journey totals were: an icon, its words on hover */
+.rm-open-map { position: relative; align-self: flex-start; margin-top: 2px; width: 42px; height: 38px; padding: 0 !important; justify-content: center; }
+.rm-open-map-tip { position: absolute; top: 50%; right: calc(100% + 8px); z-index: 40; padding: 6px 10px; border-radius: 6px; background: #111; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(3px, -50%); transition: opacity 150ms ease, transform 150ms ease; }
+.rm-open-map:hover .rm-open-map-tip,
+.rm-open-map:focus-visible .rm-open-map-tip { opacity: 1; transform: translate(0, -50%); }
+@media (prefers-reduced-motion: reduce) { .rm-open-map-tip { transition: none; transform: translate(0, -50%); } }
 
 /* the story inside the Observatory: Vigie beside the reading switch; the timeline scrolls both ways */
 .obs-case .rm-switch { flex-wrap: nowrap; }

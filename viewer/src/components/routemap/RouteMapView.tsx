@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { Map as MapIcon } from 'lucide-react';
 import { avatarLabel, buildRoute, formatGap, type RouteModel, type Stop } from '../../routemap/buildRoute';
 import type { CaseGraph } from '../../types';
 import { fmtHM, fmtMs, fmtStopTime } from './format';
@@ -188,19 +189,10 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
   );
 }
 
-/** What Vigie says from the time axis at each beat of the replay. */
-const VIGIE_LINE: Record<VigieMood, string> = {
-  curious: 'Here is where the story starts.',
-  twisted: 'Wait, that is not what it said!',
-  following: 'On the move. Watch where it lands.',
-  noted: 'A Community Note puts the context back.',
-  inviting: 'That was one story. Open the map for the rest.',
-};
-
 const CASE_TOUR: TourStep[] = [
   { target: '.rm-wrap', title: 'One story, start to finish', body: 'Read left to right. Each card is a real post, each line a platform, and the label on a line is the time in between.' },
   { target: '.rm-card', title: 'Click any card to read it', body: 'A red line marks where context was cut. Green is the Community Note that put it back.' },
-  { target: '.rm-tb.primary', title: 'Watch it happen', body: 'Replay the journey to see the story spread stop by stop.' },
+  { target: '.rm-scrub', title: 'Watch it happen', body: 'The journey plays when the story opens. Drag the time bar, or ask Vigie to replay it.' },
 ];
 
 interface RouteMapViewProps {
@@ -218,7 +210,6 @@ interface RouteMapViewProps {
 export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpenAi, onOpenMap }: RouteMapViewProps) {
   const model = useMemo(() => buildRoute(graph), [graph]);
   const [hover, setHover] = useState<string | null>(null);
-  const [keyOpen, setKeyOpen] = useState(false);
   const t = useT();
   const tour = useTour('case', CASE_TOUR.map((s) => ({ ...s, title: t(s.title), body: t(s.body) })));
   const [sheet, setSheet] = useState<string | null>(null);
@@ -246,7 +237,9 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return;
-    const fit = () => setScale(Math.max(0.55, Math.min(1.15, (wrap.clientHeight - 4) / model.height)));
+    // sized from the box itself, with room kept for the sideways scrollbar: measuring the space left
+    // inside it made the scrollbar's own appearance change the size, and the map flickered between two sizes
+    const fit = () => setScale(Math.max(0.55, Math.min(1.15, (wrap.offsetHeight - 20) / model.height)));
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(wrap);
@@ -272,7 +265,6 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
       const clock = svg.querySelector<SVGTextElement>('[data-clock]')!;
       const chip = stage.querySelector<HTMLDivElement>('[data-chip]');
       const token = svg.querySelector<SVGGElement>('[data-token]')!;
-      const vigie = stage.querySelector<HTMLDivElement>('[data-vigie]');
       let mood: VigieMood = 'curious';
       const beats = { cut: Infinity, go: Infinity, note: Infinity, end: Infinity };
       const byX = [...model.stops].sort((a, b) => a.x - b.x);
@@ -299,10 +291,6 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
         }
         token.setAttribute('transform', `translate(${p.x},${p.y})`);
         if (chip) gsap.set(chip, { x: p.x + 16, y: p.y - 34 });
-        // Vigie walks the time axis under the route, watching the story travel above it
-        if (vigie) {
-          gsap.set(vigie, { x: story.tx - 32, y: model.axisY - 80 });
-        }
         const t = tlRef.current?.time() ?? 0;
         const next: VigieMood = t >= beats.end ? 'inviting' : t >= beats.note ? 'noted' : t >= beats.go ? 'following' : t >= beats.cut ? 'twisted' : 'curious';
         if (next !== mood) {
@@ -426,8 +414,9 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
       });
       tlRef.current = tl;
       render();
-      // open on the whole route so first-time viewers see the full story; Replay tells it again
-      tl.progress(1).pause();
+      // the journey plays as the route opens; with reduced motion it opens on the whole route
+      if (reduceMotion()) tl.progress(1).pause();
+      else tl.play(0);
     }, stage);
     return () => {
       ctx.revert();
@@ -717,39 +706,16 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               Follow the story from its first post to the Community Note. Click any stop to open it.
             </div>
           )}
-          {(model.totalViews > 0 || model.seedViews > 0) && (() => {
-            const headlineViews = model.totalViews || model.seedViews;
-            const showCombined = model.totalViews > model.seedViews && model.seedViews > 0;
-            const highReach = headlineViews >= 500_000 || model.seedViews >= 250_000;
-            return (
-              <div className={`rm-impact ${highReach ? 'high' : ''}`}>
-                <span className="rm-impact-dot" aria-hidden="true" />
-                <span>
-                  <b>{fmtCompact(headlineViews)}</b> {t(showCombined ? 'combined views' : 'views')}
-                  {showCombined && (
-                    <span className="rm-impact-sub"> {t('({n} on noted post)', { n: fmtCompact(model.seedViews) })}</span>
-                  )}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span><b>{fmtCompact(model.seedInteractions)}</b> {t('interactions')}</span>
-                {model.exposureMs != null && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span><b>{formatGap(model.exposureMs)}</b> {t('until Note')}</span>
-                  </>
-                )}
-              </div>
-            );
-          })()}
           {onOpenAi && (
             <div className="rm-switch">
               <CaseLayerSwitch active="verified" onVerified={() => {}} onAi={onOpenAi} />
               <VigieDock
                 id="case-verified"
                 inline
-                resting={playing}
+                // while the journey plays Vigie stays here and watches it; its face follows the beats
                 line={sheet ? t('Here it is. Close the card when you are done.') : t('One story, start to finish.')}
-                mood={sheet ? 'following' : 'inviting'}
+                mood={sheet ? 'following' : playing ? vigieMood : 'inviting'}
+                watch={playing ? tokenEl : null}
                 moves={vigieMoves}
                 compact={Boolean(sheet)}
                 onReady={(api) => (vigieHome.current = api.home)}
@@ -758,8 +724,9 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
           )}
         </div>
         {onOpenMap ? (
-          <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenMap}>
-            {t('Open the map')} <span aria-hidden="true">›</span>
+          <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenMap} aria-label={t('Have a look at all the topics')}>
+            <MapIcon size={20} strokeWidth={2} aria-hidden="true" />
+            <span className="rm-open-map-tip" aria-hidden="true">{t('Have a look at all the topics')}</span>
           </button>
         ) : (
         <div className="rm-total">
@@ -771,18 +738,6 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
         )}
       </div>
       <div className="rm-toolbar">
-        <button className="rm-tb primary" onClick={replay}>
-          ▶ {t('Replay the journey')}
-        </button>
-        <button
-          className="rm-tb"
-          onClick={() => {
-            const tl = tlRef.current;
-            if (tl) tl.paused() ? tl.play() : tl.pause();
-          }}
-        >
-          {t('Pause / play')}
-        </button>
         <input
           ref={scrubRef}
           className="rm-scrub"
@@ -799,22 +754,17 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
           }}
         />
         {!onOpenMap && tour.button}
-        <div className="eco-key">
-          <button type="button" className="rm-tb" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
-            {t('What the lines mean')}
-          </button>
-          {keyOpen && (
-        <div className="rm-legend eco-key-pop" aria-label={t('Legend')}>
-          <span><i className="rm-ln" />{t('Platform line')}</span>
-          <span><i className="rm-ln spread" />{t('Reactions')}</span>
-          <span><i className="rm-ln note" />{t('Community Note')}</span>
-          <span><i className="rm-ln cited" />{t('Cited, not reposted')}</span>
-          {cut && <span><i className="rm-ln cut" />{t('Context cut')}</span>}
-        </div>
-          )}
-        </div>
       </div>
 
+      <div className="rm-canvas">
+      {/* what the lines mean, always in the timeline's top-right corner */}
+      <div className="rm-legend rm-legend-corner" role="note" aria-label={t('Legend')}>
+        <span><i className="rm-ln" />{t('Platform line')}</span>
+        <span><i className="rm-ln spread" />{t('Reactions')}</span>
+        <span><i className="rm-ln note" />{t('Community Note')}</span>
+        <span><i className="rm-ln cited" />{t('Cited, not reposted')}</span>
+        {cut && <span><i className="rm-ln cut" />{t('Context cut')}</span>}
+      </div>
       <div className="rm-wrap" ref={wrapRef}>
         <div className="rm-sizer" style={{ width: W * scale, height: H * scale }}>
           <div className="rm-stage" ref={stageRef} style={{ width: W, height: H, transform: `scale(${scale})` }}>
@@ -1004,12 +954,6 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               <StopCard key={s.id} model={model} stop={s} dim={dimId(s.id)} onOpen={openSheet} onHover={setHover} />
             ))}
 
-            <div className={`rm-vigie ${playing ? '' : 'resting'}`} data-vigie aria-hidden={!playing}>
-              <Vigie mood={vigieMood} watch={tokenEl} size={64} />
-              <span className="rm-vigie-say" role="status">
-                {t(VIGIE_LINE[vigieMood])}
-              </span>
-            </div>
 
             {cut && (
               <div className="rm-chip" data-chip>
@@ -1040,6 +984,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
             )}
           </div>
         </div>
+      </div>
       </div>
       {tour.layer}
     </div>

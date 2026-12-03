@@ -111,7 +111,6 @@ export function ObservatoryView({
     () => (category.live ? [...cases].sort((a, b) => (b.seedMs ?? 0) - (a.seedMs ?? 0)) : []),
     [cases, category.live]
   );
-  const stories = topics.map((c) => ({ value: c.file, label: c.title }));
 
   if (home) {
     return (
@@ -219,9 +218,6 @@ export function ObservatoryView({
               <RouteMapView
                 key={graph.case.id}
                 graph={graph}
-                stories={stories}
-                currentStory={fileOf(open.id)}
-                onPickStory={(file) => openStory(file.replace(/\.graph\.json$/, ''), 'route')}
                 onOpenAi={() => openStory(open.id, 'ai')}
                 onOpenMap={() => setOpen(null)}
               />
@@ -243,6 +239,7 @@ export function ObservatoryView({
               onOpenDeterministicCase={(id) => openStory(id, 'route')}
               onOpenSwitchboard={onOpenSwitchboard}
               onOpenSubmitter={onOpenSubmitter}
+              plainTitle
             />
           </div>
         )}

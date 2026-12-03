@@ -13,13 +13,14 @@ import type { CaseGraph } from './types';
 import { Vigie } from './components/mascot/Vigie';
 import { GuardView } from './components/guard/GuardView';
 import { ExtensionView } from './components/extension/ExtensionView';
+import { AboutView } from './components/about/AboutView';
 import { ObservatoryView } from './components/observatory/ObservatoryView';
 import { assetUrl } from './assetUrl';
 import { Languages } from 'lucide-react';
 import { useLang, useT } from './i18n/i18n';
 import './i18n/i18n.css';
 
-type AppMode = 'landing' | 'observatory' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard' | 'extension';
+type AppMode = 'landing' | 'observatory' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard' | 'extension' | 'about';
 
 function parseLocation(): { mode: AppMode; lens: MapLens } {
   const params = new URLSearchParams(window.location.search);
@@ -27,7 +28,7 @@ function parseLocation(): { mode: AppMode; lens: MapLens } {
   const lensParam = params.get('lens');
   const lens: MapLens = lensParam === 'ai' ? lensParam : 'network';
   if (view === 'ai-field') return { mode: 'universe', lens: 'ai' };
-  if (view === 'observatory' || view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard' || view === 'extension') {
+  if (view === 'observatory' || view === 'universe' || view === 'case' || view === 'ai-case' || view === 'switchboard' || view === 'guard' || view === 'extension' || view === 'about') {
     return { mode: view, lens };
   }
   return { mode: 'landing', lens };
@@ -209,6 +210,7 @@ export default function App() {
           {tab('switchboard', 'Switchboard', appMode === 'switchboard')}
           {tab('guard', t('Vigie guard'), appMode === 'guard')}
           {tab('extension', t('Vigie extension'), appMode === 'extension')}
+          {tab('about', t('About us'), appMode === 'about')}
         </nav>
         {/* the whole platform in English or French */}
         <button
@@ -303,6 +305,8 @@ export default function App() {
           <SwitchboardView />
         ) : appMode === 'extension' ? (
           <ExtensionView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
+        ) : appMode === 'about' ? (
+          <AboutView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : appMode === 'guard' ? (
           <GuardView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : graph ? (

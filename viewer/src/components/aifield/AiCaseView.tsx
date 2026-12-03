@@ -44,6 +44,8 @@ export interface AiCaseViewProps {
   onOpenDeterministicCase: (caseId: string) => void;
   onOpenSwitchboard: () => void;
   onOpenSubmitter?: (caseId?: string) => void;
+  /** the title is the story's name, not a story picker (the Observatory has its own list) */
+  plainTitle?: boolean;
 }
 
 const reduceMotion = () =>
@@ -1047,6 +1049,7 @@ export function AiCaseView({
   onOpenDeterministicCase,
   onOpenSwitchboard,
   onOpenSubmitter,
+  plainTitle = false,
 }: AiCaseViewProps) {
   const tx = useT();
   const [atlas, setAtlas] = useState<AiAtlasData | null>(null);
@@ -1596,11 +1599,15 @@ export function AiCaseView({
       <header className="aic-head">
         <div className="aic-head-main">
           <h1>
-            <CaseTitlePicker
-              value={model.caseId}
-              options={atlas.cases.map((c) => ({ value: c.id, label: c.title }))}
-              onChange={setCaseId}
-            />
+            {plainTitle ? (
+              <Title text={atlas.cases.find((c) => c.id === model.caseId)?.title ?? model.caseId} />
+            ) : (
+              <CaseTitlePicker
+                value={model.caseId}
+                options={atlas.cases.map((c) => ({ value: c.id, label: c.title }))}
+                onChange={setCaseId}
+              />
+            )}
           </h1>
           <div className="aic-head-controls">
             <CaseLayerSwitch active="ai" onVerified={() => onOpenDeterministicCase(model.caseId)} onAi={() => {}} />
