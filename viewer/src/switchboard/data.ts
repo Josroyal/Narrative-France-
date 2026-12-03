@@ -28,6 +28,14 @@ import type {
   UnlockableStampKey,
   WordToken,
 } from './types';
+import { currentLang, translate } from '../i18n/i18n';
+
+/** strings built here (receipts, inspect cards) read the language when they are built */
+const tr = (en: string, vars?: Record<string, string | number>) => translate(currentLang(), en, vars);
+
+/** the twisted words to match, in the language the post is shown in */
+export const bullseyeFor = (x: { bullseyeWords?: string[]; bullseyeWordsFr?: string[] }): string[] =>
+  (currentLang() === 'fr' && x.bullseyeWordsFr) || x.bullseyeWords || [];
 
 export const BELL_CURVE_MEAN = 66;
 export const BELL_CURVE_STD = 15;
@@ -284,6 +292,7 @@ export const SHIFTS: ShiftData[] = [
         },
         idealAction: 'TWISTED_IT',
         bullseyeWords: ['mandatory', 'surcharge', 'biometric'],
+        bullseyeWordsFr: ['obligatoire', 'surtaxe', 'biométrique'],
         crowdPulse: { TWISTED_IT: 91, SAME_STORY: 4, CALLS_IT_OUT: 3, UNRELATED: 2 },
       },
       {
@@ -328,6 +337,7 @@ export const SHIFTS: ShiftData[] = [
         },
         idealAction: 'TWISTED_IT',
         bullseyeWords: ['banning', 'paper', 'cash'],
+        bullseyeWordsFr: ['interdisent', 'papier', 'espèces'],
         crowdPulse: { TWISTED_IT: 88, SAME_STORY: 6, CALLS_IT_OUT: 3, UNRELATED: 3 },
       },
       {
@@ -405,6 +415,7 @@ export const SHIFTS: ShiftData[] = [
         },
         idealAction: 'TWISTED_IT',
         bullseyeWords: ['CONFIRMED:', 'cancelled', 'collapse!'],
+        bullseyeWordsFr: ['CONFIRMÉ', 'annulé', 'débâcle'],
         crowdPulse: { TWISTED_IT: 92, SAME_STORY: 3, CALLS_IT_OUT: 3, UNRELATED: 2 },
       },
       {
@@ -449,6 +460,7 @@ export const SHIFTS: ShiftData[] = [
         },
         idealAction: 'TWISTED_IT',
         bullseyeWords: ['border', 'closure', 'grounded'],
+        bullseyeWordsFr: ['fermeture', 'frontières', 'cloués'],
         crowdPulse: { TWISTED_IT: 90, SAME_STORY: 5, CALLS_IT_OUT: 3, UNRELATED: 2 },
       },
       {
@@ -513,6 +525,7 @@ export const ARCHIVE_CASE_41: ArchiveCase = {
       time: '10:40',
       text: 'SHOCKING: City hospital is secretly shutting down its entire east wing next week with zero replacement beds!',
       bullseyeWords: ['secretly', 'shutting', 'zero'],
+      bullseyeWordsFr: ['secret', 'ferme', 'aucun'],
     },
     {
       label: 'Parking Tweet',
@@ -532,6 +545,7 @@ export const ARCHIVE_CASE_41: ArchiveCase = {
       time: '12:15',
       text: 'Confirmed by a friend: the whole emergency room is permanently closing this Friday and ambulances are being turned away!',
       bullseyeWords: ['permanently', 'closing', 'turned'],
+      bullseyeWordsFr: ['définitivement', 'ferment', 'refoulées'],
     },
     {
       label: 'Doctor Callout',
@@ -612,7 +626,7 @@ export function evaluateCardAction(
 } {
   const isMatch = action === card.idealAction;
   const hitBullseye =
-    action === 'TWISTED_IT' && checkBullseyeMatch(highlightedWords, card.bullseyeWords);
+    action === 'TWISTED_IT' && checkBullseyeMatch(highlightedWords, bullseyeFor(card));
 
   let clarityGain: number;
   let nextClarity: number;
@@ -793,10 +807,10 @@ export function buildShareReceipt(
 ): string {
   const emojis = results.map((r) => ACTION_META[r.action].emoji).join(' ');
   return [
-    `VIGIE SWITCHBOARD · Case #${shift.caseNum} (${city})`,
-    `Rank ${rank} · ${score}% Clarity · ahead of ${100 - topPct}% of simulated players`,
+    tr('VIGIE SWITCHBOARD · Case #{c} ({city})', { c: shift.caseNum, city }),
+    tr('Rank {r} · {s}% Clarity · ahead of {p}% of simulated players', { r: rank, s: score, p: 100 - topPct }),
     emojis,
-    `Max Combo: x${maxCombo} · ${archetype.fullLabel}`,
+    tr('Max Combo: x{m} · {a}', { m: maxCombo, a: tr(archetype.fullLabel) }),
   ].join('\n');
 }
 
@@ -840,7 +854,7 @@ export function buildShiftGraphLayout(
       pos: toPos,
       post: card.postB,
       highlightedWords: res?.highlightedWords,
-      bullseyeWords: card.bullseyeWords,
+      bullseyeWords: bullseyeFor(card),
       isMatch: res?.isMatch,
       hitBullseye: res?.hitBullseye,
       beatNote: card.beatNote,
@@ -882,7 +896,7 @@ export function buildArchiveGraphLayout(archive: ArchiveCase): CaseGraphLayout {
       time: n.time,
       text: n.text,
     },
-    bullseyeWords: n.bullseyeWords,
+    bullseyeWords: bullseyeFor(n),
   }));
 
   const edges: GraphEdgeItem[] = [];
@@ -920,13 +934,13 @@ export function buildInspectableNode(
     const post = shift.cards[0].postA;
     return {
       nodeIdx: 0,
-      badge: '01 · ORIGIN',
+      badge: tr('01 · ORIGIN'),
       badgeColor: '#1C1C1C',
       source: post.source,
       icon: post.icon,
       time: post.time,
-      text: post.text,
-      metaText: 'Starting source of this rumor trail.',
+      text: tr(post.text),
+      metaText: tr('Starting source of this rumor trail.'),
       action: 'ORIGIN',
     };
   }
@@ -937,23 +951,23 @@ export function buildInspectableNode(
   if (!card || !res) return null;
 
   const meta = ACTION_META[res.action];
-  let metaText = `${meta.emoji} Stamped: ${meta.label.toUpperCase()}`;
+  let metaText = tr('{e} Stamped: {l}', { e: meta.emoji, l: tr(meta.label).toUpperCase() });
   if (res.highlightedWords.length > 0) {
-    metaText += ` · Twisted words: "${res.highlightedWords.join('", "')}"`;
+    metaText += tr(' · Twisted words: {w}', { w: res.highlightedWords.map((w) => tr('“{w}”', { w })).join(', ') });
   }
 
   return {
     nodeIdx,
-    badge: `${String(nodeIdx + 1).padStart(2, '0')} · ${meta.stamp}`,
+    badge: `${String(nodeIdx + 1).padStart(2, '0')} · ${tr(meta.stamp)}`,
     badgeColor: meta.color,
     source: card.postB.source,
     icon: card.postB.icon,
     time: card.postB.time,
-    text: card.postB.text,
+    text: tr(card.postB.text),
     metaText,
     action: res.action,
     highlightedWords: res.highlightedWords,
-    bullseyeWords: card.bullseyeWords,
+    bullseyeWords: bullseyeFor(card),
   };
 }
 
@@ -967,13 +981,13 @@ export function buildArchiveInspectableNode(
   if (node.action === 'ORIGIN') {
     return {
       nodeIdx,
-      badge: '01 · ORIGIN',
+      badge: tr('01 · ORIGIN'),
       badgeColor: '#1C1C1C',
       source: node.source,
       icon: node.icon,
       time: node.time,
-      text: node.text,
-      metaText: 'Archived starting source of this rumor trail.',
+      text: tr(node.text),
+      metaText: tr('Archived starting source of this rumor trail.'),
       action: 'ORIGIN',
     };
   }
@@ -981,15 +995,15 @@ export function buildArchiveInspectableNode(
   const meta = ACTION_META[node.action];
   return {
     nodeIdx,
-    badge: `${String(nodeIdx + 1).padStart(2, '0')} · ${meta.stamp}`,
+    badge: `${String(nodeIdx + 1).padStart(2, '0')} · ${tr(meta.stamp)}`,
     badgeColor: meta.color,
     source: node.source,
     icon: node.icon,
     time: node.time,
-    text: node.text,
-    metaText: `${meta.emoji} Archived stamp: ${meta.label.toUpperCase()}`,
+    text: tr(node.text),
+    metaText: tr('{e} Archived stamp: {l}', { e: meta.emoji, l: tr(meta.label).toUpperCase() }),
     action: node.action,
-    bullseyeWords: node.bullseyeWords,
+    bullseyeWords: bullseyeFor(node),
   };
 }
 

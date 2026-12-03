@@ -16,3 +16,7 @@ __pycache__/
 viewer/node_modules/
 viewer/dist/
 .DS_Store
+
+# secrets (DeepL key for scripts/translate_posts.py)
+.env
+.env.*

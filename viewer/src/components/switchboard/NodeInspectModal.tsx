@@ -3,6 +3,7 @@ import { normalizeWord } from '../../switchboard/data';
 import { SoundFX } from '../../switchboard/sfx';
 import type { InspectableNode } from '../../switchboard/types';
 import { PixelIcon, PixelText } from './PixelIcon';
+import { useT } from '../../i18n/i18n';
 
 export interface NodeInspectModalProps {
   node: InspectableNode | null;
@@ -15,6 +16,7 @@ export interface NodeInspectModalProps {
  * styled as an authentic Papers-Please `.paper-slip` inside a `.console-panel`.
  */
 export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClose }) => {
+  const tx = useT();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
   const descId = useId();
@@ -152,7 +154,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                 id={titleId}
                 className="font-arcade text-[8px] sm:text-[9px] text-[#1C1C1C] truncate m-0 uppercase"
               >
-                CLIPPING #{String(node.nodeIdx + 1).padStart(2, '0')}
+                {tx('CLIPPING #{n}', { n: String(node.nodeIdx + 1).padStart(2, '0') })}
               </h1>
             </div>
 
@@ -161,10 +163,10 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                 type="submit"
                 autoFocus
                 onClick={() => SoundFX.keyClick()}
-                aria-label="Close evidence slip dialog"
+                aria-label={tx('Close evidence slip dialog')}
                 className="mech-key bg-[#F8F7F4] text-[#1C1C1C] px-2.5 py-1.5 font-arcade text-[8px] whitespace-nowrap"
               >
-                ✕ CLOSE [ESC]
+                {tx('✕ CLOSE [ESC]')}
               </button>
             </form>
           </div>
@@ -186,7 +188,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                     <PixelText text={node.icon} />
                   </span>
                   <span className="font-pixel font-bold text-[15px] sm:text-base text-[#1C1C1C] truncate">
-                    {node.source}
+                    {tx(node.source)}
                   </span>
                 </div>
                 <span className="font-arcade text-[8px] text-[#1C1C1C] bg-[#ECE9E0] border-2 border-[#1C1C1C] px-2 py-1 rounded shrink-0">
@@ -204,7 +206,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                       <mark
                         key={idx}
                         className="bg-[#E1000F] text-[#F7F6F1] px-1.5 py-0.5 mx-0.5 rounded border-2 border-[#1C1C1C] shadow-[2px_2px_0_#1C1C1C] font-bold"
-                        title="Bull's-eye twisted word"
+                        title={tx('Bull’s-eye twisted word')}
                       >
                         {part.text}
                       </mark>
@@ -215,7 +217,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                       <mark
                         key={idx}
                         className="bg-[#FCE4E5] text-[#A8000B] px-1 mx-0.5 rounded border-2 border-[#E1000F] font-bold"
-                        title="Highlighted by you"
+                        title={tx('Highlighted by you')}
                       >
                         {part.text}
                       </mark>
@@ -226,7 +228,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                       <mark
                         key={idx}
                         className="bg-[#EFEBE0] text-[#1C1C1C] px-1 mx-0.5 rounded border-2 border-[#1C1C1C] font-bold"
-                        title="Key twisted word"
+                        title={tx('Key twisted word')}
                       >
                         {part.text}
                       </mark>
@@ -241,7 +243,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
                 (node.bullseyeWords && node.bullseyeWords.length > 0)) && (
                 <div className="mt-3.5 pt-2.5 border-t-2 border-dashed border-[#DFDACE] flex flex-wrap items-center gap-1.5">
                   <span className="font-arcade text-[7px] text-[#A8000B] uppercase mr-1">
-                    <PixelIcon g="🖍" /> TWISTED:
+                    <PixelIcon g="🖍" /> {tx('TWISTED:')}
                   </span>
                   {(node.bullseyeWords ?? []).map((w) => {
                     const matched = (node.highlightedWords ?? []).some(
@@ -267,7 +269,7 @@ export const NodeInspectModal: React.FC<NodeInspectModalProps> = ({ node, onClos
             {/* Recessed CRT Verdict Readout */}
             <div className="crt-well p-3 border-l-4" style={{ borderLeftColor: node.badgeColor }}>
               <div className="font-arcade text-[7px] text-[#55534D] mb-1">
-                SWITCHBOARD STAMP LOG
+                {tx('SWITCHBOARD STAMP LOG')}
               </div>
               <div
                 className="font-pixel text-sm sm:text-[15px] font-bold leading-snug"

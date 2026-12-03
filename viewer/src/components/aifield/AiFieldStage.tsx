@@ -1,3 +1,5 @@
+import { usePostTranslator, useT } from '../../i18n/i18n';
+import { TranslatedTag } from '../../i18n/PostTranslation';
 import {
   useCallback,
   useEffect,
@@ -318,6 +320,8 @@ export function AiFieldStage({
   onHoverFocus,
   onThresholdsChange,
 }: AiFieldStageProps) {
+  const tx = useT();
+  const postText = usePostTranslator();
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const focusCalloutRef = useRef<HTMLDivElement>(null);
@@ -2122,6 +2126,8 @@ export function AiFieldStage({
     state: AiVerificationState;
     author: string;
     excerpt: string;
+    /** source language when the excerpt is a translation */
+    from: string | null;
     worldX: number;
     worldY: number;
     isSelected: boolean;
@@ -2132,8 +2138,13 @@ export function AiFieldStage({
     if (mode !== 'ecosystem') return [];
     const buildExcerpt = (s: AiSignalItem) => {
       const pB = postMap.get(s.targetId);
-      const raw = (pB?.text || s.framingShift || `${s.sourceAuthor} → ${s.targetAuthor}`).trim();
+      const t = pB?.text ? postText(pB.text) : null;
+      const raw = (t?.shown || s.framingShift || `${s.sourceAuthor} → ${s.targetAuthor}`).replace(/\s+/g, ' ').trim();
       return raw.length > 74 ? `${raw.slice(0, 72)}…` : raw;
+    };
+    const fromOf = (s: AiSignalItem) => {
+      const pB = postMap.get(s.targetId);
+      return pB?.text ? postText(pB.text).from : null;
     };
     if (bloom) {
       return bloom.leaves
@@ -2149,6 +2160,7 @@ export function AiFieldStage({
           state: lf.state,
           author: lf.signal.targetAuthor,
           excerpt: buildExcerpt(lf.signal),
+          from: fromOf(lf.signal),
           worldX: lf.x,
           worldY: lf.y,
           angle: lf.angle,
@@ -2178,12 +2190,13 @@ export function AiFieldStage({
         state: stateBySignalId.get(s.id) ?? 'unverified_ai',
         author: s.targetAuthor,
         excerpt: buildExcerpt(s),
+        from: fromOf(s),
         worldX: p.x,
         worldY: p.y - 26,
         isSelected: s.id === focusedSignalId,
       };
     });
-  }, [mode, bloom, zoomedIn, atlas.signals, visibleIds, postMap, stateBySignalId, focusedSignalId, hoveredSignalId]);
+  }, [mode, bloom, zoomedIn, atlas.signals, visibleIds, postMap, stateBySignalId, focusedSignalId, hoveredSignalId, postText]);
 
   const syncMiniCards = useCallback(() => {
     const wrap = wrapRef.current;
@@ -2432,7 +2445,7 @@ export function AiFieldStage({
               dominantBaseline="central"
               className="af-triage-ytitle af-axis-sub"
             >
-              STORIES
+              {tx('STORIES')}
             </text>
             <text
               transform={`translate(${tm.plotLeft - 88}, ${tm.plotTop + tm.plotHeight * 0.5}) rotate(-90)`}
@@ -2452,7 +2465,7 @@ export function AiFieldStage({
                 textAnchor="middle"
                 className="af-triage-band-lbl af-axis-lbl mute"
               >
-                PRUNED
+                {tx('PRUNED')}
               </text>
             )}
             {highX - lowX > 160 && (
@@ -2462,7 +2475,7 @@ export function AiFieldStage({
                 textAnchor="middle"
                 className="af-triage-band-lbl af-axis-lbl"
               >
-                GRAY ZONE · SWITCHBOARD
+                {tx('GRAY ZONE · SWITCHBOARD')}
               </text>
             )}
             {detX - highX > 135 && (
@@ -2472,7 +2485,7 @@ export function AiFieldStage({
                 textAnchor="middle"
                 className="af-triage-band-lbl af-axis-lbl"
               >
-                AUTO-DRAFT
+                {tx('AUTO-DRAFT')}
               </text>
             )}
           </g>
@@ -2502,7 +2515,7 @@ export function AiFieldStage({
               textAnchor="start"
               className="af-triage-det-lbl af-axis-sub"
             >
-              Verified
+              {tx('Verified')}
             </text>
           </g>
 
@@ -2652,7 +2665,7 @@ export function AiFieldStage({
                   className="af-bloom-sector-lbl"
                   pointerEvents="none"
                 >
-                  {sec.label.toUpperCase()}
+                  {tx(sec.label).toUpperCase()}
                 </text>
               </g>
             ))}
@@ -2825,7 +2838,7 @@ export function AiFieldStage({
                 className={`af-pin ${mode === 'triage' ? 'triage-pin' : ''} ${isSelected ? 'sel' : ''} ${isFaint ? 'af-faint' : ''}`}
                 tabIndex={0}
                 role="button"
-                aria-label={`Story ${h.num}: ${h.title}. ${h.totalLinks} ${h.totalLinks === 1 ? 'link' : 'links'}${twistLabel}.`}
+                aria-label={`${h.title}. ${h.totalLinks} ${h.totalLinks === 1 ? 'link' : 'links'}${twistLabel}.`}
                 onMouseEnter={() => onHoverFocus({ kind: 'case', id: h.id })}
                 onMouseLeave={() => onHoverFocus(null)}
                 onClick={(e) => {
@@ -2850,7 +2863,7 @@ export function AiFieldStage({
                     className="af-pin-title"
                     style={{ opacity: showTitle ? 1 : 0, pointerEvents: 'none' }}
                   >
-                    {short(h.title, 28)}
+                    {short(postText(h.title).shown, 28)}
                   </text>
                   <g transform="translate(0, -40)">
                     <circle
@@ -2880,14 +2893,8 @@ export function AiFieldStage({
                       </g>
                     )}
                   </g>
-                  <g className="af-pin-badge">
-                    <rect x={-20} y={-23} width={40} height={22} rx={3} fill="#1C1C1C" />
-                    <text y={-12} textAnchor="middle" dominantBaseline="central" fill="#FFFFFF">
-                      {h.num}
-                    </text>
-                  </g>
                 </g>
-                <title>{`Story ${h.num} · ${h.title} (${h.totalLinks} ${h.totalLinks === 1 ? 'link' : 'links'}${twistLabel})`}</title>
+                <title>{`${h.title} (${h.totalLinks} ${h.totalLinks === 1 ? 'link' : 'links'}${twistLabel})`}</title>
               </g>
             );
           })}
@@ -2896,9 +2903,9 @@ export function AiFieldStage({
 
       {/* Accessible hidden-until-focused keyboard rail sliders in Triage mode */}
       {mode === 'triage' && (
-        <div className="af-sr-rails" aria-label="Adjust Triage Gray Zone threshold rails">
+        <div className="af-sr-rails" aria-label={tx('Adjust Triage Gray Zone threshold rails')}>
           <label>
-            <span>Pruned / Gray</span>
+            <span>{tx('Pruned / Gray')}</span>
             <b>{Math.round(grayLow * 100)}%</b>
             <input
               type="range"
@@ -2909,7 +2916,7 @@ export function AiFieldStage({
             />
           </label>
           <label>
-            <span>Gray / Auto-Draft</span>
+            <span>{tx('Gray / Auto-Draft')}</span>
             <b>{Math.round(grayHigh * 100)}%</b>
             <input
               type="range"
@@ -2933,22 +2940,22 @@ export function AiFieldStage({
               onSelectFocus(null);
             }}
           >
-            ← Full field · Story {bloom.caseMeta.num} ({bloom.leaves.length} links)
+            {tx('← Full field ·')} {bloom.caseMeta.title.length > 34 ? `${bloom.caseMeta.title.slice(0, 33)}…` : bloom.caseMeta.title} ({bloom.leaves.length} links)
           </button>
-          <div className="af-bloom-key" aria-label="How to read this story">
-            <span><i className="k-line cut" />Wording changed</span>
-            <span><i className="k-line note" />Calls out</span>
-            <span><i className="k-line ink" />Same story</span>
-            <span><i className="k-line muted" />Same topic</span>
-            <span><i className="k-line dashed" />Not checked by a person yet</span>
-            <span className="k-hint">Click a card or a line to compare the two posts</span>
+          <div className="af-bloom-key" aria-label={tx('How to read this story')}>
+            <span><i className="k-line cut" />{tx('Wording changed')}</span>
+            <span><i className="k-line note" />{tx('Calls out')}</span>
+            <span><i className="k-line ink" />{tx('Same story')}</span>
+            <span><i className="k-line muted" />{tx('Same topic')}</span>
+            <span><i className="k-line dashed" />{tx('Not checked by a person yet')}</span>
+            <span className="k-hint">{tx('Click a card or a line to compare the two posts')}</span>
           </div>
         </div>
       )}
 
       {/* Semantic Zoom-In & Radial Bloom Mini Post-It Cards (synced imperatively at 60fps) */}
       {miniCards.length > 0 && (
-        <div className="af-mini-postits" aria-label="Post snippets">
+        <div className="af-mini-postits" aria-label={tx('Post snippets')}>
           {miniCards.map((mc) => {
             const sem = semanticBadgeFor(mc.signal.relation, mc.signal.confidence);
             return (
@@ -2971,16 +2978,21 @@ export function AiFieldStage({
                 <div className="af-pi-head">
                   <i className={`af-pi-dot tone-${sem.tone}`} aria-hidden="true" />
                   <span className="af-pi-author">{short(mc.author, 18)}</span>
-                  <span className="af-pi-pct" title="How sure Vigie is that this post is linked to the story">
+                  <span className="af-pi-pct" title={tx('How sure Vigie is that this post is linked to the story')}>
                     {Math.round(mc.signal.confidence * 100)}%
                   </span>
                 </div>
-                <p className="af-pi-copy" lang="fr">
+                {mc.from && (
+                  <span className="af-pi-tl">
+                    <TranslatedTag from={mc.from} compact />
+                  </span>
+                )}
+                <p className="af-pi-copy" lang={mc.from ? undefined : 'fr'}>
                   {mc.excerpt}
                 </p>
                 <span className={`af-pi-kind tone-${RELATION_TONE[mc.signal.relation] ?? 'muted'}`}>
-                  {PI_KIND[mc.signal.relation] ?? 'Same topic'}
-                  {mc.state === 'consensus' ? ' · confirmed' : ' · not checked yet'}
+                  {tx(PI_KIND[mc.signal.relation] ?? 'Same topic')}
+                  {` · ${tx(mc.state === 'consensus' ? 'confirmed' : 'not checked yet')}`}
                 </span>
               </button>
             );
@@ -2992,18 +3004,18 @@ export function AiFieldStage({
       <div
         className={`af-zoom-controls ${bottomInset > 0 ? 'above-deck' : ''}`}
         role="group"
-        aria-label="Map zoom controls"
+        aria-label={tx('Map zoom controls')}
       >
-        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(0.7)}>
+        <button type="button" aria-label={tx('Zoom in')} onClick={() => zoomBy(0.7)}>
           +
         </button>
-        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1.42)}>
+        <button type="button" aria-label={tx('Zoom out')} onClick={() => zoomBy(1.42)}>
           −
         </button>
         <button
           type="button"
           className="fit"
-          aria-label="Reset zoom to fit view"
+          aria-label={tx('Reset zoom to fit view')}
           onClick={() => {
             markTouched(false);
             if (bloom) {
@@ -3013,7 +3025,7 @@ export function AiFieldStage({
             }
           }}
         >
-          Fit
+          {tx('Fit')}
         </button>
       </div>
 
@@ -3027,11 +3039,11 @@ export function AiFieldStage({
         >
           <div className="af-fw-top">
             <span className={`af-fw-stamp tone-${focusedWireSemantic.tone}`}>
-              {focusedWireSemantic.label}
+              {tx(focusedWireSemantic.label)}
             </span>
             <span className="af-fw-pct">{Math.round(focusedSigObj.confidence * 100)}%</span>
             <span className="af-fw-state">
-              {VERIFICATION_STATE_META[focusedWireState].label}
+              {tx(VERIFICATION_STATE_META[focusedWireState].label)}
               {focusedWireState === 'consensus'
                 ? ' · separate groups agree'
                 : focusedWireState === 'contested' && focusedSigObj.vigieStatus === 'sybil_blocked'
@@ -3056,16 +3068,16 @@ export function AiFieldStage({
           <div className="af-hc-body">
             <div className="af-hc-top">
               <span className={`af-hc-stamp ${hoverSemantic?.tone === 'note' ? 'note' : hoverSemantic?.tone === 'cut' ? 'cut' : hoveredSignal.relation === 'UNRELATED' ? 'unrelated' : hoverSemantic?.tone === 'muted' ? 'unlabeled' : STAMP_TONE[hoveredSignal.relation]}`}>
-                {hoverSemantic?.label ?? STAMP_LABELS[hoveredSignal.relation]}
+                {tx(hoverSemantic?.label ?? STAMP_LABELS[hoveredSignal.relation] ?? '')}
               </span>
-              {hoverIsReply && <span className="af-hc-reply">Reply</span>}
+              {hoverIsReply && <span className="af-hc-reply">{tx('Reply')}</span>}
               <span className="af-hc-conf">{Math.round(hoveredSignal.confidence * 100)}%</span>
             </div>
             <div className="af-hc-route">
               {short(hoveredSignal.sourceAuthor, 20)} → {short(hoveredSignal.targetAuthor, 20)}
             </div>
             <div className="af-hc-meta">
-              Story {hoverCase?.num ?? hoveredSignal.caseId.replace('fr-', '')} ·{' '}
+              {tx('Story')} {hoverCase?.num ?? hoveredSignal.caseId.replace('fr-', '')} ·{' '}
               {hoverState ? STATE_LABELS[hoverState] : 'Needs a person'}
               {hoveredSignal.relation === 'UNLABELED' ? ' · Unjudged match' : ''}
             </div>

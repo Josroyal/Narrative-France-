@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -53,6 +54,7 @@ const EXTENSION: Rule[] = [
 ];
 
 function Card({ title, sub, note, rules, browser = false }: { title: string; sub: string; note?: string; rules: Rule[]; browser?: boolean }) {
+  const tx = useT();
   return (
     <section className={`eg-card ${browser ? 'browser' : ''}`}>
       {browser && (
@@ -74,9 +76,9 @@ function Card({ title, sub, note, rules, browser = false }: { title: string; sub
       <header>
         <h4>
           {title}
-          {note && <small>{note}</small>}
+          {note && <small>{tx(note)}</small>}
         </h4>
-        <p>{sub}</p>
+        <p>{tx(sub)}</p>
       </header>
       <ul>
         {rules.map((r) => (
@@ -85,8 +87,8 @@ function Card({ title, sub, note, rules, browser = false }: { title: string; sub
               {r.icon}
             </span>
             <span>
-              <b>{r.title}</b>
-              {r.text}
+              <b>{tx(r.title)}</b>
+              {tx(r.text)}
             </span>
           </li>
         ))}
@@ -107,6 +109,7 @@ const PEOPLE = [
 const BUBBLE = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
 
 function GuardCard() {
+  const tx = useT();
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -148,13 +151,13 @@ function GuardCard() {
         <i />
         <i />
         <i />
-        <span className="eg-addr">Vigie guard · checking who votes, not what is true</span>
+        <span className="eg-addr">{tx('Vigie guard · checking who votes, not what is true')}</span>
       </div>
       <header>
-        <h4>Vigie guard</h4>
-        <p>Keeps fake crowds from voting a rumour onto the map.</p>
+        <h4>{tx('Vigie guard')}</h4>
+        <p>{tx('Keeps fake crowds from voting a rumour onto the map.')}</p>
       </header>
-      <svg className="gd" viewBox="0 0 420 172" role="img" aria-label="Fake accounts moving together count as one vote; a link is confirmed only when separate people agree">
+      <svg className="gd" viewBox="0 0 420 172" role="img" aria-label={tx('Fake accounts moving together count as one vote; a link is confirmed only when separate people agree')}>
         {/* the two posts and the link between them */}
         <rect x="270" y="22" width="120" height="34" rx="8" className="gd-post" />
         <path d="M 284 39 H 352" className="gd-soft" />
@@ -166,7 +169,7 @@ function GuardCard() {
           <path d="M 332 86 l 4 4 l 8 -9" />
         </g>
         <text x="356" y="91" className="gd-ok-t">
-          Confirmed
+          {tx('Confirmed')}
         </text>
 
         {/* the gate, kept by Vigie */}
@@ -185,7 +188,7 @@ function GuardCard() {
         </g>
         <circle cx="150" cy="86" r="8" className="gd-one" />
         <text x="150" y="166" textAnchor="middle" className="gd-one-t">
-          200 bots in lockstep = 1 vote
+          {tx('200 bots in lockstep = 1 vote')}
         </text>
 
         {/* real people, from different places */}
@@ -193,15 +196,16 @@ function GuardCard() {
           <circle key={i} cx={p.to[0]} cy={p.to[1]} r="6" className="gd-person" />
         ))}
         <text x="300" y="166" textAnchor="middle" className="gd-one-t gd-people-t">
-          3 separate people agree
+          {tx('3 separate people agree')}
         </text>
       </svg>
-      <p className="gd-foot">And bots that fall for a decoy story lose their voice.</p>
+      <p className="gd-foot">{tx('And bots that fall for a decoy story lose their voice.')}</p>
     </section>
   );
 }
 
 export function EngineDiagram() {
+  const tx = useT();
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -223,7 +227,7 @@ export function EngineDiagram() {
 
   return (
     <div className="eg" ref={ref}>
-      <Card browser title="Vigie extension" note="concept" sub="A browser extension: Vigie sits in your toolbar on X, Instagram and news sites." rules={EXTENSION} />
+      <Card browser title={tx('Vigie extension')} note="concept" sub="A browser extension: Vigie sits in your toolbar on X, Instagram and news sites." rules={EXTENSION} />
       <GuardCard />
     </div>
   );

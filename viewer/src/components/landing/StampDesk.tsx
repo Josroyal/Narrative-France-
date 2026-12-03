@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useState } from 'react';
 import { Translated } from './Translated';
 
@@ -16,26 +17,27 @@ const STAMPS: { key: Stamp; label: string; mark: string; tone: string }[] = [
 ];
 
 export function StampDesk() {
+  const tx = useT();
   const [stamp, setStamp] = useState<Stamp | null>(null);
   const [n, setN] = useState(0);
   const s = STAMPS.find((x) => x.key === stamp);
   const tap = stamp === 'twisted' ? 'sd-tapped' : '';
 
   return (
-    <div className={`sd ${stamp ? 'stamped' : ''}`} aria-label="Try a Switchboard stamp">
-      <p className="sd-q">What happened between these two posts?</p>
+    <div className={`sd ${stamp ? 'stamped' : ''}`} aria-label={tx('Try a Switchboard stamp')}>
+      <p className="sd-q">{tx('What happened between these two posts?')}</p>
       <div className="sd-slips">
         <div className="sd-slip">
-          <span className="sd-tag">POST 1 · TELEGRAM</span>
+          <span className="sd-tag">{tx('POST 1 · TELEGRAM')}</span>
           <p>
-            <Translated from="ru" english="89 drones intercepted overnight, 18 of them over the Novgorod region.">
+            <Translated from="ru" english="89 drones intercepted overnight, 18 of them over the Novgorod region." french="89 drones interceptés dans la nuit, dont 18 au-dessus de la région de Novgorod.">
               …перехвачены 89 украинских БПЛА: 18 – над Новгородской областью…
             </Translated>
           </p>
         </div>
         <span className="sd-arrow" aria-hidden="true" />
         <div className="sd-slip">
-          <span className="sd-tag">POST 2 · X</span>
+          <span className="sd-tag">{tx('POST 2 · X')}</span>
           <p>
             <Translated
               from="fr"
@@ -51,12 +53,12 @@ export function StampDesk() {
           </p>
           {s && (
             <span key={n} className={`sd-mark ${s.tone}`} aria-live="polite">
-              {s.mark}
+              {tx(s.mark)}
             </span>
           )}
         </div>
       </div>
-      <div className="sd-stamps" role="group" aria-label="Stamps">
+      <div className="sd-stamps" role="group" aria-label={tx('Stamps')}>
         {STAMPS.map((x) => (
           <button
             key={x.key}
@@ -66,16 +68,16 @@ export function StampDesk() {
               setN((v) => v + 1);
             }}
           >
-            {x.label}
+            {tx(x.label)}
           </button>
         ))}
       </div>
       <p className="sd-foot" aria-live="polite">
-        {stamp === 'twisted'
+        {tx(stamp === 'twisted'
           ? 'In the game you then tap the words that changed. Your stamp is one vote: a link only counts once enough separate groups agree.'
           : stamp
           ? 'Your stamp is one vote: a link only counts once enough separate groups agree. Nobody is told they were right or wrong about the truth.'
-          : 'Pick a stamp. There is no true or false here, only what happened between the posts.'}
+          : 'Pick a stamp. There is no true or false here, only what happened between the posts.')}
       </p>
     </div>
   );

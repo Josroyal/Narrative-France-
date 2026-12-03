@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
 import { arcPoint, perchFor, type Pt } from './perch';
 import { quietAutoTours } from './tourState';
+import { useT } from '../../i18n/i18n';
 
 /** What a move sends Vigie to: an element, a selector resolved once the screen has reacted, or nothing. */
 export type VigieTarget = Element | string | null;
@@ -45,6 +46,7 @@ function resolveTarget(t: VigieTarget): Promise<Element | null> {
  * Only one flight at a time; Back, Esc and the screen's own close events bring it home.
  */
 export function useVigieFlight({ homeEl, disabled = false }: { homeEl: () => Element | null; disabled?: boolean }) {
+  const tx = useT();
   const [away, setAway] = useState<VigieMove | null>(null);
   const [target, setTarget] = useState<Element | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -191,9 +193,9 @@ export function useVigieFlight({ homeEl, disabled = false }: { homeEl: () => Ele
           <div ref={flyRef} className={`vf-fly mood-${away.mood}`} role="status" aria-live="polite">
             <Vigie mood={away.mood} size={72} watch={target} />
             <div className="vf-say">
-              <p>{away.line}</p>
+              <p>{tx(away.line)}</p>
               <button ref={backRef} type="button" onClick={home}>
-                ‹ Back
+                {tx('‹ Back')}
               </button>
             </div>
           </div>,

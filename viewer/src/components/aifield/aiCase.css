@@ -2481,3 +2481,15 @@
 @media (max-width: 900px) { .aic-studio-hero { grid-template-columns: minmax(0, 1fr); } .aic-volunteers { flex-direction: column; align-items: stretch; } }
 .aic-volunteers .aic-quorum-cta { width: auto; padding: 0 16px; height: 36px; }
 .aic-volunteers .vc-open { align-self: stretch; }
+
+/* "Translated from …" hangs off the card's top edge, like the route map's cards */
+.aic-tl {
+  position: absolute;
+  top: -11px;
+  right: 8px;
+  z-index: 3;
+}
+.aic-sh-quote + .tl-row,
+.aic-sh-tg-bubble + .tl-row {
+  margin: 8px 0 4px;
+}

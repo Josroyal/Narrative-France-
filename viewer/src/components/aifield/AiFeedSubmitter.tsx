@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isValidHttpUrl, sanitizeSubmittedAuthor } from '../../aifield/privacy';
 import type {
@@ -435,6 +436,7 @@ export function AiFeedSubmitter({
   onClose,
   onPublishSubmission,
 }: AiFeedSubmitterProps): JSX.Element {
+  const tx = useT();
   const initialPreset = useMemo(() => pickInitialPreset(defaultCaseId), [defaultCaseId]);
 
   const [activePresetId, setActivePresetId] = useState<string | null>(initialPreset.id);
@@ -1008,7 +1010,7 @@ export function AiFeedSubmitter({
     ? analysis.tooShort
       ? 'Paste a post link & source link (or add 15+ chars) to trace.'
       : `Too weak to add (${Math.round(analysis.confidence * 100)}%).`
-    : `Joins story ${analysis.matchedCase.num} · ${analysis.matchedCase.title}`;
+    : `Joins “${analysis.matchedCase.title}”`;
 
   const presetShortLabel = (p: PresetDef) => {
     if (p.id === 'ig-afp') return 'IG → AFP';
@@ -1060,10 +1062,10 @@ export function AiFeedSubmitter({
         <header className="fs-head">
           <div className="fs-head-left">
             <Vigie mood={vigieMood} size={28} />
-            <h2 id="fs-studio-title">Try your own post</h2>
+            <h2 id="fs-studio-title">{tx('Try your own post')}</h2>
           </div>
 
-          <div className="fs-step-seg" role="tablist" aria-label="Submission steps">
+          <div className="fs-step-seg" role="tablist" aria-label={tx('Submission steps')}>
             <button
               type="button"
               role="tab"
@@ -1071,7 +1073,7 @@ export function AiFeedSubmitter({
               className={`fs-step-tab ${step === 1 ? 'on' : ''}`}
               onClick={() => setStep(1)}
             >
-              1 Paste Links
+              {tx('1 Paste Links')}
             </button>
             <button
               type="button"
@@ -1085,7 +1087,7 @@ export function AiFeedSubmitter({
                 setStep(2);
               }}
             >
-              2 Trace
+              {tx('2 Trace')}
             </button>
           </div>
 
@@ -1094,8 +1096,8 @@ export function AiFeedSubmitter({
             type="button"
             className="fs-close"
             onClick={onClose}
-            aria-label="Close"
-            title="Close (Esc)"
+            aria-label={tx('Close')}
+            title={tx('Close (Esc)')}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
@@ -1108,8 +1110,8 @@ export function AiFeedSubmitter({
           {step === 1 && (
             <>
               {/* Quick Link Pair Demos */}
-              <div className="fs-presets" role="group" aria-label="Demo link pairs">
-                <span className="fs-presets-lbl">Try a link pair:</span>
+              <div className="fs-presets" role="group" aria-label={tx('Demo link pairs')}>
+                <span className="fs-presets-lbl">{tx('Try a link pair:')}</span>
                 {PRESETS.map((preset) => {
                   const on = activePresetId === preset.id;
                   return (
@@ -1129,9 +1131,9 @@ export function AiFeedSubmitter({
               {/* Focused Vertical Link-Drop Stack */}
               <div className="fs-link-stack">
                 {/* Card 1: Spotted Post Link */}
-                <section className="fs-link-card" aria-label="Spotted social post link">
+                <section className="fs-link-card" aria-label={tx('Spotted social post link')}>
                   <div className="fs-col-top">
-                    <span className="fs-eyebrow">SPOTTED POST LINK</span>
+                    <span className="fs-eyebrow">{tx('SPOTTED POST LINK')}</span>
                     <span className="fs-plat-badge">
                       <PlatformIcon kind={postPlatform} />
                       <span>{shortPlatformLabel(postPlatform)}</span>
@@ -1146,17 +1148,17 @@ export function AiFeedSubmitter({
                       id="fs-post-url"
                       className="fs-url-input"
                       type="url"
-                      aria-label="Spotted post URL"
+                      aria-label={tx('Spotted post URL')}
                       aria-invalid={postUrlInvalid}
                       value={postUrl}
                       onChange={(e) => handlePostUrlChange(e.target.value)}
-                      placeholder="Paste an X, Instagram, Facebook, TikTok, or Telegram URL..."
+                      placeholder={tx('Paste an X, Instagram, Facebook, TikTok, or Telegram URL...')}
                     />
                     {(postUrl || postText) && (
                       <button
                         type="button"
                         className="fs-url-clear"
-                        aria-label="Clear post link"
+                        aria-label={tx('Clear post link')}
                         onClick={() => {
                           setActivePresetId(null);
                           setPostUrl('');
@@ -1170,7 +1172,7 @@ export function AiFeedSubmitter({
                   </div>
                   {postUrlInvalid && (
                     <span className="fs-url-err" role="alert">
-                      Enter a valid http:// or https:// URL
+                      {tx('Enter a valid http:// or https:// URL')}
                     </span>
                   )}
 
@@ -1183,7 +1185,7 @@ export function AiFeedSubmitter({
                         </p>
                         {analysis.passed && analysis.twistedSpans.length > 0 && (
                           <div className="fs-claim-line">
-                            <span className="fs-span-lbl">Claim:</span>
+                            <span className="fs-span-lbl">{tx('Claim:')}</span>
                             {renderClaimSpanChips(analysis.twistedSpans)}
                           </div>
                         )}
@@ -1205,14 +1207,14 @@ export function AiFeedSubmitter({
                         className="fs-edit-toggle"
                         onClick={() => setEditPostOpen(true)}
                       >
-                        Or paste raw post text manually ›
+                        {tx('Or paste raw post text manually ›')}
                       </button>
                     </div>
                   )}
 
                   {editPostOpen && (
                     <div className="fs-edit-drawer">
-                      <div className="fs-plat-seg" role="radiogroup" aria-label="Spotted post platform">
+                      <div className="fs-plat-seg" role="radiogroup" aria-label={tx('Spotted post platform')}>
                         {POST_PLATFORMS.map((pl) => {
                           const on = postPlatform === pl.id;
                           return (
@@ -1232,7 +1234,7 @@ export function AiFeedSubmitter({
                       </div>
 
                       <div className="fs-field">
-                        <label htmlFor="fs-post-author">Account or alias</label>
+                        <label htmlFor="fs-post-author">{tx('Account or alias')}</label>
                         <input
                           id="fs-post-author"
                           className="fs-input"
@@ -1242,12 +1244,12 @@ export function AiFeedSubmitter({
                             setPostAuthor(e.target.value);
                             setActivePresetId(null);
                           }}
-                          placeholder="Account or alias (@handles auto-masked)"
+                          placeholder={tx('Account or alias (@handles auto-masked)')}
                         />
                       </div>
 
                       <div className="fs-field">
-                        <label htmlFor="fs-post-text">Post text</label>
+                        <label htmlFor="fs-post-text">{tx('Post text')}</label>
                         <textarea
                           id="fs-post-text"
                           className="fs-textarea compact"
@@ -1257,7 +1259,7 @@ export function AiFeedSubmitter({
                             setPostText(e.target.value);
                             setActivePresetId(null);
                           }}
-                          placeholder="Optional excerpt if URL slug lacks context..."
+                          placeholder={tx('Optional excerpt if URL slug lacks context...')}
                         />
                       </div>
                     </div>
@@ -1266,23 +1268,23 @@ export function AiFeedSubmitter({
 
                 {/* Minimal Connector Divider */}
                 <div className="fs-link-bridge" aria-hidden="true">
-                  <span>linked to</span>
+                  <span>{tx('linked to')}</span>
                 </div>
 
                 {/* Card 2: Connected Source Link */}
-                <section className="fs-link-card" aria-label="Connected source link">
+                <section className="fs-link-card" aria-label={tx('Connected source link')}>
                   <div className="fs-col-top">
-                    <span className="fs-eyebrow">SOURCE LINK</span>
+                    <span className="fs-eyebrow">{tx('SOURCE LINK')}</span>
                     {!hasSource2 ? (
                       <button
                         type="button"
                         className="fs-add-src-btn"
                         onClick={() => setHasSource2(true)}
                       >
-                        + Add 2nd link
+                        {tx('+ Add 2nd link')}
                       </button>
                     ) : (
-                      <span className="fs-col-meta">2 sources</span>
+                      <span className="fs-col-meta">{tx('2 sources')}</span>
                     )}
                   </div>
 
@@ -1294,17 +1296,17 @@ export function AiFeedSubmitter({
                       id="fs-src-url"
                       className="fs-url-input"
                       type="url"
-                      aria-label="Primary source URL"
+                      aria-label={tx('Primary source URL')}
                       aria-invalid={urlInvalid}
                       value={sourceUrl}
                       onChange={(e) => handleSourceUrlChange(e.target.value)}
-                      placeholder="Paste a press article, official document, or Telegram URL..."
+                      placeholder={tx('Paste a press article, official document, or Telegram URL...')}
                     />
                     {(sourceUrl || sourceText) && (
                       <button
                         type="button"
                         className="fs-url-clear"
-                        aria-label="Clear source link"
+                        aria-label={tx('Clear source link')}
                         onClick={() => {
                           setActivePresetId(null);
                           setSourceUrl('');
@@ -1318,7 +1320,7 @@ export function AiFeedSubmitter({
                   </div>
                   {urlInvalid && (
                     <span className="fs-url-err" role="alert">
-                      Enter a valid http:// or https:// URL
+                      {tx('Enter a valid http:// or https:// URL')}
                     </span>
                   )}
 
@@ -1347,14 +1349,14 @@ export function AiFeedSubmitter({
                         className="fs-edit-toggle"
                         onClick={() => setEditSourceOpen(true)}
                       >
-                        Or paste raw source excerpt manually ›
+                        {tx('Or paste raw source excerpt manually ›')}
                       </button>
                     </div>
                   )}
 
                   {editSourceOpen && (
                     <div className="fs-edit-drawer">
-                      <div className="fs-plat-seg" role="radiogroup" aria-label="Primary source platform">
+                      <div className="fs-plat-seg" role="radiogroup" aria-label={tx('Primary source platform')}>
                         {SOURCE_PLATFORMS.map((sp) => {
                           const on = sourcePlatform === sp.id;
                           const label = sp.id === 'press' ? 'Press' : sp.id === 'official' ? 'Official' : sp.label;
@@ -1375,7 +1377,7 @@ export function AiFeedSubmitter({
                       </div>
 
                       <div className="fs-field">
-                        <label htmlFor="fs-src-author">Domain / channel</label>
+                        <label htmlFor="fs-src-author">{tx('Domain / channel')}</label>
                         <input
                           id="fs-src-author"
                           className="fs-input"
@@ -1385,12 +1387,12 @@ export function AiFeedSubmitter({
                             setSourceAuthor(e.target.value);
                             setActivePresetId(null);
                           }}
-                          placeholder="afp.com, mod_russia..."
+                          placeholder={tx('afp.com, mod_russia...')}
                         />
                       </div>
 
                       <div className="fs-field">
-                        <label htmlFor="fs-src-text">Source excerpt</label>
+                        <label htmlFor="fs-src-text">{tx('Source excerpt')}</label>
                         <textarea
                           id="fs-src-text"
                           className="fs-textarea compact"
@@ -1400,7 +1402,7 @@ export function AiFeedSubmitter({
                             setSourceText(e.target.value);
                             setActivePresetId(null);
                           }}
-                          placeholder="Optional excerpt from press dispatch, official text, or Telegram post..."
+                          placeholder={tx('Optional excerpt from press dispatch, official text, or Telegram post...')}
                         />
                       </div>
                     </div>
@@ -1409,7 +1411,7 @@ export function AiFeedSubmitter({
                   {hasSource2 && (
                     <div className="fs-source2">
                       <div className="fs-source2-head">
-                        <span className="fs-eyebrow">2ND CORROBORATING LINK</span>
+                        <span className="fs-eyebrow">{tx('2ND CORROBORATING LINK')}</span>
                         <button
                           type="button"
                           className="fs-remove-src"
@@ -1420,7 +1422,7 @@ export function AiFeedSubmitter({
                             setSource2Text('');
                           }}
                         >
-                          Remove
+                          {tx('Remove')}
                         </button>
                       </div>
 
@@ -1432,16 +1434,16 @@ export function AiFeedSubmitter({
                           id="fs-src2-url"
                           className="fs-url-input"
                           type="url"
-                          aria-label="Second source URL"
+                          aria-label={tx('Second source URL')}
                           aria-invalid={url2Invalid}
                           value={source2Url}
                           onChange={(e) => handleSource2UrlChange(e.target.value)}
-                          placeholder="Paste 2nd corroborating URL (https://...)"
+                          placeholder={tx('Paste 2nd corroborating URL (https://...)')}
                         />
                       </div>
                       {url2Invalid && (
                         <span className="fs-url-err" role="alert">
-                          Enter a valid http:// or https:// URL
+                          {tx('Enter a valid http:// or https:// URL')}
                         </span>
                       )}
 
@@ -1452,7 +1454,7 @@ export function AiFeedSubmitter({
                           type="text"
                           value={source2Text}
                           onChange={(e) => setSource2Text(e.target.value)}
-                          placeholder="Optional short excerpt for 2nd source..."
+                          placeholder={tx('Optional short excerpt for 2nd source...')}
                         />
                       </div>
                     </div>
@@ -1500,8 +1502,8 @@ export function AiFeedSubmitter({
                           ? 'Strong match'
                           : 'Needs a person'}
                     </span>
-                    <div className="fs-basin-line" title={`${analysis.matchedCase.num} · ${analysis.matchedCase.title}`}>
-                      #{analysis.matchedCase.num} · {analysis.matchedCase.title}
+                    <div className="fs-basin-line" title={analysis.matchedCase.title}>
+                      {analysis.matchedCase.title}
                     </div>
                     <div className="fs-gm-meta">
                       {analysis.sourceCount} {analysis.sourceCount === 1 ? 'source' : 'sources'}
@@ -1572,8 +1574,8 @@ export function AiFeedSubmitter({
 
               {analysis.passed ? (
                 <div className="fs-sim-section">
-                  <span className="fs-eyebrow">Pretend volunteers checked it</span>
-                  <div className="fs-sim-grid" role="radiogroup" aria-label="Crowd verification simulation">
+                  <span className="fs-eyebrow">{tx('Pretend volunteers checked it')}</span>
+                  <div className="fs-sim-grid" role="radiogroup" aria-label={tx('Crowd verification simulation')}>
                     <button
                       type="button"
                       role="radio"
@@ -1581,8 +1583,8 @@ export function AiFeedSubmitter({
                       className={`fs-sim-card ${challengeMode === 'unverified' ? 'on' : ''}`}
                       onClick={() => setChallengeMode('unverified')}
                     >
-                      <strong>Not checked yet</strong>
-                      <span>Dashed line</span>
+                      <strong>{tx('Not checked yet')}</strong>
+                      <span>{tx('Dashed line')}</span>
                     </button>
                     <button
                       type="button"
@@ -1591,8 +1593,8 @@ export function AiFeedSubmitter({
                       className={`fs-sim-card consensus ${challengeMode === 'consensus' ? 'on' : ''}`}
                       onClick={() => setChallengeMode('consensus')}
                     >
-                      <strong>Volunteers agree</strong>
-                      <span>Solid green line</span>
+                      <strong>{tx('Volunteers agree')}</strong>
+                      <span>{tx('Solid green line')}</span>
                     </button>
                     <button
                       type="button"
@@ -1601,15 +1603,15 @@ export function AiFeedSubmitter({
                       className={`fs-sim-card sybil ${challengeMode === 'sybil' ? 'on' : ''}`}
                       onClick={() => setChallengeMode('sybil')}
                     >
-                      <strong>Fake-account attack</strong>
-                      <span>Blocked, red line</span>
+                      <strong>{tx('Fake-account attack')}</strong>
+                      <span>{tx('Blocked, red line')}</span>
                     </button>
                   </div>
                 </div>
               ) : (
                 <div className="fs-pruned-box" role="status">
                   <div className="fs-pruned-copy">
-                    <strong>Too weak to add: under {Math.round(analysis.grayLow * 100)}%</strong>
+                    <strong>{tx('Too weak to add: under')} {Math.round(analysis.grayLow * 100)}%</strong>
                     <p>{analysis.reason}</p>
                   </div>
                   <button
@@ -1620,7 +1622,7 @@ export function AiFeedSubmitter({
                       setStep(1);
                     }}
                   >
-                    Load IG → AFP link pair
+                    {tx('Load IG → AFP link pair')}
                   </button>
                 </div>
               )}
@@ -1637,7 +1639,7 @@ export function AiFeedSubmitter({
             {step === 1 ? (
               <>
                 <button type="button" className="fs-btn-sec" onClick={onClose}>
-                  Cancel
+                  {tx('Cancel')}
                 </button>
                 <button
                   type="button"
@@ -1649,7 +1651,7 @@ export function AiFeedSubmitter({
                     if (bodyRef.current) bodyRef.current.scrollTop = 0;
                   }}
                 >
-                  See what Vigie finds ›
+                  {tx('See what Vigie finds ›')}
                 </button>
               </>
             ) : (
@@ -1662,7 +1664,7 @@ export function AiFeedSubmitter({
                     if (bodyRef.current) bodyRef.current.scrollTop = 0;
                   }}
                 >
-                  ← Edit Links
+                  {tx('← Edit Links')}
                 </button>
                 {!analysis.passed && !analysis.tooShort && (
                   <button
@@ -1670,7 +1672,7 @@ export function AiFeedSubmitter({
                     className="fs-btn-sec"
                     onClick={() => publish(true)}
                   >
-                    Drop as Low Match
+                    {tx('Drop as Low Match')}
                   </button>
                 )}
                 <button

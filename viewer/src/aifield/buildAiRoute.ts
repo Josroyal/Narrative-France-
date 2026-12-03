@@ -1,4 +1,5 @@
 import { CASE_ANNOTATIONS, type CaseAnnotation } from '../caseAnnotations';
+import { currentLang } from '../i18n/i18n';
 import type { CaseGraph, GraphNodeData } from '../types';
 import { deriveVerificationState } from './physics';
 import type {
@@ -454,7 +455,7 @@ export function formatEditorialTimeGap(
 export function formatCompactNumber(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 10_000) return `${(n / 1_000).toFixed(1)}k`;
-  return n.toLocaleString('en-US');
+  return n.toLocaleString(currentLang() === 'fr' ? 'fr-FR' : 'en-US');
 }
 
 function normalizeForMatch(s: string): string {

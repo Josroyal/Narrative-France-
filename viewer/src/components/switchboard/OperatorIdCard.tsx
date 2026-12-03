@@ -28,6 +28,20 @@ import type {
 import { CaseBoardGraph } from './CaseBoardGraph';
 import { NodeInspectModal } from './NodeInspectModal';
 import { PixelIcon, PixelText } from './PixelIcon';
+import { currentLang, translate, useT, type T } from '../../i18n/i18n';
+
+const tr = (en: string, vars?: Record<string, string | number>) => translate(currentLang(), en, vars);
+
+/** Log lines are saved in English with case numbers inside; translate them when shown. */
+function teletypeLine(line: string, tx: T): string {
+  let m = line.match(/^✓ Case #(\d+) \((.+)\): separate groups agreed, so its links count \(demo\)\.$/);
+  if (m) return tx('✓ Case #{c} ({t}): separate groups agreed, so its links count (demo).', { c: m[1], t: tx(m[2]) });
+  m = line.match(/^🎯 Bull's-Eye! Your highlight on Case #(\d+) matched the #1 twisted word\.$/);
+  if (m) return tx('🎯 Bull’s-Eye! Your highlight on Case #{c} matched the #1 twisted word.', { c: m[1] });
+  m = line.match(/^✓ Your stamps agreed with (\d+)% of simulated players \(demo\)\.$/);
+  if (m) return tx('✓ Your stamps agreed with {p}% of simulated players (demo).', { p: m[1] });
+  return tx(line);
+}
 
 export interface OperatorIdCardProps {
   profile: OperatorProfile;
@@ -112,6 +126,7 @@ const PixelAvatarSvg: React.FC<{ id: AvatarId; className?: string }> = ({
  * 8-Bit CRT Stepped Pixel-Bar Season Bell Curve SVG (matches vigie_switchboard.html mini bell curve).
  */
 const SeasonPixelBellCurve: React.FC<{ avgTopPct: number }> = ({ avgTopPct }) => {
+  const tx = useT();
   const approxScore = Math.max(50, Math.min(96, 100 - avgTopPct));
   const barCount = 20;
   const dist = useMemo(() => buildBellCurve(approxScore, barCount), [approxScore]);
@@ -133,7 +148,7 @@ const SeasonPixelBellCurve: React.FC<{ avgTopPct: number }> = ({ avgTopPct }) =>
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-24 block select-none"
       role="img"
-      aria-label={`Season bell curve showing average finish in the top ${avgTopPct} percent`}
+      aria-label={tx('Season bell curve showing average finish in the top {p} percent', { p: avgTopPct })}
     >
       <line x1={padX} y1={baseY} x2={W - padX} y2={baseY} stroke="#FEFEFE" strokeWidth={2} />
       <g shapeRendering="crispEdges">
@@ -176,6 +191,7 @@ const CaseDossierModal: React.FC<{
   onInspectNode: (nodeIdx: number) => void;
   onReplayShift?: (shiftIdx: number) => void;
 }> = ({ dossier, onClose, onInspectNode, onReplayShift }) => {
+  const tx = useT();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
   const onCloseRef = useRef(onClose);
@@ -248,7 +264,7 @@ const CaseDossierModal: React.FC<{
                 id={titleId}
                 className="font-arcade text-[10px] sm:text-xs text-[#1C1C1C] truncate mt-1 m-0"
               >
-                CASE #{dossier.caseNum} · {dossier.title}
+                {tx('CASE #{c}', { c: dossier.caseNum })} · {tx(dossier.title)}
               </h1>
             </div>
 
@@ -264,7 +280,7 @@ const CaseDossierModal: React.FC<{
                   }}
                   className="mech-key bg-[#1C1C1C] text-[#F7F6F1] px-3 py-1.5 font-arcade text-[8px]"
                 >
-                  ▶ REPLAY SHIFT
+                  {tx('▶ REPLAY SHIFT')}
                 </button>
               )}
 
@@ -273,10 +289,10 @@ const CaseDossierModal: React.FC<{
                   type="submit"
                   autoFocus
                   onClick={() => SoundFX.keyClick()}
-                  aria-label="Close case dossier dialog"
+                  aria-label={tx('Close case dossier dialog')}
                   className="mech-key bg-[#F8F7F4] text-[#1C1C1C] px-2.5 py-1.5 font-arcade text-[8px]"
                 >
-                  ✕ CLOSE [ESC]
+                  {tx('✕ CLOSE [ESC]')}
                 </button>
               </form>
             </div>
@@ -290,7 +306,7 @@ const CaseDossierModal: React.FC<{
               onInspectNode={onInspectNode}
             />
             <div className="crt-well p-3 border-l-4 border-l-[#0E7C55] font-pixel text-sm sm:text-base font-bold text-[#0E7C55]">
-              ✓ {dossier.reachText}
+              ✓ {tx(dossier.reachText)}
             </div>
           </div>
         </div>
@@ -308,6 +324,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
   onStartShift,
   onUpdateCallsign,
 }) => {
+  const tx = useT();
   const [foilVars, setFoilVars] = useState({ x: 0, y: 0, angle: 118 });
   const [editingCallsign, setEditingCallsign] = useState(false);
   const [draftCallsign, setDraftCallsign] = useState(profile.callsign);
@@ -376,7 +393,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         setActiveDossier({
           caseNum: ARCHIVE_CASE_41.caseNum,
           title: ARCHIVE_CASE_41.title,
-          subtitle: 'ARCHIVE CASE #41 · MAPPED',
+          subtitle: tr('ARCHIVE CASE #41 · MAPPED'),
           reachText: ARCHIVE_CASE_41.reachText,
           layout: buildArchiveGraphLayout(ARCHIVE_CASE_41),
           shiftIndex: null,
@@ -390,7 +407,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
       setActiveDossier({
         caseNum,
         title: shift.title,
-        subtitle: `CASE #${caseNum} · RANK ${saved.rank} (${saved.score}% CLARITY)`,
+        subtitle: tr('CASE #{c} · RANK {r} ({s}% CLARITY)', { c: caseNum, r: saved.rank, s: saved.score }),
         reachText: shift.reachText,
         layout: buildShiftGraphLayout(shift, saved.results, shift.cards.length),
         shiftIndex: shiftIdx,
@@ -425,7 +442,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         rank: 'S' as const,
         score: 96,
         shiftIdx: -1,
-        reachLabel: '~14.8k simulated readers',
+        reachK: '14.8',
       },
       ...SHIFTS.map((s, idx) => {
         const saved = profile.completedShifts[s.caseNum];
@@ -436,7 +453,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
           rank: saved?.rank,
           score: saved?.score,
           shiftIdx: idx,
-          reachLabel: `~${s.reachNum.toFixed(1)}k simulated readers`,
+          reachK: s.reachNum.toFixed(1),
         };
       }),
     ],
@@ -473,15 +490,15 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#1C1C1C] pb-2.5 mb-4">
             <div className="flex items-center gap-2">
               <span className="bg-[#E1000F] text-[#F7F6F1] font-arcade text-[8px] px-2.5 py-1 rounded border-2 border-[#1C1C1C] shadow-[2px_2px_0_#1C1C1C]">
-                PRESS
+                {tx('PRESS')}
               </span>
               <span className="font-arcade text-[9px] sm:text-[10px] text-[#1C1C1C]">
-                VIGIE SIGNAL CORPS · FRANCE
+                {tx('VIGIE SIGNAL CORPS · FRANCE')}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-[#EEECE5] text-[#0E7C55] font-arcade text-[7px] px-2 py-1 rounded border border-[#1C1C1C]">
-                OPERATOR
+                {tx('OPERATOR')}
               </span>
               <span className="font-mono text-xs font-bold text-[#55534D]">
                 {profile.badgeId}
@@ -499,20 +516,20 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                   onSelectAvatar((profile.avatarIdx + 1) % AVATARS.length);
                 }}
                 className="mech-key bg-[#EEECE5] p-2.5 w-28 h-28 flex items-center justify-center"
-                title="Tap to cycle 8-bit avatar look"
-                aria-label={`Current avatar: ${currentAvatar.name}. Click to cycle avatar.`}
+                title={tx('Tap to cycle 8-bit avatar look')}
+                aria-label={tx('Current avatar: {a}. Click to cycle avatar.', { a: tx(currentAvatar.name) })}
               >
                 <PixelAvatarSvg id={currentAvatar.id} className="w-full h-full" />
               </button>
               <span className="font-pixel text-xs font-bold text-[#55534D] mt-1.5">
-                <PixelText text={currentAvatar.emoji} /> {currentAvatar.name} · Tap
+                <PixelText text={currentAvatar.emoji} /> {tx(currentAvatar.name)} · {tx('Tap')}
               </span>
 
               {/* 4 Crisp 8-Bit Avatar Picker Keys */}
               <div
                 className="mt-2.5 flex items-center gap-1.5"
                 role="group"
-                aria-label="Choose 8-bit pixel avatar"
+                aria-label={tx('Choose 8-bit pixel avatar')}
               >
                 {AVATARS.map((av) => {
                   const selected = av.index === profile.avatarIdx;
@@ -524,8 +541,8 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                         SoundFX.switchFlip(true);
                         onSelectAvatar(av.index);
                       }}
-                      title={av.name}
-                      aria-label={`Select ${av.name} avatar`}
+                      title={tx(av.name)}
+                      aria-label={tx('Select {a} avatar', { a: tx(av.name) })}
                       aria-pressed={selected}
                       className={`mech-key w-9 h-9 p-1 flex items-center justify-center ${
                         selected
@@ -545,7 +562,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               <div className="flex flex-wrap items-start justify-center md:justify-between gap-2">
                 <div>
                   <div className="font-pixel text-[11px] font-bold uppercase tracking-wider text-[#55534D]">
-                    Operator Callsign &amp; Rank
+                    {tx('Operator Callsign & Rank')}
                   </div>
 
                   <div className="flex items-center justify-center md:justify-start gap-2 mt-0.5">
@@ -563,7 +580,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                           onBlur={handleCommitCallsign}
                           maxLength={24}
                           autoFocus
-                          aria-label="Edit operator callsign"
+                          aria-label={tx('Edit operator callsign')}
                           className="font-pixel font-bold text-lg px-2 py-0.5 rounded bg-white border-2 border-[#1C1C1C] text-[#1C1C1C] w-48 focus:outline-none focus:ring-2 focus:ring-[#1C1C1C]"
                         />
                       </form>
@@ -579,10 +596,10 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                               SoundFX.keyClick();
                               setEditingCallsign(true);
                             }}
-                            aria-label="Edit callsign"
+                            aria-label={tx('Edit callsign')}
                             className="mech-key bg-[#ECE9E0] text-[#1C1C1C] px-2 py-0.5 font-arcade text-[7px]"
                           >
-                            ✎ EDIT
+                            {tx('✎ EDIT')}
                           </button>
                         )}
                       </>
@@ -590,7 +607,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                   </div>
 
                   <div className="font-arcade text-xs sm:text-sm text-[#1C1C1C] mt-1.5">
-                    {rankInfo.title}
+                    {tx(rankInfo.title)}
                   </div>
                 </div>
 
@@ -602,7 +619,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                     onSelectCity((profile.cityIdx + 1) % CITIES.length);
                   }}
                   className="mech-key bg-[#1C1C1C] text-[#F7F6F1] px-3 py-1.5 font-arcade text-[9px]"
-                  title="Tap to cycle station city"
+                  title={tx('Tap to cycle station city')}
                 >
                   <PixelIcon g="📍" /> {currentCity.name.toUpperCase()}
                 </button>
@@ -611,12 +628,12 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               {/* 5 French City .mech-key Pills */}
               <div>
                 <div className="font-pixel text-[11px] font-bold uppercase text-[#55534D] mb-1.5">
-                  Station City (Cross-City Verification Pool)
+                  {tx('Station City (Cross-City Verification Pool)')}
                 </div>
                 <div
                   className="flex flex-wrap justify-center md:justify-start gap-1.5"
                   role="group"
-                  aria-label="Select French station city"
+                  aria-label={tx('Select French station city')}
                 >
                   {CITIES.map((cityId, idx) => {
                     const info = CITY_COORDS[cityId];
@@ -649,7 +666,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                   <span>
                     XP {profile.xp} / {rankInfo.cap}
                   </span>
-                  <span>Next: {rankInfo.next}</span>
+                  <span>{tx('Next:')} {tx(rankInfo.next)}</span>
                 </div>
                 <div className="w-full h-4 bg-[#E9E6DC] border-2 border-[#1C1C1C] rounded overflow-hidden shadow-[inset_0_2px_4px_rgba(28, 28, 28, 0.03)]">
                   <div
@@ -662,12 +679,12 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               {/* Signal Sharpness Voltage Meter */}
               <div className="bg-[#EAE7E0] text-[#1C1C1C] rounded-lg p-3 border-[3px] border-[#1C1C1C] shadow-[3px_3px_0_rgba(28, 28, 28, 0.04)] flex flex-wrap items-center justify-between gap-3">
                 <div className="text-left">
-                  <div className="font-arcade text-[7px] text-[#55534D]">SIGNAL SHARPNESS</div>
+                  <div className="font-arcade text-[7px] text-[#55534D]">{tx('SIGNAL SHARPNESS')}</div>
                   <div className="font-arcade text-[8.5px] sm:text-[9px] text-[#0E7C55] mt-1">
-                    <PixelIcon g="⚡" /><PixelIcon g="⚡" /><PixelIcon g="⚡" /><PixelIcon g="⚡" /><PixelIcon g="⚡" /> HIGH CLARITY
+                    <PixelIcon g="⚡" /><PixelIcon g="⚡" /><PixelIcon g="⚡" /><PixelIcon g="⚡" /><PixelIcon g="⚡" /> {tx('HIGH CLARITY')}
                   </div>
                 </div>
-                <div className="flex items-end gap-1.5 h-7" aria-label="High signal clarity">
+                <div className="flex items-end gap-1.5 h-7" aria-label={tx('High signal clarity')}>
                   {[35, 50, 68, 84, 100].map((h, i) => (
                     <span
                       key={i}
@@ -692,9 +709,9 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
       <section className="console-panel p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span className="font-arcade text-[9px] sm:text-[10px] text-[#0E7C55]">
-            ★ IMPACT TICKER
+            {tx('★ IMPACT TICKER')}
           </span>
-          <span className="font-pixel text-xs font-bold text-[#55534D]">Demo data</span>
+          <span className="font-pixel text-xs font-bold text-[#55534D]">{tx('Demo data')}</span>
         </div>
 
         <div className="grid grid-cols-3 gap-2.5 mb-3.5">
@@ -703,7 +720,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               {profile.rumorsUnmasked}
             </div>
             <div className="font-pixel text-xs sm:text-sm font-bold text-[#1C1C1C] mt-1 leading-tight">
-              Stories Mapped
+              {tx('Stories Mapped')}
             </div>
           </div>
           <div className="crt-well p-2.5 sm:p-3 text-center">
@@ -711,7 +728,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               {profile.peopleReachedK.toFixed(1)}k
             </div>
             <div className="font-pixel text-xs sm:text-sm font-bold text-[#1C1C1C] mt-1 leading-tight">
-              Simulated Reach
+              {tx('Simulated Reach')}
             </div>
           </div>
           <div className="crt-well p-2.5 sm:p-3 text-center">
@@ -719,7 +736,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               {profile.casesLive}
             </div>
             <div className="font-pixel text-xs sm:text-sm font-bold text-[#1C1C1C] mt-1 leading-tight">
-              Cases Confirmed
+              {tx('Cases Confirmed')}
             </div>
           </div>
         </div>
@@ -728,9 +745,9 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         <div className="crt-well p-3 border-l-4 border-l-[#0E7C55]">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="font-arcade text-[7px] text-[#0E7C55]">
-              TELETYPE IMPACT LOG · CH-04
+              {tx('TELETYPE IMPACT LOG · CH-04')}
             </span>
-            <span className="font-arcade text-[7px] text-[#0E7C55] animate-pulse">● LIVE</span>
+            <span className="font-arcade text-[7px] text-[#0E7C55] animate-pulse">{tx('● LIVE')}</span>
           </div>
           <div
             className="space-y-1.5 font-mono text-xs text-[#0E7C55]"
@@ -738,7 +755,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
           >
             {profile.teletype.slice(0, 4).map((line, i) => (
               <div key={i} className="leading-snug">
-                <PixelText text={line} />
+                <PixelText text={teletypeLine(line, tx)} />
                 {i === 0 && (
                   <span className="inline-block ml-1 text-[#0E7C55] animate-pulse" aria-hidden="true">
                     ▌
@@ -758,10 +775,10 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         <div className="md:col-span-7 console-panel p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="font-arcade text-[9px] text-[#1C1C1C]">
-              14-DAY SHIFT PUNCH-CARD
+              {tx('14-DAY SHIFT PUNCH-CARD')}
             </span>
             <span className="font-arcade text-[8px] bg-[#1C1C1C] text-[#F7F6F1] border-2 border-[#1C1C1C] px-2 py-1 rounded shadow-[2px_2px_0_#1C1C1C]">
-              <PixelIcon g="🔥" /> {profile.streakDays}-DAY STREAK
+              <PixelIcon g="🔥" /> {tx('{n}-DAY STREAK', { n: profile.streakDays })}
             </span>
           </div>
 
@@ -773,7 +790,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                     key={i}
                     className="h-10 rounded border-2 border-dashed border-[#1C1C1C] bg-[#1C1C1C] flex flex-col items-center justify-center animate-pulse"
                   >
-                    <span className="font-arcade text-[6px] text-[#1C1C1C]">TODAY</span>
+                    <span className="font-arcade text-[6px] text-[#1C1C1C]">{tx('TODAY')}</span>
                   </div>
                 );
               }
@@ -790,7 +807,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                 >
                   <span className="font-arcade text-[9px] leading-none">{val}</span>
                   <span className="font-pixel text-[10px] font-bold opacity-85 leading-none mt-0.5">
-                    D{i + 1}
+                    {tx('D{n}', { n: i + 1 })}
                   </span>
                 </div>
               );
@@ -798,24 +815,24 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
           </div>
 
           <div className="crt-well px-3 py-2 flex flex-wrap items-center justify-between gap-2 font-pixel text-xs sm:text-sm font-bold">
-            <span className="text-[#1C1C1C]"><PixelIcon g="⚡" /> 1 BACKUP FUSE READY</span>
-            <span className="text-[#55534D]">Protects 1 missed day</span>
+            <span className="text-[#1C1C1C]"><PixelIcon g="⚡" /> {tx('1 BACKUP FUSE READY')}</span>
+            <span className="text-[#55534D]">{tx('Protects 1 missed day')}</span>
           </div>
         </div>
 
         {/* Season Bell Curve */}
         <div className="md:col-span-5 console-panel p-4 flex flex-col justify-between gap-2">
           <div>
-            <div className="font-arcade text-[9px] text-[#1C1C1C] mb-1.5">SEASON BELL CURVE</div>
+            <div className="font-arcade text-[9px] text-[#1C1C1C] mb-1.5">{tx('SEASON BELL CURVE')}</div>
             <div className="font-arcade text-[10px] text-[#0E7C55]">
-              AVG FINISH: TOP {profile.avgTopPct}%
+              {tx('AVG FINISH: TOP {p}%', { p: profile.avgTopPct })}
             </div>
           </div>
           <div className="crt-well p-2">
             <SeasonPixelBellCurve avgTopPct={profile.avgTopPct} />
           </div>
           <div className="font-pixel text-xs font-bold text-[#55534D] text-center">
-            Your average against simulated players
+            {tx('Your average against simulated players')}
           </div>
         </div>
       </section>
@@ -827,16 +844,16 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-arcade text-[9px] sm:text-[10px] text-[#1C1C1C]">
-              <PixelIcon g="🎛" /> YOUR DESK BEATS
+              <PixelIcon g="🎛" /> {tx('YOUR DESK BEATS')}
             </span>
             <span className="crt-well px-2 py-1 font-arcade text-[7.5px] text-[#0E7C55]">
-              {profile.activeBeats.length} ACTIVE
+              {tx('{n} ACTIVE', { n: profile.activeBeats.length })}
             </span>
           </div>
 
           {/* Explicit Zero Political Profiling Pixel Badge */}
           <span className="font-arcade text-[7px] sm:text-[7.5px] bg-[#E3F1EA] text-[#0E7C55] border-2 border-[#0E7C55] px-2.5 py-1.5 rounded shadow-[2px_2px_0_#1C1C1C]">
-            <PixelIcon g="🛡" /> ZERO POLITICAL PROFILING · EVERYDAY BEATS ONLY
+            <PixelIcon g="🛡" /> {tx('ZERO POLITICAL PROFILING · EVERYDAY BEATS ONLY')}
           </span>
         </div>
 
@@ -867,11 +884,11 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                         isOn ? 'text-[#1C1C1C]' : 'text-[#55534D]'
                       }`}
                     >
-                      <PixelText text={beat.icon} /> {beat.label}
+                      <PixelText text={beat.icon} /> {tx(beat.label)}
                     </span>
                   </div>
                   <div className="font-pixel text-[11px] text-[#55534D] truncate mt-0.5 pl-4">
-                    {beat.description}
+                    {tx(beat.description)}
                   </div>
                 </div>
 
@@ -882,7 +899,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                       : 'bg-[#F8F7F4] text-[#6B6862]'
                   }`}
                 >
-                  {isOn ? 'ON' : 'OFF'}
+                  {tx(isOn ? 'ON' : 'OFF')}
                 </span>
               </button>
             );
@@ -891,13 +908,12 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
 
         {beatGuardHint && (
           <div role="status" className="font-arcade text-[8px] text-[#1C1C1C] mb-2">
-            <PixelIcon g="⚠" /> KEEP AT LEAST 1 EVERYDAY BEAT ACTIVE!
+            <PixelIcon g="⚠" /> {tx('KEEP AT LEAST 1 EVERYDAY BEAT ACTIVE!')}
           </div>
         )}
 
         <p className="crt-well px-3 py-2 font-pixel text-xs sm:text-sm font-semibold text-[#55534D] m-0">
-          Your station city + everyday beats match each case to diverse local readers across France —
-          zero political profiling, ever.
+          {tx('Your station city + everyday beats match each case to diverse local readers across France — zero political profiling, ever.')}
         </p>
       </section>
 
@@ -909,10 +925,10 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <span className="font-arcade text-[9px] sm:text-[10px] text-[#1C1C1C]">
-              <PixelIcon g="🖋" /> DESK INK ARSENAL (LIVE STAMP COLOR)
+              <PixelIcon g="🖋" /> {tx('DESK INK ARSENAL (LIVE STAMP COLOR)')}
             </span>
             <span className="font-pixel text-xs font-bold text-[#55534D]">
-              Tap an unlocked cartridge to equip
+              {tx('Tap an unlocked cartridge to equip')}
             </span>
           </div>
 
@@ -946,7 +962,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                         className="w-4 h-4 border-2 border-[#1C1C1C] shrink-0"
                         style={{ backgroundColor: ink.color }}
                       />
-                      <span className="font-pixel text-sm font-bold truncate">{ink.name}</span>
+                      <span className="font-pixel text-sm font-bold truncate">{tx(ink.name)}</span>
                     </span>
                     <span
                       className={`font-arcade text-[7px] shrink-0 ${
@@ -957,7 +973,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                             : 'text-[#1C1C1C]'
                       }`}
                     >
-                      <PixelText text={!unlocked ? '🔒' : equipped ? 'EQUIPPED' : 'USE'} />
+                      <PixelText text={!unlocked ? '🔒' : tx(equipped ? 'EQUIPPED' : 'USE')} />
                     </span>
                   </div>
 
@@ -972,19 +988,19 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                           backgroundColor: equipped ? '#1C1C1C' : 'rgba(28, 28, 28, 0.10)',
                         }}
                       >
-                        STAMPED
+                        {tx('STAMPED')}
                       </span>
                       <span
                         className={`font-pixel text-xs font-bold ${
                           equipped ? 'text-[#55534D]' : 'text-[#55534D]'
                         }`}
                       >
-                        {ink.short}
+                        {tx(ink.short)}
                       </span>
                     </div>
                   ) : (
                     <div className="font-pixel text-xs text-[#55534D] leading-snug">
-                      <PixelIcon g="🔒" /> {ink.unlockCondition}
+                      <PixelIcon g="🔒" /> {tx(ink.unlockCondition)}
                     </div>
                   )}
                 </button>
@@ -996,7 +1012,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         {/* 5 Unlockable 8-Bit Operator Stamps */}
         <div>
           <div className="font-arcade text-[8px] text-[#55534D] mb-2">
-            UNLOCKABLE 8-BIT OPERATOR STAMPS
+            {tx('UNLOCKABLE 8-BIT OPERATOR STAMPS')}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {UNLOCKABLE_STAMPS.map((st) => {
@@ -1004,7 +1020,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
               return (
                 <div
                   key={st.key}
-                  title={st.description}
+                  title={tx(st.description)}
                   className={`crt-well p-2.5 text-center border-2 ${
                     unlocked
                       ? 'border-[#1C1C1C] shadow-[0_0_12px_rgba(28, 28, 28, 0.03)]'
@@ -1019,10 +1035,10 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                       unlocked ? 'text-[#1C1C1C]' : 'text-[#6B6862]'
                     }`}
                   >
-                    {st.name}
+                    {tx(st.name)}
                   </div>
                   <div className="font-pixel text-[11px] text-[#55534D] mt-1 leading-tight line-clamp-2">
-                    {st.description}
+                    {tx(st.description)}
                   </div>
                 </div>
               );
@@ -1034,10 +1050,10 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
         <div className="border-t-2 border-[#C9C4B8] pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="font-arcade text-[9px] sm:text-[10px] text-[#1C1C1C]">
-              <PixelIcon g="🗂" /> MAPPED CASE DRAWER
+              <PixelIcon g="🗂" /> {tx('MAPPED CASE DRAWER')}
             </span>
             <span className="font-pixel text-xs font-bold text-[#55534D]">
-              Tap a manila folder to inspect its 2D graph
+              {tx('Tap a manila folder to inspect its 2D graph')}
             </span>
           </div>
 
@@ -1051,23 +1067,23 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                       aria-hidden="true"
                       className="absolute top-0 left-2.5 px-2.5 py-1 leading-none bg-[#1C1C1C] border-t-[3px] border-x-[3px] border-[#1C1C1C] rounded-t font-arcade text-[7px] text-[#F7F6F1]"
                     >
-                      FILE #{folder.caseNum}
+                      {tx('FILE #{c}', { c: folder.caseNum })}
                     </div>
                     <div className="manila-folder p-3 flex flex-col justify-between gap-2.5 h-full">
                       <div>
                         <div className="flex items-center justify-between gap-1 mb-1.5">
                           <span className="font-arcade text-[8px] text-[#1C1C1C]">
-                            CASE #{folder.caseNum}
+                            {tx('CASE #{c}', { c: folder.caseNum })}
                           </span>
                           <span className="font-arcade text-[7.5px] bg-[#0E7C55] text-[#F7F6F1] border border-[#1C1C1C] px-1.5 py-0.5 rounded">
-                            RANK {folder.rank}
+                            {tx('RANK {r}', { r: folder.rank ?? '' })}
                           </span>
                         </div>
                         <div className="font-pixel text-sm font-bold leading-snug text-[#1C1C1C]">
-                          {folder.title}
+                          {tx(folder.title)}
                         </div>
                         <div className="font-pixel text-xs font-bold text-[#1C1C1C] mt-1">
-                          {folder.reachLabel}
+                          {tx('~{k}k simulated readers', { k: folder.reachK })}
                           {folder.score !== undefined ? ` · ${folder.score}%` : ''}
                         </div>
                       </div>
@@ -1078,7 +1094,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                           onClick={() => openArchiveDossier(folder.caseNum)}
                           className="mech-key flex-1 bg-[#1C1C1C] text-[#F7F6F1] py-1.5 px-2 font-arcade text-[7px]"
                         >
-                          OPEN GRAPH ▶
+                          {tx('OPEN GRAPH ▶')}
                         </button>
                         {folder.shiftIdx >= 0 && (
                           <button
@@ -1088,7 +1104,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                               onStartShift(folder.shiftIdx);
                             }}
                             className="mech-key bg-[#1C1C1C] text-[#F7F6F1] py-1.5 px-2 font-arcade text-[7px]"
-                            title={`Replay Case #${folder.caseNum} on Desk`}
+                            title={tx('Replay Case #{c} on Desk', { c: folder.caseNum })}
                           >
                             ↺
                           </button>
@@ -1106,7 +1122,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                     aria-hidden="true"
                     className="absolute top-0 left-2.5 px-2.5 py-1 leading-none bg-[#EEECE5] border-t-2 border-x-2 border-dashed border-[#9A968D] rounded-t font-arcade text-[7px] text-[#6B6862]"
                   >
-                    FILE #{folder.caseNum}
+                    {tx('FILE #{c}', { c: folder.caseNum })}
                   </div>
                   <button
                     type="button"
@@ -1119,20 +1135,20 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1.5">
                         <span className="font-arcade text-[8px] text-[#55534D]">
-                          CASE #{folder.caseNum}
+                          {tx('CASE #{c}', { c: folder.caseNum })}
                         </span>
-                        <span className="font-arcade text-[7px] text-[#1C1C1C]"><PixelIcon g="🔒" /> LOCKED</span>
+                        <span className="font-arcade text-[7px] text-[#1C1C1C]"><PixelIcon g="🔒" /> {tx('LOCKED')}</span>
                       </div>
                       <div className="font-pixel text-sm font-bold text-[#1C1C1C] leading-snug">
-                        {folder.title}
+                        {tx(folder.title)}
                       </div>
                       <div className="font-pixel text-xs text-[#55534D] mt-1">
-                        {folder.reachLabel} waiting
+                        {tx('~{k}k simulated readers waiting', { k: folder.reachK })}
                       </div>
                     </div>
 
                     <div className="font-arcade text-[7.5px] text-[#1C1C1C] pt-2 border-t border-dashed border-[#9A968D]">
-                      ▶ PLAY ON DESK →
+                      {tx('▶ PLAY ON DESK →')}
                     </div>
                   </button>
                 </div>

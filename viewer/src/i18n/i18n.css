@@ -1,0 +1,14 @@
+/* translated posts: a quiet tag with a translate glyph and the source language's flag */
+.tl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.tl-tag { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border: 1px solid #1C1C1C; border-radius: 10px; background: #fff; color: #1C1C1C; font: 600 12px 'Barlow Condensed', sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.tl-tag.compact { gap: 3px; padding: 0 5px; height: 18px; }
+.tl-flag { width: 15px; height: 10px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(28,28,28,.3); flex: none; }
+.tl-orig { height: 20px; padding: 0 2px; border: 0; background: none; color: #000091; font: 600 12.5px Barlow, sans-serif; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tl-orig:focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; border-radius: 2px; }
+
+/* the language switch in the top bar */
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 1px solid #DEDED9; border-radius: 17px; background: #fff; color: #1C1C1C; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .04em; cursor: pointer; transition: border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.lang-switch:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .lang-switch:hover { border-color: #1C1C1C; } }
+.lang-switch b { color: #1C1C1C; }
+.lang-switch span { color: #9C9C97; }

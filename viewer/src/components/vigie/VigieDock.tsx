@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
 import { useAnyTourOpen } from './tourState';
@@ -8,12 +9,13 @@ export type { VigieMove } from './useVigieFlight';
 
 /** Up to three plain actions Vigie offers on this screen. */
 export function VigieChips({ moves, onPick }: { moves: VigieMove[]; onPick: (m: VigieMove) => void }) {
+  const tx = useT();
   if (!moves.length) return null;
   return (
-    <div className="vd-chips" role="group" aria-label="What Vigie can show you">
+    <div className="vd-chips" role="group" aria-label={tx('What Vigie can show you')}>
       {moves.slice(0, 3).map((m) => (
         <button key={m.id} type="button" className="vd-chip" onClick={() => onPick(m)}>
-          {m.label} <span aria-hidden="true">›</span>
+          {tx(m.label)} <span aria-hidden="true">›</span>
         </button>
       ))}
     </div>
@@ -55,6 +57,7 @@ interface VigieDockProps {
  * Picking a move flies Vigie to the result; a dashed footprint keeps its place while it is away.
  */
 export function VigieDock({ id, line, mood, watch = null, moves, compact = false, inline = false, resting = false, className = '', onReady }: VigieDockProps) {
+  const tx = useT();
   const tourOpen = useAnyTourOpen();
   const narrow = useNarrow();
   const homeRef = useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
               type="button"
               className="vd-me"
               aria-expanded={showChips}
-              aria-label={showChips ? 'Hide what Vigie can show you' : 'Ask Vigie what to look at'}
+              aria-label={tx(showChips ? 'Hide what Vigie can show you' : 'Ask Vigie what to look at')}
               onClick={toggle}
               disabled={compact}
             >
@@ -104,12 +107,12 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
             </button>
             <div className="vd-say">
               <p key={notice ?? line} role="status">
-                {notice ?? line}
+                {tx(notice ?? line)}
               </p>
               {showChips && <VigieChips moves={moves} onPick={fly} />}
               {!showChips && !compact && narrow && moves.length > 0 && (
                 <button type="button" className="vd-ask" onClick={toggle}>
-                  Ask Vigie
+                  {tx('Ask Vigie')}
                 </button>
               )}
             </div>

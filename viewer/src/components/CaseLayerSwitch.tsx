@@ -1,12 +1,14 @@
+import { useT, useTitleTranslator } from '../i18n/i18n';
 /** The two ways to read one case, right under its title: what people verified, and what the AI found. */
 export function CaseLayerSwitch({ active, onVerified, onAi }: { active: 'verified' | 'ai'; onVerified: () => void; onAi: () => void }) {
+  const t = useT();
   return (
-    <div className="case-switch" role="tablist" aria-label="How to read this case">
+    <div className="case-switch" role="tablist" aria-label={t('How to read this case')}>
       <button type="button" role="tab" aria-selected={active === 'verified'} onClick={active === 'verified' ? undefined : onVerified}>
-        Verified route
+        {t('Verified route')}
       </button>
       <button type="button" role="tab" aria-selected={active === 'ai'} onClick={active === 'ai' ? undefined : onAi}>
-        What Vigie found
+        {t('What Vigie found')}
       </button>
     </div>
   );
@@ -22,13 +24,15 @@ export function CaseTitlePicker({
   options: { value: string; label: string }[];
   onChange: (value: string) => void;
 }) {
+  const t = useT();
+  const titleOf = useTitleTranslator();
   return (
     <label className="case-title-picker">
-      <span className="sr-only">Choose a story</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} lang="fr">
+      <span className="sr-only">{t('Choose a story')}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
-            {o.label}
+            {titleOf(o.label)}
           </option>
         ))}
       </select>

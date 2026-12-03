@@ -2,6 +2,10 @@
    caption and Vigie changes on a 90-unit clock. Numbers come from FilmData, never literals. */
 import type { VigieMood } from '../../mascot/Vigie';
 import type { FilmData } from './data';
+import { currentLang, translate } from '../../../i18n/i18n';
+
+/** captions are built when shown, so they follow the reader's language */
+const tr = (en: string, vars?: Record<string, string | number>) => translate(currentLang(), en, vars);
 
 export const FILM_UNITS = 90;
 export const SHOT_STARTS = [0, 9, 20, 28, 36, 50, 58, 72, 82] as const;
@@ -17,7 +21,8 @@ export interface Beat {
 }
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-const word = (n: number) => WORDS[n] ?? String(n);
+const WORDS_FR = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
+const word = (n: number) => (currentLang() === 'fr' ? WORDS_FR : WORDS)[n] ?? String(n);
 const Word = (n: number) => {
   const w = word(n);
   return w.charAt(0).toUpperCase() + w.slice(1);
@@ -31,14 +36,14 @@ export const BEATS: Beat[] = [
     at: 0,
     step: 'The rumour',
     caption: (d) =>
-      `This post on X tells Lyon not to drink its tap water. On a site that just counts votes, ${d.naiveThreshold} fake confirmations are enough to label it as an official notice, and people rush to buy bottled water.`,
+      tr('This post on X tells Lyon not to drink its tap water. On a site that just counts votes, {n} fake confirmations are enough to label it as an official notice, and people rush to buy bottled water.', { n: d.naiveThreshold }),
     mood: 'following',
     line: 'That was fast.',
   },
   {
     at: 7,
     step: 'The rumour',
-    caption: () => 'Let’s rewind and follow the same post through our system, step by step.',
+    caption: () => tr('Let’s rewind and follow the same post through our system, step by step.'),
     mood: 'curious',
     line: 'Rewind.',
   },
@@ -46,7 +51,7 @@ export const BEATS: Beat[] = [
     at: 9,
     step: 'Step 1 · The AI finds the source',
     caption: () =>
-      'Our AI reads public posts and web pages, and finds where this post most likely came from: a notice on a website about pipe work on one street in Lyon.',
+      tr('Our AI reads public posts and web pages, and finds where this post most likely came from: a notice on a website about pipe work on one street in Lyon.'),
     mood: 'curious',
     line: 'Found it.',
   },
@@ -54,14 +59,14 @@ export const BEATS: Beat[] = [
     at: 14.5,
     step: 'Step 1 · The AI finds the source',
     caption: () =>
-      'But it can’t tell whether the post repeats the notice or distorts it. When the AI is unsure, it doesn’t guess: it sends the pair to people.',
+      tr('But it can’t tell whether the post repeats the notice or distorts it. When the AI is unsure, it doesn’t guess: it sends the pair to people.'),
     line: 'Not sure.',
   },
   {
     at: 20,
     step: 'Step 2 · People check it',
     caption: () =>
-      'In a 90-second daily game, a volunteer compares the two texts and spots the changes: one street became the whole city, one day became four, “let the water run” became “contamination”. They stamp it Twisted.',
+      tr('In a 90-second daily game, a volunteer compares the two texts and spots the changes: one street became the whole city, one day became four, “let the water run” became “contamination”. They stamp it Twisted.'),
     mood: 'twisted',
     line: 'Twisted.',
   },
@@ -69,7 +74,7 @@ export const BEATS: Beat[] = [
     at: 28,
     step: 'Step 3 · Someone tries to cheat',
     caption: (d) =>
-      `Because people’s stamps decide what the map shows, an attacker could try to fake them. Here, the attacker wants this pair stamped “Same story”, so they buy ${word(d.entryVouchers.length)} invitations and create ${bots(d)} fake accounts.`,
+      tr('Because people’s stamps decide what the map shows, an attacker could try to fake them. Here, the attacker wants this pair stamped “Same story”, so they buy {w} invitations and create {n} fake accounts.', { w: word(d.entryVouchers.length), n: bots(d) }),
     mood: 'following',
     line: 'New faces.',
   },
@@ -77,13 +82,13 @@ export const BEATS: Beat[] = [
     at: 36,
     step: 'Vigie guard · rule 1 of 3 · Different groups must agree',
     caption: (d) =>
-      `Volunteers are grouped by a short survey: city, age, job, habits, never politics. A link only counts when enough different groups agree. So the attacker gives each of the ${bots(d)} accounts a different profile, to land in every group.`,
+      tr('Volunteers are grouped by a short survey: city, age, job, habits, never politics. A link only counts when enough different groups agree. So the attacker gives each of the {n} accounts a different profile, to land in every group.', { n: bots(d) }),
   },
   {
     at: 43,
     step: 'Vigie guard · rule 2 of 3 · Same entry, one voice',
     caption: (d) =>
-      `But Vigie guard also checks behaviour. All ${bots(d)} accounts came in through the same ${word(d.entryVouchers.length)} invitations and voted within seconds of each other, so together they count as one voice, not ${bots(d)}.`,
+      tr('But Vigie guard also checks behaviour. All {n} accounts came in through the same {w} invitations and voted within seconds of each other, so together they count as one voice, not {n}.', { n: bots(d), w: word(d.entryVouchers.length) }),
     mood: 'following',
     line: 'Same door.',
   },
@@ -91,7 +96,7 @@ export const BEATS: Beat[] = [
     at: 50,
     step: 'Vigie guard · rule 3 of 3 · Decoy stories',
     caption: (d) =>
-      `A few stories in everyone’s queue are fakes we made up. Real people mark them as unrelated. The fake accounts confirm everything without reading, so each one loses ${Math.round((1 - d.penalty) * 100)}% of its weight.`,
+      tr('A few stories in everyone’s queue are fakes we made up. Real people mark them as unrelated. The fake accounts confirm everything without reading, so each one loses {p}% of its weight.', { p: Math.round((1 - d.penalty) * 100) }),
     mood: 'noted',
     line: 'Gotcha.',
   },
@@ -99,13 +104,13 @@ export const BEATS: Beat[] = [
     at: 58,
     step: 'The real check',
     caption: (d) =>
-      `Meanwhile, real volunteers check the same pair. ${Word(d.lyonVoices)} teachers in Lyon stamp it Twisted together: they count as one voice, but keep their full weight.`,
+      tr('Meanwhile, real volunteers check the same pair. {w} teachers in Lyon stamp it Twisted together: they count as one voice, but keep their full weight.', { w: Word(d.lyonVoices) }),
   },
   {
     at: 65,
     step: 'The real check',
     caption: () =>
-      'Students in Paris and retirees in Bordeaux agree. Now different groups with no shared invitations agree, so the link is recorded: the post twists the notice.',
+      tr('Students in Paris and retirees in Bordeaux agree. Now different groups with no shared invitations agree, so the link is recorded: the post twists the notice.'),
     mood: 'noted',
     line: 'Different groups.',
   },
@@ -113,16 +118,16 @@ export const BEATS: Beat[] = [
     at: 72,
     step: 'Two outcomes',
     caption: (d) =>
-      `Same post, same ${bots(d)} fake accounts. Counting votes labels the rumour as official. Vigie guard holds it back and shows readers exactly how it was twisted.`,
+      tr('Same post, same {n} fake accounts. Counting votes labels the rumour as official. Vigie guard holds it back and shows readers exactly how it was twisted.', { n: bots(d) }),
   },
   { at: 82, step: '', caption: () => '', mood: 'inviting', line: '' },
 ];
 
 export const END_TITLE = 'Anyone can fake a crowd. Nobody can fake many different kinds of people.';
 export const endFooter = (d: FilmData) =>
-  `The AI figure comes from ${d.atlasCases} real cases. Volunteers, accounts and votes are simulated (seed ${d.seed}). The notice and the message are invented.`;
+  tr('The AI figure comes from {c} real cases. Volunteers, accounts and votes are simulated (seed {s}). The notice and the message are invented.', { c: d.atlasCases, s: d.seed });
 export const realLabel = (d: FilmData) =>
-  `${d.atlasGray} of the ${d.atlasLinks} links our AI proposed across ${d.atlasCases} real cases land here.`;
+  tr('{g} of the {l} links our AI proposed across {c} real cases land here.', { g: d.atlasGray, l: d.atlasLinks, c: d.atlasCases });
 
 /** Index of the beat active at time t, and the Vigie mood and line in force then. */
 export function beatAt(t: number): { index: number; mood: VigieMood; line: string } {

@@ -1,3 +1,5 @@
+import { useLang, usePostText, useT } from '../../i18n/i18n';
+import { Title, TranslatedTag } from '../../i18n/PostTranslation';
 import { Fragment, useEffect, useState } from 'react';
 import {
   formatEditorialTimeGap,
@@ -70,18 +72,23 @@ function Side({ post, author, platform, spans, url, fallbackMetrics }: {
   url: string | null;
   fallbackMetrics?: { likes: number; retweets: number; views: number };
 }) {
+  const tx = useT();
   const [broken, setBroken] = useState(false);
   const [open, setOpen] = useState(false);
-  const text = (post?.text ?? '').replace(/\s+\n/g, '\n').trim();
+  const [orig, setOrig] = useState(false);
+  const { lang } = useLang();
+  const tr = usePostText(post?.text);
+  const translated = Boolean(tr.from) && !orig;
+  const text = (translated ? tr.shown : post?.text ?? '').replace(/\s+\n/g, '\n').trim();
   const long = text.length > 220;
   const img = post?.image && !broken ? post.image : null;
   const likes = post?.likes || fallbackMetrics?.likes || 0;
   const reposts = post?.retweets || fallbackMetrics?.retweets || 0;
   const views = post?.views || fallbackMetrics?.views || 0;
   const numbers = [
-    views ? `${views.toLocaleString('en-US')} views` : '',
-    likes ? `${likes.toLocaleString('en-US')} likes` : '',
-    reposts ? `${reposts.toLocaleString('en-US')} reposts` : '',
+    views ? `${views.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${tx('views')}` : '',
+    likes ? `${likes.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${tx('likes')}` : '',
+    reposts ? `${reposts.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${tx('reposts')}` : '',
   ].filter(Boolean);
   const alias = author.startsWith('Compte ');
   return (
@@ -89,16 +96,24 @@ function Side({ post, author, platform, spans, url, fallbackMetrics }: {
       <div className="cs-who">
         <span className="cs-plat">{PLATFORM_NAME[platform]}</span>
         <strong>{who(author, platform)}</strong>
-        {alias && <span className="cs-alias" title="Accounts under 10k followers are shown under an alias">alias</span>}
+        {alias && <span className="cs-alias" title={tx('Accounts under 10k followers are shown under an alias')}>{tx('alias')}</span>}
         <span className="cs-when">{when(post?.createdIso)}</span>
       </div>
       <div className={`cs-read ${long && !open ? 'short' : ''}`}>
         {img && <img src={assetUrl(img)} alt="" loading="lazy" onError={() => setBroken(true)} />}
-        <p lang="fr">{text ? highlight(text, spans) : 'The text of this post was not saved.'}</p>
+        <p lang={translated ? lang : 'fr'}>{text ? (translated ? text : highlight(text, spans)) : tx('The text of this post was not saved.')}</p>
       </div>
+      {tr.from && (
+        <span className="tl-row">
+          <TranslatedTag from={tr.from} />
+          <button type="button" className="tl-orig" onClick={() => setOrig((v) => !v)}>
+            {orig ? tx('See translation') : tx('See original')}
+          </button>
+        </span>
+      )}
       {long && (
         <button type="button" className="cs-more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          {open ? 'Show less' : 'Show more'}
+          {tx(open ? 'Show less' : 'Show more')}
         </button>
       )}
       <div className="cs-side-foot">
@@ -130,6 +145,7 @@ export function AiCompareSheet({
   onOpenSwitchboard,
   onClose,
 }: Props) {
+  const tx = useT();
   const urls = usePostUrls();
   const [why, setWhy] = useState(false);
   useEffect(() => setWhy(false), [signal.id]);
@@ -141,7 +157,7 @@ export function AiCompareSheet({
   const gap = formatEditorialTimeGap(postA?.createdIso, postB?.createdIso, signal.deltaTMs);
   const pct = Math.round(signal.confidence * 100);
   const status = linkStatus(state, signal.vigieStatus);
-  const stateLabel = STATUS_SHORT[status];
+  const stateLabel = tx(STATUS_SHORT[status]);
   const storyNum = caseMeta?.num ?? signal.caseId.replace('fr-', '');
   // confirmed or blocked by volunteers: show how, before the texts
   const settled = status === 'confirmed' || status === 'blocked';
@@ -153,10 +169,10 @@ export function AiCompareSheet({
     <aside className={`cs-sheet tone-${tagTone}`} role="dialog" aria-labelledby="cs-title">
       <header className="cs-head">
         <span className={`cs-tag ${tagTone}`}>{tagText}</span>
-        <button type="button" className="cs-story" onClick={onOpenStory} title="See every link in this story">
-          Story {storyNum} · <span lang="fr">{caseMeta?.title ?? signal.caseId}</span>
+        <button type="button" className="cs-story" onClick={onOpenStory} title={tx('See every link in this story')}>
+          {tx('Story')} {storyNum} · <span>{caseMeta?.title ? <Title text={caseMeta.title} /> : signal.caseId}</span>
         </button>
-        <button type="button" className="cs-x" onClick={onClose} aria-label="Close">
+        <button type="button" className="cs-x" onClick={onClose} aria-label={tx('Close')}>
           ✕
         </button>
       </header>
@@ -187,46 +203,46 @@ export function AiCompareSheet({
             fallbackMetrics={{ likes: signal.likes, retweets: signal.retweets, views: signal.views }}
           />
         </div>
-        {signal.twistedSpans.length > 0 && <p className="cs-hl-key"><mark>Highlighted</mark> words the post changed or added.</p>}
+        {signal.twistedSpans.length > 0 && <p className="cs-hl-key"><mark>{tx('Highlighted')}</mark> {tx('words the post changed or added.')}</p>}
 
         <div className="cs-sure">
-          <span className="cs-sure-label">How sure is Vigie?</span>
+          <span className="cs-sure-label">{tx('How sure is Vigie?')}</span>
           <span className="cs-bar" aria-hidden="true">
             <i style={{ width: `${pct}%` }} />
           </span>
           <b>{pct}%</b>
           <span className={`cs-state st-${state}`}>{stateLabel}</span>
           <button type="button" className="cs-why" aria-expanded={why} onClick={() => setWhy((v) => !v)}>
-            What does this mean?
+            {tx('What does this mean?')}
           </button>
         </div>
         {!settled && <VolunteerCheck signal={signal} status={status} />}
         {why && (
           <div className="cs-why-box">
-            <p>Vigie compares what the two texts say, not just their words. The percentage is how sure it is that they are about the same claim.</p>
-            <p>Under 45%: too weak, it is not shown to people. 45–80%: likely, a person should check. Above 80%: strong.</p>
-            <p>Vigie never says what is true or false. People check each link, and a link is only confirmed when enough separate groups of volunteers, invited through different chains, agree.</p>
-            {signal.disputed && <p>Here Vigie’s two readings of the link did not agree, so it needs a person even more.</p>}
+            <p>{tx('Vigie compares what the two texts say, not just their words. The percentage is how sure it is that they are about the same claim.')}</p>
+            <p>{tx('Under 45%: too weak, it is not shown to people. 45–80%: likely, a person should check. Above 80%: strong.')}</p>
+            <p>{tx('Vigie never says what is true or false. People check each link, and a link is only confirmed when enough separate groups of volunteers, invited through different chains, agree.')}</p>
+            {signal.disputed && <p>{tx('Here Vigie’s two readings of the link did not agree, so it needs a person even more.')}</p>}
           </div>
         )}
       </div>
 
       <footer className="cs-foot">
         <button type="button" className="cs-step" disabled={!onPrev} onClick={() => onPrev?.()}>
-          ‹ Previous
+          {tx('‹ Previous')}
         </button>
         <span className="cs-count">
-          Link {stepIndex + 1} of {stepTotal}
+          {tx('Link')} {stepIndex + 1} {tx('of')} {stepTotal}
         </span>
         <button type="button" className="cs-step" disabled={!onNext} onClick={() => onNext?.()}>
-          Next ›
+          {tx('Next ›')}
         </button>
         <span className="cs-foot-gap" />
         <button type="button" className="cs-btn" onClick={onOpenSwitchboard}>
-          Check it in Switchboard
+          {tx('Check it in Switchboard')}
         </button>
         <button type="button" className="cs-btn primary" onClick={onOpenAiCase}>
-          Open what Vigie found ›
+          {tx('Open what Vigie found ›')}
         </button>
       </footer>
     </aside>

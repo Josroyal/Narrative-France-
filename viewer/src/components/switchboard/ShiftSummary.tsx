@@ -11,6 +11,7 @@ import type { CaseGraphLayout, ShiftData, ShiftSummaryData } from '../../switchb
 import { CaseBoardGraph } from './CaseBoardGraph';
 import { PixelIcon, PixelText } from './PixelIcon';
 import { PixelVigie } from './PixelVigie';
+import { useT } from '../../i18n/i18n';
 
 export interface ShiftSummaryProps {
   summary: ShiftSummaryData;
@@ -231,6 +232,7 @@ const ArcadeBellCurveSvg: React.FC<{
   replayKey?: number;
   onSweepLock?: () => void;
 }> = ({ score, topPct, animate = true, replayKey = 0, onSweepLock }) => {
+  const tx = useT();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const barCount = 34;
   const dist = useMemo(() => buildBellCurve(score, barCount), [score]);
@@ -371,7 +373,7 @@ const ArcadeBellCurveSvg: React.FC<{
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-[155px] sm:h-[175px] block select-none"
       role="img"
-      aria-label={`Today's player distribution bell curve. Average is ${BELL_CURVE_MEAN} percent. Your clarity score is ${score} percent, ahead of ${100 - topPct} percent of simulated players.`}
+      aria-label={tx('Today’s player distribution bell curve. Average is {m} percent. Your clarity score is {s} percent, ahead of {p} percent of simulated players.', { m: BELL_CURVE_MEAN, s: score, p: 100 - topPct })}
     >
       <defs>
         <clipPath id={sweepClipId}>
@@ -563,7 +565,7 @@ const ArcadeBellCurveSvg: React.FC<{
             fontSize={8.5}
             style={{ fontFamily: "'Press Start 2P', monospace" }}
           >
-            ▲ YOU {score}%
+            {tx('▲ YOU {s}%', { s: score })}
           </text>
         </g>
       </g>
@@ -602,7 +604,7 @@ const ArcadeBellCurveSvg: React.FC<{
         fontSize={8.5}
         style={{ fontFamily: "'Press Start 2P', monospace" }}
       >
-        AVG {BELL_CURVE_MEAN}%
+        {tx('AVG {m}%', { m: BELL_CURVE_MEAN })}
       </text>
       <text
         x={W - padR}
@@ -629,6 +631,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
   onReplayShift,
   onOpenIdCard,
 }) => {
+  const tx = useT();
   const initialReduced = prefersReducedMotion();
   const [revealedKpis, setRevealedKpis] = useState<number>(initialReduced ? 4 : 0);
   const [displayClarity, setDisplayClarity] = useState<number>(initialReduced ? summary.score : 0);
@@ -846,10 +849,10 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
             {/* Top Shift Status Banner */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3.5 border-b-[3px] border-dashed border-[#DFDACE]">
               <span className="font-arcade text-[7.5px] sm:text-[8.5px] text-[#6B6862] uppercase">
-                SHIFT {summary.shiftId} COMPLETE · CASE #{summary.caseNum} · {cityName.toUpperCase()}
+                {tx('SHIFT {n} COMPLETE · CASE #{c} · {city}', { n: summary.shiftId, c: summary.caseNum, city: cityName.toUpperCase() })}
               </span>
               <span className="inline-flex items-center gap-1.5 bg-[#EEECE5] text-[#1C1C1C] border-2 border-[#1C1C1C] px-2.5 py-1 rounded shadow-[3px_3px_0_rgba(28, 28, 28, 0.05)] font-arcade text-[7.5px] sm:text-[8.5px]">
-                <PixelText text={summary.archetype.fullLabel} />
+                <PixelText text={tx(summary.archetype.fullLabel)} />
               </span>
             </div>
 
@@ -908,7 +911,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                     className="font-arcade text-[7.5px] leading-none"
                     style={{ color: summary.rankBadge.color }}
                   >
-                    RANK
+                    {tx('RANK')}
                   </span>
                   <span
                     className="font-arcade text-3xl sm:text-4xl leading-none mt-1.5"
@@ -924,13 +927,13 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
 
               <div className="text-center sm:text-left min-w-0">
                 <div className="font-arcade text-[7.5px] text-[#1C1C1C] uppercase">
-                  VIGIE SIGNAL CORPS · OPERATOR REPORT
+                  {tx('VIGIE SIGNAL CORPS · OPERATOR REPORT')}
                 </div>
                 <h2 className="font-arcade text-sm sm:text-lg text-[#1C1C1C] mt-1.5 leading-snug">
-                  {summary.rankBadge.label.toUpperCase()}
+                  {tx(summary.rankBadge.label).toUpperCase()}
                 </h2>
                 <p className="font-pixel text-sm sm:text-base font-bold text-[#6B6862] mt-1 mb-0">
-                  {summary.title}
+                  {tx(summary.title)}
                 </p>
               </div>
             </div>
@@ -942,7 +945,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                   revealedKpis >= 1 ? 'sb-sum-kpi-in' : 'opacity-0'
                 }`}
               >
-                <div className="font-arcade text-[6.5px] text-[#55534D]">CLARITY</div>
+                <div className="font-arcade text-[6.5px] text-[#55534D]">{tx('CLARITY')}</div>
                 <div className="font-arcade text-base sm:text-lg text-[#0E7C55] mt-1 tabular-nums">
                   {displayClarity}%
                 </div>
@@ -953,7 +956,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                   revealedKpis >= 2 ? 'sb-sum-kpi-in' : 'opacity-0'
                 }`}
               >
-                <div className="font-arcade text-[6.5px] text-[#55534D]">MAX COMBO</div>
+                <div className="font-arcade text-[6.5px] text-[#55534D]">{tx('MAX COMBO')}</div>
                 <div className="font-arcade text-base sm:text-lg text-[#1C1C1C] mt-1 tabular-nums">
                   x{summary.maxCombo}
                 </div>
@@ -964,7 +967,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                   revealedKpis >= 3 ? 'sb-sum-kpi-in' : 'opacity-0'
                 }`}
               >
-                <div className="font-arcade text-[6.5px] text-[#55534D]"><PixelIcon g="🎯" /> BULL&apos;S-EYES</div>
+                <div className="font-arcade text-[6.5px] text-[#55534D]"><PixelIcon g="🎯" /> {tx('BULL’S-EYES')}</div>
                 <div className="font-arcade text-base sm:text-lg text-[#E1000F] mt-1 tabular-nums">
                   {summary.bullseyes}
                 </div>
@@ -975,7 +978,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                   revealedKpis >= 4 ? 'sb-sum-kpi-in' : 'opacity-0'
                 }`}
               >
-                <div className="font-arcade text-[6.5px] text-[#55534D]">FUSES KEPT</div>
+                <div className="font-arcade text-[6.5px] text-[#55534D]">{tx('FUSES KEPT')}</div>
                 <div className="flex items-center justify-center gap-1 mt-1">
                   {[0, 1, 2].map((i) => (
                     <PixelFuseSprite key={i} active={i < summary.fusesRemaining} />
@@ -993,10 +996,10 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <span className="font-arcade text-[8.5px] sm:text-[9.5px] text-[#0E7C55]">
-                ★ SIMULATED READERS
+                {tx('★ SIMULATED READERS')}
               </span>
               <span className="font-arcade text-[6.5px] sm:text-[7.5px] bg-[#0E7C55] text-[#F7F6F1] border-2 border-[#1C1C1C] px-2 py-0.5 rounded shadow-[2px_2px_0_#1C1C1C]">
-                DEMO DATA
+                {tx('DEMO DATA')}
               </span>
             </div>
 
@@ -1004,7 +1007,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
             <div className="flex flex-wrap items-center gap-3 mb-2">
               <div
                 className="inline-flex items-center gap-1 bg-[#E5E1D7] p-1.5 rounded-lg border-2 border-[#C9C4B8]"
-                aria-label={`Approximately ${summary.readersHelped.toLocaleString()} simulated readers in this demo`}
+                aria-label={tx('Approximately {n} simulated readers in this demo', { n: summary.readersHelped.toLocaleString() })}
               >
                 {odometerChars.map((ch, idx) =>
                   ch === ',' || ch === '~' ? (
@@ -1032,7 +1035,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
 
               <div className="min-w-0 flex-1">
                 <div className="font-arcade text-[7.5px] sm:text-[8.5px] text-[#1C1C1C]">
-                  WOULD SEE THE TRAIL
+                  {tx('WOULD SEE THE TRAIL')}
                 </div>
               </div>
             </div>
@@ -1045,19 +1048,19 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-arcade text-[8.5px] sm:text-[9.5px] text-[#1C1C1C]">
-                    <PixelIcon g="📊" /> TODAY&apos;S BELL CURVE
+                    <PixelIcon g="📊" /> {tx('TODAY’S BELL CURVE')}
                   </span>
                   <button
                     type="button"
                     onClick={handleReplayCurve}
                     className="mech-key bg-[#F4F2EE] text-[#1C1C1C] px-2 py-1 font-arcade text-[7px] inline-flex items-center gap-1"
-                    title="Replay left-to-right bell curve percentile sweep"
+                    title={tx('Replay left-to-right bell curve percentile sweep')}
                   >
-                    <span>↺ REPLAY CURVE</span>
+                    <span>{tx('↺ REPLAY CURVE')}</span>
                   </button>
                 </div>
                 <div className="font-pixel text-xs text-[#55534D] mt-0.5">
-                  Simulated players, demo data
+                  {tx('Simulated players, demo data')}
                 </div>
               </div>
 
@@ -1067,7 +1070,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                   curveLocked ? 'sb-sum-badge-pop opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
               >
-                AHEAD OF {100 - summary.topPct}%
+                {tx('AHEAD OF {p}%', { p: 100 - summary.topPct })}
               </span>
             </div>
 
@@ -1093,7 +1096,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
             >
               <div className="min-w-0">
                 <div className="font-arcade text-[8.5px] sm:text-[9.5px] text-[#1C1C1C] mb-1.5">
-                  <PixelIcon g="✨" /> NEW DESK EQUIPMENT UNLOCKED!
+                  <PixelIcon g="✨" /> {tx('NEW DESK EQUIPMENT UNLOCKED!')}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {unlockedInkDefs.map((ink) => (
@@ -1105,7 +1108,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                         className="w-3 h-3 border-2 border-[#1C1C1C] shrink-0"
                         style={{ backgroundColor: ink.color }}
                       />
-                      {ink.name}
+                      {tx(ink.name)}
                     </span>
                   ))}
                   {unlockedStampDefs.map((st) => (
@@ -1114,7 +1117,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                       className="crt-well inline-flex items-center gap-1 px-2 py-1 font-pixel text-xs font-bold text-[#1C1C1C]"
                     >
                       <span aria-hidden="true"><PixelText text={st.icon} /></span>
-                      {st.name} Stamp
+                      {tx('{s} Stamp', { s: tx(st.name) })}
                     </span>
                   ))}
                 </div>
@@ -1128,7 +1131,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                 }}
                 className="mech-key bg-[#1C1C1C] text-[#F7F6F1] px-3 py-2 font-arcade text-[7.5px] shrink-0"
               >
-                <PixelIcon g="🪪" /> EQUIP ▶
+                <PixelIcon g="🪪" /> {tx('EQUIP ▶')}
               </button>
             </section>
           )}
@@ -1136,10 +1139,10 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
           {/* 5. CHUNKY .mech-key ACTION BAR */}
           <section className="console-panel p-3.5">
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="font-arcade text-[8.5px] text-[#1C1C1C]"><PixelIcon g="🎛" /> NEXT DISPATCH</span>
+              <span className="font-arcade text-[8.5px] text-[#1C1C1C]"><PixelIcon g="🎛" /> {tx('NEXT DISPATCH')}</span>
               {copied && (
                 <span className="font-arcade text-[7.5px] bg-[#0E7C55] text-[#F7F6F1] border-2 border-[#1C1C1C] px-2 py-0.5 rounded shadow-[2px_2px_0_#1C1C1C]">
-                  ✓ COPIED SHARE CARD!
+                  {tx('✓ COPIED SHARE CARD!')}
                 </span>
               )}
             </div>
@@ -1153,7 +1156,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                 }}
                 className="mech-key pulse-amber bg-[#1C1C1C] text-[#F7F6F1] font-arcade text-[8.5px] sm:text-[9px] py-3 px-2.5"
               >
-                ▶ NEXT SHIFT (#{nextShift.caseNum})
+                {tx('▶ NEXT SHIFT (#{c})', { c: nextShift.caseNum })}
               </button>
 
               <button
@@ -1161,7 +1164,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                 onClick={handleCopyShare}
                 className="mech-key bg-[#0E7C55] text-[#F7F6F1] font-arcade text-[8.5px] sm:text-[9px] py-3 px-2.5"
               >
-                <PixelText text={copied ? '✓ COPIED CARD!' : '📋 COPY SHARE CARD'} />
+                <PixelText text={tx(copied ? '✓ COPIED CARD!' : '📋 COPY SHARE CARD')} />
               </button>
 
               <button
@@ -1172,7 +1175,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                 }}
                 className="mech-key bg-[#1C1C1C] text-[#F7F6F1] font-arcade text-[8.5px] sm:text-[9px] py-3 px-2.5"
               >
-                <PixelIcon g="🪪" /> ID CARD
+                <PixelIcon g="🪪" /> {tx('ID CARD')}
               </button>
 
               <button
@@ -1183,7 +1186,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
                 }}
                 className="mech-key bg-[#F8F7F4] text-[#1C1C1C] font-arcade text-[8.5px] sm:text-[9px] py-3 px-2.5"
               >
-                ↺ REPLAY #{shift.caseNum}
+                {tx('↺ REPLAY #{c}', { c: shift.caseNum })}
               </button>
             </div>
           </section>

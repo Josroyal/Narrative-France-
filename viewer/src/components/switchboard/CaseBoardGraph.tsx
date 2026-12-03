@@ -3,6 +3,7 @@ import { ACTION_META } from '../../switchboard/data';
 import { SoundFX } from '../../switchboard/sfx';
 import type { CaseGraphLayout, GraphEdgeItem, GraphNodeItem, StampAction } from '../../switchboard/types';
 import { PixelIcon, PixelText } from './PixelIcon';
+import { useT } from '../../i18n/i18n';
 
 export interface CaseBoardGraphProps {
   layout: CaseGraphLayout;
@@ -305,6 +306,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
   onPinLanded,
   compact = false,
 }) => {
+  const tx = useT();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const pixGlowId = `sb-pixglow-${uid}`;
 
@@ -642,7 +644,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
       : null;
 
   const resolvedBeatNote =
-    beatNote ?? activeNode?.beatNote ?? 'Stamped wire pinned to the Case Board.';
+    tx(beatNote ?? activeNode?.beatNote ?? 'Stamped wire pinned to the Case Board.');
 
   const pendingNodeIdx =
     isLive && pendingCardIndex !== null && pendingCardIndex >= 0 ? pendingCardIndex + 1 : -1;
@@ -669,7 +671,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
 
   return (
     <section
-      aria-label={`Case Board Graph for Case #${layout.caseNum}`}
+      aria-label={tx('Case Board Graph for Case #{c}', { c: layout.caseNum })}
       className={
         isLive
           ? 'console-panel flex-1 flex flex-col min-h-0 p-3'
@@ -697,11 +699,11 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                 isLive ? 'text-[8.5px] xl:text-[9.5px]' : 'text-[9px] sm:text-[10px]'
               }`}
             >
-              <PixelText text={isLive
+              <PixelText text={tx(isLive
                 ? '📋 LIVE CASE BOARD'
                 : isBeat
                   ? '📋 CASE BOARD UPDATE'
-                  : '📋 YOUR CASE MAP'} />
+                  : '📋 YOUR CASE MAP')} />
             </span>
           </div>
           <div
@@ -709,20 +711,20 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               isLive ? 'text-[9px] xl:text-[10px] mt-1' : 'text-[10px] sm:text-xs mt-1.5'
             }`}
           >
-            CASE #{layout.caseNum} · {layout.title}
+            {tx('CASE #{c}', { c: layout.caseNum })} · {tx(layout.title)}
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
           {isLive && (
             <span className="crt-well px-2 py-1 font-arcade text-[7.5px] xl:text-[8px] text-[#0E7C55]">
-              {pinnedCount} / {totalLinks} PINNED
+              {tx('{n} / {t} PINNED', { n: pinnedCount, t: totalLinks })}
             </span>
           )}
 
           {isBeat && activeCardIndex >= 0 && (
             <span className="crt-well px-2.5 py-1.5 font-arcade text-[8px] sm:text-[9px] text-[#0E7C55]">
-              LINK {activeCardIndex + 1} OF {totalLinks} PINNED
+              {tx('LINK {n} OF {t} PINNED', { n: activeCardIndex + 1, t: totalLinks })}
             </span>
           )}
 
@@ -733,9 +735,9 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               className={`mech-key bg-[#EFEDE7] text-[#55534D] hover:text-[#1C1C1C] font-arcade text-[7.5px] inline-flex items-center gap-1 ${
                 isLive ? 'px-2 py-1' : 'px-2 py-1.5'
               }`}
-              title="Skip pinning animation and settle immediately"
+              title={tx('Skip pinning animation and settle immediately')}
             >
-              <span>SKIP &gt;&gt;</span>
+              <span>{tx('SKIP >>')}</span>
             </button>
           )}
 
@@ -746,9 +748,9 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               className={`mech-key bg-[#F4F2EE] text-[#1C1C1C] font-arcade inline-flex items-center gap-1 ${
                 isLive ? 'px-2 py-1 text-[7.5px]' : 'px-2.5 py-1.5 text-[8px] gap-1.5'
               }`}
-              title="Replay slow wire-draw, thumbtack drop, and signal pulse"
+              title={tx('Replay slow wire-draw, thumbtack drop, and signal pulse')}
             >
-              <span>↺ REPLAY PIN</span>
+              <span>{tx('↺ REPLAY PIN')}</span>
             </button>
           )}
         </div>
@@ -757,7 +759,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
       {/* Chunky 8-Bit Blueprint Drafting Board Canvas */}
       <div
         onClick={isAnimatingNow ? handleSkipAnimation : undefined}
-        title={isAnimatingNow ? 'Click background to skip pinning animation' : undefined}
+        title={isAnimatingNow ? tx('Click background to skip pinning animation') : undefined}
         className={`drafting-board relative w-full ${boardHeightClass} overflow-hidden select-none ${
           isAnimatingNow ? 'cursor-pointer' : ''
         }`}
@@ -778,7 +780,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
           GRID·FR-0{layout.caseNum}
         </div>
         <div className="pointer-events-none absolute top-2 right-2.5 font-arcade text-[7px] text-[#55534D]/80">
-          <PixelText text={isAnimatingNow ? '⚡ TAP BOARD TO SKIP' : '👆 TAP NODE TO INSPECT'} />
+          <PixelText text={tx(isAnimatingNow ? '⚡ TAP BOARD TO SKIP' : '👆 TAP NODE TO INSPECT')} />
         </div>
 
         {/* SVG Signal Wires, Pixel Plotter Head, Signal Propagation Packet & Sonar Rings */}
@@ -1099,7 +1101,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               <PixelText text={liveHoverMeta.emoji} />
             </span>
             <span className="font-arcade text-[6.5px]" style={{ color: liveHoverColor }}>
-              {liveHoverMeta.stamp}?
+              {tx(liveHoverMeta.stamp)}?
             </span>
           </div>
         )}
@@ -1149,7 +1151,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                       <span className="text-[11px] leading-none" aria-hidden="true">
                         <PixelIcon g="✂" />
                       </span>
-                      <span className="font-arcade text-[7px] text-[#E1000F]">NOISE</span>
+                      <span className="font-arcade text-[7px] text-[#E1000F]">{tx('NOISE')}</span>
                     </>
                   ) : (
                     <>
@@ -1157,7 +1159,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                         <PixelText text={meta.emoji} />
                       </span>
                       <span className="font-arcade text-[7px]" style={{ color }}>
-                        {meta.stamp}
+                        {tx(meta.stamp)}
                       </span>
                     </>
                   )}
@@ -1212,12 +1214,12 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                     className="font-arcade text-[6.5px] leading-tight truncate"
                     style={{ color: liveHoverColor }}
                   >
-                    {num} · ? ACTIVE LINK
+                    {tx('{n} · ? ACTIVE LINK', { n: num })}
                   </div>
                   <div className="font-pixel text-[11px] font-bold text-[#1C1C1C] leading-tight mt-0.5 truncate">
                     <PixelText text={liveHoverMeta
-                      ? `${liveHoverMeta.emoji} ${liveHoverMeta.shortLabel}?`
-                      : 'AWAITING STAMP'} />
+                      ? `${liveHoverMeta.emoji} ${tx(liveHoverMeta.shortLabel)}?`
+                      : tx('AWAITING STAMP')} />
                   </div>
                 </div>
               );
@@ -1237,7 +1239,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               >
                 <div className="font-arcade text-[6.5px] text-[#55534D]">{num} · ???</div>
                 <div className="font-pixel text-xs font-bold text-[#6B6862] leading-tight mt-0.5">
-                  NOT LINKED YET
+                  {tx('NOT LINKED YET')}
                 </div>
               </div>
             );
@@ -1286,7 +1288,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                     ? 'bg-[#F1EFE9]/95 text-[#55534D] opacity-85'
                     : 'bg-[#FFFFFF] text-[#1C1C1C]'
               }`}
-              aria-label={`Inspect node ${num}: ${node.label}`}
+              aria-label={tx('Inspect node {n}: {l}', { n: num, l: tx(node.label) })}
             >
               {/* Crisp 8-Bit Pixel Thumbtack (Drops from above with shrinking shadow on new pin) */}
               <PixelThumbtack
@@ -1301,10 +1303,10 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                   className="font-arcade text-[6.5px] leading-tight truncate uppercase"
                   style={{ color: isCut ? '#55534D' : isOrigin ? '#1C1C1C' : accent }}
                 >
-                  {isOrigin ? `${num} ORIGIN` : `${num} · ${meta?.stamp}`}
+                  {isOrigin ? tx('{n} ORIGIN', { n: num }) : `${num} · ${tx(meta?.stamp ?? '')}`}
                 </span>
                 {node.hitBullseye && (
-                  <span className="text-[11px] leading-none shrink-0" title="Bull's-eye hit!">
+                  <span className="text-[11px] leading-none shrink-0" title={tx('Bull’s-eye hit!')}>
                     <PixelIcon g="🎯" />
                   </span>
                 )}
@@ -1318,7 +1320,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                 <span aria-hidden="true" className="shrink-0">
                   <PixelText text={node.icon} />
                 </span>
-                <span className="truncate">{node.label}</span>
+                <span className="truncate">{tx(node.label)}</span>
               </div>
 
               {node.post && (
@@ -1333,7 +1335,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                         : 'text-[#55534D]'
                   }`}
                 >
-                  {node.post.source} · {node.post.time}
+                  {tx(node.post.source)} · {node.post.time}
                 </div>
               )}
             </button>
@@ -1364,7 +1366,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                     borderTop: 'dashed' in item ? `2px dashed ${item.color}` : undefined,
                   }}
                 />
-                <PixelText text={item.label} />
+                <PixelText text={tx(item.label)} />
               </span>
             ))}
           </div>
@@ -1394,11 +1396,11 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
                     borderTop: 'dashed' in item ? `3px dashed ${item.color}` : undefined,
                   }}
                 />
-                <PixelText text={item.label} />
+                <PixelText text={tx(item.label)} />
               </span>
             ))}
           </div>
-          <span className="font-arcade text-[7px] text-[#1C1C1C]">6-NODE TOPOLOGY</span>
+          <span className="font-arcade text-[7px] text-[#1C1C1C]">{tx('6-NODE TOPOLOGY')}</span>
         </div>
       )}
 
@@ -1411,7 +1413,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
           >
             <div className="min-w-0">
               <div className="font-arcade text-[7px] uppercase mb-1 text-[#55534D]">
-                <PixelText text={isBeatReady ? '✓ CASE BOARD DEBRIEF' : '📡 PLOTTER TELEMETRY'} />
+                <PixelText text={tx(isBeatReady ? '✓ CASE BOARD DEBRIEF' : '📡 PLOTTER TELEMETRY')} />
               </div>
               <p
                 className={`font-pixel text-sm sm:text-base font-bold leading-snug m-0 ${
@@ -1420,7 +1422,7 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               >
                 {isBeatReady
                   ? resolvedBeatNote
-                  : `Plotting ${activeMeta?.emoji ?? '📡'} ${activeMeta?.stamp ?? 'SIGNAL'} wire onto Case Board...`}
+                  : tx('Plotting {e} {s} wire onto Case Board...', { e: activeMeta?.emoji ?? '📡', s: tx(activeMeta?.stamp ?? 'SIGNAL') })}
               </p>
             </div>
 
@@ -1449,10 +1451,10 @@ export const CaseBoardGraph: React.FC<CaseBoardGraphProps> = ({
               }`}
             >
               {!isBeatReady
-                ? 'PLOTTING GRAPH...'
+                ? tx('PLOTTING GRAPH...')
                 : isFinalLink
-                  ? 'VIEW SHIFT DEBRIEF ▶'
-                  : `NEXT LINK (${activeCardIndex + 2} OF ${totalLinks}) ▶`}
+                  ? tx('VIEW SHIFT DEBRIEF ▶')
+                  : tx('NEXT LINK ({n} OF {t}) ▶', { n: activeCardIndex + 2, t: totalLinks })}
             </button>
           )}
         </div>

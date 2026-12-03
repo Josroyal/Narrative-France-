@@ -10,6 +10,11 @@ import { useTour, type TourStep } from '../tour/Tour';
 import { CaseLayerSwitch, CaseTitlePicker } from '../CaseLayerSwitch';
 import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { assetUrl } from '../../assetUrl';
+import { useLang, usePostText, useT } from '../../i18n/i18n';
+import { Title, TranslatedTag } from '../../i18n/PostTranslation';
+
+/** the translated tag, hung on a card's top edge so the card keeps its size */
+const CardTag = ({ from }: { from: string | null }) => (from ? <span className="rm-tl"><TranslatedTag from={from} /></span> : null);
 
 const CARD_W: Record<Stop['kind'], number> = { telegram: 270, x: 220, press: 230, note: 210, shown: 160 };
 const cardWidth = (s: Stop) => (s.noted ? 250 : CARD_W[s.kind]);
@@ -50,24 +55,28 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
     onMouseEnter: () => onHover(stop.id),
     onMouseLeave: () => onHover(null),
   };
-  const lang = model.annotation.langs?.[stop.id] ?? 'fr';
+  const t = useT();
+  const { lang: ui } = useLang();
+  const fmtN = (v: number) => v.toLocaleString(ui === 'fr' ? 'fr-FR' : 'en-US');
   const text = n ? (n.text || n.title).replace(/\s+/g, ' ').trim() : '';
+  const post = usePostText(text);
+  const note = usePostText(model.noteText);
+  const press = usePostText(n ? n.title.replace(/\s+-\s+[^-]+$/, '') : '');
 
   if (stop.kind === 'note') {
     const seed = model.stops.find((s) => s.noted);
     return (
-      <div {...common} aria-label="Open the Community Note">
+      <div {...common} aria-label={t('Open the Community Note')}>
+        <CardTag from={note.from} />
         <div className="rm-nh">
-          <span>COMMUNITY NOTE</span>
+          <span>{t('COMMUNITY NOTE')}</span>
           <span>{fmtHM(stop.timeMs)}</span>
         </div>
         <div className="rm-cb">
-          <p lang={model.annotation.langs?.note ?? 'fr'} style={{ marginTop: 0, WebkitLineClamp: 3 }}>
-            {model.noteText}
-          </p>
+          <p style={{ marginTop: 0, WebkitLineClamp: 3 }}>{note.shown}</p>
           <div className="rm-m">
-            Cites {model.noteSources.length} {model.noteSources.length === 1 ? 'source' : 'sources'}
-            {seed ? ` · ${formatGap(stop.timeMs - seed.timeMs)} after the post` : ''}
+            {t(model.noteSources.length === 1 ? 'Cites {n} source' : 'Cites {n} sources', { n: model.noteSources.length })}
+            {seed ? ` · ${t('{t} after the post', { t: formatGap(stop.timeMs - seed.timeMs) })}` : ''}
           </div>
         </div>
       </div>
@@ -76,12 +85,12 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
   if (stop.kind === 'shown') {
     const seed = model.stops.find((s) => s.noted);
     return (
-      <div {...common} aria-label="Open: Note shown to readers">
+      <div {...common} aria-label={t('Open: Note shown to readers')}>
         <div className="rm-cb">
-          <big>✓ Shown</big>
+          <big>✓ {t('Shown')}</big>
           <span>
             {fmtStopTime(stop)}
-            {seed ? ` · ${formatGap(stop.timeMs - seed.timeMs)} after the post` : ''}
+            {seed ? ` · ${t('{t} after the post', { t: formatGap(stop.timeMs - seed.timeMs) })}` : ''}
           </span>
         </div>
       </div>
@@ -90,7 +99,8 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
   if (!n) return null;
   if (stop.kind === 'telegram') {
     return (
-      <div {...common} aria-label={`Open the Telegram post by ${stop.name}`}>
+      <div {...common} aria-label={t('Open the Telegram post by {name}', { name: stop.name })}>
+        <CardTag from={post.from} />
         <div className="rm-cb" style={{ paddingBottom: 0 }}>
           <div className="rm-who">
             <span className="rm-av dark">{avatarLabel(n.author)}</span>
@@ -99,16 +109,17 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
           </div>
         </div>
         <div className="rm-bubble">
-          <p lang={lang}>{text}</p>
+          <p>{post.shown}</p>
         </div>
       </div>
     );
   }
   if (stop.kind === 'press') {
     return (
-      <div {...common} aria-label={`Open the article from ${stop.name}`}>
+      <div {...common} aria-label={t('Open the article from {name}', { name: stop.name })}>
+        <CardTag from={press.from} />
         <div className="rm-plat">
-          Press · {stop.name} · {fmtStopTime(stop)}
+          {t('Press')} · {stop.name} · {fmtStopTime(stop)}
         </div>
         <div className={`rm-cb ${n.image ? 'rm-press-row' : ''}`}>
           {n.image && (
@@ -116,14 +127,15 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
               <img src={assetUrl(n.image)} alt="" />
             </div>
           )}
-          <p style={{ margin: 0, fontWeight: 600, WebkitLineClamp: 3 }}>{n.title.replace(/\s+-\s+[^-]+$/, '')}</p>
+          <p style={{ margin: 0, fontWeight: 600, WebkitLineClamp: 3 }}>{press.shown}</p>
         </div>
       </div>
     );
   }
   const m = n.metrics;
   return (
-    <div {...common} aria-label={`Open the post by ${stop.name}`}>
+    <div {...common} aria-label={t('Open the post by {name}', { name: stop.name })}>
+      <CardTag from={post.from} />
       {n.image && (
         <div className="rm-thumb" style={{ height: 84 }}>
           <img src={assetUrl(n.image)} alt="" />
@@ -133,23 +145,21 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
         <div className="rm-who">
           <span className={`rm-av ${stop.noted ? 'dark' : ''}`}>{avatarLabel(n.author)}</span>
           <span className="rm-name">{stop.name}</span>
-          {stop.noted && <span className="rm-tag">NOTED</span>}
+          {stop.noted && <span className="rm-tag">{t('NOTED')}</span>}
           <span className="rm-t">{fmtHM(stop.timeMs)}</span>
         </div>
-        <p lang={lang} style={{ WebkitLineClamp: n.image ? 2 : 3 }}>
-          {text}
-        </p>
+        <p style={{ WebkitLineClamp: n.image ? 2 : 3 }}>{post.shown}</p>
         <div className="rm-m">
           {m.views ? (
             <>
-              <b data-count={m.views}>{m.views.toLocaleString('en-US')}</b> views
+              <b data-count={m.views}>{fmtN(m.views)}</b> {t('views')}
             </>
           ) : (
             <>
-              ♥ <b data-count={m.likes}>{m.likes.toLocaleString('en-US')}</b>
+              ♥ <b data-count={m.likes}>{fmtN(m.likes)}</b>
             </>
           )}
-          {m.replies ? ` · ${m.replies.toLocaleString('en-US')} replies` : ''}
+          {m.replies ? ` · ${t('{n} replies', { n: fmtN(m.replies) })}` : ''}
         </div>
       </div>
     </div>
@@ -187,7 +197,8 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
   const model = useMemo(() => buildRoute(graph), [graph]);
   const [hover, setHover] = useState<string | null>(null);
   const [keyOpen, setKeyOpen] = useState(false);
-  const tour = useTour('case', CASE_TOUR);
+  const t = useT();
+  const tour = useTour('case', CASE_TOUR.map((s) => ({ ...s, title: t(s.title), body: t(s.body) })));
   const [sheet, setSheet] = useState<string | null>(null);
   // Vigie rides the route; its mood follows the replay (and the scrubber)
   const [vigieMood, setVigieMood] = useState<VigieMood>('curious');
@@ -527,13 +538,13 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
     if (!sheet) vigieHome.current();
   }, [sheet]);
   const vigieMoves: VigieMove[] = [
-    ...(onOpenMap ? [{ id: 'help', label: 'How to read this', line: '', mood: 'curious' as VigieMood, stay: true, run: () => (tour.start(), null) }] : []),
+    ...(onOpenMap ? [{ id: 'help', label: t('How to read this'), line: '', mood: 'curious' as VigieMood, stay: true, run: () => (tour.start(), null) }] : []),
     ...(model.annotation.cut
       ? [
           {
             id: 'cut',
-            label: 'Show me the cut',
-            line: 'Here the context was cut on the way.',
+            label: t('Show me the cut'),
+            line: t('Here the context was cut on the way.'),
             mood: 'twisted' as VigieMood,
             run: () => {
               openSheet('cut');
@@ -546,8 +557,8 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
       ? [
           {
             id: 'note',
-            label: 'Where did the Note come from?',
-            line: 'The Community Note put the context back.',
+            label: t('Where did the Note come from?'),
+            line: t('The Community Note put the context back.'),
             mood: 'noted' as VigieMood,
             run: () => {
               openSheet('note');
@@ -556,7 +567,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
           },
         ]
       : []),
-    { id: 'replay', label: 'Replay the journey', line: '', mood: 'following', stay: true, run: () => (replay(), null) },
+    { id: 'replay', label: t('Replay the journey'), line: '', mood: 'following', stay: true, run: () => (replay(), null) },
   ];
 
   /* after the sheet's content renders: place it, then animate it in */
@@ -661,7 +672,9 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
               <CaseTitlePicker value={currentStory} options={stories} onChange={onPickStory} />
             </h1>
           ) : (
-            <h1 lang="fr">{model.title}</h1>
+            <h1>
+              <Title text={model.title} />
+            </h1>
           )}
           {!onOpenMap && (
             <div className="rm-sub">
@@ -675,7 +688,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                 id="case-verified"
                 inline
                 resting={playing}
-                line={sheet ? 'Here it is. Close the card when you are done.' : 'One story, start to finish.'}
+                line={sheet ? t('Here it is. Close the card when you are done.') : t('One story, start to finish.')}
                 mood={sheet ? 'following' : 'inviting'}
                 moves={vigieMoves}
                 compact={Boolean(sheet)}
@@ -686,20 +699,20 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
         </div>
         {onOpenMap ? (
           <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenMap}>
-            Open the map <span aria-hidden="true">›</span>
+            {t('Open the map')} <span aria-hidden="true">›</span>
           </button>
         ) : (
         <div className="rm-total">
-          Journey time
+          {t('Journey time')}
           <strong>{model.journeyMs != null ? formatGap(model.journeyMs) : '—'}</strong>
-          {model.platformCount} {model.platformCount === 1 ? 'platform' : 'platforms'}
-          {cut ? ' · 1 context cut' : ''}
+          {t(model.platformCount === 1 ? '{n} platform' : '{n} platforms', { n: model.platformCount })}
+          {cut ? ` · ${t('1 context cut')}` : ''}
         </div>
         )}
       </div>
       <div className="rm-toolbar">
         <button className="rm-tb primary" onClick={replay}>
-          ▶ Replay the journey
+          ▶ {t('Replay the journey')}
         </button>
         <button
           className="rm-tb"
@@ -708,7 +721,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
             if (tl) tl.paused() ? tl.play() : tl.pause();
           }}
         >
-          Pause / play
+          {t('Pause / play')}
         </button>
         <input
           ref={scrubRef}
@@ -717,7 +730,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
           min={0}
           max={1000}
           defaultValue={1000}
-          aria-label="Journey progress"
+          aria-label={t('Journey progress')}
           onInput={(e) => {
             const tl = tlRef.current;
             if (!tl) return;
@@ -728,15 +741,15 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
         {!onOpenMap && tour.button}
         <div className="eco-key">
           <button type="button" className="rm-tb" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
-            What the lines mean
+            {t('What the lines mean')}
           </button>
           {keyOpen && (
-        <div className="rm-legend eco-key-pop" aria-label="Legend">
-          <span><i className="rm-ln" />Platform line</span>
-          <span><i className="rm-ln spread" />Reactions</span>
-          <span><i className="rm-ln note" />Community Note</span>
-          <span><i className="rm-ln cited" />Cited, not reposted</span>
-          {cut && <span><i className="rm-ln cut" />Context cut</span>}
+        <div className="rm-legend eco-key-pop" aria-label={t('Legend')}>
+          <span><i className="rm-ln" />{t('Platform line')}</span>
+          <span><i className="rm-ln spread" />{t('Reactions')}</span>
+          <span><i className="rm-ln note" />{t('Community Note')}</span>
+          <span><i className="rm-ln cited" />{t('Cited, not reposted')}</span>
+          {cut && <span><i className="rm-ln cut" />{t('Context cut')}</span>}
         </div>
           )}
         </div>
@@ -930,7 +943,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
             <div className={`rm-vigie ${playing ? '' : 'resting'}`} data-vigie aria-hidden={!playing}>
               <Vigie mood={vigieMood} watch={tokenEl} size={64} />
               <span className="rm-vigie-say" role="status">
-                {VIGIE_LINE[vigieMood]}
+                {t(VIGIE_LINE[vigieMood])}
               </span>
             </div>
 

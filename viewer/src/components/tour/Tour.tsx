@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Vigie } from '../mascot/Vigie';
@@ -21,6 +22,7 @@ const seenKey = (id: string) => `tour-seen:${id}`;
  * "How to read this" button. Returns that button and the tour layer.
  */
 export function useTour(id: string, steps: TourStep[], ready = true) {
+  const tx = useT();
   const [step, setStep] = useState<number | null>(null);
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export function useTour(id: string, steps: TourStep[], ready = true) {
 
   const button = (
     <button type="button" className="tour-help" onClick={() => setStep(0)}>
-      How to read this
+      {tx('How to read this')}
     </button>
   );
   const layer = step == null ? null : createPortal(<TourLayer steps={steps} step={step} onStep={setStep} onClose={close} />, document.body);
@@ -58,6 +60,7 @@ export function useTour(id: string, steps: TourStep[], ready = true) {
 }
 
 function TourLayer({ steps, step, onStep, onClose }: { steps: TourStep[]; step: number; onStep: (n: number) => void; onClose: () => void }) {
+  const tx = useT();
   const s = steps[step];
   const [rect, setRect] = useState<Rect | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -122,20 +125,20 @@ function TourLayer({ steps, step, onStep, onClose }: { steps: TourStep[]; step: 
       <div className="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" style={{ top, left, width: CARD_W }}>
         <div className="tour-card-head">
           <Vigie mood={last ? 'noted' : 'inviting'} size={40} />
-          <h2 id="tour-title">{s.title}</h2>
+          <h2 id="tour-title">{tx(s.title)}</h2>
         </div>
-        <p>{s.body}</p>
+        <p>{tx(s.body)}</p>
         <div className="tour-card-foot">
           <span className="tour-count">
-            {step + 1} of {steps.length}
+            {step + 1} {tx('of')} {steps.length}
           </span>
           {!last && (
             <button type="button" className="tour-skip" onClick={onClose}>
-              Skip
+              {tx('Skip')}
             </button>
           )}
           <button ref={nextRef} type="button" className="tour-next" onClick={() => (last ? onClose() : onStep(step + 1))}>
-            {last ? 'Got it' : 'Next'}
+            {tx(last ? 'Got it' : 'Next')}
           </button>
         </div>
       </div>

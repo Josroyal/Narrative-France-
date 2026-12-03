@@ -1,29 +1,55 @@
+import { useLang, useT, type Lang } from '../../../i18n/i18n';
 /* The Guard film's world: every shot drawn once, as a place on one large canvas.
    Elements carry stable ids; the timeline (timeline.ts) moves the camera and animates them. */
 import type { FilmData } from './data';
 import { PLACES, WORLD, type Pt } from './camera';
 
-/* invented source texts (French, as the script fixes them); each edit pair shares an index */
-const NOTICE_PARTS: (string | [number, string])[] = [
-  'Travaux sur canalisation – coupure d’eau ',
-  [0, 'rue des Lilas'],
-  ', Lyon 3e, ',
-  [1, 'mardi de 9 h à 17 h'],
-  '. À la remise en eau, ',
-  [2, 'laissez couler l’eau une minute'],
-  '.',
-];
-const MESSAGE_PARTS: (string | [number, string])[] = [
-  'URGENT – Ne buvez pas l’eau du robinet ',
-  [0, 'à Lyon'],
-  ' ',
-  [1, 'jusqu’à vendredi'],
-  '. ',
-  [2, 'Contamination détectée'],
-  '. Partagez.',
-];
+/* invented source texts, in each language; each edit pair shares an index, and both languages
+   keep the same parts so the timeline's highlight spans survive a language switch */
+type Part = string | [number, string];
+const NOTICE_PARTS: Record<Lang, Part[]> = {
+  fr: [
+    'Travaux sur canalisation – coupure d’eau ',
+    [0, 'rue des Lilas'],
+    ', Lyon 3e, ',
+    [1, 'mardi de 9 h à 17 h'],
+    '. À la remise en eau, ',
+    [2, 'laissez couler l’eau une minute'],
+    '.',
+  ],
+  en: [
+    'Pipe works – water cut on ',
+    [0, 'rue des Lilas'],
+    ', Lyon 3rd, ',
+    [1, 'Tuesday from 9 am to 5 pm'],
+    '. When the water comes back, ',
+    [2, 'let it run for a minute'],
+    '.',
+  ],
+};
+const MESSAGE_PARTS: Record<Lang, Part[]> = {
+  fr: [
+    'URGENT – Ne buvez pas l’eau du robinet ',
+    [0, 'à Lyon'],
+    ' ',
+    [1, 'jusqu’à vendredi'],
+    '. ',
+    [2, 'Contamination détectée'],
+    '. Partagez.',
+  ],
+  en: [
+    'URGENT – Do not drink the tap water ',
+    [0, 'in Lyon'],
+    ' ',
+    [1, 'until Friday'],
+    '. ',
+    [2, 'Contamination detected'],
+    '. Share.',
+  ],
+};
+const joinParts = (parts: Part[]) => parts.map((p) => (typeof p === 'string' ? p : p[1])).join('');
 
-function Parts({ parts, side }: { parts: (string | [number, string])[]; side: 'a' | 'b' }) {
+function Parts({ parts, side }: { parts: Part[]; side: 'a' | 'b' }) {
   return (
     <>
       {parts.map((p, i) =>
@@ -38,8 +64,6 @@ function Parts({ parts, side }: { parts: (string | [number, string])[]; side: 'a
     </>
   );
 }
-
-export const MESSAGE_TEXT = MESSAGE_PARTS.map((p) => (typeof p === 'string' ? p : p[1])).join('');
 
 /* ── crowd layout ── */
 export interface Cell {
@@ -105,6 +129,8 @@ export function layoutDots(data: FilmData): DotLayout {
 
 /* ── the world ── */
 export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
+  const tx = useT();
+  const { lang } = useLang();
   const index = new Map(data.dots.map((d, i) => [d.id, i]));
   const P = PLACES;
   const at = (b: { x: number; y: number; w?: number; h?: number }) => ({ left: b.x, top: b.y, width: b.w, height: b.h });
@@ -150,7 +176,7 @@ export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
               />
             );
           })}
-          <text x={SPIKE.x} y={SPIKE.y - 14} className="gw-axis-label">Votes over time</text>
+          <text x={SPIKE.x} y={SPIKE.y - 14} className="gw-axis-label">{tx('Votes over time')}</text>
         </g>
         <g id="gw-dots">
           {data.dots.map((d, i) => (
@@ -164,45 +190,45 @@ export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
       <div id="gw-groups">
         {layout.cells.map((c) => (
           <span key={c.id} className="gw-glabel" data-id={c.id} style={{ left: c.x + c.w / 2, top: c.y + 26 }}>
-            {c.label}
+            {c.label.split(' · ').map((p, i, a) => (i === a.length - 1 ? tx(p) : p)).join(' · ')}
           </span>
         ))}
       </div>
 
       {/* 1 · the public post, the counter, the aisle */}
       <div className="gw-phone" style={at({ x: P.chat.x, y: P.chat.y, w: 520, h: 1000 })}>
-        <div className="gw-phone-head">Post on X</div>
+        <div className="gw-phone-head">{tx('Post on X')}</div>
         <div className="gw-bubble" id="gw-msg">
-          <small>Compte X #1 · public post</small>
-          <p lang="fr">{MESSAGE_TEXT}</p>
+          <small>{tx('Compte X #1 · public post')}</small>
+          <p lang={lang}>{joinParts(MESSAGE_PARTS[lang])}</p>
         </div>
-        <span className="gw-tag">Invented post</span>
+        <span className="gw-tag">{tx('Invented post')}</span>
       </div>
       <div className="gw-counter" id="gw-counter" style={at({ x: P.chat.x + 560, y: P.chat.y + 260, w: 200 })}>
-        <small>Votes</small>
+        <small>{tx('Votes')}</small>
         <b id="gw-count">0</b>
       </div>
       <span className="gw-label" id="gw-label" style={{ left: P.chat.x + 300, top: P.chat.y + 700 }}>
-        Repeats an official notice
+        {tx('Repeats an official notice')}
       </span>
       <div className="gw-aisle" id="gw-shelf" style={at(P.aisle)}>
-        <small>Water aisle</small>
+        <small>{tx('Water aisle')}</small>
         <div className="gw-shelves">{bottles(24)}</div>
       </div>
 
       {/* 2 · the notice and the AI's confidence bar */}
       <div className="gw-card gw-notice" id="gw-notice" style={at({ x: P.notice.x, y: P.notice.y, w: P.notice.w })}>
-        <span className="gw-tag">Invented notice · web page</span>
-        <p lang="fr">{NOTICE_PARTS.map((p) => (typeof p === 'string' ? p : p[1])).join('')}</p>
+        <span className="gw-tag">{tx('Invented notice · web page')}</span>
+        <p lang={lang}>{joinParts(NOTICE_PARTS[lang])}</p>
       </div>
       <div className="gw-bar" id="gw-bar" style={at({ x: P.notice.x, y: P.notice.y + 470, w: P.notice.w })}>
-        <small>How sure the AI is that these two are linked</small>
+        <small>{tx('How sure the AI is that these two are linked')}</small>
         <div className="gw-zones">
-          <span style={{ flexBasis: `${data.grayLow * 100}%` }}>Dropped</span>
+          <span style={{ flexBasis: `${data.grayLow * 100}%` }}>{tx('Dropped')}</span>
           <span className="gray" style={{ flexBasis: `${(data.grayHigh - data.grayLow) * 100}%` }}>
-            Unsure · people decide
+            {tx('Unsure · people decide')}
           </span>
-          <span style={{ flexBasis: `${(1 - data.grayHigh) * 100}%` }}>Automatic</span>
+          <span style={{ flexBasis: `${(1 - data.grayHigh) * 100}%` }}>{tx('Automatic')}</span>
         </div>
         <i id="gw-marker" style={{ left: `${((data.grayLow + data.grayHigh) / 2) * 100}%` }} />
       </div>
@@ -210,24 +236,24 @@ export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
       {/* 3 · the stamp slip */}
       <div className="gw-slip" id="gw-slip" style={at({ x: P.slip.x, y: P.slip.y, w: P.slip.w })}>
         <div className="gw-card a">
-          <span className="gw-who">Notice</span>
-          <p lang="fr">
-            <Parts parts={NOTICE_PARTS} side="a" />
+          <span className="gw-who">{tx('Notice')}</span>
+          <p lang={lang}>
+            <Parts parts={NOTICE_PARTS[lang]} side="a" />
           </p>
         </div>
         <div className="gw-card b">
-          <span className="gw-who">Post on X</span>
-          <p lang="fr">
-            <Parts parts={MESSAGE_PARTS} side="b" />
+          <span className="gw-who">{tx('Post on X')}</span>
+          <p lang={lang}>
+            <Parts parts={MESSAGE_PARTS[lang]} side="b" />
           </p>
         </div>
         <div className="gw-keys" id="gw-keys">
-          <span className="gw-key" id="gw-key-same">Same story</span>
-          <span className="gw-key" id="gw-key-twisted">Twisted</span>
-          <span className="gw-key">Calls it out</span>
-          <span className="gw-key">Unrelated</span>
+          <span className="gw-key" id="gw-key-same">{tx('Same story')}</span>
+          <span className="gw-key" id="gw-key-twisted">{tx('Twisted')}</span>
+          <span className="gw-key">{tx('Calls it out')}</span>
+          <span className="gw-key">{tx('Unrelated')}</span>
         </div>
-        <span className="gw-nokey">No true / false key</span>
+        <span className="gw-nokey">{tx('No true / false key')}</span>
       </div>
 
       {/* 6 · the decoy stream */}
@@ -237,21 +263,21 @@ export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
             i === 3 ? (
               <div key={i} className="gw-sslip decoy" id="gw-decoy">
                 <p lang="fr">{data.decoyTitle}</p>
-                <span className="gw-sstamp">Same story</span>
-                <span className="gw-snips">✂ Unrelated × {data.decoyRejectors}</span>
+                <span className="gw-sstamp">{tx('Same story')}</span>
+                <span className="gw-snips">{tx('✂ Unrelated ×')} {data.decoyRejectors}</span>
               </div>
             ) : (
               <div key={i} className="gw-sslip">
                 <i />
                 <i className="short" />
-                <span className="gw-sstamp">Same story</span>
+                <span className="gw-sstamp">{tx('Same story')}</span>
               </div>
             ),
           )}
         </div>
       </div>
       <div className="gw-weight" id="gw-weight" style={at({ x: P.stream.x, y: P.stream.y + 960, w: P.stream.w })}>
-        <small>Weight of each fake account</small>
+        <small>{tx('Weight of each fake account')}</small>
         <div className="gw-weight-bar">
           <i id="gw-weight-fill" />
         </div>
@@ -263,44 +289,44 @@ export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
         <div className="gw-cons-row">
           {data.consensus.map((c, i) => (
             <span key={c.communityLabel} className="gw-cons" id={`gw-cons-${i}`}>
-              <b>{c.surveyLabel}</b>
-              <small>{c.communityLabel}</small>
+              <b>{c.surveyLabel.split(' · ').map((p, i, a) => (i === a.length - 1 ? tx(p) : p)).join(' · ')}</b>
+              <small>{tx(c.communityLabel)}</small>
             </span>
           ))}
         </div>
         <div className="gw-mini a">
-          <span className="gw-who">Notice</span>
-          <p lang="fr">Coupure d’eau rue des Lilas, mardi 9 h–17 h</p>
+          <span className="gw-who">{tx('Notice')}</span>
+          <p lang={lang}>{tx('Water cut on rue des Lilas, Tuesday 9 am–5 pm')}</p>
         </div>
         <div className="gw-twist">
           <i id="gw-twist-line" />
           <i id="gw-twist-red" />
-          <span id="gw-twist-label">Twisted</span>
+          <span id="gw-twist-label">{tx('Twisted')}</span>
         </div>
         <div className="gw-mini b">
-          <span className="gw-who">Post on X</span>
-          <p lang="fr">Ne buvez pas l’eau du robinet à Lyon jusqu’à vendredi</p>
+          <span className="gw-who">{tx('Post on X')}</span>
+          <p lang={lang}>{tx('Do not drink the tap water in Lyon until Friday')}</p>
         </div>
       </div>
 
       {/* 8 · two mornings */}
       <div className="gw-split" style={at(P.split)}>
         <div className="gw-half" id="gw-split-left">
-          <h3>Counting votes</h3>
+          <h3>{tx('Counting votes')}</h3>
           <div className="gw-held">
-            <span className="gw-label inline" id="gw-out-label">Repeats an official notice</span>
+            <span className="gw-label inline" id="gw-out-label">{tx('Repeats an official notice')}</span>
           </div>
           <div className="gw-shelves mini" id="gw-out-shelf">{bottles(24)}</div>
-          <p className="gw-out" id="gw-out-left">The rumour is labelled official, and people empty the shelves.</p>
+          <p className="gw-out" id="gw-out-left">{tx('The rumour is labelled official, and people empty the shelves.')}</p>
         </div>
         <div className="gw-half" id="gw-split-right">
-          <h3>Vigie guard</h3>
+          <h3>{tx('Vigie guard')}</h3>
           <div className="gw-held">
-            <span className="gw-chip" id="gw-out-held">Held</span>
-            <span className="gw-chip red" id="gw-out-twisted">Twisted</span>
+            <span className="gw-chip" id="gw-out-held">{tx('Held')}</span>
+            <span className="gw-chip red" id="gw-out-twisted">{tx('Twisted')}</span>
           </div>
           <div className="gw-shelves mini">{bottles(24)}</div>
-          <p className="gw-out" id="gw-out-right">The rumour is held, and readers see exactly how it was twisted.</p>
+          <p className="gw-out" id="gw-out-right">{tx('The rumour is held, and readers see exactly how it was twisted.')}</p>
         </div>
       </div>
     </div>

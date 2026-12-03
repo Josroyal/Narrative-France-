@@ -2,6 +2,8 @@ import type { Segment } from '../../caseAnnotations';
 import { avatarLabel, formatGap, type RouteModel, type Stop } from '../../routemap/buildRoute';
 import { fmtStopTime } from './format';
 import { assetUrl } from '../../assetUrl';
+import { useLang, useT } from '../../i18n/i18n';
+import { PostBody } from '../../i18n/PostTranslation';
 
 /** The stops a reader can step through: the route, with the context cut as its own stop. */
 export function routeKeys(model: RouteModel): string[] {
@@ -21,6 +23,7 @@ export function keyName(model: RouteModel, key: string): string {
 const LANE_SIGN: Record<Stop['kind'], string> = { telegram: 'TELEGRAM', x: 'X', press: 'PRESS', note: 'NOTE', shown: 'NOTE' };
 
 function RouteStrip({ model, current }: { model: RouteModel; current: string }) {
+  const t = useT();
   const keys = routeKeys(model);
   const i = keys.indexOf(current);
   const prev = keys[i - 1];
@@ -32,8 +35,8 @@ function RouteStrip({ model, current }: { model: RouteModel; current: string }) 
   return (
     <div className="rm-route">
       <button className="rm-rt" data-go={prev ?? ''} disabled={!prev}>
-        <small>← Previous stop</small>
-        <span>{prev ? keyName(model, prev) : 'Start of the line'}</span>
+        <small>← {t('Previous stop')}</small>
+        <span>{prev ? t(keyName(model, prev)) : t('Start of the line')}</span>
       </button>
       <div className="rm-rt-line">
         {keys.map((k) => (
@@ -48,21 +51,23 @@ function RouteStrip({ model, current }: { model: RouteModel; current: string }) 
         ))}
       </div>
       <button className="rm-rt next" data-go={next ?? ''} disabled={!next}>
-        <small>Next stop →</small>
-        <span>{next ? keyName(model, next) : 'End of the line'}</span>
+        <small>{t('Next stop')} →</small>
+        <span>{next ? t(keyName(model, next)) : t('End of the line')}</span>
       </button>
     </div>
   );
 }
 
 function Metrics({ items }: { items: [number | string, string][] }) {
+  const t = useT();
+  const { lang } = useLang();
   if (items.length === 0) return null;
   return (
     <div className="rm-metrics">
       {items.map(([v, l]) => (
         <div key={l}>
-          <b data-to={typeof v === 'number' ? v : undefined}>{typeof v === 'number' ? v.toLocaleString('en-US') : v}</b>
-          <span>{l}</span>
+          <b data-to={typeof v === 'number' ? v : undefined}>{typeof v === 'number' ? v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US') : v}</b>
+          <span>{t(l)}</span>
         </div>
       ))}
     </div>
@@ -70,11 +75,12 @@ function Metrics({ items }: { items: [number | string, string][] }) {
 }
 
 function Top({ sign, tone, time }: { sign: string; tone?: string; time: string }) {
+  const t = useT();
   return (
     <div className="rm-sh-top">
-      <span className={`rm-sign ${tone ?? ''}`}>{sign}</span>
+      <span className={`rm-sign ${tone ?? ''}`}>{t(sign)}</span>
       <span className="rm-sh-time">{time}</span>
-      <button className="rm-x" aria-label="Close" data-close>
+      <button className="rm-x" aria-label={t('Close')} data-close>
         ✕
       </button>
     </div>
@@ -98,7 +104,7 @@ function domain(url: string): string {
 }
 
 function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
-  const a = model.annotation;
+  const t = useT();
   const routeIdx = model.route.findIndex((s) => s.id === stop.id);
   const prev = routeIdx > 0 ? model.route[routeIdx - 1] : undefined;
   const seed = model.stops.find((s) => s.noted);
@@ -112,7 +118,7 @@ function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
         ]
       : [
           ...(seed ? [[formatGap(stop.timeMs - seed.timeMs), 'after the noted post'] as [string, string]] : []),
-          ...(model.route[0] ? [[formatGap(stop.timeMs - model.route[0].timeMs), `after ${model.route[0].name}`] as [string, string]] : []),
+          ...(model.route[0] ? [[formatGap(stop.timeMs - model.route[0].timeMs), t('after {name}', { name: model.route[0].name })] as [string, string]] : []),
         ];
     return (
       <>
@@ -122,33 +128,27 @@ function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
             <div className="rm-sh-who">
               <span className="rm-av note">{isNote ? 'CN' : '✓'}</span>
               <div>
-                <h2 id="rm-sheet-title">{isNote ? 'Community Note' : 'Note shown to readers'}</h2>
+                <h2 id="rm-sheet-title">{isNote ? t('Community Note') : t('Note shown to readers')}</h2>
                 <div className="rm-sh-sub">
-                  {isNote ? `Written under ${seed?.name ?? 'the noted post'}` : 'Rated helpful by contributors who usually disagree'}
+                  {isNote ? t('Written under {name}', { name: seed?.name ?? t('the noted post') }) : t('Rated helpful by contributors who usually disagree')}
                 </div>
               </div>
             </div>
             {isNote ? (
               <>
-                <p className="rm-sh-text" lang={a.langs?.note ?? 'fr'}>
-                  {model.noteText}
+                <p className="rm-sh-text">
+                  <PostBody text={model.noteText} toggle />
                 </p>
-                {a.translations?.note && (
-                  <p className="rm-sh-trans">
-                    <b>Translation</b>
-                    {a.translations.note}
-                  </p>
-                )}
               </>
             ) : (
-              <p className="rm-sh-text">The Note now appears under the noted post for everyone who sees it.</p>
+              <p className="rm-sh-text">{t('The Note now appears under the noted post for everyone who sees it.')}</p>
             )}
           </div>
         </div>
         <Metrics items={items} />
         {isNote && model.noteSources.length > 0 && (
           <div className="rm-sh-link">
-            Sources:{' '}
+            {t('Sources')}:{' '}
             {model.noteSources.map((u, i) => (
               <span key={u}>
                 {i > 0 && ' · '}
@@ -171,11 +171,11 @@ function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
   if (m.likes) items.push([m.likes, 'likes']);
   if (m.retweets) items.push([m.retweets, 'reposts']);
   if (m.replies && stop.kind !== 'press') items.push([m.replies, 'replies']);
-  if (prev) items.push([formatGap(stop.timeMs - prev.timeMs), `after ${prev.name}`]);
+  if (prev) items.push([formatGap(stop.timeMs - prev.timeMs), t('after {name}', { name: prev.name })]);
   const sub = [
-    stop.kind === 'press' ? 'Press' : stop.kind === 'telegram' ? 'Telegram channel' : 'Post on X',
-    ROLE[n.role],
-    n.author.startsWith('Compte ') ? 'alias, under 10k followers' : null,
+    t(stop.kind === 'press' ? 'Press' : stop.kind === 'telegram' ? 'Telegram channel' : 'Post on X'),
+    ROLE[n.role] ? t(ROLE[n.role]) : undefined,
+    n.author.startsWith('Compte ') ? t('alias, under 10k followers') : null,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -193,21 +193,15 @@ function StationBody({ model, stop }: { model: RouteModel; stop: Stop }) {
               <div className="rm-sh-sub">{sub}</div>
             </div>
           </div>
-          <p className="rm-sh-text" lang={a.langs?.[n.id] ?? 'fr'}>
-            {text.length > 700 ? `${text.slice(0, 700)}…` : text}
+          <p className="rm-sh-text">
+            <PostBody text={text} toggle max={700} />
           </p>
-          {a.translations?.[n.id] && (
-            <p className="rm-sh-trans">
-              <b>Translation</b>
-              {a.translations[n.id]}
-            </p>
-          )}
         </div>
       </div>
       <Metrics items={items} />
       {n.url && !n.author.startsWith('Compte ') && (
         <div className="rm-sh-link">
-          Original:{' '}
+          {t('Original')}:{' '}
           <a href={n.url} target="_blank" rel="noreferrer">
             {n.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)} ↗
           </a>
@@ -234,6 +228,7 @@ function Segments({ segs }: { segs: Segment[] }) {
 }
 
 function CutBody({ model }: { model: RouteModel }) {
+  const tx = useT();
   const cut = model.annotation.cut!;
   const from = model.stops.find((s) => s.id === cut.fromId);
   const to = model.stops.find((s) => s.id === cut.toId);
@@ -245,11 +240,11 @@ function CutBody({ model }: { model: RouteModel }) {
   return (
     <>
       <div className="rm-sh-top">
-        <span className="rm-sign cut">✂ CONTEXT CUT</span>
+        <span className="rm-sign cut">✂ {tx('CONTEXT CUT')}</span>
         <span className="rm-sh-time">
-          Telegram → X · {from && to ? formatGap(to.timeMs - from.timeMs) : ''} apart
+          Telegram → X · {from && to ? tx('{t} apart', { t: formatGap(to.timeMs - from.timeMs) }) : ''}
         </span>
-        <button className="rm-x" aria-label="Close" data-close>
+        <button className="rm-x" aria-label={tx('Close')} data-close>
           ✕
         </button>
       </div>
@@ -279,34 +274,35 @@ function CutBody({ model }: { model: RouteModel }) {
         <span>
           <i className="rm-sw kept" />
           <b>{kept}</b>
-          {cut.summary.kept}
+          {tx(cut.summary.kept)}
         </span>
         <span>
           <i className="rm-sw dropped" />
           <b>{dropped}</b>
-          {cut.summary.dropped}
+          {tx(cut.summary.dropped)}
         </span>
         <span>
           <i className="rm-sw added" />
           <b>{added}</b>
-          {cut.summary.added}
+          {tx(cut.summary.added)}
         </span>
       </div>
       <div className="rm-tv-foot">
-        <span id="rm-sheet-title">{cut.provenance}</span>
+        <span id="rm-sheet-title">{tx(cut.provenance)}</span>
       </div>
     </>
   );
 }
 
 function SpreadBody({ model, stopId }: { model: RouteModel; stopId: string }) {
+  const tx = useT();
   const sp = model.spreads.find((s) => s.stopId === stopId)!;
   const stop = model.stops.find((s) => s.id === stopId)!;
   return (
     <>
-      <Top sign="REACTIONS" tone="spread" time={`to ${stop.name}`} />
+      <Top sign="REACTIONS" tone="spread" time={tx('to {name}', { name: stop.name })} />
       <h2 id="rm-sheet-title" className="rm-sr-only">
-        {sp.total} reactions to {stop.name}
+        {tx('{n} reactions to {name}', { n: sp.total, name: stop.name })}
       </h2>
       <Metrics
         items={[
@@ -320,8 +316,8 @@ function SpreadBody({ model, stopId }: { model: RouteModel; stopId: string }) {
         {sp.posts.map((p, i) => (
           <div className="rm-rp" key={i}>
             <span className="rm-av">{avatarLabel(p.author)}</span>
-            <div className="rm-bub" lang="fr">
-              {p.text.length > 220 ? `${p.text.slice(0, 220)}…` : p.text}
+            <div className="rm-bub">
+              <PostBody text={p.text} max={220} compactTag />
               <small>
                 {p.author.startsWith('Compte ') ? p.author : `@${p.author}`} · {p.kind}
               </small>
@@ -330,7 +326,7 @@ function SpreadBody({ model, stopId }: { model: RouteModel; stopId: string }) {
         ))}
       </div>
       <div className="rm-sh-link rm-pad">
-        Showing {sp.posts.length} of {sp.total}. Accounts under 10k followers are shown as aliases.
+        {tx('Showing {n} of {total}. Accounts under 10k followers are shown as aliases.', { n: sp.posts.length, total: sp.total })}
       </div>
     </>
   );

@@ -1,5 +1,7 @@
 /* First-visit tour: one dimmed page, one lit element, one short card. */
 .tour-root { position: fixed; inset: 0; z-index: 1000; }
+/* the top bar stays above a tour, so the language switch and tabs keep working */
+body:has(.tour-root) .app-bar { position: relative; z-index: 1001; }
 .tour-dim { position: absolute; inset: 0; background: rgba(28, 28, 28, 0.45); }
 .tour-spot {
   position: absolute;

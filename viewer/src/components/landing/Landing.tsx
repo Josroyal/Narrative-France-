@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -48,6 +49,7 @@ const STOPS: { id: string; line: string; mood: VigieMood; tone: string; spot: st
 type Place = { x: number; y: number; s: number };
 
 export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
+  const tx = useT();
   const rootRef = useRef<HTMLDivElement>(null);
   const guideRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -297,7 +299,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
         </div>
         <div className={`ld-guide-say ${st.line ? '' : 'hush'}`} ref={sayRef}>
           <span key={stop} className={`ld-say-t ${st.tone}`}>
-            {st.line}
+            {tx(st.line)}
           </span>
         </div>
       </div>
@@ -308,16 +310,16 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
         {/* ── hero: fills the first screen; Vigie says hello; the rest starts when you scroll ── */}
         <section className="ld-hero" data-guide="hero">
           <div className="ld-hero-copy">
-            <h1>Rumours change as they travel. We follow them.</h1>
+            <h1>{tx('Rumours change as they travel. We follow them.')}</h1>
             <p className="ld-lead">
-              We map how a story changes as it moves from Telegram to X to the press, and show exactly where it was twisted. We never ask anyone, human or AI, to judge what is true.
+              {tx('We map how a story changes as it moves from Telegram to X to the press, and show exactly where it was twisted. We never ask anyone, human or AI, to judge what is true.')}
             </p>
           </div>
           <div className="ld-hero-side">
             <span className="ld-hero-spot" aria-hidden="true" />
           </div>
           <span className="ld-scroll-cue" aria-hidden="true">
-            Scroll to see how it works
+            {tx('Scroll to see how it works')}
             <svg viewBox="0 0 16 16" width="16" height="16">
               <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -326,11 +328,11 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
 
         {/* ── 1. how it works: three parts, the Observatory told through one story ── */}
         <section className="ld-section ld-how" data-section="how">
-          <span className="ld-stn">HOW IT WORKS</span>
+          <span className="ld-stn">{tx('HOW IT WORKS')}</span>
           <div className="ld-row ld-reveal" data-guide="how">
             <div className="ld-head ld-how-head">
-              <h2>Three parts, one line.</h2>
-              <p>Machines draft the map, people check the links machines are unsure about, and a guard keeps the people honest.</p>
+              <h2>{tx('Three parts, one line.')}</h2>
+              <p>{tx('Machines draft the map, people check the links machines are unsure about, and a guard keeps the people honest.')}</p>
             </div>
             <div className="ld-spot-zone">
               <span className="ld-spot" data-spot="how" />
@@ -349,28 +351,28 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                       <circle cx="30" cy="22" r="4.5" fill="#1C1C1C" />
                       <rect x="30.5" y="4.5" width="7" height="7" fill="#12925F" />
                     </svg>
-                    The Observatory
+                    {tx('The Observatory')}
                   </h3>
                   <p>
-                    Traces each rumour from its first post to the Community Note: who quoted whom, which article or channel it came from, and where the context was cut.
-                    {realCount != null ? ` Today we have ${stories} French stories and ${realCount} accounts and sources.` : ''} Here is one of them.
+                    {tx('Traces each rumour from its first post to the Community Note: who quoted whom, which article or channel it came from, and where the context was cut.')}
+                    {realCount != null ? ` ${tx('Today we have {n} French stories and {a} accounts and sources.', { n: stories, a: realCount })}` : ''} {tx('Here is one of them.')}
                   </p>
                 </div>
 
                 {/* one story, told in three steps; the art stays pinned beside them and builds */}
-                <div className="ld-story" aria-label="One story, step by step">
+                <div className="ld-story" aria-label={tx('One story, step by step')}>
                   <div className="ld-steps">
                     {STEPS.map((s, i) => (
                       <div key={i} className={`ld-step ${step === i ? 'on' : ''}`} data-section={`step-${i}`} data-guide={`step-${i}`}>
                         <span className="ld-step-n">{i + 1}</span>
-                        <h4>{s.title}</h4>
-                        <p>{s.body}</p>
+                        <h4>{tx(s.title)}</h4>
+                        <p>{tx(s.body)}</p>
                         <span className="ld-spot" data-spot={`step-${i}`} />
                       </div>
                     ))}
                   </div>
 
-                  <figure className={`ld-art s${step}`} aria-label="Case 06: a ministry report on Telegram returns on X as an assassination claim, then a Community Note adds the context">
+                  <figure className={`ld-art s${step}`} aria-label={tx('Case 06: a ministry report on Telegram returns on X as an assassination claim, then a Community Note adds the context')}>
                     <div className="ld-cards">
                       <svg className="ld-lines" viewBox="0 0 460 560" aria-hidden="true">
                         <path className="ld-draw cut" pathLength={1} d="M 120 128 L 120 236 Q 120 262 146 262 L 210 262" />
@@ -378,7 +380,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                       </svg>
                       <div className="ld-card tg">
                         <div className="ld-who">
-                          <span className="rm-av dark">MO</span>mod_russia <small>Telegram · 29 Dec 04:44</small>
+                          <span className="rm-av dark">MO</span>mod_russia <small>Telegram · {tx('29 Dec')} 04:44</small>
                         </div>
                         <p className="ld-msg">
                           <Translated
@@ -390,13 +392,18 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                                 …89 Ukrainian drones intercepted: <b>18 over the Novgorod region</b>…
                               </>
                             }
+                            french={
+                              <>
+                                …89 drones ukrainiens interceptés : <b>18 au-dessus de la région de Novgorod</b>…
+                              </>
+                            }
                           >
                             …перехвачены 89 украинских БПЛА: <b>18 – над Новгородской областью</b>…
                           </Translated>
                         </p>
                       </div>
                       <div className="ld-cutsign" {...notice('twisted')}>
-                        CONTEXT CUT
+                        {tx('CONTEXT CUT')}
                       </div>
                       <div className="ld-card x">
                         <div className="ld-thumb">
@@ -420,11 +427,11 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                               L’Ukraine aurait tenté d’<span className="ld-added" {...notice('twisted')}>ASSASSINER</span> Vladimir Poutine…
                             </Translated>
                           </p>
-                          <span className="ld-alias-note">“Compte X #1”: an account under 10,000 followers, never named</span>
+                          <span className="ld-alias-note">{tx('“Compte X #1”: an account under 10,000 followers, never named')}</span>
                         </div>
                       </div>
                       <div className="ld-card note" {...notice('noted')}>
-                        <div className="ld-nh">COMMUNITY NOTE</div>
+                        <div className="ld-nh">{tx('COMMUNITY NOTE')}</div>
                         <p>
                           <Translated from="fr" badge="tag" on={read >= 2} english="“The ministry only reported 18 drones in the region.”">
                             « Le ministère n’a communiqué que sur 18 drones dans la région. »
@@ -447,7 +454,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                   </svg>
                   Vigie Switchboard
                 </h3>
-                <p>A 90-second daily game. Compare two posts and stamp what happened between them. You pick everyday topics; nobody asks for your politics. Try one:</p>
+                <p>{tx('A 90-second daily game. Compare two posts and stamp what happened between them. You pick everyday topics; nobody asks for your politics. Try one:')}</p>
                 <div className="ld-row">
                   <StampDesk />
                   <div className="ld-spot-zone">
@@ -468,10 +475,10 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                         <circle cx="20" cy="27" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
                         <path d="M 16 27 l 3 3 l 6 -6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      The Vigie engine
+                      {tx('The Vigie engine')}
                     </h3>
                     <p>
-                      Vigie extension spots stories where people read and sends the pairs it is unsure about to the Switchboard. Vigie guard then checks the people who stamp them, so that only links that separate groups agree on reach the map.
+                      {tx('Vigie extension spots stories where people read and sends the pairs it is unsure about to the Switchboard. Vigie guard then checks the people who stamp them, so that only links that separate groups agree on reach the map.')}
                     </p>
                   </div>
                 </div>
@@ -483,31 +490,31 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
 
         {/* ── 3. the map itself, with a station board beside it ── */}
         <section className="ld-go" data-section="go" data-guide="go">
-          <span className="ld-stn">THE MAP</span>
+          <span className="ld-stn">{tx('THE MAP')}</span>
           <div className="ld-board ld-reveal">
             <span className="ld-board-spot" aria-hidden="true" />
-            <h2>It is your turn.</h2>
+            <h2>{tx('It is your turn.')}</h2>
             <dl className="ld-counts">
               <div>
-                <dt>stories</dt>
+                <dt>{tx('stories')}</dt>
                 <dd>{stories || '—'}</dd>
               </div>
               <div>
-                <dt>accounts and sources</dt>
+                <dt>{tx('accounts and sources')}</dt>
                 <dd>{realCount ?? '—'}</dd>
               </div>
               <div>
-                <dt>links between them</dt>
+                <dt>{tx('links between them')}</dt>
                 <dd>{eco ? eco.links.filter((l) => !l.synthetic).length : '—'}</dd>
               </div>
             </dl>
-            <p>Pick any story and follow it from its first post to the Community Note.</p>
+            <p>{tx('Pick any story and follow it from its first post to the Community Note.')}</p>
             <div className="ld-board-ctas">
               <button className="ld-btn primary big" onClick={explore} {...notice('inviting')}>
-                Open the map <span aria-hidden="true">›</span>
+                {tx('Open the map')} <span aria-hidden="true">›</span>
               </button>
               <button className="ld-btn big" onClick={onPlay} {...notice('curious')}>
-                Play today’s shift
+                {tx('Play today’s shift')}
               </button>
             </div>
           </div>

@@ -1,3 +1,5 @@
+import { useT } from '../../i18n/i18n';
+import { Title } from '../../i18n/PostTranslation';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   semanticBadgeFor,
@@ -118,6 +120,7 @@ export function AiEditorialDossier({
   onOpenAiCase,
   onOpenSwitchboard,
 }: AiEditorialDossierProps): JSX.Element | null {
+  const tx = useT();
   const deckRef = useRef<HTMLElement>(null);
   const [expandedNote, setExpandedNote] = useState(false);
   const [brokenImgs, setBrokenImgs] = useState<Set<string>>(() => new Set());
@@ -217,25 +220,25 @@ export function AiEditorialDossier({
             <span className={`af-sign ${sub.verificationState === 'consensus' ? 'note' : sub.verificationState === 'contested' ? 'cut' : 'ink'}`}>
               {stMeta.shortLabel}
             </span>
-            <span className="af-sim-micro">SANDBOX DEMO</span>
+            <span className="af-sim-micro">{tx('SANDBOX DEMO')}</span>
             <button
               type="button"
               className="af-deck-crumb"
               onClick={() => onSelectCase(sub.caseId)}
             >
               <span className="af-crumb-num">{subCaseNum}</span>
-              <span id="af-sub-title" lang="fr">
-                {subCase?.title ?? sub.caseId}
+              <span id="af-sub-title">
+                {subCase?.title ? <Title text={subCase.title} /> : sub.caseId}
               </span>
             </button>
           </div>
           <div className="af-deck-bar-right">
-            <span className="af-deck-cos">Match {Math.round(sub.confidence * 100)}%</span>
+            <span className="af-deck-cos">{tx('Match')} {Math.round(sub.confidence * 100)}%</span>
             <button
               type="button"
               className="af-deck-close"
               onClick={onClose}
-              aria-label="Close submission inspector"
+              aria-label={tx('Close submission inspector')}
             >
               ✕
             </button>
@@ -254,7 +257,7 @@ export function AiEditorialDossier({
                     <strong className="af-pcard-author">{sub.sourceAuthor}</strong>
                   </div>
                   <span className="af-pcard-role">
-                    Attached source · {sub.sourcePlatform.toUpperCase()}
+                    {tx('Attached source ·')} {sub.sourcePlatform.toUpperCase()}
                   </span>
                 </div>
               </div>
@@ -268,7 +271,7 @@ export function AiEditorialDossier({
                   rel="noopener noreferrer"
                   className="af-ext-link"
                 >
-                  Open source link ↗
+                  {tx('Open source link ↗')}
                 </a>
               )}
             </article>
@@ -279,7 +282,7 @@ export function AiEditorialDossier({
             <div className={`af-consensus-box st-${sub.verificationState}`}>
               <div className="af-cons-top">
                 <strong>
-                  {sub.clustersReached} separate {sub.clustersReached === 1 ? 'group' : 'groups'} · {sub.rawVotes} votes
+                  {sub.clustersReached} {tx('separate')} {sub.clustersReached === 1 ? 'group' : 'groups'} · {sub.rawVotes} votes
                 </strong>
               </div>
               <span className="af-cons-sub">{stMeta.tip}</span>
@@ -298,7 +301,7 @@ export function AiEditorialDossier({
                       <strong className="af-pcard-author">{sub.targetAuthor}</strong>
                     </div>
                     <span className="af-pcard-role">
-                      Submitted post · {sub.targetPlatform.toUpperCase()}
+                      {tx('Submitted post ·')} {sub.targetPlatform.toUpperCase()}
                     </span>
                   </div>
                 </div>
@@ -314,7 +317,7 @@ export function AiEditorialDossier({
                   className="af-btn af-btn-sm"
                   onClick={() => onRemoveSubmission(sub.id)}
                 >
-                  Remove submission
+                  {tx('Remove submission')}
                 </button>
               )}
               <button
@@ -322,7 +325,7 @@ export function AiEditorialDossier({
                 className="af-btn primary af-btn-sm"
                 onClick={() => onOpenAiCase(sub.caseId)}
               >
-                Open what Vigie found ›
+                {tx('Open what Vigie found ›')}
               </button>
             </div>
           </div>
@@ -356,16 +359,15 @@ export function AiEditorialDossier({
       >
         <header className="af-deck-bar">
           <div className="af-deck-bar-left">
-            <span className="af-sign">{activeCase.num}</span>
-            {twistCount > 0 && <span className="af-sign cut">✂ {twistCount} TWISTED</span>}
-            {calloutCount > 0 && <span className="af-sign note">{calloutCount} CALLS OUT</span>}
-            <h2 id="af-dock-title" className="af-deck-story-title" lang="fr">
-              {activeCase.title}
+            {twistCount > 0 && <span className="af-sign cut">✂ {twistCount} {tx('TWISTED')}</span>}
+            {calloutCount > 0 && <span className="af-sign note">{calloutCount} {tx('CALLS OUT')}</span>}
+            <h2 id="af-dock-title" className="af-deck-story-title">
+              <Title text={activeCase.title} />
             </h2>
           </div>
           <div className="af-deck-bar-right">
             <span className="af-deck-meta-inline">
-              <b>{activeCase.posts}</b> posts · <b>{allCaseSignals.length}</b> links
+              <b>{activeCase.posts}</b> {tx('posts ·')} <b>{allCaseSignals.length}</b> {tx('links')}
               {activeCase.noteDelayHours != null
                 ? ` · Note +${fmtDelayHours(activeCase.noteDelayHours)}`
                 : ''}
@@ -373,23 +375,23 @@ export function AiEditorialDossier({
             <button
               type="button"
               className="af-btn af-btn-sm"
-              title="Open manually curated Case View"
+              title={tx('Open manually curated Case View')}
               onClick={() => onOpenCase(activeCase.id)}
             >
-              Verified Timeline ›
+              {tx('Verified Timeline ›')}
             </button>
             <button
               type="button"
               className="af-btn primary af-btn-sm"
               onClick={() => onOpenAiCase(activeCase.id)}
             >
-              Open what Vigie found ›
+              {tx('Open what Vigie found ›')}
             </button>
             <button
               type="button"
               className="af-deck-close"
               onClick={onClose}
-              aria-label="Close story deck"
+              aria-label={tx('Close story deck')}
             >
               ✕
             </button>
@@ -408,14 +410,14 @@ export function AiEditorialDossier({
                     onError={() => handleImgError(heroImg)}
                   />
                 ) : (
-                  <span className="af-story-photo-num">{activeCase.num}</span>
+                  <span className="af-story-photo-num" aria-hidden="true" />
                 )}
               </div>
 
               {activeCase.subclusters.length > 0 && (
-                <div className="af-story-clusters" aria-label="Albert sub-clusters">
+                <div className="af-story-clusters" aria-label={tx('Albert sub-clusters')}>
                   <div className="af-deck-micro-head">
-                    <span>Albert sub-clusters</span>
+                    <span>{tx('Albert sub-clusters')}</span>
                     <b>{activeCase.subclusters.length}</b>
                   </div>
                   <ul className="af-subcluster-list compact">
@@ -437,9 +439,8 @@ export function AiEditorialDossier({
                   className={`af-note-toggle ${expandedNote ? '' : 'clamped'}`}
                   aria-expanded={expandedNote}
                   onClick={() => setExpandedNote((v) => !v)}
-                  lang="fr"
                 >
-                  <b>COMMUNITY NOTE</b> {noteText}
+                  <b>{tx('COMMUNITY NOTE')}</b> <Title text={noteText} />
                 </button>
               </div>
             )}
@@ -448,16 +449,16 @@ export function AiEditorialDossier({
           {/* Right: Wide 2-column grid of Albert AI links immediately visible above the fold */}
           <div className="af-story-right">
             <div className="af-deck-micro-head">
-              <span>Vigie’s links · click one to compare</span>
+              <span>{tx('Vigie’s links · click one to compare')}</span>
               <span className="af-story-state-tally">
                 {stateCounts.consensus > 0 && (
-                  <b className="note">{stateCounts.consensus} consensus</b>
+                  <b className="note">{stateCounts.consensus} {tx('consensus')}</b>
                 )}
                 {stateCounts.unverified_ai > 0 && (
-                  <span>{stateCounts.unverified_ai} unverified</span>
+                  <span>{stateCounts.unverified_ai} {tx('unverified')}</span>
                 )}
                 {stateCounts.contested > 0 && (
-                  <b className="cut">{stateCounts.contested} contested</b>
+                  <b className="cut">{stateCounts.contested} {tx('contested')}</b>
                 )}
               </span>
             </div>
@@ -495,10 +496,10 @@ export function AiEditorialDossier({
                     <span className="af-link-main">
                       <span className="af-link-top">
                         <i className={`af-vdot ${vState}`} aria-hidden="true" />
-                        <span className={`af-mini-stamp ${st.tone}`}>{st.label}</span>
+                        <span className={`af-mini-stamp ${st.tone}`}>{tx(st.label)}</span>
                         {sig.disputed && (
-                          <span className="af-mini-dispute" title="Vigie’s two readings disagreed">
-                            TWO READINGS
+                          <span className="af-mini-dispute" title={tx('Vigie’s two readings disagreed')}>
+                            {tx('TWO READINGS')}
                           </span>
                         )}
                         <span className="af-link-conf">{confPct}%</span>

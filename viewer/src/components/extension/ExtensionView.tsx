@@ -1,3 +1,6 @@
+import { currentLang, translate, useT } from '../../i18n/i18n';
+
+const tr = (en: string, vars?: Record<string, string | number>) => translate(currentLang(), en, vars);
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
@@ -38,7 +41,7 @@ const STEPS: Step[] = [
     mood: 'following',
     label: 'One click',
     title: 'Vigie already followed this story',
-    body: (d) => `Click Vigie and it flies in with what it knows: the story came from ${d.route[0]}, travelled for ${d.journey}, and a Community Note arrived ${d.noteAfter} after the post on X.`,
+    body: (d) => tr('Click Vigie and it flies in with what it knows: the story came from {a}, travelled for {b}, and a Community Note arrived {c} after the post on X.', { a: d.route[0], b: d.journey, c: d.noteAfter }),
   },
   {
     scene: 'feed',
@@ -46,7 +49,7 @@ const STEPS: Step[] = [
     mood: 'twisted',
     label: 'On the post',
     title: 'The words that changed, marked in place',
-    body: (d) => `Vigie underlines, right on the post, the phrases that are not in the ${d.post.sourceAuthor} source it repeats. It never says true or false; it shows what changed.`,
+    body: (d) => tr('Vigie underlines, right on the post, the phrases that are not in the {a} source it repeats. It never says true or false; it shows what changed.', { a: d.post.sourceAuthor }),
   },
   {
     scene: 'insta',
@@ -62,7 +65,7 @@ const STEPS: Step[] = [
     mood: 'following',
     label: 'On a news site',
     title: 'Who repeated this article, and who twisted it',
-    body: (d) => `On ${d.article.domain}, Vigie works backwards: ${d.article.repeats} posts repeat this article, and ${d.article.changed} of them changed its wording.`,
+    body: (d) => tr('On {a}, Vigie works backwards: {b} posts repeat this article, and {c} of them changed its wording.', { a: d.article.domain, b: d.article.repeats, c: d.article.changed }),
   },
   {
     scene: 'tab',
@@ -112,6 +115,7 @@ function marked(text: string, spans: string[], on: boolean) {
 }
 
 export function ExtensionView({ onPlay, onExplore }: Props) {
+  const tx = useT();
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const toolRef = useRef<HTMLSpanElement>(null);
@@ -203,49 +207,47 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
     <div className="xv-root" ref={rootRef}>
       {/* hero: the idea in one sentence, Vigie sitting on a toolbar */}
       <section className="xv-hero">
-        <h1>Vigie, wherever you read.</h1>
+        <h1>{tx('Vigie, wherever you read.')}</h1>
         <p>
-          The same guide, as a browser extension for X, Instagram and news sites. It recognises stories it has
-          already followed, marks the words that changed, and takes what it hasn’t seen to people. Scroll through
-          one day with it.
+          {tx('The same guide, as a browser extension for X, Instagram and news sites. It recognises stories it has already followed, marks the words that changed, and takes what it hasn’t seen to people. Scroll through one day with it.')}
         </p>
         <div className="xv-hero-bar" aria-hidden="true">
-          <span className="xv-sign">Concept · not built yet</span>
+          <span className="xv-sign">{tx('Concept · not built yet')}</span>
           <span className="xv-dots"><i /><i /><i /></span>
-          <span className="xv-url">x.com/home</span>
+          <span className="xv-url">{tx('x.com/home')}</span>
           <span className="xv-hero-vigie">
             <Vigie mood="inviting" size={120} idle />
           </span>
         </div>
-        <span className="xv-scroll-cue" aria-hidden="true">Scroll ↓</span>
+        <span className="xv-scroll-cue" aria-hidden="true">{tx('Scroll ↓')}</span>
       </section>
 
       <div className="xv-track" ref={trackRef} style={{ height: `${STEPS.length * 85 + 15}vh` }}>
         <div className="xv-stage">
           {failed ? (
-            <div className="xv-state">The case files could not be loaded, so the story cannot show its figures.</div>
+            <div className="xv-state">{tx('The case files could not be loaded, so the story cannot show its figures.')}</div>
           ) : !data ? (
             <div className="xv-state">
               <Vigie mood="following" size={64} />
-              Loading the story…
+              {tx('Loading the story…')}
             </div>
           ) : (
             <>
               {/* caption column: where we are, what happens */}
               <aside className="xv-cap" aria-live="polite">
-                <ol className="xv-steps" aria-label="Story steps">
+                <ol className="xv-steps" aria-label={tx('Story steps')}>
                   {STEPS.map((st, i) => (
                     <li key={st.label}>
                       <button type="button" className={i === step ? 'on' : i < step ? 'done' : ''} onClick={() => jump(i)} aria-current={i === step ? 'step' : undefined}>
                         <i aria-hidden="true" />
-                        <span>{st.label}</span>
+                        <span>{tx(st.label)}</span>
                       </button>
                     </li>
                   ))}
                 </ol>
                 <div key={step} className="xv-cap-text">
-                  <h2>{s.title}</h2>
-                  <p>{s.body(data)}</p>
+                  <h2>{tx(s.title)}</h2>
+                  <p>{tx(s.body(data))}</p>
                 </div>
               </aside>
 
@@ -269,14 +271,14 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                         <span className="xv-av">#{data.post.author.replace(/\D/g, '') || '1'}</span>
                         <div>
                           <strong>{data.post.author}</strong>
-                          <small>alias · under 10k followers</small>
+                          <small>{tx('alias · under 10k followers')}</small>
                         </div>
                       </header>
                       <p lang="fr">{marked(data.post.text.slice(0, 230), data.post.spans, s.panel === 'words')}</p>
                       {data.post.image && <img src={assetUrl(data.post.image)} alt="" />}
                       <footer>
-                        {data.post.views > 0 && <span><b>{data.post.views.toLocaleString('en-US')}</b> views</span>}
-                        {data.post.likes > 0 && <span><b>{data.post.likes.toLocaleString('en-US')}</b> likes</span>}
+                        {data.post.views > 0 && <span><b>{data.post.views.toLocaleString('en-US')}</b> {tx('views')}</span>}
+                        {data.post.likes > 0 && <span><b>{data.post.likes.toLocaleString('en-US')}</b> {tx('likes')}</span>}
                       </footer>
                     </article>
                     <div className="xv-skel short" />
@@ -286,15 +288,15 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                   <div className={`xv-scene xv-insta ${s.scene === 'insta' ? 'on' : ''}`}>
                     <article className="xv-ig">
                       <header>
-                        <span className="xv-av round">ex</span>
-                        <strong>example.account</strong>
-                        <span className="xv-invented">Invented example</span>
+                        <span className="xv-av round">{tx('ex')}</span>
+                        <strong>{tx('example.account')}</strong>
+                        <span className="xv-invented">{tx('Invented example')}</span>
                       </header>
-                      <div className="xv-ig-img" lang="fr">
-                        <span>Métro gratuit tout l’été à Lyon,</span>
-                        <span>c’est officiel !</span>
+                      <div className="xv-ig-img" lang={currentLang()}>
+                        <span>{tx('Free metro all summer in Lyon,')}</span>
+                        <span>{tx('it’s official!')}</span>
                       </div>
-                      <p lang="fr">Partagez avant que ça disparaisse 🚇</p>
+                      <p lang={currentLang()}>{tx('Share before it disappears 🚇')}</p>
                     </article>
                   </div>
 
@@ -313,15 +315,15 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                   <div className={`xv-scene xv-tab ${s.scene === 'tab' ? 'on' : ''}`}>
                     <div className="xv-tab-mark" aria-hidden="true">
                       <Vigie mood={s.panel === 'promise' ? 'noted' : 'curious'} size={110} />
-                      <span>New tab</span>
+                      <span>{tx('New tab')}</span>
                     </div>
                     <div className={`xv-toast ${s.panel === 'shift' ? 'on' : ''}`}>
                       <Vigie mood="inviting" size={30} />
                       <div>
-                        <b>Today’s shift is ready</b>
-                        <span>A few pairs, about three minutes.</span>
+                        <b>{tx('Today’s shift is ready')}</b>
+                        <span>{tx('A few pairs, about three minutes.')}</span>
                       </div>
-                      <span className="xv-invented">Invented reminder</span>
+                      <span className="xv-invented">{tx('Invented reminder')}</span>
                     </div>
                   </div>
 
@@ -332,17 +334,17 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                         <Vigie mood={s.mood} size={44} />
                       </span>
                       <div>
-                        <b>Vigie</b>
+                        <b>{tx('Vigie')}</b>
                         <span>
                           {s.panel === 'known' || s.panel === 'words'
-                            ? `Story ${data.caseNum} · already on the map`
-                            : s.panel === 'send'
+                            ? tx('Story {n} · already on the map', { n: data.caseNum })
+                            : tx(s.panel === 'send'
                               ? 'Not on the map yet'
                               : s.panel === 'source'
                                 ? 'Source mode'
                                 : s.panel === 'shift'
                                   ? 'Daily shift'
-                                  : 'How Vigie behaves'}
+                                  : 'How Vigie behaves')}
                         </span>
                       </div>
                     </div>
@@ -359,33 +361,33 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                           ))}
                         </ol>
                         <div className="xv-figs">
-                          <div><b>{data.journey}</b><span>on the move</span></div>
-                          <div><b>{data.noteAfter}</b><span>from post to Note</span></div>
-                          <div><b>{data.stories}</b><span>stories Vigie follows</span></div>
+                          <div><b>{data.journey}</b><span>{tx('on the move')}</span></div>
+                          <div><b>{data.noteAfter}</b><span>{tx('from post to Note')}</span></div>
+                          <div><b>{data.stories}</b><span>{tx('stories Vigie follows')}</span></div>
                         </div>
-                        <span className="xv-cta">Follow the story on the map ›</span>
+                        <span className="xv-cta">{tx('Follow the story on the map ›')}</span>
                       </div>
                     )}
 
                     {s.panel === 'words' && (
                       <div className="xv-pane" key="words">
-                        <p className="xv-lead">{data.post.spans.length} phrases are not in the {data.post.sourceAuthor} source:</p>
+                        <p className="xv-lead">{data.post.spans.length} {tx('phrases are not in the')} {data.post.sourceAuthor} {tx('source:')}</p>
                         <ul className="xv-spans" lang="fr">
                           {data.post.spans.map((sp) => (
                             <li key={sp}><mark className="xv-mark on">{sp}</mark></li>
                           ))}
                         </ul>
-                        <p className="xv-note">Vigie never says true or false. It shows what changed on the way.</p>
+                        <p className="xv-note">{tx('Vigie never says true or false. It shows what changed on the way.')}</p>
                       </div>
                     )}
 
                     {s.panel === 'send' && (
                       <div className="xv-pane" key="send">
-                        <span className={`xv-send ${sendPhase > 0 ? 'sent' : ''}`}>{sendPhase > 0 ? 'Sent to Vigie ✓' : 'Send it to Vigie'}</span>
+                        <span className={`xv-send ${sendPhase > 0 ? 'sent' : ''}`}>{sendPhase > 0 ? tx('Sent to Vigie ✓') : tx('Send it to Vigie')}</span>
                         <ol className="xv-progress">
-                          <li className={sendPhase >= 1 ? 'on' : ''}>Reading the post</li>
-                          <li className={sendPhase >= 2 ? 'on' : ''}>Possible source: a transit notice <em>(example)</em></li>
-                          <li className={sendPhase >= 3 ? 'on' : ''}>Not sure enough: people will check it in Switchboard</li>
+                          <li className={sendPhase >= 1 ? 'on' : ''}>{tx('Reading the post')}</li>
+                          <li className={sendPhase >= 2 ? 'on' : ''}>{tx('Possible source: a transit notice')} <em>{tx('(example)')}</em></li>
+                          <li className={sendPhase >= 3 ? 'on' : ''}>{tx('Not sure enough: people will check it in Switchboard')}</li>
                         </ol>
                       </div>
                     )}
@@ -394,12 +396,12 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                       <div className="xv-pane" key="source">
                         <div className="xv-bars">
                           <div>
-                            <span>Posts that repeat it</span>
+                            <span>{tx('Posts that repeat it')}</span>
                             <i style={{ width: '100%' }} />
                             <b>{data.article.repeats}</b>
                           </div>
                           <div className="cut">
-                            <span>Changed its wording</span>
+                            <span>{tx('Changed its wording')}</span>
                             <i style={{ width: `${(data.article.changed / Math.max(1, data.article.repeats)) * 100}%` }} />
                             <b>{data.article.changed}</b>
                           </div>
@@ -418,18 +420,18 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                           <p><small>{data.pair.sourceAuthor}</small>{data.pair.source}</p>
                           <p lang="fr"><small>{data.pair.postAuthor}</small>{data.pair.post}…</p>
                         </div>
-                        <div className="xv-stamps" role="group" aria-label="Stamp this pair">
+                        <div className="xv-stamps" role="group" aria-label={tx('Stamp this pair')}>
                           {STAMPS.map((st) => (
                             <button key={st} type="button" className={stamp === st ? 'on' : ''} onClick={() => setStamp(st)} tabIndex={panelOpen ? 0 : -1}>
-                              {st}
+                              {tx(st)}
                             </button>
                           ))}
                         </div>
                         <p className="xv-note">
-                          {stamp ? `Stamped “${stamp}”. That is one vote; a link counts once enough separate groups agree.` : 'Is the post the same story as the article?'}
+                          {stamp ? tx('Stamped “{s}”. That is one vote; a link counts once enough separate groups agree.', { s: tx(stamp) }) : tx('Is the post the same story as the article?')}
                         </p>
                         <button type="button" className="xv-cta link" onClick={onPlay} tabIndex={panelOpen ? 0 : -1}>
-                          Play today’s full shift ›
+                          {tx('Play today’s full shift ›')}
                         </button>
                       </div>
                     )}
@@ -437,10 +439,10 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                     {s.panel === 'promise' && (
                       <div className="xv-pane" key="promise">
                         <ul className="xv-promise">
-                          <li><b>Only on click.</b> Vigie reads a page when you ask, never in the background.</li>
-                          <li><b>Nothing leaves your browser</b> except what you choose to send.</li>
-                          <li><b>No politics, no verdicts.</b> It shows where a story came from and what changed.</li>
-                          <li><b>Small accounts stay aliases,</b> as on the site.</li>
+                          <li><b>{tx('Only on click.')}</b> {tx('Vigie reads a page when you ask, never in the background.')}</li>
+                          <li><b>{tx('Nothing leaves your browser')}</b> {tx('except what you choose to send.')}</li>
+                          <li><b>{tx('No politics, no verdicts.')}</b> {tx('It shows where a story came from and what changed.')}</li>
+                          <li><b>{tx('Small accounts stay aliases,')}</b> {tx('as on the site.')}</li>
                         </ul>
                       </div>
                     )}
@@ -454,16 +456,16 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
 
       {/* ideas, as stations on one line */}
       <section className="xv-ideas">
-        <h2>What else Vigie could do in your browser</h2>
-        <p className="xv-ideas-sub">Ideas to grow the extension, and to bring people back to the map.</p>
+        <h2>{tx('What else Vigie could do in your browser')}</h2>
+        <p className="xv-ideas-sub">{tx('Ideas to grow the extension, and to bring people back to the map.')}</p>
         <ol className="xv-line">
           {IDEAS.map((idea) => (
             <li key={idea.name}>
               <i aria-hidden="true" />
               <div>
-                <h3>{idea.name}</h3>
-                <p>{idea.line}</p>
-                <span>For {idea.who.toLowerCase()}</span>
+                <h3>{tx(idea.name)}</h3>
+                <p>{tx(idea.line)}</p>
+                <span>{tx('For')} {tx(idea.who).toLowerCase()}</span>
               </div>
             </li>
           ))}
@@ -472,13 +474,13 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
 
       <section className="xv-end">
         <Vigie mood="inviting" size={96} />
-        <h2>The extension is next. The map is here today.</h2>
+        <h2>{tx('The extension is next. The map is here today.')}</h2>
         <div className="xv-end-ctas">
-          <button type="button" className="xv-btn primary" onClick={onExplore}>Open the map</button>
-          <button type="button" className="xv-btn" onClick={onPlay}>Play today’s shift</button>
+          <button type="button" className="xv-btn primary" onClick={onExplore}>{tx('Open the map')}</button>
+          <button type="button" className="xv-btn" onClick={onPlay}>{tx('Play today’s shift')}</button>
         </div>
         <p className="xv-foot">
-          Real: story {data?.caseNum ?? '006'}’s posts, phrases, times and links, read from the case files. Invented: the
+          {tx('Real: story')} {data?.caseNum ?? '006'}’s posts, phrases, times and links, read from the case files. Invented: the
           extension and its panel, the Instagram post, the transit notice and the reminder. Nothing on this page is built yet.
         </p>
       </section>

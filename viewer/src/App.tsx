@@ -15,6 +15,9 @@ import { GuardView } from './components/guard/GuardView';
 import { ExtensionView } from './components/extension/ExtensionView';
 import { ObservatoryView } from './components/observatory/ObservatoryView';
 import { assetUrl } from './assetUrl';
+import { Languages } from 'lucide-react';
+import { useLang, useT } from './i18n/i18n';
+import './i18n/i18n.css';
 
 type AppMode = 'landing' | 'observatory' | 'universe' | 'case' | 'ai-case' | 'switchboard' | 'guard' | 'extension';
 
@@ -45,6 +48,8 @@ export default function App() {
   const [caseSubmitter, setCaseSubmitter] = useState<{ open: boolean; caseId?: string }>({ open: false });
   const [aiAtlas, setAiAtlas] = useState<AiAtlasData | null>(null);
   const skipNextPushRef = useRef(true);
+  /* clicking the Observatory tab while inside it brings back its home (search and categories) */
+  const [obsVisit, setObsVisit] = useState(0);
 
   useEffect(() => {
     const onPopState = () => {
@@ -173,9 +178,14 @@ export default function App() {
     [availableFiles]
   );
 
+  const { lang, setLang } = useLang();
+  const t = useT();
   const tab = (mode: AppMode, label: string, active = appMode === mode) => (
     <button
-      onClick={() => setAppMode(mode)}
+      onClick={() => {
+        if (mode === 'observatory') setObsVisit((n) => n + 1);
+        setAppMode(mode);
+      }}
       aria-current={active ? 'page' : undefined}
       className={`press shrink-0 h-14 px-3 border-b-2 font-['Barlow_Condensed'] text-[17px] font-semibold cursor-pointer ${
         active ? 'border-[#1C1C1C] text-[#1C1C1C]' : 'border-transparent text-[#5E5E5E] hover:text-[#1C1C1C]'
@@ -187,19 +197,40 @@ export default function App() {
 
   return (
     <div className="h-dvh w-screen flex flex-col overflow-hidden bg-white text-[#1C1C1C]">
-      <header className="h-14 px-3 sm:px-5 border-b border-[#DEDED9] bg-white flex items-center gap-3 sm:gap-6 shrink-0 z-20 min-w-0">
+      <header className="app-bar h-14 px-3 sm:px-5 border-b border-[#DEDED9] bg-white flex items-center gap-3 sm:gap-6 shrink-0 z-20 min-w-0">
         <button onClick={() => setAppMode('landing')} className="press flex items-center gap-2.5 min-w-0 shrink-0 cursor-pointer rounded-[4px]" aria-label="Narrative Observatory, home">
           <span className="w-6 h-6 rounded-full border-[5px] border-[#1C1C1C] shrink-0" aria-hidden="true" />
           <span className="text-[17px] font-bold truncate hidden sm:inline">Narrative Observatory</span>
         </button>
         <nav aria-label="Surfaces" className="flex items-center self-stretch gap-1 min-w-0 overflow-x-auto overflow-y-hidden">
-          {tab('observatory', 'Observatory', appMode === 'observatory')}
-          {tab('universe', 'Map', appMode === 'universe')}
-          {tab('case', 'Cases', appMode === 'case' || appMode === 'ai-case')}
+          {tab('observatory', t('Observatory'), appMode === 'observatory')}
+          {tab('universe', t('Map'), appMode === 'universe')}
+          {tab('case', t('Cases'), appMode === 'case' || appMode === 'ai-case')}
           {tab('switchboard', 'Switchboard', appMode === 'switchboard')}
-          {tab('guard', 'Vigie guard', appMode === 'guard')}
-          {tab('extension', 'Vigie extension', appMode === 'extension')}
+          {tab('guard', t('Vigie guard'), appMode === 'guard')}
+          {tab('extension', t('Vigie extension'), appMode === 'extension')}
         </nav>
+        {/* the whole platform in English or French */}
+        <button
+          type="button"
+          className="lang-switch ml-auto shrink-0"
+          onClick={() => setLang(lang === 'en' ? 'fr' : 'en')}
+          aria-label={lang === 'en' ? 'Passer en français' : 'Switch to English'}
+          title={lang === 'en' ? 'Passer en français' : 'Switch to English'}
+        >
+          <Languages size={16} strokeWidth={2.2} aria-hidden="true" />
+          {lang === 'en' ? (
+            <>
+              <b>EN</b>
+              <span>FR</span>
+            </>
+          ) : (
+            <>
+              <span>EN</span>
+              <b>FR</b>
+            </>
+          )}
+        </button>
       </header>
 
       <main className="flex-1 flex min-h-0 overflow-hidden relative">
@@ -208,6 +239,7 @@ export default function App() {
         ) : appMode === 'observatory' ? (
           <>
             <ObservatoryView
+              key={obsVisit}
               availableFiles={availableFiles}
               lens={mapLens}
               onLensChange={setMapLens}
@@ -285,7 +317,7 @@ export default function App() {
         ) : (
           <div className="m-auto flex flex-col items-center gap-2 text-[#5E5E5E]">
             <Vigie mood="following" size={64} />
-            Loading the case…
+            {t('Loading the case…')}
           </div>
         )}
       </main>
@@ -293,7 +325,7 @@ export default function App() {
         <div className="ld-curtain" ref={curtainRef} aria-hidden="true">
           <div className="ld-curtain-in">
             <Vigie mood="following" tone="light" size={84} />
-            <span>Opening the map…</span>
+            <span>{t('Opening the map…')}</span>
           </div>
         </div>
       )}

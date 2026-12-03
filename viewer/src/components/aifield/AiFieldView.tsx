@@ -1,3 +1,4 @@
+import { currentLang, translate, useT } from '../../i18n/i18n';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { buildAiEcosystemModel, type AiEcosystemModel } from '../../aifield/ecosystemLayout';
 import { useTour, type TourStep } from '../tour/Tour';
@@ -91,7 +92,8 @@ const COMPARE_TOUR: TourStep[] = [
   { target: '.cs-sure', title: 'How sure is Vigie?', body: 'Click “What does this mean?” to learn how to read the percentage. Previous and Next show the story’s other links.' },
 ];
 
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+/** singular / plural, in the reader's language (callers re-render on a language change) */
+const plural = (n: number, one: string, many: string) => translate(currentLang(), n === 1 ? one : many);
 const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 export function AiFieldView({
@@ -103,6 +105,7 @@ export function AiFieldView({
   onOpenAiCase,
   onOpenSwitchboard,
 }: AiFieldViewProps) {
+  const tx = useT();
   const [atlas, setAtlas] = useState<AiAtlasData | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>('loading');
 
@@ -304,7 +307,7 @@ export function AiFieldView({
       out.push({
         id: 'twisted',
         figure: String(twisted.length),
-        text: plural(twisted.length, 'post changes the wording of what it quotes.', 'posts change the wording of what they quote.'),
+        text: twisted.length === 1 ? 'post changes the wording of what it quotes.' : 'posts change the wording of what they quote.',
         signalIds: twisted.map((s) => s.id),
         tone: 'cut',
       });
@@ -312,7 +315,7 @@ export function AiFieldView({
     out.push({
       id: 'grayzone',
       figure: String(needsPerson.length),
-      text: `${plural(needsPerson.length, 'link needs', 'links need')} a person to check them.`,
+      text: needsPerson.length === 1 ? 'link needs a person to check it.' : 'links need a person to check them.',
       signalIds: needsPerson.map((s) => s.id),
     });
     return out;
@@ -364,10 +367,10 @@ export function AiFieldView({
         key: `case:${c.id}`,
         kind: 'case',
         id: c.id,
-        badge: c.num,
+        badge: 'Story',
         badgeTone: 'ink',
         label: c.title,
-        sub: `Story ${c.num} · ${c.posts} posts · ${model?.signalsByCase.get(c.id)?.length ?? 0} links`,
+        sub: `${c.posts} posts · ${model?.signalsByCase.get(c.id)?.length ?? 0} links`,
       }));
 
     const signalMatches: SearchResult[] = atlas.signals
@@ -405,8 +408,8 @@ export function AiFieldView({
                 : 'ink',
           label: `${s.sourceAuthor} → ${s.targetAuthor}`,
           sub: spanHint
-            ? `Story ${cm?.num ?? s.caseId} · “${short(spanHint, 48)}”`
-            : `Story ${cm?.num ?? s.caseId} · ${Math.round(s.confidence * 100)}% confidence`,
+            ? `${short(cm?.title ?? s.caseId, 22)} · “${short(spanHint, 30)}”`
+            : `${short(cm?.title ?? s.caseId, 30)} · ${Math.round(s.confidence * 100)}% confidence`,
         };
       });
 
@@ -526,12 +529,12 @@ export function AiFieldView({
       const sig = model.signalById.get(refFocus.id);
       const cm = sig ? caseMap.get(sig.caseId) : undefined;
       if (sig && cm) {
-        return `Story ${cm.num}: ${sig.sourceAuthor} → ${sig.targetAuthor}. I am ${Math.round(sig.confidence * 100)}% sure they are linked.`;
+        return `${short(cm.title, 40)}: ${sig.sourceAuthor} → ${sig.targetAuthor}. I am ${Math.round(sig.confidence * 100)}% sure they are linked.`;
       }
     }
     if (refFocus?.kind === 'case') {
       const cm = caseMap.get(refFocus.id);
-      if (cm) return `Story ${cm.num} — ${cm.title}`;
+      if (cm) return cm.title;
     }
     if (vigieOn) {
       return 'Simulation on: volunteers confirm links, and votes from fake accounts are blocked.';
@@ -616,7 +619,7 @@ export function AiFieldView({
   if (status === 'loading') {
     return (
       <div className="af-root">
-        <div className="af-loading">Vigie is loading its links…</div>
+        <div className="af-loading">{tx('Vigie is loading its links…')}</div>
       </div>
     );
   }
@@ -625,9 +628,9 @@ export function AiFieldView({
     return (
       <div className="af-root">
         <div className="af-setup">
-          <h2>Vigie’s links are unavailable</h2>
+          <h2>{tx('Vigie’s links are unavailable')}</h2>
           <p>
-            Vigie’s link index could not be loaded from <code>/ai/ai_atlas.json</code>. Generate or restore the compiled atlas dataset, then reload this view.
+            {tx('Vigie’s link index could not be loaded from')} <code>{tx('/ai/ai_atlas.json')}</code>{tx('. Generate or restore the compiled atlas dataset, then reload this view.')}
           </p>
         </div>
       </div>
@@ -663,19 +666,19 @@ export function AiFieldView({
           <div className="af-title">
             <div className="af-title-row">
               <h1>
-                Vigie’s links — {counts.visible} {plural(counts.visible, 'active link', 'active links')},{' '}
+                {tx('Vigie’s links —')} {counts.visible} {plural(counts.visible, 'active link', 'active links')},{' '}
                 {atlas.cases.length} {plural(atlas.cases.length, 'story', 'stories')}
               </h1>
               {vigieOn && (
                 <span className="af-sim-banner" role="status">
-                  Simulation, not real volunteers
+                  {tx('Simulation, not real volunteers')}
                 </span>
               )}
             </div>
             <div className="af-sub">
-              {mode === 'ecosystem'
+              {tx(mode === 'ecosystem'
                 ? 'Drag nodes or story pins freely · Zoom in for post-it cards · Click any story to bloom its connections radially.'
-                : 'Left to right: how sure Vigie is. Only the middle band goes to people to check.'}
+                : 'Left to right: how sure Vigie is. Only the middle band goes to people to check.')}
             </div>
           </div>
           <div className="af-head-stats">
@@ -683,11 +686,11 @@ export function AiFieldView({
               <>
                 <div className="af-head-stat">
                   <b>{counts.visible}</b>
-                  <span>Active links</span>
+                  <span>{tx('Active links')}</span>
                 </div>
                 <div className="af-head-stat cut">
                   <b>{twistedVisibleCount}</b>
-                  <span>Framing twists</span>
+                  <span>{tx('Framing twists')}</span>
                 </div>
                 <div className="af-head-stat note">
                   <b>{stateCounts.consensus}</b>
@@ -698,7 +701,7 @@ export function AiFieldView({
               <>
                 <div className="af-head-stat">
                   <b>{counts.gray}</b>
-                  <span>Review zone</span>
+                  <span>{tx('Review zone')}</span>
                 </div>
                 <div className={`af-head-stat ${vigieOn ? 'note' : ''}`}>
                   <b>{counts.auto}</b>
@@ -706,7 +709,7 @@ export function AiFieldView({
                 </div>
                 <div className="af-head-stat">
                   <b>{counts.pruned}</b>
-                  <span>Held back</span>
+                  <span>{tx('Held back')}</span>
                 </div>
               </>
             )}
@@ -716,7 +719,7 @@ export function AiFieldView({
 
       {/* Apple-Minimal 5-Control Toolbar (Legend lives visibly on the canvas below) */}
       <div className="af-toolbar">
-        <div className="af-seg" role="tablist" aria-label="AI Field layout">
+        <div className="af-seg" role="tablist" aria-label={tx('AI Field layout')}>
           <button
             type="button"
             role="tab"
@@ -724,7 +727,7 @@ export function AiFieldView({
             className={mode === 'ecosystem' ? 'on' : ''}
             onClick={() => setMode('ecosystem')}
           >
-            Map
+            {tx('Map')}
           </button>
           <button
             type="button"
@@ -733,7 +736,7 @@ export function AiFieldView({
             className={mode === 'triage' ? 'on' : ''}
             onClick={() => setMode('triage')}
           >
-            By how sure Vigie is
+            {tx('By how sure Vigie is')}
           </button>
         </div>
 
@@ -748,8 +751,8 @@ export function AiFieldView({
               setQuery(e.target.value);
               setSearchFocused(true);
             }}
-            placeholder="Find a story, account or phrase"
-            aria-label="Search stories, authors, or phrases"
+            placeholder={tx('Find a story, account or phrase')}
+            aria-label={tx('Search stories, authors, or phrases')}
             aria-expanded={searchFocused && searchResults.length > 0}
             autoComplete="off"
             onKeyDown={(e) => {
@@ -767,7 +770,7 @@ export function AiFieldView({
             <button
               type="button"
               className="af-search-clear"
-              aria-label="Clear search"
+              aria-label={tx('Clear search')}
               onClick={() => {
                 setQuery('');
                 setSearchFocused(false);
@@ -777,7 +780,7 @@ export function AiFieldView({
             </button>
           )}
           {searchFocused && searchResults.length > 0 && (
-            <div className="af-search-results" role="listbox" aria-label="Search matches">
+            <div className="af-search-results" role="listbox" aria-label={tx('Search matches')}>
               {searchResults.map((r) => (
                 <button
                   key={r.key}
@@ -802,9 +805,9 @@ export function AiFieldView({
           aria-pressed={vigieOn}
           className={`af-tb shield ${vigieOn ? 'on' : ''}`}
           onClick={() => setVigieOn((v) => !v)}
-          title="Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked"
+          title={tx('Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked')}
         >
-          Simulate volunteers
+          {tx('Simulate volunteers')}
         </button>
 
         <button
@@ -812,24 +815,24 @@ export function AiFieldView({
           className="tour-help"
           onClick={() => (sheetOpen ? compareTour.start() : storyOpen ? storyTour.start() : tour.start())}
         >
-          How to read this
+          {tx('How to read this')}
         </button>
 
-        <button type="button" className="af-tb" onClick={handleReset} title="Reset filters and node positions">
-          Reset
+        <button type="button" className="af-tb" onClick={handleReset} title={tx('Reset filters and node positions')}>
+          {tx('Reset')}
         </button>
 
         <button
           type="button"
           className="af-tb feed af-feed-btn"
           onClick={() => setSubmitterOpen(true)}
-          title="Paste a post and a source to see what Vigie makes of it"
+          title={tx('Paste a post and a source to see what Vigie makes of it')}
         >
-          + Try your own post
+          {tx('+ Try your own post')}
         </button>
         {embedded && vigieOn && (
           <span className="af-sim-banner" role="status">
-            Simulation, not real volunteers
+            {tx('Simulation, not real volunteers')}
           </span>
         )}
       </div>
@@ -861,7 +864,7 @@ export function AiFieldView({
 
         <aside
           className={`af-findings ${collapsed ? 'collapsed' : ''}`}
-          aria-label="What Albert found"
+          aria-label={tx('What Albert found')}
         >
           <button
             type="button"
@@ -870,7 +873,7 @@ export function AiFieldView({
             onClick={() => setCollapsed((c) => !c)}
           >
             <span className="af-f-dot" aria-hidden="true" />
-            <span>What Vigie found</span>
+            <span>{tx('What Vigie found')}</span>
             <span className="af-f-head-chev">{collapsed ? '+' : '−'}</span>
           </button>
           {!collapsed && (
@@ -897,11 +900,11 @@ export function AiFieldView({
                     }}
                   >
                     <b>{f.figure}</b>
-                    <span>{f.text}</span>
+                    <span>{tx(f.text)}</span>
                   </button>
                 );
               })}
-              <div className="af-f-foot">Vigie reads with Albert AI.</div>
+              <div className="af-f-foot">{tx('Vigie reads with Albert AI.')}</div>
             </>
           )}
         </aside>
@@ -922,9 +925,9 @@ export function AiFieldView({
           <div
             className="af-legend-dock"
             role="region"
-            aria-label="Symbol and line key"
+            aria-label={tx('Symbol and line key')}
           >
-            <div className="af-ld-group" role="group" aria-label="Filter by symbol">
+            <div className="af-ld-group" role="group" aria-label={tx('Filter by symbol')}>
               <button
                 type="button"
                 className="af-filter-btn"
@@ -932,7 +935,7 @@ export function AiFieldView({
                 onClick={() => toggleFilter('TWISTED_IT')}
               >
                 <i className="af-swatch cut" aria-hidden="true" />
-                <span>Wording changed</span>
+                <span>{tx('Wording changed')}</span>
               </button>
               <button
                 type="button"
@@ -941,7 +944,7 @@ export function AiFieldView({
                 onClick={() => toggleFilter('CALLS_IT_OUT')}
               >
                 <i className="af-swatch note" aria-hidden="true" />
-                <span>Calls out</span>
+                <span>{tx('Calls out')}</span>
               </button>
               <button
                 type="button"
@@ -950,7 +953,7 @@ export function AiFieldView({
                 onClick={() => toggleFilter('SAME_STORY')}
               >
                 <i className="af-swatch same" aria-hidden="true" />
-                <span>Same story</span>
+                <span>{tx('Same story')}</span>
               </button>
               <button
                 type="button"
@@ -958,19 +961,19 @@ export function AiFieldView({
                 aria-expanded={moreOpen}
                 onClick={() => setMoreOpen((v) => !v)}
               >
-                <span>More filters {moreOpen ? '▴' : '▾'}</span>
+                <span>{tx('More filters')} {moreOpen ? '▴' : '▾'}</span>
               </button>
             </div>
 
             {moreOpen && (
             <div className="af-ld-more">
-            <div className="af-ld-group" role="group" aria-label="More filters">
+            <div className="af-ld-group" role="group" aria-label={tx('More filters')}>
               <button
                 type="button"
                 className="af-filter-btn"
                 aria-pressed={filters.UNLABELED}
                 onClick={() => toggleFilter('UNLABELED')}
-                title="AI topic similarity matches (all 171 pairs across stories)"
+                title={tx('AI topic similarity matches (all 171 pairs across stories)')}
               >
                 <i className="af-swatch unlabeled" aria-hidden="true" />
                 <span>Topic match ({unlabeledTotalCount})</span>
@@ -980,14 +983,14 @@ export function AiFieldView({
                 className="af-filter-btn dispute-only"
                 aria-pressed={filters.disputedOnly}
                 onClick={() => toggleFilter('disputedOnly')}
-                title="Show only links where the two AI models disagreed"
+                title={tx('Show only links where the two AI models disagreed')}
               >
                 <i className="af-swatch dispute" aria-hidden="true" />
                 <span>Vigie’s two readings disagree ({disputedCount})</span>
               </button>
             </div>
 
-                <div className="af-ld-group" role="group" aria-label="Filter by verification line">
+                <div className="af-ld-group" role="group" aria-label={tx('Filter by verification line')}>
                   {STATE_ITEMS.map((item) => {
                     const isOn = stateFilter === item.key;
                     return (
@@ -996,11 +999,11 @@ export function AiFieldView({
                         type="button"
                         className={`af-state-pill ${item.key} ${isOn ? 'on' : ''}`}
                         aria-pressed={isOn}
-                        title={item.tip}
+                        title={tx(item.tip)}
                         onClick={() => setStateFilter((cur) => (cur === item.key ? null : item.key))}
                       >
                         <i className={`af-state-swatch af-state-line ${item.key}`} aria-hidden="true" />
-                        <span>{item.label}</span>
+                        <span>{tx(item.label)}</span>
                         <span className="af-dispute-count">({stateCounts[item.key]})</span>
                       </button>
                     );
@@ -1013,9 +1016,9 @@ export function AiFieldView({
 
         {counts.visible === 0 && (
           <div className="af-empty-filter">
-            <span>No links match the active filters.</span>
+            <span>{tx('No links match the active filters.')}</span>
             <button type="button" className="af-tb" onClick={handleReset}>
-              Reset filters
+              {tx('Reset filters')}
             </button>
           </div>
         )}
@@ -1059,14 +1062,14 @@ export function AiFieldView({
 
       <footer className="af-footbar">
         <span className="af-foot-hint">
-          {mode === 'ecosystem'
+          {tx(mode === 'ecosystem'
             ? 'Click a story to see its links · scroll to zoom'
-            : 'Click a dot to read the link'}
+            : 'Click a dot to read the link')}
         </span>
         <span
           className={`af-foot-count ${counts.visible < atlas.signals.length ? 'filtered' : ''}`}
         >
-          Showing {counts.visible} of {atlas.signals.length}{' '}
+          {tx('Showing')} {counts.visible} {tx('of')} {atlas.signals.length}{' '}
           {plural(atlas.signals.length, 'link', 'links')}
           {userSubmissions.length > 0
             ? ` + ${userSubmissions.length} live ${plural(userSubmissions.length, 'submission', 'submissions')}`

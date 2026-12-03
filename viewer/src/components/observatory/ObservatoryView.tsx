@@ -5,10 +5,13 @@ import { AiCaseView } from '../aifield/AiCaseView';
 import type { EcoCase } from '../../universe/ecosystem';
 import type { AiUserSubmission } from '../../aifield/types';
 import type { CaseGraph } from '../../types';
-import { formatGap } from '../../routemap/buildRoute';
 import { fmtMs } from '../routemap/format';
 import { assetUrl } from '../../assetUrl';
-import { Flame } from 'lucide-react';
+import { ObservatoryHome } from './ObservatoryHome';
+import { CATEGORIES } from './categories';
+import { useT } from '../../i18n/i18n';
+import { Title } from '../../i18n/PostTranslation';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import './observatory.css';
 
 /**
@@ -32,7 +35,6 @@ interface ObservatoryViewProps {
 
 type Open = { id: string; layer: 'route' | 'ai'; signalId?: string | null };
 
-const num = (id: string) => id.replace(/^fr-/, '');
 const compact = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
 
 export function ObservatoryView({
@@ -45,12 +47,20 @@ export function ObservatoryView({
   onOpenSwitchboard,
   onOpenSubmitter,
 }: ObservatoryViewProps) {
+  const tr = useT();
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [cases, setCases] = useState<EcoCase[]>([]);
   const [open, setOpen] = useState<Open | null>(null);
   const [graph, setGraph] = useState<CaseGraph | null>(null);
   const [hoverStory, setHoverStory] = useState<string | null>(null);
   const landed = useRef(false);
+  /* the Observatory opens on its home: one search, the hottest stories, the topics */
+  const [home, setHome] = useState(true);
+  /* the left column can fold away so the graph gets the full width */
+  const [folded, setFolded] = useState(false);
+  /* the category the reader came through: the left column lists its topics */
+  const [categoryId, setCategoryId] = useState('politics');
+  const category = CATEGORIES.find((c) => c.id === categoryId) ?? CATEGORIES[0];
 
   /* hot topics: the stories whose spreading post was seen most, then the most recent */
   const hot = useMemo(() => [...cases].sort((a, b) => b.views - a.views || (b.seedMs ?? 0) - (a.seedMs ?? 0)), [cases]);
@@ -97,25 +107,53 @@ export function ObservatoryView({
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const stories = hot.map((c) => ({ value: c.file, label: c.title }));
+  const topics = useMemo(
+    () => (category.live ? [...cases].sort((a, b) => (b.seedMs ?? 0) - (a.seedMs ?? 0)) : []),
+    [cases, category.live]
+  );
+  const stories = topics.map((c) => ({ value: c.file, label: c.title }));
+
+  if (home) {
+    return (
+      <ObservatoryHome
+        availableFiles={availableFiles}
+        initialCategory={categoryId}
+        onOpenStory={(id, cat) => {
+          setCategoryId(cat);
+          landed.current = true;
+          setOpen({ id, layer: 'route' });
+          setHome(false);
+        }}
+      />
+    );
+  }
   const current = open ? byId.get(open.id) : undefined;
 
   return (
-    <div className="obs-root">
+    <div className={`obs-root ${folded ? 'folded' : ''} ${open ? 'has-open' : ''}`}>
       <div className="obs-bar">
+        <button type="button" className="obs-home" onClick={() => setHome(true)}>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {tr('All categories')}
+        </button>
+        <button type="button" className="obs-fold" onClick={() => setFolded(true)} aria-label={tr('Hide the topics panel')} title={tr('Hide the topics panel')}>
+          <PanelLeftClose size={18} strokeWidth={2} aria-hidden="true" />
+        </button>
         {/* the map puts its search here, and its help and legend while it is shown */}
         <div className="obs-tools" ref={setSlot} />
       </div>
 
-      <aside className="obs-list" aria-label="Hot topics">
+      <aside className="obs-list" aria-label={tr('{c} topics', { c: tr(category.name) })}>
         <div className="obs-list-head">
           <h2>
-            <Flame size={22} strokeWidth={2.4} aria-hidden="true" className="obs-flame" />
-            Hot topics
+            <category.Icon size={20} strokeWidth={2.2} aria-hidden="true" />
+            {tr(category.name)}
           </h2>
         </div>
         <ol>
-          {hot.map((c, i) => (
+          {topics.map((c) => (
             <li key={c.id}>
               <button
                 type="button"
@@ -129,23 +167,15 @@ export function ObservatoryView({
               >
                 <span className="obs-thumb">
                   {c.image ? <img src={assetUrl(c.image)} alt="" loading="lazy" /> : null}
-                  <b>{num(c.id)}</b>
                 </span>
                 <span className="obs-topic-text">
-                  <span className="obs-topic-title" lang="fr">
-                    {c.title}
+                  <span className="obs-topic-title">
+                    <Title text={c.title} />
                   </span>
                   <span className="obs-topic-meta">
-                    {i < 3 && c.views > 0 && (
-                      <span className="obs-fire" aria-label={`Hot, rank ${i + 1}`}>
-                        {Array.from({ length: 3 - i }, (_, k) => (
-                          <Flame key={k} size={14} strokeWidth={2.4} aria-hidden="true" />
-                        ))}
-                      </span>
-                    )}
-                    {c.views > 0 ? `${compact(c.views)} views` : c.seedMs != null ? fmtMs(c.seedMs, { year: true, time: false }) : ''}
-                    {c.correctionMs != null && ` · Note after ${formatGap(c.correctionMs)}`}
-                    {c.cutFrom && <i className="obs-cut">Context cut</i>}
+                    {c.seedMs != null && fmtMs(c.seedMs, { year: true, time: false })}
+                    {c.views > 0 && ` · ${tr('{n} views', { n: compact(c.views) })}`}
+                    {c.cutFrom && <i className="obs-cut">{tr('Context cut')}</i>}
                   </span>
                 </span>
               </button>
@@ -155,6 +185,11 @@ export function ObservatoryView({
       </aside>
 
       <main className="obs-main">
+        {folded && (
+          <button type="button" className="obs-unfold" onClick={() => setFolded(false)} aria-label={tr('Show the {c} topics', { c: tr(category.name) })} title={tr('Show the {c} topics', { c: tr(category.name) })}>
+            <PanelLeftOpen size={18} strokeWidth={2} aria-hidden="true" />
+          </button>
+        )}
         {/* the map stays mounted while a story is open */}
         <div className="obs-map" hidden={Boolean(open)}>
           <UniverseView
@@ -192,7 +227,7 @@ export function ObservatoryView({
               />
             </div>
           ) : (
-            <div className="obs-loading">Opening {current ? `story ${num(current.id)}` : 'the story'}…</div>
+            <div className="obs-loading">{tr('Opening the story…')}</div>
           ))}
 
         {open?.layer === 'ai' && (

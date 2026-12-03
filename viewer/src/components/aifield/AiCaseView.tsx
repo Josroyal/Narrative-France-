@@ -1,3 +1,5 @@
+import { currentLang, translate, useLang, usePostText, useT } from '../../i18n/i18n';
+import { Title, TranslatedTag } from '../../i18n/PostTranslation';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import gsap from 'gsap';
 import {
@@ -81,7 +83,8 @@ function useDialogFocusTrap(containerRef: RefObject<HTMLElement | null>) {
   }, [containerRef]);
 }
 
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+/** singular / plural, in the reader's language (callers re-render on a language change) */
+const plural = (n: number, one: string, many: string) => translate(currentLang(), n === 1 ? one : many);
 
 function domainOf(url: string): string {
   try {
@@ -270,9 +273,12 @@ function SourceCard({
   onClick: () => void;
   onHover: (id: string | null) => void;
 }) {
+  const tx = useT();
   const left = cardLeftPos(model.width, stop.x, stop.cardWidth);
   const bottom = model.height - (stop.y - 22);
-  const cleanText = stop.text.replace(/\s+/g, ' ').trim();
+  const post = usePostText(stop.text);
+  const cleanText = post.shown.replace(/\s+/g, ' ').trim();
+  const textLang = post.from ? undefined : stop.lang;
 
   return (
     <div
@@ -292,6 +298,11 @@ function SourceCard({
       onMouseEnter={() => onHover(stop.id)}
       onMouseLeave={() => onHover(null)}
     >
+      {post.from && (
+        <span className="aic-tl">
+          <TranslatedTag from={post.from} compact />
+        </span>
+      )}
       <div className="aic-card-surface">
         {stop.platform === 'telegram' ? (
           <>
@@ -300,19 +311,19 @@ function SourceCard({
                 <span className="aic-av dark">{stop.avatar}</span>
                 <span className="aic-name">{stop.displayAuthor}</span>
                 {stop.lang === 'ru' && <span className="aic-lang-tag">RU</span>}
-                {stop.isUserSubmission && <span className="aic-live-tag">LIVE</span>}
+                {stop.isUserSubmission && <span className="aic-live-tag">{tx('LIVE')}</span>}
                 <span className="aic-time">{formatShortUtc(stop.timeMs, stop.dateOnly)}</span>
               </div>
             </div>
             <div className="aic-tg-bubble">
-              <p lang={stop.lang}>{cleanText}</p>
+              <p lang={textLang}>{cleanText}</p>
             </div>
             {stop.views > 0 && (
               <div className="aic-meta-bar">
-                <b>{formatCompactNumber(stop.views)}</b> views · {stop.bridgeIds.length}{' '}
+                <b>{formatCompactNumber(stop.views)}</b> {tx('views ·')} {stop.bridgeIds.length}{' '}
                 {plural(stop.bridgeIds.length, 'link', 'links')}
                 {stop.chronologyTag === 'later_coverage' && (
-                  <span className="aic-chrono-tag">Published after tweet</span>
+                  <span className="aic-chrono-tag">{tx('Published after tweet')}</span>
                 )}
               </div>
             )}
@@ -320,9 +331,9 @@ function SourceCard({
         ) : stop.platform === 'web' ? (
           <>
             <div className="aic-plat-bar">
-              <span>PRESS · {stop.displayAuthor}</span>
+              <span>{tx('PRESS ·')} {stop.displayAuthor}</span>
               {stop.isUserSubmission ? (
-                <span className="aic-live-tag">LIVE</span>
+                <span className="aic-live-tag">{tx('LIVE')}</span>
               ) : (
                 <span>{formatShortUtc(stop.timeMs, stop.dateOnly)}</span>
               )}
@@ -339,21 +350,21 @@ function SourceCard({
             </div>
             <div className="aic-meta-bar aic-meta-split">
               <span>
-                {stop.bridgeIds.length} {plural(stop.bridgeIds.length, 'post links', 'posts link')} here
+                {tx(stop.bridgeIds.length === 1 ? '{n} post links here' : '{n} posts link here', { n: stop.bridgeIds.length })}
               </span>
               {stop.chronologyTag === 'same_day' && (
-                <span className="aic-chrono-tag" title="Article date matches the social post date (no hour timestamp)">
-                  Same-day coverage
+                <span className="aic-chrono-tag" title={tx('Article date matches the social post date (no hour timestamp)')}>
+                  {tx('Same-day coverage')}
                 </span>
               )}
               {stop.chronologyTag === 'later_coverage' && (
-                <span className="aic-chrono-tag" title="Published after the earliest X post in this route">
-                  After tweet
+                <span className="aic-chrono-tag" title={tx('Published after the earliest X post in this route')}>
+                  {tx('After tweet')}
                 </span>
               )}
               {stop.chronologyTag === 'archive' && (
-                <span className="aic-chrono-tag" title="Older archive page matched by semantic similarity">
-                  Archive
+                <span className="aic-chrono-tag" title={tx('Older archive page matched by semantic similarity')}>
+                  {tx('Archive')}
                 </span>
               )}
             </div>
@@ -362,10 +373,10 @@ function SourceCard({
           <>
             <div className="aic-plat-bar">
               <span>{PLATFORM_LABEL[stop.platform]} · {stop.displayAuthor}</span>
-              {stop.isUserSubmission && <span className="aic-live-tag">LIVE</span>}
+              {stop.isUserSubmission && <span className="aic-live-tag">{tx('LIVE')}</span>}
             </div>
             <div className="aic-cb">
-              <p lang={stop.lang}>{cleanText}</p>
+              <p lang={textLang}>{cleanText}</p>
             </div>
           </>
         )}
@@ -390,8 +401,10 @@ function TargetCard({
   onClick: () => void;
   onHover: (id: string | null) => void;
 }) {
+  const tx = useT();
   const left = cardLeftPos(model.width, stop.x, stop.cardWidth);
   const top = stop.y + 22;
+  const post = usePostText(stop.text);
   const cleanText = excerptAroundSpans(stop.text, stop.twistedSpans);
   const isReply = isReplyPost(stop.text);
 
@@ -415,6 +428,11 @@ function TargetCard({
       onMouseEnter={() => onHover(stop.id)}
       onMouseLeave={() => onHover(null)}
     >
+      {post.from && (
+        <span className="aic-tl">
+          <TranslatedTag from={post.from} compact />
+        </span>
+      )}
       <div className="aic-card-surface">
         {stop.image && (
           <div className="aic-thumb aic-tgt-thumb">
@@ -428,39 +446,39 @@ function TargetCard({
             {stop.author.startsWith('Compte ') && (
               <span
                 className="aic-alias-tag"
-                title="Private account under 10k followers — anonymized for privacy"
+                title={tx('Private account under 10k followers — anonymized for privacy')}
               >
-                alias
+                {tx('alias')}
               </span>
             )}
             {isReply && (
-              <span className="aic-reply-tag" title="This post is a reply in an X thread">
-                Reply
+              <span className="aic-reply-tag" title={tx('This post is a reply in an X thread')}>
+                {tx('Reply')}
               </span>
             )}
             {stop.platform !== 'x' && <span className="aic-plat-chip">{PLATFORM_LABEL[stop.platform]}</span>}
-            {stop.isUserSubmission && <span className="aic-live-tag">LIVE</span>}
+            {stop.isUserSubmission && <span className="aic-live-tag">{tx('LIVE')}</span>}
             <span className="aic-time">{formatShortUtc(stop.timeMs, stop.dateOnly)}</span>
           </div>
-          <p className="aic-post-copy clamp-3" lang={stop.lang}>
-            <HighlightedText text={cleanText} spans={stop.twistedSpans} />
+          <p className="aic-post-copy clamp-3" lang={post.from ? undefined : stop.lang}>
+            {post.from ? post.shown : <HighlightedText text={cleanText} spans={stop.twistedSpans} />}
           </p>
           <div className="aic-metrics-inline">
             {stop.views > 0 ? (
               <span>
-                <b data-count={stop.views}>{formatCompactNumber(stop.views)}</b> views
+                <b data-count={stop.views}>{formatCompactNumber(stop.views)}</b> {tx('views')}
               </span>
             ) : stop.likes > 0 ? (
               <span>
-                <b data-count={stop.likes}>{formatCompactNumber(stop.likes)}</b> likes
+                <b data-count={stop.likes}>{formatCompactNumber(stop.likes)}</b> {tx('likes')}
               </span>
             ) : stop.isUserSubmission ? (
-              <span>Your test post</span>
+              <span>{tx('Your test post')}</span>
             ) : (
-              <span>Social post</span>
+              <span>{tx('Social post')}</span>
             )}
             {stop.views > 0 && stop.likes > 0 && (
-              <span>· {formatCompactNumber(stop.likes)} likes</span>
+              <span>· {formatCompactNumber(stop.likes)} {tx('likes')}</span>
             )}
             {stop.twistedSpans.length > 0 && (
               <span className="aic-span-pill">
@@ -504,10 +522,13 @@ function TransferSheet({
   onOpenSwitchboard: () => void;
   onOpenDeterministicCase: (caseId: string) => void;
 }) {
+  const tx = useT();
   const sheetRef = useRef<HTMLDivElement>(null);
   useDialogFocusTrap(sheetRef);
 
   const [showOrigSrc, setShowOrigSrc] = useState(false);
+  const [showOrigTgt, setShowOrigTgt] = useState(false);
+  const { lang: readerLang } = useLang();
   const [expandSrc, setExpandSrc] = useState(false);
   const [expandTgt, setExpandTgt] = useState(false);
 
@@ -541,11 +562,17 @@ function TransferSheet({
           ? 'state-uncertain'
           : 'state-unverified_ai';
 
-  const hasTranslation = Boolean(src?.translation);
+  const srcPost = usePostText(src?.text ?? '');
+  const tgtPost = usePostText(tgt?.text ?? '');
+  // the atlas carries its own English for Russian sources; DeepL covers the rest and French
+  const srcTranslated = srcPost.from ? srcPost.shown : readerLang === 'en' ? src?.translation ?? null : null;
+  const hasTranslation = Boolean(srcTranslated);
+  const srcFrom = srcPost.from ?? (hasTranslation ? src?.lang ?? null : null);
   const srcLangUpper = (src?.lang ?? 'RU').toUpperCase();
-  const srcDisplayText = hasTranslation && !showOrigSrc ? src?.translation ?? '' : src?.text ?? '';
-  const srcDisplayLang = hasTranslation && !showOrigSrc ? 'en' : src?.lang ?? 'fr';
-  const tgtText = tgt?.text ?? '';
+  const srcDisplayText = hasTranslation && !showOrigSrc ? srcTranslated ?? '' : src?.text ?? '';
+  const srcDisplayLang = hasTranslation && !showOrigSrc ? readerLang : src?.lang ?? 'fr';
+  const tgtTranslated = Boolean(tgtPost.from) && !showOrigTgt;
+  const tgtText = tgtTranslated ? tgtPost.shown : tgt?.text ?? '';
   const srcTooLong = srcDisplayText.length > 220;
   const tgtTooLong = tgtText.length > 220;
 
@@ -555,7 +582,7 @@ function TransferSheet({
   const outerOffset = Number((outerCirc * (1 - pctClamped / 100)).toFixed(2));
   // Color the % ring strictly by human verification state so unverified guesses never look confirmed green
   const gaugeColor = { confirmed: '#12925F', blocked: '#D7261E', split: '#1C1C1C', weak: '#9C9C97', open: '#1C1C1C' }[status];
-  const stateChipLabel = STATUS_SENTENCE[status];
+  const stateChipLabel = tx(STATUS_SENTENCE[status]);
 
   // Instrument 2: Dual-model comparison & framing techniques
   const hasModelJudgment = Boolean(bridge.mediumRelation || bridge.largeRelation);
@@ -591,31 +618,31 @@ function TransferSheet({
         </span>
         <span className="aic-sign">{PLATFORM_LABEL[bridge.targetPlatform]}</span>
         {status === 'split' ? (
-          <span className="aic-sign tone-muted">TWO READINGS</span>
+          <span className="aic-sign tone-muted">{tx('TWO READINGS')}</span>
         ) : (
-          bridge.relation !== 'UNRELATED' && <span className={`aic-sign tone-${semantic.tone}`}>{semantic.label}</span>
+          bridge.relation !== 'UNRELATED' && <span className={`aic-sign tone-${semantic.tone}`}>{tx(semantic.label)}</span>
         )}
         {timeGap && <span className="aic-sh-lag">{timeGap.label}</span>}
         <button
           type="button"
           className="aic-sh-case-btn"
-          title="Open manually curated Case View"
+          title={tx('Open manually curated Case View')}
           onClick={() => onOpenDeterministicCase(model.caseId)}
         >
-          Compare in Case View ›
+          {tx('Compare in Case View ›')}
         </button>
-        <button className="aic-x" onClick={onClose} aria-label="Close bridge comparison">
+        <button className="aic-x" onClick={onClose} aria-label={tx('Close bridge comparison')}>
           <CrossIcon size={15} />
         </button>
       </div>
 
       <h2 id="aic-sheet-title" className="aic-sr-only">
-        Link comparison from {src?.displayAuthor ?? bridge.sourceAuthor} to {tgt?.displayAuthor ?? bridge.targetAuthor}
+        {tx('Link comparison from')} {src?.displayAuthor ?? bridge.sourceAuthor} {tx('to')} {tgt?.displayAuthor ?? bridge.targetAuthor}
       </h2>
 
       <div className="aic-sh-studio-body">
         {/* TIER 1: Full-Width Visual Telemetry Band */}
-        <section className={`aic-studio-hero ${!reduced ? 'is-live' : ''}`} aria-label="AI signal telemetry">
+        <section className={`aic-studio-hero ${!reduced ? 'is-live' : ''}`} aria-label={tx('AI signal telemetry')}>
           {/* Instrument 1: Dual Concentric Radial Match Gauge */}
           <div className="aic-hero-card aic-hero-gauge">
             <svg className="aic-gauge-svg" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
@@ -638,7 +665,7 @@ function TransferSheet({
               </text>
             </svg>
             <div className="aic-gauge-meta">
-              <span className="aic-hero-eyebrow">How sure is Vigie?</span>
+              <span className="aic-hero-eyebrow">{tx('How sure is Vigie?')}</span>
               <span className={`aic-hero-pill st-${eff.state}`}>{stateChipLabel}</span>
             </div>
           </div>
@@ -648,7 +675,7 @@ function TransferSheet({
             <span className="aic-hero-eyebrow">{bridge.disputed ? 'Vigie read it two ways' : 'What Vigie read'}</span>
             {hasModelJudgment ? (
               <div className="aic-model-compare">
-                <div className="aic-model-chip" title="Mistral-24B classification">
+                <div className="aic-model-chip" title={tx('Mistral-24B classification')}>
                   <small>{bridge.disputed ? 'One reading' : 'First reading'}</small>
                   <strong>
                     <i className={`aic-mc-dot tone-${relationDotTone(bridge.mediumRelation)}`} aria-hidden="true" />
@@ -670,7 +697,7 @@ function TransferSheet({
                 >
                   {bridge.disputed ? 'or' : bridge.largeRelation ? 'and' : '·'}
                 </span>
-                <div className={`aic-model-chip ${!bridge.largeRelation ? 'muted' : ''}`} title="gpt-oss-120b second opinion">
+                <div className={`aic-model-chip ${!bridge.largeRelation ? 'muted' : ''}`} title={tx('gpt-oss-120b second opinion')}>
                   <small>{bridge.disputed ? 'Other reading' : 'Second reading'}</small>
                   <strong>
                     <i className={`aic-mc-dot tone-${relationDotTone(bridge.largeRelation)}`} aria-hidden="true" />
@@ -679,11 +706,11 @@ function TransferSheet({
                 </div>
               </div>
             ) : (
-              <div className="aic-stage1-pill">Matched by topic only, not read closely yet</div>
+              <div className="aic-stage1-pill">{tx('Matched by topic only, not read closely yet')}</div>
             )}
             {bridge.disputed && (
               <p className="aic-hero-verdict">
-                {status === 'confirmed' ? 'Volunteers settled it (simulated).' : 'They don’t match, so people decide which is right.'}
+                {tx(status === 'confirmed' ? 'Volunteers settled it (simulated).' : 'They don’t match, so people decide which is right.')}
               </p>
             )}
             {bridge.framingShift && <p className="aic-hero-takeaway">{bridge.framingShift}</p>}
@@ -704,7 +731,7 @@ function TransferSheet({
         <div className="aic-volunteers">
           <VolunteerCheck signal={bridge} status={status} />
           <button type="button" className="aic-btn primary aic-quorum-cta" onClick={onOpenSwitchboard}>
-            Check it in Switchboard ›
+            {tx('Check it in Switchboard ›')}
           </button>
         </div>
 
@@ -713,15 +740,15 @@ function TransferSheet({
           {/* Left Card: Source Post A */}
           <article className="aic-post-card source">
             <div className="aic-post-top">
-              <span className="aic-hero-eyebrow">SOURCE</span>
+              <span className="aic-hero-eyebrow">{tx('SOURCE')}</span>
               {hasTranslation && (
-                <div className="aic-lang-seg" role="group" aria-label="Source language">
+                <div className="aic-lang-seg" role="group" aria-label={tx('Source language')}>
                   <button
                     type="button"
                     className={!showOrigSrc ? 'on' : ''}
                     onClick={() => setShowOrigSrc(false)}
                   >
-                    EN
+                    {readerLang.toUpperCase()}
                   </button>
                   <button
                     type="button"
@@ -739,7 +766,7 @@ function TransferSheet({
               <div className="aic-sh-who-txt">
                 <strong>{src?.displayAuthor ?? bridge.sourceAuthor}</strong>
                 <span>
-                  {PLATFORM_LABEL[bridge.sourcePlatform]} · {src ? formatShortUtc(src.timeMs, src.dateOnly) : 'Undated'}
+                  {PLATFORM_LABEL[bridge.sourcePlatform]} · {src ? formatShortUtc(src.timeMs, src.dateOnly) : tx('Undated')}
                 </span>
               </div>
             </header>
@@ -762,16 +789,25 @@ function TransferSheet({
               </p>
             )}
 
+            {srcFrom && !showOrigSrc && (
+              <span className="tl-row">
+                <TranslatedTag from={srcFrom} />
+                <button type="button" className="tl-orig" onClick={() => setShowOrigSrc(true)}>
+                  {tx('See original')}
+                </button>
+              </span>
+            )}
+
             {srcTooLong && (
               <button type="button" className="aic-read-more" onClick={() => setExpandSrc((v) => !v)}>
-                {expandSrc ? 'Show less' : 'Read full text'}
+                {tx(expandSrc ? 'Show less' : 'Read full text')}
               </button>
             )}
 
             <div className="aic-sh-foot-meta">
               {src && src.views > 0 && (
                 <span>
-                  <b>{formatCompactNumber(src.views)}</b> views
+                  <b>{formatCompactNumber(src.views)}</b> {tx('views')}
                 </span>
               )}
               {src?.url && isValidHttpUrl(src.url) && (
@@ -785,9 +821,9 @@ function TransferSheet({
           {/* Right Card: Social Post B */}
           <article className="aic-post-card target">
             <div className="aic-post-top">
-              <span className="aic-hero-eyebrow">SOCIAL POST</span>
+              <span className="aic-hero-eyebrow">{tx('SOCIAL POST')}</span>
               <div className="aic-post-chips">
-                {isReplyPost(tgt?.text) && <span className="aic-reply-tag">Reply</span>}
+                {isReplyPost(tgt?.text) && <span className="aic-reply-tag">{tx('Reply')}</span>}
                 {tgt?.author.startsWith('Compte ') && <span className="aic-alias-tag">alias (&lt;10k)</span>}
               </div>
             </div>
@@ -810,14 +846,22 @@ function TransferSheet({
 
             <p
               className={`aic-sh-quote ${!expandTgt && tgtTooLong ? 'aic-quote-clamped-4' : ''}`}
-              lang={tgt?.lang ?? 'fr'}
+              lang={tgtTranslated ? readerLang : tgt?.lang ?? 'fr'}
             >
-              <HighlightedText text={tgtText} spans={tgtSpans} />
+              {tgtTranslated ? tgtText : <HighlightedText text={tgtText} spans={tgtSpans} />}
             </p>
+            {tgtPost.from && (
+              <span className="tl-row">
+                <TranslatedTag from={tgtPost.from} />
+                <button type="button" className="tl-orig" onClick={() => setShowOrigTgt((v) => !v)}>
+                  {showOrigTgt ? tx('See translation') : tx('See original')}
+                </button>
+              </span>
+            )}
 
             {tgtTooLong && (
               <button type="button" className="aic-read-more" onClick={() => setExpandTgt((v) => !v)}>
-                {expandTgt ? 'Show less' : 'Read full text'}
+                {tx(expandTgt ? 'Show less' : 'Read full text')}
               </button>
             )}
 
@@ -838,10 +882,10 @@ function TransferSheet({
                   </div>
                 )}
                 <div className="aic-inline-metrics">
-                  {tgt.views > 0 && <span><b>{formatCompactNumber(tgt.views)}</b> views</span>}
-                  {tgt.likes > 0 && <span><b>{formatCompactNumber(tgt.likes)}</b> likes</span>}
-                  {tgt.retweets > 0 && <span><b>{formatCompactNumber(tgt.retweets)}</b> reposts</span>}
-                  {tgt.replies > 0 && <span><b>{formatCompactNumber(tgt.replies)}</b> replies</span>}
+                  {tgt.views > 0 && <span><b>{formatCompactNumber(tgt.views)}</b> {tx('views')}</span>}
+                  {tgt.likes > 0 && <span><b>{formatCompactNumber(tgt.likes)}</b> {tx('likes')}</span>}
+                  {tgt.retweets > 0 && <span><b>{formatCompactNumber(tgt.retweets)}</b> {tx('reposts')}</span>}
+                  {tgt.replies > 0 && <span><b>{formatCompactNumber(tgt.replies)}</b> {tx('replies')}</span>}
                 </div>
               </div>
             )}
@@ -849,7 +893,7 @@ function TransferSheet({
             {tgt?.url && isValidHttpUrl(tgt.url) && !tgt.author.startsWith('Compte ') && (
               <div className="aic-sh-foot-meta">
                 <a href={tgt.url} target="_blank" rel="noreferrer">
-                  Original post <ExternalIcon />
+                  {tx('Original post')} <ExternalIcon />
                 </a>
               </div>
             )}
@@ -865,11 +909,11 @@ function TransferSheet({
           disabled={!prev}
           onClick={() => prev && onSelectBridge(prev.id)}
         >
-          <small>← Previous bridge</small>
+          <small>{tx('← Previous bridge')}</small>
           <span>{prev ? `${prev.sourceAuthor} → ${prev.targetAuthor}` : 'First link'}</span>
         </button>
 
-        <div className="aic-rt-dots" role="navigation" aria-label="Vigie’s links in this story">
+        <div className="aic-rt-dots" role="navigation" aria-label={tx('Vigie’s links in this story')}>
           {model.bridges.map((b) => {
             const st = b.state;
             const isCur = b.id === bridge.id;
@@ -893,7 +937,7 @@ function TransferSheet({
           disabled={!next}
           onClick={() => next && onSelectBridge(next.id)}
         >
-          <small>Next bridge →</small>
+          <small>{tx('Next bridge →')}</small>
           <span>{next ? `${next.sourceAuthor} → ${next.targetAuthor}` : 'Last link'}</span>
         </button>
       </div>
@@ -911,6 +955,7 @@ function NoteBenchmarkSheet({
   onClose: () => void;
   onOpenDeterministicCase: (caseId: string) => void;
 }) {
+  const tx = useT();
   const noteSheetRef = useRef<HTMLDivElement>(null);
   useDialogFocusTrap(noteSheetRef);
 
@@ -924,43 +969,43 @@ function NoteBenchmarkSheet({
       aria-labelledby="aic-note-title"
     >
       <div className="aic-sh-top">
-        <span className="aic-sign tone-note">COMMUNITY NOTE BENCHMARK</span>
+        <span className="aic-sign tone-note">{tx('COMMUNITY NOTE BENCHMARK')}</span>
         {model.noteDelayHours != null && (
-          <span className="aic-sh-lag">Appeared +{model.noteDelayHours.toFixed(1)}h after viral post</span>
+          <span className="aic-sh-lag">{tx('Appeared +')}{model.noteDelayHours.toFixed(1)}{tx('h after viral post')}</span>
         )}
-        <button className="aic-x" onClick={onClose} aria-label="Close Community Note benchmark">
+        <button className="aic-x" onClick={onClose} aria-label={tx('Close Community Note benchmark')}>
           <CrossIcon size={15} />
         </button>
       </div>
       <div className="aic-note-body">
-        <h2 id="aic-note-title">Community Note vs. Vigie’s links</h2>
+        <h2 id="aic-note-title">{tx('Community Note vs. Vigie’s links')}</h2>
         <p className="aic-sh-quote" lang={model.noteStop?.lang ?? 'fr'}>
-          {model.noteText}
+          <Title text={model.noteText ?? ""} />
         </p>
         {model.noteStop?.translation && (
           <div className="aic-sh-trans">
-            <b>English translation</b>
+            <b>{tx('English translation')}</b>
             <p>{model.noteStop.translation}</p>
           </div>
         )}
         <div className="aic-note-compare">
           <div>
             <b>{model.totalCaseSignals}</b>
-            <span>Albert candidate bridges surfaced automatically</span>
+            <span>{tx('Albert candidate bridges surfaced automatically')}</span>
           </div>
           <div>
             <b>{model.counts.twisted}</b>
-            <span>{plural(model.counts.twisted, 'changed phrase', 'changed phrases')} highlighted</span>
+            <span>{plural(model.counts.twisted, 'changed phrase', 'changed phrases')} {tx('highlighted')}</span>
           </div>
           <div>
             <b>{model.counts.consensus}</b>
-            <span>links confirmed by separate volunteer groups</span>
+            <span>{tx('links confirmed by separate volunteer groups')}</span>
           </div>
         </div>
         <div className="aic-note-foot">
           {model.noteSources.length > 0 && (
             <div className="aic-note-links">
-              Cited sources:{' '}
+              {tx('Cited sources:')}{' '}
               {model.noteSources.map((u, i) => (
                 <Fragment key={u}>
                   {i > 0 && ' · '}
@@ -972,7 +1017,7 @@ function NoteBenchmarkSheet({
             </div>
           )}
           <button type="button" className="aic-btn primary" onClick={() => onOpenDeterministicCase(model.caseId)}>
-            Compare in Case View ›
+            {tx('Compare in Case View ›')}
           </button>
         </div>
       </div>
@@ -1003,6 +1048,7 @@ export function AiCaseView({
   onOpenSwitchboard,
   onOpenSubmitter,
 }: AiCaseViewProps) {
+  const tx = useT();
   const [atlas, setAtlas] = useState<AiAtlasData | null>(null);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [caseId, setCaseId] = useState<string>(initialCaseId || 'fr-006');
@@ -1524,7 +1570,7 @@ export function AiCaseView({
     return (
       <div className="aic-root aic-empty">
         <Vigie mood="following" size={64} />
-        <p>Vigie is loading this story…</p>
+        <p>{tx('Vigie is loading this story…')}</p>
       </div>
     );
   }
@@ -1533,9 +1579,9 @@ export function AiCaseView({
     return (
       <div className="aic-root aic-empty">
         <Vigie mood="twisted" size={64} />
-        <p>Vigie could not load this story.</p>
+        <p>{tx('Vigie could not load this story.')}</p>
         <button type="button" className="aic-btn primary" onClick={onOpenField}>
-          Return to AI Field
+          {tx('Return to AI Field')}
         </button>
       </div>
     );
@@ -1570,7 +1616,7 @@ export function AiCaseView({
             />
 
             <button type="button" className="aic-btn ghost" onClick={onOpenField}>
-              <ArrowLeftIcon /> All Vigie links on the map
+              <ArrowLeftIcon /> {tx('All Vigie links on the map')}
             </button>
 
             {onOpenSubmitter && (
@@ -1579,7 +1625,7 @@ export function AiCaseView({
                 className="aic-btn"
                 onClick={() => onOpenSubmitter(model.caseId)}
               >
-                <PlusIcon /> Try your own post
+                <PlusIcon /> {tx('Try your own post')}
               </button>
             )}
 
@@ -1589,17 +1635,17 @@ export function AiCaseView({
                 className="aic-btn live-jump"
                 onClick={() => setCaseId(model.otherCaseSubmissionIds[0])}
               >
-                Live input in {model.otherCaseSubmissionIds[0].replace('fr-', '')} ›
+                {tx('Live input in')} {model.otherCaseSubmissionIds[0].replace('fr-', '')} ›
               </button>
             )}
           </div>
         </div>
 
         <div className="aic-head-stats">
-          <div className="aic-stat-label">Links Vigie found</div>
+          <div className="aic-stat-label">{tx('Links Vigie found')}</div>
           <strong>{model.bridges.length}</strong>
           <div className="aic-stat-sub">
-            {model.counts.twisted} {plural(model.counts.twisted, 'changes', 'change')} the wording
+            {tx(model.counts.twisted === 1 ? '{n} changes the wording' : '{n} change the wording', { n: model.counts.twisted })}
           </div>
         </div>
       </header>
@@ -1608,7 +1654,7 @@ export function AiCaseView({
       <div className="aic-toolbar">
         <div className="aic-tb-group aic-replay-group">
           <button type="button" className="aic-tb primary" onClick={handleReplay}>
-            <PlayIcon /> Replay
+            <PlayIcon /> {tx('Replay')}
           </button>
           <button
             type="button"
@@ -1625,7 +1671,7 @@ export function AiCaseView({
             min={0}
             max={1000}
             defaultValue={1000}
-            aria-label="Replay progress"
+            aria-label={tx('Replay progress')}
             onInput={(e) => {
               const tl = tlRef.current;
               if (!tl) return;
@@ -1635,57 +1681,57 @@ export function AiCaseView({
             }}
           />
           <span className="aic-phase-badge">
-            {replayPhase === 1
+            {tx(replayPhase === 1
               ? '1 · Sources'
               : replayPhase === 2
                 ? '2 · Vigie searches'
                 : replayPhase === 3
                   ? '3 · Posts'
-                  : '4 · Volunteers'}
+                  : '4 · Volunteers')}
           </span>
           <button
             type="button"
             className={`aic-tb ${showAll ? 'active-ink' : ''}`}
             onClick={() => setShowAll((v) => !v)}
-            title="Show every link Vigie found, including the weak ones"
+            title={tx('Show every link Vigie found, including the weak ones')}
           >
-            {showAll ? `Show the main ${model.bridges.length}` : `Show all ${model.totalCaseSignals}`}
+            {showAll ? tx('Show the main {n}', { n: model.bridges.length }) : tx('Show all {n}', { n: model.totalCaseSignals })}
           </button>
         </div>
 
         {/* Synchronized Vigie Sim toggle + Non-interactive 4-State Legend */}
         <div className="aic-tb-group aic-demo-bar">
           <button type="button" className="tour-help" onClick={() => (sheetBridgeId ? sheetTour.start() : tour.start())}>
-            How to read this
+            {tx('How to read this')}
           </button>
           <button
             type="button"
             aria-pressed={vigieOn}
             className={`aic-btn ${vigieOn ? 'active-note' : ''}`}
             onClick={() => setVigieOn((v) => !v)}
-            title="Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked"
+            title={tx('Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked')}
           >
-            Simulate volunteers
+            {tx('Simulate volunteers')}
           </button>
           {vigieOn && (
             <span className="aic-sim-banner" role="status">
-              Simulation, not real volunteers
+              {tx('Simulation, not real volunteers')}
             </span>
           )}
-          <div className="aic-legend" aria-label="What the lines mean">
+          <div className="aic-legend" aria-label={tx('What the lines mean')}>
             {(['TWISTED_IT', 'CALLS_IT_OUT', 'SAME_STORY'] as const).map((k) => (
               <span key={k} className="aic-legend-item">
                 <i className="aic-k-line" style={{ borderColor: KIND_COLOR[k] }} />
-                <span>{KIND_LABEL[k]}</span>
+                <span>{tx(KIND_LABEL[k] ?? '')}</span>
               </span>
             ))}
             <span className="aic-legend-item">
               <i className="aic-k-line" style={{ borderColor: '#9C9C97' }} />
-              <span>Same topic</span>
+              <span>{tx('Same topic')}</span>
             </span>
             <span className="aic-legend-item">
               <i className="aic-k-line dashed" />
-              <span>Not checked by a person yet</span>
+              <span>{tx('Not checked by a person yet')}</span>
             </span>
           </div>
         </div>
@@ -1729,7 +1775,7 @@ export function AiCaseView({
                   strokeDasharray="4 6"
                 />
                 <text x={model.width - 18} y={model.bridgeBandTop + 16} textAnchor="end" className="aic-corridor-caption">
-                  MATCHED BY MEANING, NOT TIME ORDER
+                  {tx('MATCHED BY MEANING, NOT TIME ORDER')}
                 </text>
 
                 {/* Top Track Rail & Line Sign */}
@@ -1742,14 +1788,14 @@ export function AiCaseView({
                 {/* Middle AI Field Line Sign */}
                 <rect x={4} y={model.bridgeMidY - 12} width={82} height={24} rx={4} fill="#1C1C1C" />
                 <text x={45} y={model.bridgeMidY + 5} textAnchor="middle" className="aic-lane-sign">
-                  VIGIE’S LINKS
+                  {tx('VIGIE’S LINKS')}
                 </text>
 
                 {/* Bottom Track Rail & Line Sign */}
                 <line x1={90} y1={model.botLaneY} x2={model.width - 10} y2={model.botLaneY} stroke="#ECECE8" strokeWidth={2.5} />
                 <rect x={4} y={model.botLaneY - 12} width={82} height={24} rx={4} fill="#1C1C1C" />
                 <text x={45} y={model.botLaneY + 5} textAnchor="middle" className="aic-lane-sign">
-                  X / POSTS
+                  {tx('X / POSTS')}
                 </text>
 
                 {/* Bottom Time Axis */}
@@ -1773,7 +1819,7 @@ export function AiCaseView({
                       strokeWidth={2}
                     />
                     <text x={model.noteStop.x} y={model.axisY + 19} textAnchor="middle" className="aic-axis-txt note">
-                      {model.noteDelayHours != null ? `Note +${model.noteDelayHours.toFixed(1)}h` : 'Community Note'}
+                      {model.noteDelayHours != null ? `Note +${model.noteDelayHours.toFixed(1)}h` : tx('Community Note')}
                     </text>
                   </g>
                 )}
@@ -1815,8 +1861,8 @@ export function AiCaseView({
                     <rect x={-52} y={-10} width={104} height={18} rx={4} fill="#E7F5EE" stroke="#12925F" strokeWidth={1} />
                     <text y={3} textAnchor="middle" className="aic-note-cite-txt">
                       {model.noteSources.length > model.noteCitations.length
-                        ? `Cited (${model.noteCitations.length}/${model.noteSources.length})`
-                        : 'Cited by Note'}
+                        ? tx('Cited ({a}/{b})', { a: model.noteCitations.length, b: model.noteSources.length })
+                        : tx('Cited by Note')}
                     </text>
                   </g>
                 )}
@@ -1954,7 +2000,7 @@ export function AiCaseView({
                     className="aic-station"
                     tabIndex={0}
                     role="button"
-                    aria-label="Inspect Community Note benchmark"
+                    aria-label={tx('Inspect Community Note benchmark')}
                     onClick={() => {
                       settleReplay();
                       setSheetBridgeId(null);
@@ -2001,7 +2047,7 @@ export function AiCaseView({
 
                 const ringColor = KIND_COLOR[br.relation] ?? '#9C9C97';
                 const tagTone = KIND_TONE[br.relation] ?? 'muted';
-                const pillTag = KIND_LABEL[br.relation] ?? null;
+                const pillTag = KIND_LABEL[br.relation] ? tx(KIND_LABEL[br.relation]!) : null;
 
                 return (
                   <button
@@ -2078,7 +2124,7 @@ export function AiCaseView({
                   }}
                   role="button"
                   tabIndex={0}
-                  aria-label="Open Community Note benchmark"
+                  aria-label={tx('Open Community Note benchmark')}
                   onClick={() => {
                     settleReplay();
                     setSheetBridgeId(null);
@@ -2095,15 +2141,15 @@ export function AiCaseView({
                 >
                   <div className="aic-card-surface">
                     <div className="aic-nh">
-                      <span>COMMUNITY NOTE</span>
+                      <span>{tx('COMMUNITY NOTE')}</span>
                       <span>{model.noteDelayHours != null ? `+${model.noteDelayHours.toFixed(1)}h` : 'BENCHMARK'}</span>
                     </div>
                     <div className="aic-cb">
                       <p className="aic-note-copy" lang={model.noteStop.lang}>
-                        {model.noteText}
+                        <Title text={model.noteText ?? ""} />
                       </p>
                       <div className="aic-note-foot-mini">
-                        Cites {model.noteSources.length} {plural(model.noteSources.length, 'source', 'sources')} · Compare ›
+                        {tx('Cites')} {model.noteSources.length} {plural(model.noteSources.length, 'source', 'sources')} · Compare ›
                       </div>
                     </div>
                   </div>
@@ -2132,7 +2178,7 @@ export function AiCaseView({
               wrap.scrollBy({ left: Math.max(320, wrap.clientWidth * 0.6), behavior: reduced ? 'auto' : 'smooth' });
             }}
           >
-            Scroll timeline →
+            {tx('Scroll timeline →')}
           </button>
         )}
 

@@ -95,6 +95,8 @@ export interface ShiftCard {
   postB: PostItem;
   idealAction: StampAction;
   bullseyeWords: string[];
+  /** the same twisted words as they appear in the French text of postB */
+  bullseyeWordsFr?: string[];
   crowdPulse: CrowdPulse;
 }
 
@@ -162,6 +164,7 @@ export interface ArchiveNodeDef {
   time: string;
   text: string;
   bullseyeWords?: string[];
+  bullseyeWordsFr?: string[];
 }
 
 export interface ArchiveCase {

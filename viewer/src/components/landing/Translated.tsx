@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Languages } from 'lucide-react';
+import { LANG_NAMES, useLang, useT } from '../../i18n/i18n';
 
 /**
- * A post or title in its own language that turns into English as the reader reaches it.
+ * A post or title in its own language that turns into the reader's language as they reach it
+ * (English, or French when `french` is given; a post already in the reader's language stays put).
  * The original and the English share one grid cell (no layout jump); once translated, a small
  * tag with the source language's flag says so. `on` lets the page decide when (a story step);
  * without it, the text translates itself shortly after scrolling into view.
  */
 type Lang = 'ru' | 'fr';
-
-const NAMES: Record<Lang, string> = { ru: 'Russian', fr: 'French' };
 
 function Flag({ lang }: { lang: Lang }) {
   return (
@@ -34,6 +34,8 @@ function Flag({ lang }: { lang: Lang }) {
 interface TranslatedProps {
   from: Lang;
   english: ReactNode;
+  /** the French rendering, for French readers of a non-French post */
+  french?: ReactNode;
   children: ReactNode;
   /** controlled by the page; omit to translate on scroll into view */
   on?: boolean;
@@ -43,7 +45,9 @@ interface TranslatedProps {
   badge?: 'tag' | 'inline';
 }
 
-export function Translated({ from, english, children, on, delay = 250, badge = 'inline' }: TranslatedProps) {
+export function Translated({ from, english, french, children, on, delay = 250, badge = 'inline' }: TranslatedProps) {
+  const { lang } = useLang();
+  const t = useT();
   const ref = useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = useState(false);
   const [shown, setShown] = useState(false);
@@ -70,19 +74,28 @@ export function Translated({ from, english, children, on, delay = 250, badge = '
     return () => window.clearTimeout(id);
   }, [want, delay]);
 
+  if (lang === from) {
+    return (
+      <span ref={ref} className={`tr ${badge}`}>
+        <span lang={from}>{children}</span>
+      </span>
+    );
+  }
+  const target = lang === 'fr' && french ? french : english;
+
   return (
     <span ref={ref} className={`tr ${badge} ${shown ? 'on' : ''}`}>
       <span className="tr-stack">
         <span className="tr-orig" lang={from} aria-hidden={shown}>
           {children}
         </span>
-        <span className="tr-en" lang="en" aria-hidden={!shown}>
-          {english}
+        <span className="tr-en" lang={lang} aria-hidden={!shown}>
+          {target}
         </span>
       </span>
       <span className="tr-badge" aria-hidden={!shown}>
         <Languages size={13} strokeWidth={2.25} aria-hidden="true" />
-        Translated from {NAMES[from]}
+        {t('Translated from {lang}', { lang: LANG_NAMES[from][lang] })}
         <Flag lang={from} />
       </span>
     </span>

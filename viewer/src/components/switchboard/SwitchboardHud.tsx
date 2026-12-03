@@ -9,6 +9,7 @@ import type {
   SwitchboardTab,
 } from '../../switchboard/types';
 import { PixelIcon, PixelText } from './PixelIcon';
+import { useT } from '../../i18n/i18n';
 
 export interface SwitchboardHudProps {
   activeTab: SwitchboardTab;
@@ -142,6 +143,7 @@ export function SwitchboardHud({
   onInspectNode,
   onLockedNodeAttempt,
 }: SwitchboardHudProps) {
+  const tx = useT();
   const reducedMotion = usePrefersReducedMotion();
   const [scopePaused, setScopePaused] = useState(false);
   const [displayClarity, setDisplayClarity] = useState(clarity);
@@ -419,7 +421,7 @@ export function SwitchboardHud({
     <div className="mb-2.5 shrink-0">
       {/* UNIFIED SINGLE-ROW 8-BIT ARCADE CONSOLE HEADER BAR (Nav + Telemetry + Utilities) */}
       <header
-        aria-label="Switchboard console and telemetry"
+        aria-label={tx('Switchboard console and telemetry')}
         className={`console-panel sb-cockpit-bar px-2.5 py-1.5 lg:px-3 lg:py-1.5 relative ${
           isOverdrive ? 'sb-hud-overdrive' : ''
         }`}
@@ -430,7 +432,7 @@ export function SwitchboardHud({
         <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
           {/* LEFT: Sub-Navigation Keys (DESK / ID CARD / SHIFTS) */}
           <nav
-            aria-label="Switchboard console navigation"
+            aria-label={tx('Switchboard console navigation')}
             className="flex items-center gap-1.5 shrink-0 order-1"
           >
             <button
@@ -441,7 +443,7 @@ export function SwitchboardHud({
                 activeTab === 'desk' ? 'mode-tab-active' : ''
               }`}
             >
-              <PixelIcon g="📻" /> DESK
+              <PixelIcon g="📻" /> {tx('DESK')}
             </button>
 
             <button
@@ -452,10 +454,10 @@ export function SwitchboardHud({
                 activeTab === 'idcard' ? 'mode-tab-active' : ''
               }`}
             >
-              <PixelIcon g="🪪" /> ID CARD
+              <PixelIcon g="🪪" /> {tx('ID CARD')}
               {idCardBadge && (
                 <span
-                  aria-label="New operator profile update"
+                  aria-label={tx('New operator profile update')}
                   className="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-[#0E7C55] border-2 border-[#1C1C1C] animate-bounce"
                 />
               )}
@@ -467,7 +469,7 @@ export function SwitchboardHud({
                 onClick={onOpenShifts}
                 className="mech-key bg-[#F2F0EC] text-[#1C1C1C] px-2 xl:px-2.5 py-1.5 font-arcade text-[8px] sm:text-[9px]"
               >
-                <PixelIcon g="📋" /> SHIFTS
+                <PixelIcon g="📋" /> {tx('SHIFTS')}
               </button>
             )}
           </nav>
@@ -478,16 +480,16 @@ export function SwitchboardHud({
               {/* Case Badge + Overclock/Overdrive Heat Pill */}
               <div className="hidden xl:flex items-center gap-1.5 shrink-0">
                 <span className="crt-well px-2 py-1.5 font-arcade text-[7.5px] text-[#1C1C1C] whitespace-nowrap">
-                  S{shift.id} · #{shift.caseNum}
+                  {tx('S{n} · #{c}', { n: shift.id, c: shift.caseNum })}
                 </span>
                 {isOverdrive && (
                   <span className="font-arcade text-[6.5px] bg-[#1C1C1C] text-[#F7F6F1] px-1.5 py-1 rounded border border-[#1C1C1C] shadow-[0_0_8px_rgba(28, 28, 28, 0.10)] whitespace-nowrap">
-                    <PixelIcon g="⚡" /> OVERDRIVE
+                    <PixelIcon g="⚡" /> {tx('OVERDRIVE')}
                   </span>
                 )}
                 {isOverclock && (
                   <span className="font-arcade text-[6.5px] bg-[#1C1C1C] text-[#F7F6F1] px-1.5 py-1 rounded border border-[#1C1C1C] whitespace-nowrap">
-                    <PixelIcon g="🔥" /> OVERCLOCK
+                    <PixelIcon g="🔥" /> {tx('OVERCLOCK')}
                   </span>
                 )}
               </div>
@@ -508,8 +510,8 @@ export function SwitchboardHud({
                       SoundFX.keyClick();
                       setScopePaused((p) => !p);
                     }}
-                    aria-label={scopePaused ? 'Resume live oscilloscope' : 'Pause live oscilloscope'}
-                    title={scopePaused ? 'Resume oscilloscope' : 'Pause oscilloscope'}
+                    aria-label={tx(scopePaused ? 'Resume live oscilloscope' : 'Pause live oscilloscope')}
+                    title={tx(scopePaused ? 'Resume oscilloscope' : 'Pause oscilloscope')}
                     className="shrink-0 px-0.5 font-arcade text-[6.5px] text-[#55534D] hover:text-[#1C1C1C] cursor-pointer"
                   >
                     {scopePaused ? '▶' : '❚❚'}
@@ -521,13 +523,13 @@ export function SwitchboardHud({
               <div
                 className="flex-1 min-w-[116px] max-w-[240px] crt-well px-2 py-1"
                 role="progressbar"
-                aria-label="Case clarity"
+                aria-label={tx('Case clarity')}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={roundedClarity}
               >
                 <div className="flex items-center justify-between leading-none mb-1">
-                  <span className="font-arcade text-[6.5px] text-[#55534D]">CLARITY</span>
+                  <span className="font-arcade text-[6.5px] text-[#55534D]">{tx('CLARITY')}</span>
                   <span className="font-arcade text-[8.5px] text-[#0E7C55]">
                     {roundedClarity}%
                   </span>
@@ -558,13 +560,13 @@ export function SwitchboardHud({
               {/* Combo Multiplier Readout (with Overclock / Overdrive Heat) */}
               <div
                 key={comboPulseKey}
-                title={
+                title={tx(
                   isOverdrive
                     ? 'Signal Lock Overdrive active!'
                     : isOverclock
                       ? 'Overclock combo active!'
                       : 'Active combo multiplier'
-                }
+                )}
                 className={`crt-well px-2 py-1.5 flex items-center justify-center gap-1 shrink-0 ${
                   comboPulseKey > 0 ? 'animate-combo-pop' : ''
                 } ${
@@ -603,11 +605,11 @@ export function SwitchboardHud({
               {/* 3 Shattering Pixel-Art Signal Fuses (single DOM instance for exact shatter coords!) */}
               <div
                 className="flex items-center gap-0.5 crt-well px-1.5 py-1 shrink-0"
-                title={`Signal Fuses (${fuses}/3 intact)`}
-                aria-label={`Signal fuses remaining: ${fuses} of 3`}
+                title={tx('Signal Fuses ({f}/3 intact)', { f: fuses })}
+                aria-label={tx('Signal fuses remaining: {f} of 3', { f: fuses })}
               >
                 <span className="font-arcade text-[6.5px] text-[#55534D] mr-1 hidden 2xl:inline">
-                  FUSES
+                  {tx('FUSES')}
                 </span>
                 {[0, 1, 2].map((idx) => (
                   <span key={idx} data-fuse-socket={idx} className="inline-flex">
@@ -625,7 +627,7 @@ export function SwitchboardHud({
                 VIGIE <span className="text-[#1C1C1C]">SWITCHBOARD</span>
               </span>
               <span className="crt-well px-2 py-1 font-arcade text-[7px] text-[#1C1C1C]">
-                8-BIT DISPATCH CONSOLE
+                {tx('8-BIT DISPATCH CONSOLE')}
               </span>
             </div>
           )}
@@ -635,8 +637,8 @@ export function SwitchboardHud({
             <button
               type="button"
               onClick={() => onSwitchTab('idcard')}
-              title={`Equipped Desk Ink: ${currentInk.name} — tap to change on ID Card`}
-              aria-label={`Equipped Desk Ink: ${currentInk.short}`}
+              title={tx('Equipped Desk Ink: {i} — tap to change on ID Card', { i: tx(currentInk.name) })}
+              aria-label={tx('Equipped Desk Ink: {i}', { i: tx(currentInk.short) })}
               className="hidden sm:inline-flex items-center gap-1.5 crt-well px-2 py-1.5 font-pixel text-xs font-bold text-[#1C1C1C] hover:text-[#1C1C1C] cursor-pointer"
             >
               <span
@@ -645,7 +647,7 @@ export function SwitchboardHud({
                 style={{ backgroundColor: currentInk.color }}
               />
               <span className={showTelemetry ? 'hidden 2xl:inline' : 'inline'}>
-                {currentInk.short}
+                {tx(currentInk.short)}
               </span>
             </button>
 
@@ -653,7 +655,7 @@ export function SwitchboardHud({
               type="button"
               onClick={onToggleCrt}
               aria-pressed={crtEnabled}
-              aria-label="Toggle CRT scanline overlay"
+              aria-label={tx('Toggle CRT scanline overlay')}
               className={`mech-key px-2 xl:px-2.5 py-1.5 font-arcade text-[7.5px] sm:text-[8px] ${
                 crtEnabled
                   ? 'bg-[#FFFFFE] text-[#1C1C1C]'
@@ -661,14 +663,14 @@ export function SwitchboardHud({
               }`}
             >
               <PixelIcon g="📺" /> <span className={showTelemetry ? 'hidden xl:inline' : 'inline'}>CRT </span>
-              {crtEnabled ? 'ON' : 'OFF'}
+              {tx(crtEnabled ? 'ON' : 'OFF')}
             </button>
 
             <button
               type="button"
               onClick={onToggleSfx}
               aria-pressed={sfxEnabled}
-              aria-label="Toggle 8-bit sound effects"
+              aria-label={tx('Toggle 8-bit sound effects')}
               className={`mech-key px-2 xl:px-2.5 py-1.5 font-arcade text-[7.5px] sm:text-[8px] ${
                 sfxEnabled
                   ? 'bg-[#F9F9F7] text-[#1C1C1C]'
@@ -676,8 +678,8 @@ export function SwitchboardHud({
               }`}
             >
               <PixelText text={sfxEnabled ? '🔊' : '🔇'} />{' '}
-              <span className={showTelemetry ? 'hidden xl:inline' : 'inline'}>SFX </span>
-              {sfxEnabled ? 'ON' : 'OFF'}
+              <span className={showTelemetry ? 'hidden xl:inline' : 'inline'}>{tx('SFX')} </span>
+              {tx(sfxEnabled ? 'ON' : 'OFF')}
             </button>
           </div>
         </div>
@@ -686,16 +688,16 @@ export function SwitchboardHud({
       {/* MOBILE / NARROW (< lg) HORIZONTAL CASE BOARD STRIP (Hidden on lg+ where Live 2D Case Board sits beside Signal Desk) */}
       {showTelemetry && showCaseStrip && (
         <section
-          aria-label="Case board strip"
+          aria-label={tx('Case board strip')}
           className="lg:hidden console-panel px-2.5 py-2 mt-2"
         >
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <div className="min-w-0">
               <div className="font-arcade text-[8px] sm:text-[9px] text-[#1C1C1C] truncate">
-                CASE #{shift.caseNum} · {shift.title}
+                {tx('CASE #{c}', { c: shift.caseNum })} · {tx(shift.title)}
               </div>
               <div className="font-pixel text-xs text-[#55534D] font-semibold">
-                Tap any unlocked box to inspect its post <PixelIcon g="🔍" />
+                {tx('Tap any unlocked box to inspect its post')} <PixelIcon g="🔍" />
               </div>
             </div>
 
@@ -706,7 +708,7 @@ export function SwitchboardHud({
               <button
                 type="button"
                 onClick={() => scrollStrip(-1)}
-                aria-label="Scroll case board left"
+                aria-label={tx('Scroll case board left')}
                 className="mech-key bg-[#F7F6F3] text-[#1C1C1C] px-2 py-1 font-arcade text-[8px]"
               >
                 ◀
@@ -714,7 +716,7 @@ export function SwitchboardHud({
               <button
                 type="button"
                 onClick={() => scrollStrip(1)}
-                aria-label="Scroll case board right"
+                aria-label={tx('Scroll case board right')}
                 className="mech-key bg-[#F7F6F3] text-[#1C1C1C] px-2 py-1 font-arcade text-[8px]"
               >
                 ▶
@@ -738,9 +740,9 @@ export function SwitchboardHud({
                   POST 1
                 </span>
               )}
-              <div className="font-arcade text-[7px] text-[#1C1C1C]">01 ORIGIN</div>
+              <div className="font-arcade text-[7px] text-[#1C1C1C]">{tx('01 ORIGIN')}</div>
               <div className="font-pixel text-xs font-bold text-[#1C1C1C] leading-tight mt-0.5 truncate">
-                {shift.originLabel}
+                {tx(shift.originLabel)}
               </div>
             </button>
 
@@ -767,9 +769,9 @@ export function SwitchboardHud({
               const topText = meta
                 ? `${meta.emoji} ${numLabel}`
                 : isCurrent
-                  ? `${numLabel} LIVE`
+                  ? tx('{n} LIVE', { n: numLabel })
                   : `${numLabel} ???`;
-              const bottomText = res ? card.nodeLabel : isCurrent ? 'STAMP NOW' : 'LOCKED';
+              const bottomText = tx(res ? card.nodeLabel : isCurrent ? 'STAMP NOW' : 'LOCKED');
 
               return (
                 <div key={card.index} className="flex items-center shrink-0">

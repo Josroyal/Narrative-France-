@@ -32,6 +32,10 @@ import { StartScreen } from './StartScreen';
 import { SwitchboardHud } from './SwitchboardHud';
 import './switchboard.css';
 import { PixelText } from './PixelIcon';
+import { currentLang, translate } from '../../i18n/i18n';
+
+/** announcements and cues are built in callbacks, so they read the language when they fire */
+const tr = (en: string, vars?: Record<string, string | number>) => translate(currentLang(), en, vars);
 
 const CRT_STORAGE_KEY = 'vigie_switchboard_crt_v1';
 
@@ -400,14 +404,14 @@ export function SwitchboardView() {
   const handleToggleSfx = useCallback(() => {
     const nextEnabled = SoundFX.toggle();
     setProfile((prev) => ({ ...prev, sfxEnabled: nextEnabled }));
-    announce(nextEnabled ? 'Sound effects enabled' : 'Sound effects muted');
+    announce(tr(nextEnabled ? 'Sound effects enabled' : 'Sound effects muted'));
   }, [announce]);
 
   const handleToggleCrt = useCallback(() => {
     setCrtEnabled((prev) => {
       const next = !prev;
       SoundFX.switchFlip(next);
-      announce(next ? 'CRT scanlines enabled' : 'CRT scanlines disabled');
+      announce(tr(next ? 'CRT scanlines enabled' : 'CRT scanlines disabled'));
       return next;
     });
   }, [announce]);
@@ -437,7 +441,7 @@ export function SwitchboardView() {
       SoundFX.teleprinter();
       scrollDeskTop();
       const targetShift = SHIFTS[nextShiftIdx] ?? SHIFTS[0];
-      announce(`Started Shift ${targetShift.id}, Case ${targetShift.caseNum}: ${targetShift.title}`);
+      announce(tr('Started Shift {n}, Case {c}: {t}', { n: targetShift.id, c: targetShift.caseNum, t: tr(targetShift.title) }));
     },
     [announce, scrollDeskTop],
   );
@@ -507,18 +511,18 @@ export function SwitchboardView() {
           fuseFlashTimerRef.current = null;
         }, 200);
         burstFuseShatter(nextFuses);
-        showFloatingCue('⚡ FUSE BLOWN!', '#E1000F');
+        showFloatingCue(tr('⚡ FUSE BLOWN!'), '#E1000F');
         announce(
-          `Out of sync. Fuse blown, ${nextFuses} fuses remaining. Plus ${result.clarityGain} percent clarity.`,
+          tr('Out of sync. Fuse blown, {f} fuses remaining. Plus {g} percent clarity.', { f: nextFuses, g: result.clarityGain }),
         );
       } else if (result.hitBullseye) {
         SoundFX.bullseye();
         triggerScope('surge');
         setComboPulseKey((k) => k + 1);
         burstParticles('#1C1C1C', 32);
-        showFloatingCue("◎ +5% BULL'S-EYE!", '#1C1C1C');
+        showFloatingCue(tr("◎ +5% BULL'S-EYE!"), '#1C1C1C');
         announce(
-          `Bull's-eye! Matched number one twisted word. Plus 23 percent clarity, combo x${nextCombo}.`,
+          tr('Bull’s-eye! Matched number one twisted word. Plus 23 percent clarity, combo x{c}.', { c: nextCombo }),
         );
       } else {
         SoundFX.playCombo(nextCombo);
@@ -527,14 +531,14 @@ export function SwitchboardView() {
         burstParticles(currentInk.color, 22);
         showFloatingCue(
           nextCombo >= 4
-            ? `⚡ OVERDRIVE x${nextCombo} · +${result.clarityGain}%`
+            ? tr('⚡ OVERDRIVE x{c} · +{g}%', { c: nextCombo, g: result.clarityGain })
             : nextCombo === 3
-              ? `🔥 OVERCLOCK x3 · +${result.clarityGain}%`
-              : `+${result.clarityGain}% CLARITY · x${nextCombo}`,
+              ? tr('🔥 OVERCLOCK x3 · +{g}%', { g: result.clarityGain })
+              : tr('+{g}% CLARITY · x{c}', { c: nextCombo, g: result.clarityGain }),
           nextCombo >= 4 ? '#1C1C1C' : nextCombo === 3 ? '#1C1C1C' : '#0E7C55',
         );
         announce(
-          `${ACTION_META[action].shortLabel} confirmed. Plus ${result.clarityGain} percent clarity, combo x${nextCombo}.`,
+          tr('{a} confirmed. Plus {g} percent clarity, combo x{c}.', { a: tr(ACTION_META[action].shortLabel), g: result.clarityGain, c: nextCombo }),
         );
       }
     },
@@ -566,7 +570,7 @@ export function SwitchboardView() {
       setScreen('play');
       SoundFX.teleprinter();
       scrollDeskTop();
-      announce(`Link ${nextIdx + 1} of ${currentShift.cards.length} arrived on desk.`);
+      announce(tr('Link {n} of {t} arrived on desk.', { n: nextIdx + 1, t: currentShift.cards.length }));
       return;
     }
 
@@ -605,7 +609,7 @@ export function SwitchboardView() {
     burstParticles('#0E7C55', 38);
     scrollDeskTop();
     announce(
-      `Shift complete. Rank ${outcome.summary.rank}, ${outcome.summary.score} percent clarity, top ${outcome.summary.topPct} percent today.`,
+      tr('Shift complete. Rank {r}, {s} percent clarity, top {p} percent today.', { r: outcome.summary.rank, s: outcome.summary.score, p: outcome.summary.topPct }),
     );
   }, [
     cardIndex,
@@ -659,7 +663,7 @@ export function SwitchboardView() {
 
   const handleLockedNodeAttempt = useCallback(
     (nodeIdx: number) => {
-      showFloatingCue(`STAMP LINK ${nodeIdx} TO UNLOCK`, '#1C1C1C');
+      showFloatingCue(tr('STAMP LINK {n} TO UNLOCK', { n: nodeIdx }), '#1C1C1C');
     },
     [showFloatingCue],
   );
@@ -684,7 +688,7 @@ export function SwitchboardView() {
       setProfile((prev) => {
         const isCurrentlyActive = prev.activeBeats.includes(beatId);
         if (isCurrentlyActive && prev.activeBeats.length <= 1) {
-          showFloatingCue('KEEP AT LEAST 1 BEAT ACTIVE', '#1C1C1C');
+          showFloatingCue(tr('KEEP AT LEAST 1 BEAT ACTIVE'), '#1C1C1C');
           return prev;
         }
         const nextBeats = isCurrentlyActive

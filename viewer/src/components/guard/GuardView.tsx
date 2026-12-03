@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Vigie } from '../mascot/Vigie';
@@ -29,6 +30,7 @@ declare global {
 }
 
 export function GuardView({ onPlay, onExplore }: GuardProps) {
+  const tx = useT();
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -156,32 +158,30 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
       <div className="ld-page">
         <i className="ld-line" aria-hidden="true" />
         <section className="ld-hero gd-hero">
-          <span className="ld-stn">VIGIE GUARD</span>
+          <span className="ld-stn">{tx('VIGIE GUARD')}</span>
           <div className="ld-hero-copy">
-            <h1>How Vigie guard stops fake accounts from rewriting our map.</h1>
+            <h1>{tx('How Vigie guard stops fake accounts from rewriting our map.')}</h1>
             <p className="ld-lead">
-              Our AI traces where viral posts come from. When it isn’t sure, real people check the link in a quick daily
-              game. Vigie guard makes sure those people are real and different, so a crowd of fake accounts can’t vote a
-              rumour onto the map.
+              {tx('Our AI traces where viral posts come from. When it isn’t sure, real people check the link in a quick daily game. Vigie guard makes sure those people are real and different, so a crowd of fake accounts can’t vote a rumour onto the map.')}
             </p>
-            <p className="ld-lead">Scroll to watch one attack fail, step by step. It takes about 90 seconds; the accounts are simulated.</p>
+            <p className="ld-lead">{tx('Scroll to watch one attack fail, step by step. It takes about 90 seconds; the accounts are simulated.')}</p>
             <div className="ld-ctas">
               <button className="ld-btn primary" onClick={() => trackRef.current?.scrollIntoView({ behavior: 'smooth' })}>
-                Watch the attack <span aria-hidden="true">↓</span>
+                {tx('Watch the attack')} <span aria-hidden="true">↓</span>
               </button>
             </div>
           </div>
           <div className="ld-hero-side">
             <div className="ld-bubble">
-              Let’s try to break it.
+              {tx('Let’s try to break it.')}
               <br />
-              Scroll, I’ll narrate.
+              {tx('Scroll, I’ll narrate.')}
             </div>
             <div className="ld-hero-token">
               <Vigie mood="curious" size={170} idle />
             </div>
             <span className="ld-hero-stub" aria-hidden="true">
-              <span className="ld-hero-sign">THE DESK</span>
+              <span className="ld-hero-sign">{tx('THE DESK')}</span>
             </span>
           </div>
         </section>
@@ -192,12 +192,12 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
           {failed ? (
             <div className="gf-state">
               <Vigie mood="curious" size={72} />
-              <p>The film’s data didn’t load, so it isn’t shown. No figures are invented.</p>
+              <p>{tx('The film’s data didn’t load, so it isn’t shown. No figures are invented.')}</p>
             </div>
           ) : !data || !layout ? (
             <div className="gf-state">
               <Vigie mood="curious" size={72} idle />
-              <p>Loading the simulation…</p>
+              <p>{tx('Loading the simulation…')}</p>
             </div>
           ) : (
             <>
@@ -209,7 +209,7 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
               <i className="gf-bar" />
               {caption && (
                 <div className="gf-cap swap" key={`cap-${beat}`}>
-                  <span className="gf-step">{BEATS[beat].step}</span>
+                  <span className="gf-step">{tx(BEATS[beat].step)}</span>
                   <p>{caption}</p>
                 </div>
               )}
@@ -217,12 +217,12 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
                 <Vigie mood={active.mood} size={60} />
                 {active.line && (
                   <span className="gf-say swap" key={`say-${active.line}`}>
-                    {active.line}
+                    {tx(active.line)}
                   </span>
                 )}
               </div>
               <div className="gf-real" id="gs-real">
-                <b>Real data · AI atlas</b>
+                <b>{tx('Real data · AI atlas')}</b>
                 {realLabel(data)}
               </div>
               <div className="gf-num" id="gs-num">
@@ -231,11 +231,11 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
               </div>
               <div className="gf-end">
                 <div>
-                  <h2>{END_TITLE}</h2>
+                  <h2>{tx(END_TITLE)}</h2>
                   <p>{endFooter(data)}</p>
                 </div>
               </div>
-              <span className="gf-foot">Simulated accounts · seed {data.seed} · AI figures are real</span>
+              <span className="gf-foot">{tx('Simulated accounts · seed')} {data.seed} {tx('· AI figures are real')}</span>
             </>
           )}
         </div>
@@ -245,14 +245,14 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
         <section className="ld-section gd-end">
           <div className="ld-board">
             <Vigie mood="inviting" size={70} tone="light" />
-            <h2>Now take a shift yourself.</h2>
-            <p>Vigie guard sits behind every stamp in the game and every link on the map.</p>
+            <h2>{tx('Now take a shift yourself.')}</h2>
+            <p>{tx('Vigie guard sits behind every stamp in the game and every link on the map.')}</p>
             <div className="ld-board-ctas">
               <button className="ld-btn primary big" onClick={onPlay}>
-                Play today’s shift
+                {tx('Play today’s shift')}
               </button>
               <button className="ld-btn big" onClick={onExplore}>
-                Open the map <span aria-hidden="true">›</span>
+                {tx('Open the map')} <span aria-hidden="true">›</span>
               </button>
             </div>
           </div>

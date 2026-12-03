@@ -1,3 +1,4 @@
+import { currentLang } from '../i18n/i18n';
 import { CASE_ANNOTATIONS, type CaseAnnotation } from '../caseAnnotations';
 import type { CaseGraph, GraphNodeData } from '../types';
 
@@ -143,14 +144,15 @@ function elbowLength(ax: number, ay: number, bx: number, by: number): number {
 }
 
 export function formatGap(ms: number): string {
+  const fr = currentLang() === 'fr';
   const h = ms / 3_600_000;
   if (h < 1) return `${Math.max(1, Math.round(h * 60))} min`;
-  if (h < 48) return `${h.toFixed(1)} h`;
+  if (h < 48) return `${fr ? h.toFixed(1).replace('.', ',') : h.toFixed(1)} h`;
   const days = h / 24;
-  if (days < 60) return `${Math.round(days)} days`;
+  if (days < 60) return `${Math.round(days)} ${fr ? 'jours' : 'days'}`;
   const years = days / 365;
-  if (years < 1.5) return `${Math.round(days / 30)} months`;
-  return `${Math.round(years)} years`;
+  if (years < 1.5) return `${Math.round(days / 30)} ${fr ? 'mois' : 'months'}`;
+  return `${Math.round(years)} ${fr ? 'ans' : 'years'}`;
 }
 
 export function buildRoute(graph: CaseGraph): RouteModel {

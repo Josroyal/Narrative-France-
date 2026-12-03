@@ -1,3 +1,4 @@
+import { useT } from '../../i18n/i18n';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { AiVigieStatus } from '../../aifield/types';
 import type { LinkStatus } from '../../aifield/linkStatus';
@@ -40,6 +41,7 @@ const flow = (x: number) => `M ${x + 12} ${LINE_Y} L ${MERGE.x - 18} ${LINE_Y}`;
 type LinkVotes = { id: string; vigieStatus: AiVigieStatus; vigieRawVotes: number; vigieK: number };
 
 export function VolunteerCheck({ signal, status }: { signal: LinkVotes; status: LinkStatus }) {
+  const tx = useT();
   const mode = status === 'confirmed' ? 'agreed' : status === 'blocked' ? 'blocked' : 'open';
   const [run, setRun] = useState(0);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -54,7 +56,7 @@ export function VolunteerCheck({ signal, status }: { signal: LinkVotes; status: 
           <i />
         </span>
         <span>
-          <b>No volunteers have checked this yet.</b> A link is confirmed only when separate groups of people, who don’t know each other, agree.
+          <b>{tx('No volunteers have checked this yet.')}</b> {tx('A link is confirmed only when separate groups of people, who don’t know each other, agree.')}
         </span>
       </div>
     );
@@ -71,10 +73,10 @@ export function VolunteerCheck({ signal, status }: { signal: LinkVotes; status: 
     <div className={`vc vc-${mode} ${still ? 'still' : ''}`} key={`${signal.id}:${run}`}>
       <div className="vc-head">
         <b>{mode === 'agreed' ? 'How volunteers confirmed it' : 'Why this was blocked'}</b>
-        <span>Simulated volunteers</span>
+        <span>{tx('Simulated volunteers')}</span>
         {!still && (
           <button type="button" className="vc-replay" onClick={() => setRun((n) => n + 1)}>
-            Play again
+            {tx('Play again')}
           </button>
         )}
       </div>

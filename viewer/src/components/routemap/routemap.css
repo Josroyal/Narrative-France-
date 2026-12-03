@@ -178,3 +178,10 @@
 /* During a replay Vigie rides the axis; at rest it waits in its dock instead */
 .rm-vigie.resting { opacity: 0; visibility: hidden; }
 .rm-root { position: relative; }
+
+/* a translated post: the tag hangs on the card's top edge, the card keeps its size */
+.rm-card { overflow: visible; }
+.rm-card > .rm-thumb:first-of-type { border-radius: 6.5px 6.5px 0 0; }
+.rm-card > .rm-nh { border-radius: 6.5px 6.5px 0 0; }
+.rm-tl { position: absolute; z-index: 3; top: -11px; right: 8px; line-height: 0; pointer-events: none; }
+.rm-sh-text .tl-row { margin-top: 10px; }

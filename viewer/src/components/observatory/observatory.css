@@ -21,7 +21,6 @@
 .obs-list { grid-column: 1; grid-row: 2; min-height: 0; overflow-y: auto; padding: 8px 12px 24px 16px; border-right: 1px solid var(--rm-rule); }
 .obs-list-head { padding: 0 6px 10px; }
 .obs-list-head h2 { margin: 0; display: flex; align-items: center; gap: 6px; font: 700 24px/1.05 'Barlow Condensed', sans-serif; }
-.obs-flame { color: #E8590C; fill: #FFB347; }
 .obs-list ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .obs-topic { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 6px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; transition: background-color 150ms ease, transform 160ms var(--rm-ease); }
 .obs-topic:active { transform: scale(0.98); }
@@ -35,9 +34,6 @@
 .obs-topic-title { font-weight: 600; font-size: 14.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .obs-topic-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12.5px; color: var(--rm-mute); }
 .obs-topic.on .obs-topic-meta { color: #CFCFCA; }
-.obs-fire { display: inline-flex; align-items: center; gap: 0; color: #E8590C; }
-.obs-fire svg { fill: #FFB347; }
-.obs-topic.on .obs-fire { color: #FF8A3D; }
 .obs-cut { font: 700 11px/16px 'Barlow Condensed', sans-serif; font-style: normal; letter-spacing: .03em; padding: 0 5px; border-radius: 3px; background: var(--rm-cut); color: #fff; }
 
 /* right: the map, or one story */
@@ -84,3 +80,173 @@
 
 /* What Vigie found: its timeline scrolls up and down too, so the bottom row is never cut */
 .obs-case .aic-wrap { overflow-y: auto; }
+
+/* ── Observatory home: one question, one search, the hottest stories sliding by, the category line ── */
+.oh-root {
+  --ink: #1C1C1C; --rail: #F4F4F2; --mute: #5E5E5E; --rule: #DEDED9; --spread: #9C9C97; --bleu: #000091; --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  flex: 1; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; background: #fff; color: var(--ink); font-family: Barlow, system-ui, sans-serif;
+  scrollbar-width: thin; scrollbar-color: #CFCFCA transparent;
+}
+.oh-root ::selection { background: #FFE58A; color: var(--ink); }
+.oh-root button { font: inherit; color: inherit; }
+.oh-root :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* the first screen holds the question, search, hot strip and category line, spread over the window's
+   height; the chosen category's topics start just below it */
+.oh-inner { flex: 1 0 auto; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px 48px; }
+.oh-first { --gap: clamp(30px, 6.5vh, 76px); min-height: calc(100dvh - 56px); padding: clamp(16px, 3vh, 36px) 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--gap); }
+.oh-first > * { min-width: 0; }
+.oh-title { margin: 0; text-align: center; font: 700 clamp(40px, min(5.8vw, 8.6vh), 82px)/1 'Barlow Condensed', sans-serif; letter-spacing: -0.01em; text-wrap: balance; }
+
+/* the search */
+.oh-search { position: relative; z-index: 5; width: min(760px, 100%); margin: calc(var(--gap) * -0.45) auto 0; }
+.oh-search input {
+  width: 100%; height: 60px; padding: 0 24px 0 70px; border: 2px solid var(--ink); border-radius: 30px; background: #fff;
+  font: 400 19px Barlow, sans-serif; color: var(--ink); caret-color: var(--bleu);
+  box-shadow: 0 18px 40px -30px rgba(0,0,0,.45); transition: box-shadow 220ms var(--ease);
+}
+.oh-search input::placeholder { color: var(--mute); }
+.oh-search input:focus { outline: none; box-shadow: 0 22px 48px -26px rgba(0,0,0,.5); }
+.oh-search input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.oh-vigie { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); line-height: 0; pointer-events: none; }
+.oh-results { position: absolute; left: 0; right: 0; top: 70px; display: grid; gap: 2px; padding: 6px; background: #fff; border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 0 24px 48px -28px rgba(0,0,0,.45); transform-origin: 50% 0; animation: ohDrop 180ms var(--ease) backwards; }
+@keyframes ohDrop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+.oh-results button { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 10px 6px 6px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
+.oh-results button.on { background: var(--rail); }
+.oh-r-text { min-width: 0; display: grid; gap: 2px; }
+.oh-r-text b { font-weight: 600; font-size: 16px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oh-r-text small { font-size: 13px; color: var(--mute); }
+.oh-empty { margin: 0; padding: 12px; color: var(--mute); font-size: 15px; }
+
+/* pictures: the story's own image, or a quiet stand-in for samples */
+.oh-pic { display: grid; place-items: center; border-radius: 6px; overflow: hidden; background: var(--rail); color: var(--spread); }
+.oh-pic.sm { width: 52px; height: 52px; }
+.oh-pic.md { width: 64px; height: 64px; }
+.oh-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.oh-hot h2, .oh-topics h2 { margin: 0 0 12px; display: flex; align-items: center; gap: 8px; font: 700 22px/1 'Barlow Condensed', sans-serif; }
+.oh-fire { display: inline-flex; }
+
+/* hot right now: a slow, endless slide of post cards; pointing at it holds it */
+.oh-rail { overflow: hidden; margin: 0 -32px; padding: 6px 0 14px; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.oh-track { display: flex; width: max-content; will-change: transform; }
+.oh-card, .oh-topic {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center;
+  height: 98px; padding: 9px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; text-align: left;
+  box-shadow: 0 8px 20px -12px rgba(0,0,0,.25); transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.oh-card { flex: none; width: 320px; margin-right: 16px; cursor: pointer; }
+button.oh-topic { width: 100%; cursor: pointer; }
+.oh-card:active, button.oh-topic:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .oh-card:hover, button.oh-topic:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -16px rgba(0,0,0,.35); } }
+.oh-card-text { min-width: 0; display: grid; gap: 3px; justify-items: start; }
+.oh-card-title { font-weight: 600; font-size: 15px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.oh-card-meta { font-size: 12.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* browse by category: stations on one line; the chosen one is filled, its topics open below */
+.oh-line { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.oh-line::before { content: ''; position: absolute; top: 13px; left: 6.25%; right: 6.25%; height: 6px; border-radius: 3px; background: var(--ink); transform-origin: 0 50%; animation: ohDraw 900ms var(--ease) backwards; }
+@keyframes ohDraw { from { transform: scaleX(0); } }
+.oh-line li { position: relative; z-index: 1; display: flex; justify-content: center; }
+.oh-stop { display: grid; justify-items: center; gap: 7px; padding: 0 4px 4px; border: 0; background: none; cursor: pointer; animation: ohPop 460ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(300ms + var(--i) * 70ms); }
+@keyframes ohPop { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+.oh-station { width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 6px solid var(--ink); transition: transform 200ms var(--ease), background-color 200ms var(--ease), box-shadow 200ms var(--ease); }
+.oh-stop.on .oh-station { background: var(--ink); box-shadow: inset 0 0 0 4px #fff; transform: scale(1.12); }
+.oh-stop-sign { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 4px; font: 600 16px 'Barlow Condensed', sans-serif; letter-spacing: .03em; white-space: nowrap; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.oh-stop.on .oh-stop-sign { background: var(--ink); color: #fff; }
+.oh-stop small { font-size: 13px; color: var(--mute); }
+.oh-stop:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .oh-stop:not(.on):hover .oh-station { transform: scale(1.12); } .oh-stop:not(.on):hover .oh-stop-sign { background: var(--rail); } }
+
+/* the chosen category's topics, under the line */
+.oh-panel { padding-top: 24px; border-top: 1px solid var(--rule); scroll-margin-bottom: 24px; }
+.oh-sample-note { margin: 0 0 12px; font-size: 14px; color: var(--mute); }
+.oh-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 12px; }
+.oh-grid li { animation: ohRise 360ms var(--ease) backwards; animation-delay: calc(var(--i) * 40ms); }
+@keyframes ohRise { from { opacity: 0; transform: translateY(10px); } }
+.oh-topic.sample { border-color: var(--rule); box-shadow: none; }
+.oh-pic.placeholder { background: var(--rail); }
+
+@media (max-width: 900px) {
+  .oh-inner { padding: 0 16px 48px; }
+  .oh-search input { height: 54px; font-size: 17px; padding-left: 62px; }
+  .oh-results { top: 62px; }
+  .oh-rail { margin: 0 -16px; }
+  .oh-card { width: 270px; }
+  .oh-line-wrap { overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+  .oh-line { min-width: 760px; }
+  .oh-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oh-track { transform: none !important; flex-wrap: wrap; justify-content: center; width: auto; gap: 12px 0; }
+  .oh-track [aria-hidden="true"] { display: none; }
+  .oh-rail { -webkit-mask-image: none; mask-image: none; }
+  .oh-line::before, .oh-stop, .oh-results, .oh-grid li { animation: none; }
+  .oh-card, .oh-topic, .oh-station, .oh-stop-sign, .oh-search input { transition: none; }
+}
+
+/* the way back to the topics from inside the Observatory */
+.obs-home { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 0; border: 0; background: none; font: 700 15px 'Barlow Condensed', sans-serif !important; color: var(--rm-mute) !important; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .obs-home:hover { color: var(--rm-ink) !important; } }
+
+/* the Observatory's search results show each story's picture beside its title */
+.obs-tools .eco-results button { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; }
+.obs-tools .eco-sr-pic { grid-row: span 2; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; background: var(--rm-rail); }
+.obs-tools .eco-sr-pic:empty { visibility: hidden; }
+.obs-tools .eco-sr-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* the drawn flame sits on the text baseline */
+.fire-icon { display: inline-block; flex: none; vertical-align: -2px; }
+
+/* with a story open, the other topics step back but stay readable */
+.obs-root.has-open .obs-topic:not(.on) { opacity: .5; filter: grayscale(.7); transition: opacity 200ms var(--rm-ease), filter 200ms var(--rm-ease); }
+@media (hover: hover) and (pointer: fine) { .obs-root.has-open .obs-topic:not(.on):hover { opacity: 1; filter: none; } }
+.obs-root.has-open .obs-topic:not(.on):focus-visible { opacity: 1; filter: none; }
+
+/* folding the topics panel: its column closes, a button on the graph's edge brings it back */
+.obs-root { transition: grid-template-columns 320ms var(--rm-ease); }
+.obs-root.folded { grid-template-columns: 0 minmax(0, 1fr); }
+.obs-root.folded .obs-bar, .obs-root.folded .obs-list { visibility: hidden; overflow: hidden; padding-left: 0; padding-right: 0; border: 0; }
+.obs-bar { display: flex; flex-wrap: wrap; align-items: center; }
+.obs-bar .obs-tools { flex: 1 0 100%; }
+.obs-fold { margin: 0 0 8px auto; display: grid; place-items: center; width: 32px; height: 30px; padding: 0; border: 1px solid var(--rm-rule); border-radius: 6px; background: #fff; color: var(--rm-mute); cursor: pointer; transition: transform 160ms var(--rm-ease), color 150ms ease; }
+.obs-fold:active, .obs-unfold:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) { .obs-fold:hover { color: var(--rm-ink); border-color: var(--rm-ink); } .obs-unfold:hover { background: #000; } }
+.obs-unfold { position: absolute; left: 16px; top: 14px; z-index: 20; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: var(--rm-ink); color: #fff !important; cursor: pointer; box-shadow: 0 8px 18px -10px rgba(0,0,0,.45); animation: obsIn 220ms var(--rm-ease) backwards; }
+/* folded: the open button sits left of the title, so the title and toolbar make room for it */
+.obs-root.folded .obs-main .rm-root { padding-left: 64px; }
+@media (max-width: 900px) { .obs-fold, .obs-unfold { display: none; } }
+@media (prefers-reduced-motion: reduce) { .obs-root { transition: none; } .obs-unfold { animation: none; } }
+
+/* the heading flame stands a little taller than the text and sits on its baseline */
+.oh-hot-fire { margin: -6px 0 -2px; }
+
+/* the topic grid is ranked: the hottest topic is a 2 x 2 tile, the second a wide card beside it */
+.oh-grid .oh-rank-1 { grid-column: span 2; grid-row: span 2; }
+.oh-grid .oh-rank-2 { grid-column: span 2; }
+.oh-grid .oh-rank-1 > * { height: 100%; }
+.oh-pic.lg { width: 112px; height: 78px; }
+.oh-topic.oh-wide { grid-template-columns: 112px minmax(0, 1fr); }
+.oh-feature-top { display: flex; align-items: center; gap: 8px; min-height: 18px; }
+.oh-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 4px; background: var(--ink); color: #fff; font: 600 12.5px "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.oh-tag.cut { background: #D7261E; }
+.oh-topic.oh-feature { height: 100%; min-height: 208px; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; padding: 10px 16px 10px 10px; align-items: stretch; }
+.oh-feature-pic { display: grid; place-items: center; min-height: 0; border-radius: 6px; overflow: hidden; background: var(--rail); color: var(--spread); }
+.oh-feature-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.oh-feature-text { min-width: 0; display: grid; align-content: center; gap: 8px; }
+.oh-feature-title { font: 700 clamp(20px, 1.9vw, 25px)/1.05 "Barlow Condensed", sans-serif; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.oh-feature-note { font-size: 13.5px; line-height: 1.4; color: #333; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 6px 10px; border-radius: 6px; background: #EEF6F2; }
+.oh-feature-note b { color: #0E7C55; font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; margin-right: 4px; }
+.oh-figures { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--mute); }
+.oh-figures b { display: block; font: 700 20px/1 "Barlow Condensed", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .oh-grid { grid-template-columns: minmax(0, 1fr); }
+  .oh-grid .oh-rank-1, .oh-grid .oh-rank-2 { grid-column: auto; }
+  .oh-topic.oh-feature { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .oh-grid .oh-rank-1 > * { height: auto; }
+  .oh-feature-pic { min-height: 150px; }
+}
+
+/* narrow cards: an empty flame row takes no space, and the figures stay on one line */
+.oh-feature-top:empty { display: none; }
+.oh-topic .oh-card-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.oh-card-text { overflow: hidden; }

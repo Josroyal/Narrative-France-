@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ACTION_META,
+  bullseyeFor,
   normalizeWord,
   STAMP_ACTION_ORDER,
   tokenizePostText,
@@ -16,6 +17,7 @@ import type {
 } from '../../switchboard/types';
 import { PixelIcon, PixelText } from './PixelIcon';
 import { PixelVigie, type VigieReaction } from './PixelVigie';
+import { useLang, useT } from '../../i18n/i18n';
 
 export interface SignalDeskProps {
   shift: ShiftData;
@@ -143,6 +145,7 @@ function PixelTearEdgeSvg() {
 
 /** Sleek Mini 8-Bit Pixel Shredder Teeth Bar for UNRELATED Noise Cut */
 function PixelShredderBar({ shredding }: { shredding: boolean }) {
+  const tx = useT();
   const toothPositions = Array.from({ length: 24 }, (_, i) => i * 16);
   return (
     <div className="pixel-shredder-bar px-2.5 py-1.5" aria-hidden="true">
@@ -183,7 +186,7 @@ function PixelShredderBar({ shredding }: { shredding: boolean }) {
               }`}
           />
           <span className="font-arcade text-[7px] text-[#55534D] tracking-wider">
-            <PixelText text={shredding ? 'SHREDDING NOISE...' : '✂ NOISE SHREDDER ARMED'} />
+            <PixelText text={tx(shredding ? 'SHREDDING NOISE...' : '✂ NOISE SHREDDER ARMED')} />
           </span>
         </div>
         <span className="font-arcade text-[6px] text-[#6B6862]">VIGIE-CUT 8B</span>
@@ -242,6 +245,8 @@ export function SignalDesk({
   onStampImpact,
   onHoverActionChange,
 }: SignalDeskProps) {
+  const tx = useT();
+  const { lang } = useLang();
   const reducedMotion = usePrefersReducedMotion();
   const [highlightMode, setHighlightMode] = useState(false);
   const [hoveredAction, setHoveredAction] = useState<StampAction | null>(null);
@@ -256,14 +261,18 @@ export function SignalDesk({
   const onHoverActionChangeRef = useRef(onHoverActionChange);
   onHoverActionChangeRef.current = onHoverActionChange;
 
+  // posts are shown (and their words picked) in the reader's language
+  const postAText = tx(card.postA.text);
+  const postBText = tx(card.postB.text);
+  const bullseyeWords = useMemo(() => bullseyeFor(card), [card, lang]); // lang picks the list
   const tokens = useMemo(
-    () => tokenizePostText(card.postB.text, card.bullseyeWords),
-    [card.postB.text, card.bullseyeWords],
+    () => tokenizePostText(postBText, bullseyeWords),
+    [postBText, bullseyeWords],
   );
 
   // Post 1 tokens + word sets for live visual diff during TWISTED_IT highlight mode
   const postATokens = useMemo(() => {
-    return card.postA.text
+    return postAText
       .split(/\s+/)
       .filter(Boolean)
       .map((raw, index) => ({
@@ -271,7 +280,7 @@ export function SignalDesk({
         raw,
         normalized: normalizeWord(raw),
       }));
-  }, [card.postA.text]);
+  }, [postAText]);
 
   const postANormalizedSet = useMemo(() => {
     return new Set(postATokens.map((t) => t.normalized).filter((w) => w.length > 0));
@@ -474,27 +483,27 @@ export function SignalDesk({
   let vigieSay: string;
   if (result) {
     vigieReaction = [STAMP_MOVE[result.action]];
-    vigieSay = STAMP_LINE[result.action];
-    if (result.hitBullseye) vigieSay = "Bull's-eye! Most players marked that word too.";
+    vigieSay = tx(STAMP_LINE[result.action]);
+    if (result.hitBullseye) vigieSay = tx('Bull’s-eye! Most players marked that word too.');
     if (result.blewFuse) {
       vigieReaction.push('shrug');
-      vigieSay = 'Most players saw it differently. Still one vote.';
+      vigieSay = tx('Most players saw it differently. Still one vote.');
     } else if (result.comboAfter >= 2) {
       vigieReaction.push('cheer');
-      vigieSay = `Combo ×${result.comboAfter}! ${vigieSay}`;
+      vigieSay = tx('Combo ×{c}! {s}', { c: result.comboAfter, s: vigieSay });
     }
   } else if (highlightMode) {
     vigieReaction = ['focus'];
-    vigieSay = 'Tap the words that changed.';
+    vigieSay = tx('Tap the words that changed.');
   } else if (hoveredAction) {
     vigieReaction = ['peek'];
-    vigieSay = PEEK_LINE[hoveredAction];
+    vigieSay = tx(PEEK_LINE[hoveredAction]);
   } else if (vigieIdle > 0) {
     vigieReaction = ['look'];
-    vigieSay = vigieIdle % 2 ? 'Take your time, operator.' : 'Read both posts, then pick a stamp.';
+    vigieSay = tx(vigieIdle % 2 ? 'Take your time, operator.' : 'Read both posts, then pick a stamp.');
   } else {
     vigieReaction = ['wave'];
-    vigieSay = cardIndex === 0 ? 'Two posts just landed. What happened between them?' : 'Next pair coming in.';
+    vigieSay = tx(cardIndex === 0 ? 'Two posts just landed. What happened between them?' : 'Next pair coming in.');
   }
 
   const isFinalLink = cardIndex >= shift.cards.length - 1;
@@ -558,10 +567,10 @@ export function SignalDesk({
         <div className="shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <span className="font-arcade text-[9px] sm:text-[10px] text-[#1C1C1C]">
-              LINK {cardIndex + 1} OF {shift.cards.length} · CASE #{shift.caseNum}
+              {tx('LINK {n} OF {t} · CASE #{c}', { n: cardIndex + 1, t: shift.cards.length, c: shift.caseNum })}
             </span>
             <span className="font-pixel text-xs sm:text-sm text-[#55534D] font-semibold">
-              {highlightMode
+              {tx(highlightMode
                 ? 'Tap 1–3 twisted words in Post 2 · Esc to cancel'
                 : result
                   ? isWidescreen
@@ -569,12 +578,12 @@ export function SignalDesk({
                       ? 'Pinned live → Press Enter for shift debrief'
                       : 'Pinned live → Press Enter for next link'
                     : 'Stamp logged · Press Enter to pin'
-                  : 'Hover or press 1–4 to preview & stamp'}
+                  : 'Hover or press 1–4 to preview & stamp')}
             </span>
           </div>
           <div
             className="printer-slot printer-slot-compact mb-2 flex items-center justify-end pr-2.5"
-            title="Teleprinter Paper Feed"
+            title={tx('Teleprinter Paper Feed')}
             aria-hidden="true"
           >
             <span
@@ -595,26 +604,26 @@ export function SignalDesk({
         >
           {/* PAPER CLIPPING 1 (EARLIER POST — emerges straight from teleprinter slot) */}
           <section
-            aria-label="Post 1, earlier post"
+            aria-label={tx('Post 1, earlier post')}
             className={`paper-slip p-3.5 sm:p-4 flex-1 flex flex-col justify-center min-h-[112px] ${slipExitClass || 'animate-teleprinter-in'
               }`}
           >
             <div className="flex items-center justify-between gap-2 mb-2 border-b-2 border-dashed border-[#E9E6DC] pb-1.5">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-arcade text-[7px] sm:text-[8px] uppercase bg-[#1C1C1C] text-[#F7F6F1] px-2 py-0.5 rounded border border-[#1C1C1C] shrink-0">
-                  1 · EARLIER POST
+                  {tx('1 · EARLIER POST')}
                 </span>
                 <span className="text-sm sm:text-base leading-none shrink-0" aria-hidden="true">
                   <PixelText text={card.postA.icon} />
                 </span>
                 <span className="font-pixel text-sm sm:text-base font-bold text-[#1C1C1C] truncate">
-                  {card.postA.source}
+                  {tx(card.postA.source)}
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 {highlightMode && (
                   <span className="font-arcade text-[6px] sm:text-[7px] bg-[#EFEBE0] text-[#1C1C1C] px-1.5 py-0.5 rounded border border-[#1C1C1C]">
-                    DIFF ACTIVE
+                    {tx('DIFF ACTIVE')}
                   </span>
                 )}
                 <time className="font-pixel text-xs sm:text-sm font-bold text-[#6B6862]">
@@ -635,7 +644,7 @@ export function SignalDesk({
                     </Fragment>
                   );
                 })
-                : card.postA.text}
+                : postAText}
             </p>
           </section>
 
@@ -820,7 +829,7 @@ export function SignalDesk({
             >
               <div className={`flex-1 flex flex-col min-h-0 ${slipExitClass || 'animate-teleprinter-in-delayed'}`}>
                 <section
-                  aria-label="Post 2, later post"
+                  aria-label={tx('Post 2, later post')}
                   className={`paper-slip p-3.5 sm:p-4 flex-1 flex flex-col justify-center min-h-[112px] ${isCut && exitingMode !== 'shred' ? 'snipped-away' : ''
                     } ${exitingMode !== 'none' ? '!transition-none' : ''} ${post2PreviewClass} ${highlightMode ? 'markup-active' : ''
                     }`}
@@ -838,13 +847,13 @@ export function SignalDesk({
                         className={`font-arcade text-[7px] sm:text-[8px] uppercase px-2 py-1 rounded border border-[#1C1C1C] shrink-0 ${highlightMode ? 'bg-[#E1000F] text-[#F7F6F1]' : 'bg-[#FFFFFF] text-[#1C1C1C]'
                           }`}
                       >
-                        {highlightMode ? '2 · RED-PEN MARK' : '2 · LATER POST'}
+                        {tx(highlightMode ? '2 · RED-PEN MARK' : '2 · LATER POST')}
                       </span>
                       <span className="text-base leading-none shrink-0" aria-hidden="true">
                         <PixelText text={card.postB.icon} />
                       </span>
                       <span className="font-pixel text-sm sm:text-base font-bold text-[#1C1C1C] truncate">
-                        {card.postB.source}
+                        {tx(card.postB.source)}
                       </span>
                     </div>
                     <time className="font-pixel text-sm font-bold text-[#6B6862] shrink-0">
@@ -857,7 +866,7 @@ export function SignalDesk({
                     <>
                       <div
                         role="group"
-                        aria-label="Tap 1 to 3 twisted words directly in Post 2"
+                        aria-label={tx('Tap 1 to 3 twisted words directly in Post 2')}
                         className="font-pixel text-[17px] sm:text-[19px] text-[#1C1C1C] font-medium leading-[1.6] pr-2"
                       >
                         {tokens.map((tok, i) => {
@@ -893,10 +902,10 @@ export function SignalDesk({
                             }}
                             className="mech-key bg-[#2F2F2F] text-[#F7F6F1] font-pixel font-bold text-xs sm:text-sm px-3 py-1.5"
                           >
-                            ← BACK [ESC]
+                            {tx('← BACK [ESC]')}
                           </button>
                           <span className="font-arcade text-[9px] bg-[#FCE4E5] text-[#E1000F] px-2 py-1 rounded border border-[#E1000F]">
-                            {selectedTokenIndices.length} / 3 MARKED
+                            {tx('{n} / 3 MARKED', { n: selectedTokenIndices.length })}
                           </span>
                         </div>
                         <button
@@ -905,7 +914,7 @@ export function SignalDesk({
                           onClick={handleLockHighlight}
                           className="mech-key bg-[#E1000F] text-[#F7F6F1] font-arcade text-[10px] px-4 py-2"
                         >
-                          LOCK STAMP ▶
+                          {tx('LOCK STAMP ▶')}
                         </button>
                       </div>
                     </>
@@ -943,7 +952,7 @@ export function SignalDesk({
                     </p>
                   ) : (
                     <p className="font-pixel text-[17px] sm:text-[19px] text-[#1C1C1C] font-medium leading-[1.45] pr-4">
-                      {card.postB.text}
+                      {postBText}
                     </p>
                   )}
 
@@ -964,7 +973,7 @@ export function SignalDesk({
                   {/* Chunky Inked Rubber Stamp (stays visibly stuck on Paper Slip 2 through toss/shred!) */}
                   {showStampMark && resultMeta && (
                     <div className="rubber-stamp" style={{ color: deskInk.color }}>
-                      {resultMeta.stamp}
+                      {tx(resultMeta.stamp)}
                     </div>
                   )}
                 </section>
@@ -986,15 +995,15 @@ export function SignalDesk({
     {/* 4 CHUNKY 3D MECHANICAL ACTION KEYCAPS INSIDE RECESSED KEYPAD TRAY (ZERO True/False Buttons) */}
     {!result && !highlightMode && (
       <section
-        aria-label="Relationship stamp actions"
+        aria-label={tx('Relationship stamp actions')}
         className="crt-well p-3 border-2 border-[#C9C4B8]"
       >
         <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
           <span className="font-arcade text-[7.5px] text-[#1C1C1C] tracking-wider">
-            STAMP CONSOLE · CHOOSE RELATIONSHIP
+            {tx('STAMP CONSOLE · CHOOSE RELATIONSHIP')}
           </span>
           <span className="font-arcade text-[7px] text-[#6B6862]">
-            NO TRUE / FALSE
+            {tx('NO TRUE / FALSE')}
           </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1024,14 +1033,14 @@ export function SignalDesk({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-arcade text-[9.5px] xl:text-[10.5px] leading-snug uppercase">
-                      {meta.shortLabel}
+                      {tx(meta.shortLabel)}
                     </span>
                     <kbd className="pixel-kbd shrink-0">{meta.shortcutKey}</kbd>
                   </div>
                   <div
                     className={`font-pixel text-xs xl:text-[13px] ${style.descColor} leading-tight mt-0.5`}
                   >
-                    {meta.description}
+                    {tx(meta.description)}
                   </div>
                 </div>
               </button>
@@ -1044,7 +1053,7 @@ export function SignalDesk({
     {/* IN-PLACE FEEDBACK DRAWER */}
     {result && (
       <section
-        aria-label="Stamp verification feedback"
+        aria-label={tx('Stamp verification feedback')}
         className={`crt-well p-3 border-2 border-[#C9C4B8] animate-teleprinter-in ${
           bullseyeFlash ? 'border-[#1C1C1C]' : ''
         }`}
@@ -1056,18 +1065,18 @@ export function SignalDesk({
                   style={{ color: result.isMatch ? '#0E7C55' : '#E1000F' }}
                 >
                   {result.isMatch
-                    ? `+${result.clarityGain}% CLARITY`
-                    : `+${result.clarityGain}% · OUT OF SYNC`}
+                    ? tx('+{g}% CLARITY', { g: result.clarityGain })
+                    : tx('+{g}% · OUT OF SYNC', { g: result.clarityGain })}
                 </span>
                 <span className="font-arcade text-[9px] bg-[#1C1C1C] text-[#F7F6F1] px-2 py-1 rounded border border-[#1C1C1C]">
-                  x{result.comboAfter} COMBO
+                  {tx('x{c} COMBO', { c: result.comboAfter })}
                 </span>
               </div>
 
               {result.hitBullseye && (
                 <span className="inline-flex items-center gap-1.5 font-arcade text-[9px] bg-[#1C1C1C] text-[#F7F6F1] px-2.5 py-1 rounded border-2 border-[#1C1C1C] shadow-[2px_2px_0_#1C1C1C]">
                   <PixelCrosshairSvg className="bullseye-crosshair" />
-                  <span>+5% BULL&apos;S-EYE!</span>
+                  <span>{tx('+5% BULL’S-EYE!')}</span>
                 </span>
               )}
             </div>
@@ -1077,19 +1086,19 @@ export function SignalDesk({
                 role="alert"
                 className="mb-2.5 p-2.5 rounded bg-[#FCE4E5] border-2 border-[#E1000F] font-pixel text-sm text-[#A8000B]"
               >
-                <PixelIcon g="⚡" /> <strong>OUT OF STEP · -1 FUSE</strong> — Most simulated players stamped this link{' '}
-                <strong className="text-[#1C1C1C]">{ACTION_META[card.idealAction].shortLabel}</strong>.
-                Your stamp still counts as one vote; combo reset.
+                <PixelIcon g="⚡" /> <strong>{tx('OUT OF STEP · -1 FUSE')}</strong> — {tx('Most simulated players stamped this link')}{' '}
+                <strong className="text-[#1C1C1C]">{tx(ACTION_META[card.idealAction].shortLabel)}</strong>.{' '}
+                {tx('Your stamp still counts as one vote; combo reset.')}
               </div>
             )}
 
-            {card.bullseyeWords.length > 0 && (
+            {bullseyeWords.length > 0 && (
               <div className="mb-2.5 crt-well p-2.5 border-l-4 border-l-[#E1000F]">
                 <div className="font-pixel text-xs sm:text-sm font-bold text-[#A8000B] mb-1.5">
-                  <PixelIcon g="🖍" /> Words most players marked as twisted (simulated):
+                  <PixelIcon g="🖍" /> {tx('Words most players marked as twisted (simulated):')}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {card.bullseyeWords.map((word) => {
+                  {bullseyeWords.map((word) => {
                     const cleanWord = normalizeWord(word);
                     const playerHit = result.highlightedWords.some(
                       (hw) => normalizeWord(hw) === cleanWord,
@@ -1117,7 +1126,7 @@ export function SignalDesk({
               {/* Crowd Pulse */}
               <div className="crt-well p-3">
                 <div className="font-arcade text-[8px] uppercase tracking-wider text-[#55534D] mb-2">
-                  CROWD PULSE
+                  {tx('CROWD PULSE')}
                 </div>
                 <div className="space-y-1.5">
                   {sortedPulse.map(([actionKey, pct]) => {
@@ -1128,8 +1137,8 @@ export function SignalDesk({
                       <div key={actionKey}>
                         <div className="flex justify-between font-pixel text-xs sm:text-sm font-bold mb-0.5">
                           <span className={isMine ? 'text-[#1C1C1C]' : 'text-[#55534D]'}>
-                            <PixelText text={m.emoji} /> {m.shortLabel}
-                            {isMine ? ' (YOU)' : ''}
+                            <PixelText text={m.emoji} /> {tx(m.shortLabel)}
+                            {isMine ? tx(' (YOU)') : ''}
                           </span>
                           <span className={isMine ? 'text-[#1C1C1C]' : 'text-[#55534D]'}>
                             {pct}%
@@ -1158,9 +1167,9 @@ export function SignalDesk({
               <span>
                 {isWidescreen
                   ? isFinalLink
-                    ? 'FINISH SHIFT · VIEW DEBRIEF ▶'
-                    : `NEXT LINK (${cardIndex + 2} OF ${shift.cards.length}) ▶`
-                  : 'PIN TO CASE BOARD ▶'}
+                    ? tx('FINISH SHIFT · VIEW DEBRIEF ▶')
+                    : tx('NEXT LINK ({n} OF {t}) ▶', { n: cardIndex + 2, t: shift.cards.length })
+                  : tx('PIN TO CASE BOARD ▶')}
               </span>
             </button>
           </section>
