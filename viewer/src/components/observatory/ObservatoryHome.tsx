@@ -335,7 +335,6 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
                           <span className="oh-feature-top">
                             <Fire rank={0} size={22} />
                             <span className="oh-tag">{tr('Most seen')}</span>
-                            {c.cutFrom && <span className="oh-tag cut">Context cut</span>}
                           </span>
                           <span className="oh-feature-title">
                             <Title text={c.title} />
@@ -368,7 +367,6 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
                         <span className="oh-card-text">
                           <span className="oh-feature-top">
                             <Fire rank={i} size={i === 1 ? 18 : 15} />
-                            {i === 1 && c.cutFrom && <span className="oh-tag cut">Context cut</span>}
                           </span>
                           <span className="oh-card-title">
                             <Title text={c.title} />

@@ -460,13 +460,8 @@
 }
 
 .aic-lane-sign {
-  font: 700 16.5px 'Barlow Condensed', sans-serif;
+  font: 700 13.5px 'Barlow Condensed', sans-serif;
   fill: #FFFFFF;
-  letter-spacing: 0.03em;
-}
-
-.aic-lane-sign.sm {
-  font-size: 16.5px;
   letter-spacing: 0.02em;
 }
 
@@ -810,6 +805,14 @@
 .aic-press-thumb {
   height: 60px;
   border-radius: 4px;
+}
+
+/* a source post's text stays at four lines, so a long (or translated) post never grows past the top of the tree */
+.aic-src-copy {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
 }
 
 .aic-press-hl {

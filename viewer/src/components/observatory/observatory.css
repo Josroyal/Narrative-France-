@@ -34,7 +34,6 @@
 .obs-topic-title { font-weight: 600; font-size: 14.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .obs-topic-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12.5px; color: var(--rm-mute); }
 .obs-topic.on .obs-topic-meta { color: #CFCFCA; }
-.obs-cut { font: 700 11px/16px 'Barlow Condensed', sans-serif; font-style: normal; letter-spacing: .03em; padding: 0 5px; border-radius: 3px; background: var(--rm-cut); color: #fff; }
 
 /* right: the map, or one story */
 .obs-main { grid-column: 2; grid-row: 1 / -1; position: relative; min-width: 0; min-height: 0; display: flex; }
@@ -84,6 +83,17 @@
 
 /* What Vigie found: title, reading switch and Vigie sit exactly where the Verified route has them */
 .obs-case .aic-root { padding-top: 14px; }
+/* the legend: a vertical key pinned in the tree's top-right corner, just inside the scrollbar, as on the Verified route */
+.aic-legend-corner { position: absolute; top: 14px; right: 26px; z-index: 20; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 9px 12px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--aic-rule); border-radius: 8px; pointer-events: none; }
+.aic-legend-corner.left { right: auto; left: 12px; }
+.aic-legend-corner .aic-legend-item { gap: 6px; font: 400 12.5px/1.2 Barlow, system-ui, sans-serif; }
+.aic-legend-corner .aic-k-line { width: 22px; }
+/* "Enter a new source": the home search's pill, at the height of the reading switch (does nothing yet) */
+.aic-source-search { position: relative; display: flex; align-items: center; flex: 1 1 110px; min-width: 110px; max-width: 320px; margin: 0; }
+.aic-source-search svg { position: absolute; left: 10px; color: var(--aic-mute); pointer-events: none; }
+.aic-source-search input { width: 100%; height: 38px; padding: 0 6px 0 29px; border: 2px solid var(--aic-ink); border-radius: 19px; background: #fff; font: 400 13px Barlow, sans-serif; color: var(--aic-ink); text-overflow: ellipsis; }
+.aic-source-search input::placeholder { color: var(--aic-mute); }
+.aic-source-search input:focus { outline: none; box-shadow: 0 0 0 3px rgba(0, 0, 145, 0.15); }
 /* the map icon button is the Verified route's own, so it needs that view's colours */
 .aic-root { --rm-ink: #1C1C1C; --rm-rule: #DEDED9; --rm-rail: #F4F4F2; --rm-ease: cubic-bezier(0.23, 1, 0.32, 1); }
 .obs-case .aic-head h1 { font-size: 30px; }
@@ -239,7 +249,6 @@ button.oh-topic { width: 100%; cursor: pointer; }
 .oh-topic.oh-wide { grid-template-columns: 112px minmax(0, 1fr); }
 .oh-feature-top { display: flex; align-items: center; gap: 8px; min-height: 18px; }
 .oh-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 4px; background: var(--ink); color: #fff; font: 600 12.5px "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-.oh-tag.cut { background: #D7261E; }
 .oh-topic.oh-feature { height: 100%; min-height: 208px; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; padding: 10px 16px 10px 10px; align-items: stretch; }
 .oh-feature-pic { display: grid; place-items: center; min-height: 0; border-radius: 6px; overflow: hidden; background: var(--rail); color: var(--spread); }
 .oh-feature-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }

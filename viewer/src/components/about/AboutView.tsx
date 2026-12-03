@@ -41,10 +41,6 @@ const QA: { q: string; a: string }[] = [
     a: 'With Vigie guard: votes that arrive through one invite chain count once, so a coordinated group cannot outvote independent volunteers. In this demo the volunteers are simulated.',
   },
   {
-    q: 'Which AI does it use?',
-    a: 'Open-weight models served by Albert, the French State’s AI platform: bge-m3 embeddings compare what two posts mean, and language models label each link.',
-  },
-  {
     q: 'Where does the data come from?',
     a: 'From 15 real stories, each ending in a Community Note: 12 on French politics and 3 on global tech, in English. Public posts on X and Telegram and articles from news sites. Small accounts are shown as aliases.',
   },
@@ -75,7 +71,7 @@ export function AboutView({ onPlay, onExplore }: Props) {
           <h1>{tx('Seven students, one network of vigilant citizens.')}</h1>
           <p>
             {tx(
-              'We are master’s students from École Polytechnique and HEC Paris. Narrative Observatory France is our project for the Disinformation & Democratic Sovereignty Hackathon, held at the initiative of the French Presidency.'
+              'We are master’s students from École Polytechnique, ENSAE, and HEC Paris. Narrative Observatory France is our project for the Disinformation & Democratic Sovereignty Hackathon, held at the initiative of the French Presidency.'
             )}
           </p>
         </div>
@@ -153,7 +149,7 @@ export function AboutView({ onPlay, onExplore }: Props) {
                 'We chose it because we believe a responsibly built AI can help citizens detect information manipulation together. It brings together our interests in AI ethics and public policy.'
               )}
             </p>
-            <p className="ab-ticket-meta">{tx('Adopt AI Artefact Hackathon · Disinformation & Democratic Sovereignty · next stop, the Grand Palais')}</p>
+            <p className="ab-ticket-meta">{tx('Adopt AI Artefact Hackathon · Disinformation & Democratic Sovereignty · Grand Palais, Paris')}</p>
           </div>
         </div>
       </section>
