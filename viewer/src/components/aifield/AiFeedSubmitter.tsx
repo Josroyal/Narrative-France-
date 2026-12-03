@@ -1633,7 +1633,7 @@ export function AiFeedSubmitter({
         {/* Slim Unclipped Footer */}
         <footer className="fs-foot">
           <span className="fs-foot-dest">
-            {step === 1 ? 'Simulated locally on the 11-story atlas' : destSummary}
+            {step === 1 ? 'Simulated locally on the 15-story atlas' : destSummary}
           </span>
           <div className="fs-foot-actions">
             {step === 1 ? (

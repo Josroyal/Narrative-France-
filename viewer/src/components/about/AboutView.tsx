@@ -46,7 +46,7 @@ const QA: { q: string; a: string }[] = [
   },
   {
     q: 'Where does the data come from?',
-    a: 'From 11 real French stories, each ending in a Community Note: public posts on X and Telegram and articles from news sites. Small accounts are shown as aliases.',
+    a: 'From 15 real stories, each ending in a Community Note: 12 on French politics and 3 on global tech, in English. Public posts on X and Telegram and articles from news sites. Small accounts are shown as aliases.',
   },
   {
     q: 'What makes the network durable?',
