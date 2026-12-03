@@ -460,13 +460,8 @@
 }
 
 .aic-lane-sign {
-  font: 700 16.5px 'Barlow Condensed', sans-serif;
+  font: 700 13.5px 'Barlow Condensed', sans-serif;
   fill: #FFFFFF;
-  letter-spacing: 0.03em;
-}
-
-.aic-lane-sign.sm {
-  font-size: 16.5px;
   letter-spacing: 0.02em;
 }
 

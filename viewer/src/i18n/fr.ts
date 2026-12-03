@@ -578,7 +578,7 @@ export const FR: Record<string, string> = {
   'Same topic': 'Même sujet',
   'Not checked by a person yet': 'Pas encore vérifié par une personne',
   'MATCHED BY MEANING, NOT TIME ORDER': 'RAPPROCHÉS PAR LE SENS, PAS PAR L’ORDRE CHRONOLOGIQUE',
-  'PRESS & DOCS': 'PRESSE ET DOCUMENTS',
+  'PRESS & DOCS': 'PRESSE & DOCS',
   'VIGIE’S LINKS': 'LIENS DE VIGIE',
   'X / POSTS': 'X / POSTS',
   'Inspect Community Note benchmark': 'Examiner la référence Note de la communauté',

@@ -1673,21 +1673,21 @@ export function AiCaseView({
 
                 {/* Top Track Rail & Line Sign */}
                 <line x1={90} y1={model.topLaneY} x2={model.width - 10} y2={model.topLaneY} stroke="#ECECE8" strokeWidth={2.5} />
-                <rect x={4} y={model.topLaneY - 12} width={82} height={24} rx={4} fill="#1C1C1C" />
-                <text x={45} y={model.topLaneY + 5} textAnchor="middle" className="aic-lane-sign sm">
-                  PRESS &amp; DOCS
+                <rect x={4} y={model.topLaneY - 12} width={88} height={24} rx={4} fill="#1C1C1C" />
+                <text x={48} y={model.topLaneY + 5} textAnchor="middle" className="aic-lane-sign">
+                  {tx('PRESS & DOCS')}
                 </text>
 
                 {/* Middle AI Field Line Sign */}
-                <rect x={4} y={model.bridgeMidY - 12} width={82} height={24} rx={4} fill="#1C1C1C" />
-                <text x={45} y={model.bridgeMidY + 5} textAnchor="middle" className="aic-lane-sign">
+                <rect x={4} y={model.bridgeMidY - 12} width={88} height={24} rx={4} fill="#1C1C1C" />
+                <text x={48} y={model.bridgeMidY + 5} textAnchor="middle" className="aic-lane-sign">
                   {tx('VIGIE’S LINKS')}
                 </text>
 
                 {/* Bottom Track Rail & Line Sign */}
                 <line x1={90} y1={model.botLaneY} x2={model.width - 10} y2={model.botLaneY} stroke="#ECECE8" strokeWidth={2.5} />
-                <rect x={4} y={model.botLaneY - 12} width={82} height={24} rx={4} fill="#1C1C1C" />
-                <text x={45} y={model.botLaneY + 5} textAnchor="middle" className="aic-lane-sign">
+                <rect x={4} y={model.botLaneY - 12} width={88} height={24} rx={4} fill="#1C1C1C" />
+                <text x={48} y={model.botLaneY + 5} textAnchor="middle" className="aic-lane-sign">
                   {tx('X / POSTS')}
                 </text>
 
