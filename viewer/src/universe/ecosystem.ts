@@ -73,6 +73,7 @@ export interface EcoTransferArc {
 export interface EcoCase extends EcoCaseRaw {
   file: string;
   title: string;
+  category: 'politics' | 'tech';
   image: string | null;
   route: RouteModel;
   hero: boolean;
@@ -207,6 +208,7 @@ export function buildEcosystem(file: EcosystemFile, graphs: { file: string; grap
         ...c,
         file: f,
         title: graph.case.title,
+        category: c.id.startsWith('tech-') ? ('tech' as const) : ('politics' as const),
         image: seed?.image ?? graph.nodes.find((n) => n.image && n.kind === 'post')?.image ?? graph.nodes.find((n) => n.image)?.image ?? null,
         route,
         hero: c.id === HERO_CASE_ID,
@@ -281,9 +283,10 @@ export function buildEcosystem(file: EcosystemFile, graphs: { file: string; grap
     n.cases.forEach((cid) => sharedByCase.set(cid, (sharedByCase.get(cid) ?? 0) + 1));
   });
 
+  const caseNum = (id: string) => (id.startsWith('tech-') ? `T${Number(id.slice(5))}` : id.replace('fr-', ''));
   const raceRows: EcoRaceRow[] = cases.map((c) => ({
     id: c.id,
-    num: c.id.replace('fr-', ''),
+    num: caseNum(c.id),
     file: c.file,
     title: c.title,
     image: c.image,
@@ -372,10 +375,11 @@ function findingsFor(nodes: EcoNode[], cases: EcoCase[], meta: EcosystemFile['me
   }
   const loud = nodes.filter((n) => n.noted && n.public && n.followers).sort((a, b) => (b.followers ?? 0) - (a.followers ?? 0))[0];
   if (loud) {
+    const loudNum = loud.home.startsWith('tech-') ? `T${Number(loud.home.slice(5))}` : loud.home.replace('fr-', '');
     out.push({
       id: 'reach',
       figure: fmtCompact(loud.followers ?? 0),
-      text: `followers: the largest audience behind a noted post, ${loud.name} in case ${loud.home.replace('fr-', '')}.`,
+      text: `followers: the largest audience behind a noted post, ${loud.name} in case ${loudNum}.`,
       ids: nodes.filter((n) => n.cases.includes(loud.home)).map((n) => n.id),
       cases: loud.cases,
     });
@@ -430,10 +434,16 @@ function caseCentres(cases: EcoCase[], nodes: EcoNode[], mode: 'network' | 'time
     return centres;
   }
   // Network: a small layout of the cases themselves, pulled together by the accounts they share.
-  type C = SimulationNodeDatum & { id: string; r: number };
+  type C = SimulationNodeDatum & { id: string; r: number; category: 'politics' | 'tech' };
   // each story's room grows with its crowd, so more data spreads the map instead of piling it up
   const size = (id: string) => nodes.filter((n) => n.home === id).length;
-  const cs: C[] = cases.map((c, i) => ({ id: c.id, r: 70 + Math.sqrt(size(c.id)) * 11, x: Math.cos(i) * 300, y: Math.sin(i) * 300 }));
+  const cs: C[] = cases.map((c, i) => ({
+    id: c.id,
+    r: 70 + Math.sqrt(size(c.id)) * 11,
+    category: c.category,
+    x: (c.category === 'tech' ? 340 : -60) + Math.cos(i) * 260,
+    y: Math.sin(i) * 260,
+  }));
   const shared = new Map<string, number>();
   nodes.filter((n) => n.cases.length > 1).forEach((n) => {
     for (let i = 0; i < n.cases.length; i++)
@@ -442,11 +452,18 @@ function caseCentres(cases: EcoCase[], nodes: EcoNode[], mode: 'network' | 'time
         shared.set(k, (shared.get(k) ?? 0) + 1);
       }
   });
+  const techCases = cases.filter((c) => c.category === 'tech').map((c) => c.id).sort();
+  for (let i = 0; i < techCases.length; i++) {
+    for (let j = i + 1; j < techCases.length; j++) {
+      const k = `${techCases[i]}|${techCases[j]}`;
+      shared.set(k, Math.max(shared.get(k) ?? 0, 2));
+    }
+  }
   const ls = [...shared.entries()].map(([k, w]) => ({ source: k.split('|')[0], target: k.split('|')[1], w }));
   const sim = forceSimulation<C>(cs)
     .force('link', forceLink<C, SimulationLinkDatum<C> & { w: number }>(ls).id((d) => d.id).distance((l) => (l.source as C).r + (l.target as C).r + 40).strength((l) => Math.min(0.6, 0.15 * l.w)))
     .force('charge', forceManyBody<C>().strength(-1600))
-    .force('x', forceX<C>(0).strength(0.05))
+    .force('x', forceX<C>((d) => (d.category === 'tech' ? 340 : -60)).strength(0.07))
     .force('y', forceY<C>(0).strength(0.09))
     .force('collide', forceCollide<C>().radius((d) => d.r + 30))
     .stop();

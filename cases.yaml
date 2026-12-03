@@ -97,3 +97,30 @@ cases:
     window_days_before: 7
     window_days_after: 14
     telegram_channels: []
+
+  - case_id: tech-001
+    title: "Jensen Huang: fake Trump tweet on the affair"
+    seed_tweet_id: "2120689016198897691"
+    note_id: "2120699963977949648"
+    language: "en"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: tech-002
+    title: "Jensen Huang: AI-edited studded leather jacket"
+    seed_tweet_id: "2120216900433260669"
+    note_id: "2120373047614169349"
+    language: "en"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []
+
+  - case_id: tech-003
+    title: "Nvidia: fake OpenAI-style staff revolt letter"
+    seed_tweet_id: "2121092676510695723"
+    note_id: "2121099585938477303"
+    language: "en"
+    window_days_before: 7
+    window_days_after: 14
+    telegram_channels: []

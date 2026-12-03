@@ -5,7 +5,7 @@ import type { CaseGraph } from '../../types';
 import { formatGap } from '../../routemap/buildRoute';
 import { assetUrl } from '../../assetUrl';
 import { Vigie } from '../mascot/Vigie';
-import { CATEGORIES } from './categories';
+import { CATEGORIES, categoryOfCase } from './categories';
 import { storyScore } from './storySearch';
 import { useLang, useT, useTitleTranslator } from '../../i18n/i18n';
 import { Title } from '../../i18n/PostTranslation';
@@ -161,7 +161,15 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
   useEffect(() => setActive(0), [query]);
   const showResults = focused && query.trim().length >= 2;
   const picked = CATEGORIES.find((c) => c.id === category) ?? null;
-  const countOf = (id: string) => (id === 'politics' ? cases.length || 11 : CATEGORIES.find((c) => c.id === id)?.topics.length ?? 0);
+  const pickedCases = useMemo(
+    () => (picked?.live ? hot.filter((c) => categoryOfCase(c.id) === picked.id) : []),
+    [hot, picked]
+  );
+  const countOf = (id: string) => {
+    const cat = CATEGORIES.find((c) => c.id === id);
+    if (cat?.live) return cases.filter((c) => categoryOfCase(c.id) === id).length || (id === 'politics' ? 12 : 0);
+    return cat?.topics.length ?? 0;
+  };
 
   // a category's topics open under the line: bring them into view
   useLayoutEffect(() => {
@@ -206,7 +214,7 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
                 setActive((i) => (i - 1 + results.length) % results.length);
               } else if (e.key === 'Enter' && results[active]) {
                 e.preventDefault();
-                onOpenStory(results[active].id, 'politics');
+                onOpenStory(results[active].id, categoryOfCase(results[active].id));
               } else if (e.key === 'Escape') {
                 setQuery('');
               }
@@ -225,7 +233,7 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
                     className={i === active ? 'on' : ''}
                     onMouseEnter={() => setActive(i)}
                     onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => onOpenStory(c.id, 'politics')}
+                    onClick={() => onOpenStory(c.id, categoryOfCase(c.id))}
                   >
                     <StoryPic c={c} size="sm" />
                     <span className="oh-r-text">
@@ -261,7 +269,7 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
                     key={`${copy}-${c.id}`}
                     type="button"
                     className="oh-card"
-                    onClick={() => onOpenStory(c.id, 'politics')}
+                    onClick={() => onOpenStory(c.id, categoryOfCase(c.id))}
                     tabIndex={copy ? -1 : 0}
                     aria-hidden={copy ? true : undefined}
                   >
@@ -317,7 +325,7 @@ export function ObservatoryHome({ availableFiles, onOpenStory, initialCategory =
           <div id="oh-panel" ref={panelRef} className="oh-panel" role="tabpanel" aria-label={tr('{c} topics', { c: tr(picked.name) })} key={picked.id}>
             {picked.live ? (
               <ul className="oh-grid">
-                {hot.map((c, i) => (
+                {pickedCases.map((c, i) => (
                   <li key={c.id} className={i < 2 ? `oh-rank-${i + 1}` : undefined} style={{ ['--i' as string]: i }}>
                     {i === 0 ? (
                       /* the hottest topic: a feature card with the Note's own words and the story's figures */

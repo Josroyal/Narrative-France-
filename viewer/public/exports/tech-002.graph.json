@@ -1,0 +1,1221 @@
+{
+  "case": {
+    "id": "tech-002",
+    "title": "Jensen Huang: AI-edited studded leather jacket",
+    "note": {
+      "text": "This image is digitally altered. The original photo of Jensen Huang was taken in June 2026 at Seoul's Gimpo Airport, where he wore an unembellished jacket. Nvidia confirmed that the studded jacket photos circulating online are fake. https://www.cnn.com/2026/11/10/style/jensen-huang-nvidia-leather-jacket-fake-photo-lotw",
+      "created_iso": "2026-11-11T04:28:23Z",
+      "first_shown_iso": "2026-11-15T07:00:49Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "x:2120216900433260669",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T18:07:55Z",
+      "created_ms": 1794334075000,
+      "title": "cheating on your wife then wearing a studded leather jacket the next day is crazy work https://t.co/2q5m0eZRtk",
+      "text": "cheating on your wife then wearing a studded leather jacket the next day is crazy work https://t.co/2q5m0eZRtk",
+      "author": "LilMoonLambo",
+      "metrics": {
+        "likes": 5743,
+        "retweets": 208,
+        "quotes": 73,
+        "replies": 239,
+        "views": 221793
+      },
+      "image": "media/x_2120216900433260669.jpg",
+      "url": "https://x.com/LilMoonLambo/status/2120216900433260669",
+      "has_note": true,
+      "discovery_order": 0,
+      "role": "seed"
+    },
+    {
+      "id": "web:48990ece43eceb5e",
+      "kind": "source",
+      "platform": "web",
+      "lane": "press",
+      "time_iso": "2026-11-10T00:00:00Z",
+      "created_ms": 1794268800000,
+      "title": "This picture is fake. Jensen Huang’s disastrous public crisis is real | CNN",
+      "text": "This picture is fake. Jensen Huang’s disastrous public crisis is real | CNN\n\nEDITOR’S NOTE: Featuring the good, the bad and the ugly, ‘Look of the Week’ is a regular series dedicated to unpacking the most talked about outfit of the last seven days.\nWhen an image purportedly showing Nvidia CEO Jensen Huang in his first public appearance since reports of an extramarital affair…",
+      "author": "cnn.com",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 0
+      },
+      "image": "media/web_48990ece43eceb5e.jpg",
+      "url": "https://www.cnn.com/2026/11/10/style/jensen-huang-nvidia-leather-jacket-fake-photo-lotw",
+      "has_note": false,
+      "discovery_order": 941,
+      "role": "origin"
+    },
+    {
+      "id": "x:2120360261194563946",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T03:37:35Z",
+      "created_ms": 1794368255000,
+      "title": "https://t.co/1XThzMOfqd",
+      "text": "https://t.co/1XThzMOfqd",
+      "author": "Compte X #1",
+      "metrics": {
+        "likes": 26,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 602
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120360261194563946",
+      "has_note": false,
+      "discovery_order": 942,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120453717853917495",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T09:48:57Z",
+      "created_ms": 1794390537000,
+      "title": "&gt;cheating on your wife then wearing a studded leather jacket the next day https://t.co/MvGJQQls5s",
+      "text": "&gt;cheating on your wife then wearing a studded leather jacket the next day https://t.co/MvGJQQls5s",
+      "author": "Compte X #2",
+      "metrics": {
+        "likes": 9,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 462
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120453717853917495",
+      "has_note": false,
+      "discovery_order": 943,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2121280682353995786",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-13T16:35:00Z",
+      "created_ms": 1794587700000,
+      "title": "A esto se le llama crisis de los 50’s. Su modo relajado es de aquí no pasa nada , seré un desempleado pero con Dinero 😂🤭",
+      "text": "A esto se le llama crisis de los 50’s. Su modo relajado es de aquí no pasa nada , seré un desempleado pero con Dinero 😂🤭",
+      "author": "MMXXII2000",
+      "metrics": {
+        "likes": 9,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 343
+      },
+      "image": null,
+      "url": "https://x.com/MMXXII2000/status/2121280682353995786",
+      "has_note": false,
+      "discovery_order": 944,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120343643118788759",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T02:31:33Z",
+      "created_ms": 1794364293000,
+      "title": "Whole time he’s stepping in erd",
+      "text": "Whole time he’s stepping in erd",
+      "author": "Compte X #3",
+      "metrics": {
+        "likes": 11,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 2,
+        "views": 688
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120343643118788759",
+      "has_note": false,
+      "discovery_order": 945,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120349350874566928",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T02:54:14Z",
+      "created_ms": 1794365654000,
+      "title": "Shocker: He’s not sorry",
+      "text": "Shocker: He’s not sorry\n\nHe just had to go on an apology tour for PR\n\nin a sane society he’d simply have multiple wives like it was in the Bible \n\nPolygyny is coming to the west rapidly and it’s the only thing that can bring order back to our crumbling social infrastructure",
+      "author": "Compte X #4",
+      "metrics": {
+        "likes": 4,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 287
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120349350874566928",
+      "has_note": false,
+      "discovery_order": 946,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120553199438319748",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T16:24:15Z",
+      "created_ms": 1794414255000,
+      "title": "Chrome Hearts btw",
+      "text": "Chrome Hearts btw",
+      "author": "watchking69",
+      "metrics": {
+        "likes": 65,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 9222
+      },
+      "image": null,
+      "url": "https://x.com/watchking69/status/2120553199438319748",
+      "has_note": false,
+      "discovery_order": 947,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120556727112216796",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T16:38:16Z",
+      "created_ms": 1794415096000,
+      "title": "Bad boy era",
+      "text": "Bad boy era",
+      "author": "Compte X #5",
+      "metrics": {
+        "likes": 5,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 128
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120556727112216796",
+      "has_note": false,
+      "discovery_order": 948,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120353354245148983",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T03:10:08Z",
+      "created_ms": 1794366608000,
+      "title": "You come at the king you best not miss",
+      "text": "You come at the king you best not miss",
+      "author": "inductionheads",
+      "metrics": {
+        "likes": 35,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 3435
+      },
+      "image": null,
+      "url": "https://x.com/inductionheads/status/2120353354245148983",
+      "has_note": false,
+      "discovery_order": 949,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120322326398988472",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T01:06:50Z",
+      "created_ms": 1794359210000,
+      "title": "This is the customary divorce attire.",
+      "text": "This is the customary divorce attire.",
+      "author": "RatShattered",
+      "metrics": {
+        "likes": 9,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 418
+      },
+      "image": null,
+      "url": "https://x.com/RatShattered/status/2120322326398988472",
+      "has_note": false,
+      "discovery_order": 950,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120422586245071344",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T07:45:14Z",
+      "created_ms": 1794383114000,
+      "title": "Buy the fucking dip there is no divorce",
+      "text": "Buy the fucking dip there is no divorce",
+      "author": "Compte X #6",
+      "metrics": {
+        "likes": 7,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 509
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120422586245071344",
+      "has_note": false,
+      "discovery_order": 953,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120362478991507679",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T03:46:24Z",
+      "created_ms": 1794368784000,
+      "title": "silverfox energy with an older man trying to look young, is just irresistible",
+      "text": "silverfox energy with an older man trying to look young, is just irresistible",
+      "author": "Compte X #7",
+      "metrics": {
+        "likes": 4,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 0,
+        "views": 330
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120362478991507679",
+      "has_note": false,
+      "discovery_order": 954,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120358707569787055",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T03:31:24Z",
+      "created_ms": 1794367884000,
+      "title": "This is the type of man that believes the stripper likes him. 🤡",
+      "text": "This is the type of man that believes the stripper likes him. 🤡",
+      "author": "Compte X #8",
+      "metrics": {
+        "likes": 28,
+        "retweets": 2,
+        "quotes": 0,
+        "replies": 2,
+        "views": 931
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120358707569787055",
+      "has_note": false,
+      "discovery_order": 956,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120357612701233574",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T03:27:03Z",
+      "created_ms": 1794367623000,
+      "title": "just placed a 14X long order on Hyperliquid after seeing this jacket",
+      "text": "just placed a 14X long order on Hyperliquid after seeing this jacket",
+      "author": "baoskee",
+      "metrics": {
+        "likes": 26,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 7,
+        "views": 3131
+      },
+      "image": null,
+      "url": "https://x.com/baoskee/status/2120357612701233574",
+      "has_note": false,
+      "discovery_order": 957,
+      "role": "amplifier"
+    },
+    {
+      "id": "x:2120222901215588556",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T18:31:46Z",
+      "created_ms": 1794335506000,
+      "title": "@LilMoonLambo midlife crisis final boss",
+      "text": "@LilMoonLambo midlife crisis final boss",
+      "author": "GOJO_CHAIN",
+      "metrics": {
+        "likes": 300,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 4,
+        "views": 10410
+      },
+      "image": null,
+      "url": "https://x.com/GOJO_CHAIN/status/2120222901215588556",
+      "has_note": false,
+      "discovery_order": 958,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120321422778409240",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T01:03:15Z",
+      "created_ms": 1794358995000,
+      "title": "@LilMoonLambo the face of a man who knows he never signed a prenup and is about to lose at least half his networth",
+      "text": "@LilMoonLambo the face of a man who knows he never signed a prenup and is about to lose at least half his networth",
+      "author": "AlenaDaOG",
+      "metrics": {
+        "likes": 80,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 6,
+        "views": 6427
+      },
+      "image": null,
+      "url": "https://x.com/AlenaDaOG/status/2120321422778409240",
+      "has_note": false,
+      "discovery_order": 959,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120255517893304762",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T20:41:22Z",
+      "created_ms": 1794343282000,
+      "title": "@LilMoonLambo city boy",
+      "text": "@LilMoonLambo city boy",
+      "author": "TMtheOG",
+      "metrics": {
+        "likes": 22,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 5702
+      },
+      "image": null,
+      "url": "https://x.com/TMtheOG/status/2120255517893304762",
+      "has_note": false,
+      "discovery_order": 960,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120260444548174155",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T21:00:57Z",
+      "created_ms": 1794344457000,
+      "title": "@LilMoonLambo His wife is ok with it. Because she is dryer then Sahara desert, and she's not a monster. Be nice to your hubby, let him fuck",
+      "text": "@LilMoonLambo His wife is ok with it. Because she is dryer then Sahara desert, and she's not a monster. Be nice to your hubby, let him fuck",
+      "author": "lcisek1984",
+      "metrics": {
+        "likes": 117,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 11,
+        "views": 9076
+      },
+      "image": null,
+      "url": "https://x.com/lcisek1984/status/2120260444548174155",
+      "has_note": false,
+      "discovery_order": 961,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120310520293343625",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T00:19:56Z",
+      "created_ms": 1794356396000,
+      "title": "@LilMoonLambo Ego is a crazy thing. I hope she dumps him so she doesn’t have to take care of him as an elderly man.",
+      "text": "@LilMoonLambo Ego is a crazy thing. I hope she dumps him so she doesn’t have to take care of him as an elderly man.",
+      "author": "_cat_turner",
+      "metrics": {
+        "likes": 21,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1818
+      },
+      "image": null,
+      "url": "https://x.com/_cat_turner/status/2120310520293343625",
+      "has_note": false,
+      "discovery_order": 962,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120303028935016520",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T23:50:10Z",
+      "created_ms": 1794354610000,
+      "title": "@LilMoonLambo It’s not cheating in open relationships",
+      "text": "@LilMoonLambo It’s not cheating in open relationships",
+      "author": "SFDamnPodcast",
+      "metrics": {
+        "likes": 16,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 1,
+        "views": 2904
+      },
+      "image": null,
+      "url": "https://x.com/SFDamnPodcast/status/2120303028935016520",
+      "has_note": false,
+      "discovery_order": 963,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120289128969634019",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T22:54:56Z",
+      "created_ms": 1794351296000,
+      "title": "@LilMoonLambo It has a cross on it ✝️. Maybe he needed a reminder 😁",
+      "text": "@LilMoonLambo It has a cross on it ✝️. Maybe he needed a reminder 😁",
+      "author": "blondebroker1",
+      "metrics": {
+        "likes": 5,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1763
+      },
+      "image": null,
+      "url": "https://x.com/blondebroker1/status/2120289128969634019",
+      "has_note": false,
+      "discovery_order": 964,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120219646616076349",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T18:18:50Z",
+      "created_ms": 1794334730000,
+      "title": "@LilMoonLambo the wave while wearing it makes it ten times worse",
+      "text": "@LilMoonLambo the wave while wearing it makes it ten times worse",
+      "author": "0xspiroo",
+      "metrics": {
+        "likes": 20,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 3363
+      },
+      "image": null,
+      "url": "https://x.com/0xspiroo/status/2120219646616076349",
+      "has_note": false,
+      "discovery_order": 970,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120322706147250306",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T01:08:21Z",
+      "created_ms": 1794359301000,
+      "title": "@LilMoonLambo @EseConActitud Bad to the bone lmao",
+      "text": "@LilMoonLambo @EseConActitud Bad to the bone lmao",
+      "author": "topazspam",
+      "metrics": {
+        "likes": 10,
+        "retweets": 1,
+        "quotes": 0,
+        "replies": 1,
+        "views": 1529
+      },
+      "image": null,
+      "url": "https://x.com/topazspam/status/2120322706147250306",
+      "has_note": false,
+      "discovery_order": 971,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120363688096039207",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T03:51:12Z",
+      "created_ms": 1794369072000,
+      "title": "@LilMoonLambo https://t.co/P6NSwO0K7V",
+      "text": "@LilMoonLambo https://t.co/P6NSwO0K7V",
+      "author": "Compte X #9",
+      "metrics": {
+        "likes": 9,
+        "retweets": 0,
+        "quotes": 1,
+        "replies": 0,
+        "views": 775
+      },
+      "image": null,
+      "url": "https://x.com/i/web/status/2120363688096039207",
+      "has_note": false,
+      "discovery_order": 972,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120323840610034108",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T01:12:51Z",
+      "created_ms": 1794359571000,
+      "title": "@LilMoonLambo he is the most Chinese uncle of all time, the whyte man will never understand",
+      "text": "@LilMoonLambo he is the most Chinese uncle of all time, the whyte man will never understand",
+      "author": "commanderfailu2",
+      "metrics": {
+        "likes": 7,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1568
+      },
+      "image": null,
+      "url": "https://x.com/commanderfailu2/status/2120323840610034108",
+      "has_note": false,
+      "discovery_order": 973,
+      "role": "reply"
+    },
+    {
+      "id": "x:2120246592842473915",
+      "kind": "post",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-10T20:05:54Z",
+      "created_ms": 1794341154000,
+      "title": "@LilMoonLambo It’s a statement “Sticks and stones may break my bones but getting Chinese spy 🍑 will never hurt me…” 🤦‍♂️",
+      "text": "@LilMoonLambo It’s a statement “Sticks and stones may break my bones but getting Chinese spy 🍑 will never hurt me…” 🤦‍♂️",
+      "author": "LeverageMonkey",
+      "metrics": {
+        "likes": 6,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 0,
+        "views": 1588
+      },
+      "image": null,
+      "url": "https://x.com/LeverageMonkey/status/2120246592842473915",
+      "has_note": false,
+      "discovery_order": 974,
+      "role": "reply"
+    },
+    {
+      "id": "echo:x:2120216900433260669:shares",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T07:40:21Z",
+      "created_ms": 1794382821000,
+      "title": "+3 shares",
+      "text": "+3 shares",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 3,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    },
+    {
+      "id": "echo:x:2120216900433260669:replies",
+      "kind": "echo",
+      "platform": "x",
+      "lane": "x",
+      "time_iso": "2026-11-11T19:25:11Z",
+      "created_ms": 1794425111000,
+      "title": "+13 replies",
+      "text": "+13 replies",
+      "author": "Aggregated",
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "replies": 13,
+        "views": 0
+      },
+      "image": null,
+      "url": null,
+      "has_note": false,
+      "discovery_order": 9999,
+      "role": "echo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120360261194563946",
+      "source": "x:2120216900433260669",
+      "target": "x:2120360261194563946",
+      "type": "QUOTES",
+      "delta_t_ms": 34180000,
+      "confidence": 1.0,
+      "weight": 5.204
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120453717853917495",
+      "source": "x:2120216900433260669",
+      "target": "x:2120453717853917495",
+      "type": "QUOTES",
+      "delta_t_ms": 56462000,
+      "confidence": 1.0,
+      "weight": 4.033
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2121280682353995786",
+      "source": "x:2120216900433260669",
+      "target": "x:2121280682353995786",
+      "type": "QUOTES",
+      "delta_t_ms": 253625000,
+      "confidence": 1.0,
+      "weight": 4.233
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120343643118788759",
+      "source": "x:2120216900433260669",
+      "target": "x:2120343643118788759",
+      "type": "QUOTES",
+      "delta_t_ms": 30218000,
+      "confidence": 1.0,
+      "weight": 4.403
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120349350874566928",
+      "source": "x:2120216900433260669",
+      "target": "x:2120349350874566928",
+      "type": "QUOTES",
+      "delta_t_ms": 31579000,
+      "confidence": 1.0,
+      "weight": 3.27
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120553199438319748",
+      "source": "x:2120216900433260669",
+      "target": "x:2120553199438319748",
+      "type": "QUOTES",
+      "delta_t_ms": 80180000,
+      "confidence": 1.0,
+      "weight": 6.109
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120556727112216796",
+      "source": "x:2120216900433260669",
+      "target": "x:2120556727112216796",
+      "type": "QUOTES",
+      "delta_t_ms": 81021000,
+      "confidence": 1.0,
+      "weight": 3.471
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120353354245148983",
+      "source": "x:2120216900433260669",
+      "target": "x:2120353354245148983",
+      "type": "QUOTES",
+      "delta_t_ms": 32533000,
+      "confidence": 1.0,
+      "weight": 5.442
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120322326398988472",
+      "source": "x:2120216900433260669",
+      "target": "x:2120322326398988472",
+      "type": "QUOTES",
+      "delta_t_ms": 25135000,
+      "confidence": 1.0,
+      "weight": 4.233
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120422586245071344",
+      "source": "x:2120216900433260669",
+      "target": "x:2120422586245071344",
+      "type": "QUOTES",
+      "delta_t_ms": 49039000,
+      "confidence": 1.0,
+      "weight": 3.787
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120362478991507679",
+      "source": "x:2120216900433260669",
+      "target": "x:2120362478991507679",
+      "type": "QUOTES",
+      "delta_t_ms": 34709000,
+      "confidence": 1.0,
+      "weight": 3.641
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120358707569787055",
+      "source": "x:2120216900433260669",
+      "target": "x:2120358707569787055",
+      "type": "QUOTES",
+      "delta_t_ms": 33809000,
+      "confidence": 1.0,
+      "weight": 5.346
+    },
+    {
+      "id": "QUOTES:x:2120216900433260669->x:2120357612701233574",
+      "source": "x:2120216900433260669",
+      "target": "x:2120357612701233574",
+      "type": "QUOTES",
+      "delta_t_ms": 33548000,
+      "confidence": 1.0,
+      "weight": 5.125
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120222901215588556",
+      "source": "x:2120216900433260669",
+      "target": "x:2120222901215588556",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 1431000,
+      "confidence": 1.0,
+      "weight": 7.785
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120321422778409240",
+      "source": "x:2120216900433260669",
+      "target": "x:2120321422778409240",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 24920000,
+      "confidence": 1.0,
+      "weight": 6.334
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120255517893304762",
+      "source": "x:2120216900433260669",
+      "target": "x:2120255517893304762",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 9207000,
+      "confidence": 1.0,
+      "weight": 5.041
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120260444548174155",
+      "source": "x:2120216900433260669",
+      "target": "x:2120260444548174155",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 10382000,
+      "confidence": 1.0,
+      "weight": 6.766
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120310520293343625",
+      "source": "x:2120216900433260669",
+      "target": "x:2120310520293343625",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 22321000,
+      "confidence": 1.0,
+      "weight": 4.9
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120303028935016520",
+      "source": "x:2120216900433260669",
+      "target": "x:2120303028935016520",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 20535000,
+      "confidence": 1.0,
+      "weight": 4.617
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120289128969634019",
+      "source": "x:2120216900433260669",
+      "target": "x:2120289128969634019",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 17221000,
+      "confidence": 1.0,
+      "weight": 3.471
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120219646616076349",
+      "source": "x:2120216900433260669",
+      "target": "x:2120219646616076349",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 655000,
+      "confidence": 1.0,
+      "weight": 4.849
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120322706147250306",
+      "source": "x:2120216900433260669",
+      "target": "x:2120322706147250306",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 25226000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120363688096039207",
+      "source": "x:2120216900433260669",
+      "target": "x:2120363688096039207",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 34997000,
+      "confidence": 1.0,
+      "weight": 4.321
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120323840610034108",
+      "source": "x:2120216900433260669",
+      "target": "x:2120323840610034108",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 25496000,
+      "confidence": 1.0,
+      "weight": 3.787
+    },
+    {
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120246592842473915",
+      "source": "x:2120216900433260669",
+      "target": "x:2120246592842473915",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 7079000,
+      "confidence": 1.0,
+      "weight": 3.641
+    },
+    {
+      "id": "NOTE_CITES:web:48990ece43eceb5e->x:2120216900433260669",
+      "source": "web:48990ece43eceb5e",
+      "target": "x:2120216900433260669",
+      "type": "NOTE_CITES",
+      "delta_t_ms": 65275000,
+      "confidence": 1.0,
+      "weight": 11.137
+    },
+    {
+      "id": "ECHO:x:2120216900433260669->echo:x:2120216900433260669:shares",
+      "source": "x:2120216900433260669",
+      "target": "echo:x:2120216900433260669:shares",
+      "type": "CITES_SOURCE",
+      "delta_t_ms": 48746000,
+      "confidence": 1.0,
+      "weight": 1.5
+    },
+    {
+      "id": "ECHO:x:2120216900433260669->echo:x:2120216900433260669:replies",
+      "source": "x:2120216900433260669",
+      "target": "echo:x:2120216900433260669:replies",
+      "type": "REPLIES_TO",
+      "delta_t_ms": 91036000,
+      "confidence": 1.0,
+      "weight": 1.5
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "op": "add_node",
+      "id": "x:2120216900433260669"
+    },
+    {
+      "t": 1,
+      "op": "add_node",
+      "id": "web:48990ece43eceb5e"
+    },
+    {
+      "t": 2,
+      "op": "add_edge",
+      "id": "NOTE_CITES:web:48990ece43eceb5e->x:2120216900433260669"
+    },
+    {
+      "t": 3,
+      "op": "add_node",
+      "id": "x:2120219646616076349"
+    },
+    {
+      "t": 4,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120219646616076349"
+    },
+    {
+      "t": 5,
+      "op": "add_node",
+      "id": "x:2120222901215588556"
+    },
+    {
+      "t": 6,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120222901215588556"
+    },
+    {
+      "t": 7,
+      "op": "add_node",
+      "id": "x:2120246592842473915"
+    },
+    {
+      "t": 8,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120246592842473915"
+    },
+    {
+      "t": 9,
+      "op": "add_node",
+      "id": "x:2120255517893304762"
+    },
+    {
+      "t": 10,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120255517893304762"
+    },
+    {
+      "t": 11,
+      "op": "add_node",
+      "id": "x:2120260444548174155"
+    },
+    {
+      "t": 12,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120260444548174155"
+    },
+    {
+      "t": 13,
+      "op": "add_node",
+      "id": "x:2120289128969634019"
+    },
+    {
+      "t": 14,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120289128969634019"
+    },
+    {
+      "t": 15,
+      "op": "add_node",
+      "id": "x:2120303028935016520"
+    },
+    {
+      "t": 16,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120303028935016520"
+    },
+    {
+      "t": 17,
+      "op": "add_node",
+      "id": "x:2120310520293343625"
+    },
+    {
+      "t": 18,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120310520293343625"
+    },
+    {
+      "t": 19,
+      "op": "add_node",
+      "id": "x:2120321422778409240"
+    },
+    {
+      "t": 20,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120321422778409240"
+    },
+    {
+      "t": 21,
+      "op": "add_node",
+      "id": "x:2120322326398988472"
+    },
+    {
+      "t": 22,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120322326398988472"
+    },
+    {
+      "t": 23,
+      "op": "add_node",
+      "id": "x:2120322706147250306"
+    },
+    {
+      "t": 24,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120322706147250306"
+    },
+    {
+      "t": 25,
+      "op": "add_node",
+      "id": "x:2120323840610034108"
+    },
+    {
+      "t": 26,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120323840610034108"
+    },
+    {
+      "t": 27,
+      "op": "add_node",
+      "id": "x:2120343643118788759"
+    },
+    {
+      "t": 28,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120343643118788759"
+    },
+    {
+      "t": 29,
+      "op": "add_node",
+      "id": "x:2120349350874566928"
+    },
+    {
+      "t": 30,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120349350874566928"
+    },
+    {
+      "t": 31,
+      "op": "add_node",
+      "id": "x:2120353354245148983"
+    },
+    {
+      "t": 32,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120353354245148983"
+    },
+    {
+      "t": 33,
+      "op": "add_node",
+      "id": "x:2120357612701233574"
+    },
+    {
+      "t": 34,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120357612701233574"
+    },
+    {
+      "t": 35,
+      "op": "add_node",
+      "id": "x:2120358707569787055"
+    },
+    {
+      "t": 36,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120358707569787055"
+    },
+    {
+      "t": 37,
+      "op": "add_node",
+      "id": "x:2120360261194563946"
+    },
+    {
+      "t": 38,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120360261194563946"
+    },
+    {
+      "t": 39,
+      "op": "add_node",
+      "id": "x:2120362478991507679"
+    },
+    {
+      "t": 40,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120362478991507679"
+    },
+    {
+      "t": 41,
+      "op": "add_node",
+      "id": "x:2120363688096039207"
+    },
+    {
+      "t": 42,
+      "op": "add_edge",
+      "id": "REPLIES_TO:x:2120216900433260669->x:2120363688096039207"
+    },
+    {
+      "t": 43,
+      "op": "add_node",
+      "id": "echo:x:2120216900433260669:shares"
+    },
+    {
+      "t": 44,
+      "op": "add_edge",
+      "id": "ECHO:x:2120216900433260669->echo:x:2120216900433260669:shares"
+    },
+    {
+      "t": 45,
+      "op": "add_node",
+      "id": "x:2120422586245071344"
+    },
+    {
+      "t": 46,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120422586245071344"
+    },
+    {
+      "t": 47,
+      "op": "add_node",
+      "id": "x:2120453717853917495"
+    },
+    {
+      "t": 48,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120453717853917495"
+    },
+    {
+      "t": 49,
+      "op": "add_node",
+      "id": "x:2120553199438319748"
+    },
+    {
+      "t": 50,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120553199438319748"
+    },
+    {
+      "t": 51,
+      "op": "add_node",
+      "id": "x:2120556727112216796"
+    },
+    {
+      "t": 52,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2120556727112216796"
+    },
+    {
+      "t": 53,
+      "op": "add_node",
+      "id": "echo:x:2120216900433260669:replies"
+    },
+    {
+      "t": 54,
+      "op": "add_edge",
+      "id": "ECHO:x:2120216900433260669->echo:x:2120216900433260669:replies"
+    },
+    {
+      "t": 55,
+      "op": "add_node",
+      "id": "x:2121280682353995786"
+    },
+    {
+      "t": 56,
+      "op": "add_edge",
+      "id": "QUOTES:x:2120216900433260669->x:2121280682353995786"
+    }
+  ]
+}

@@ -750,6 +750,8 @@ export const FR: Record<string, string> = {
   'until Note': 'avant la Note',
   'combined views': 'vues cumulées',
   '({n} on noted post)': '({n} sur le post annoté)',
+  'Tech / AI story': 'Histoire Tech / IA',
+  'TECH · AI': 'TECH · IA',
   '{n} mapped accounts & sources': '{n} comptes et sources cartographiés',
   'Showing {n} of {total}. Accounts under 10k followers are shown as aliases.': '{n} sur {total} affichées. Les comptes de moins de 10 k abonnés apparaissent sous un pseudonyme.',
   'ideas kept': 'idées conservées',

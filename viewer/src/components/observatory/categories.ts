@@ -11,6 +11,10 @@ import { Landmark, FlaskConical, HeartPulse, Leaf, TrendingUp, Trophy, Palette, 
 export type SampleTopic = { title: string; en: string; date: string; route: string };
 export type Category = { id: string; name: string; Icon: ComponentType<LucideProps>; live: boolean; topics: SampleTopic[] };
 
+export function categoryOfCase(id: string): 'tech' | 'politics' {
+  return id.startsWith('tech-') ? 'tech' : 'politics';
+}
+
 export const CATEGORIES: Category[] = [
   { id: 'politics', name: 'Politics', Icon: Landmark, live: true, topics: [] },
   {
@@ -67,13 +71,8 @@ export const CATEGORIES: Category[] = [
     id: 'tech',
     name: 'Tech',
     Icon: Cpu,
-    live: false,
-    topics: [
-      { title: 'WhatsApp payant à partir de janvier', en: 'WhatsApp to charge from January', date: '11 Nov 2026', route: 'Facebook → X' },
-      { title: 'La panne mondiale due à une cyberattaque', en: 'The global outage blamed on a cyberattack', date: '3 Nov 2026', route: 'Telegram → X' },
-      { title: 'Votre téléphone écoute vos conversations', en: 'Your phone is listening to your conversations', date: '22 Oct 2026', route: 'TikTok → X' },
-      { title: 'La fin annoncée des cartes Vitale', en: 'The announced end of Vitale health cards', date: '9 Oct 2026', route: 'X → Press' },
-    ],
+    live: true,
+    topics: [],
   },
   {
     id: 'sport',
