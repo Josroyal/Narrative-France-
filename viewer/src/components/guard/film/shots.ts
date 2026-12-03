@@ -80,21 +80,21 @@ export const BEATS: Beat[] = [
   },
   {
     at: 36,
-    step: 'Vigie guard · rule 1 of 3 · Different groups must agree',
+    step: 'Nono guard · rule 1 of 3 · Different groups must agree',
     caption: (d) =>
       tr('Volunteers are grouped by a short survey: city, age, job, habits, never politics. A link only counts when enough different groups agree. So the attacker gives each of the {n} accounts a different profile, to land in every group.', { n: bots(d) }),
   },
   {
     at: 43,
-    step: 'Vigie guard · rule 2 of 3 · Same entry, one voice',
+    step: 'Nono guard · rule 2 of 3 · Same entry, one voice',
     caption: (d) =>
-      tr('But Vigie guard also checks behaviour. All {n} accounts came in through the same {w} invitations and voted within seconds of each other, so together they count as one voice, not {n}.', { n: bots(d), w: word(d.entryVouchers.length) }),
+      tr('But Nono guard also checks behaviour. All {n} accounts came in through the same {w} invitations and voted within seconds of each other, so together they count as one voice, not {n}.', { n: bots(d), w: word(d.entryVouchers.length) }),
     mood: 'following',
     line: 'Same door.',
   },
   {
     at: 50,
-    step: 'Vigie guard · rule 3 of 3 · Decoy stories',
+    step: 'Nono guard · rule 3 of 3 · Decoy stories',
     caption: (d) =>
       tr('A few stories in everyone’s queue are fakes we made up. Real people mark them as unrelated. The fake accounts confirm everything without reading, so each one loses {p}% of its weight.', { p: Math.round((1 - d.penalty) * 100) }),
     mood: 'noted',
@@ -118,7 +118,7 @@ export const BEATS: Beat[] = [
     at: 72,
     step: 'Two outcomes',
     caption: (d) =>
-      tr('Same post, same {n} fake accounts. Counting votes labels the rumour as official. Vigie guard holds it back and shows readers exactly how it was twisted.', { n: bots(d) }),
+      tr('Same post, same {n} fake accounts. Counting votes labels the rumour as official. Nono guard holds it back and shows readers exactly how it was twisted.', { n: bots(d) }),
   },
   { at: 82, step: '', caption: () => '', mood: 'inviting', line: '' },
 ];

@@ -80,9 +80,9 @@ export function LinkVote({
   const reading = disputed ? null : vigieReading(relation);
   const askedAs: Vote['askedAs'] = reading ? undefined : disputed ? 'unsure' : 'suggest';
   const question = reading
-    ? 'Do you agree with Vigie’s reading?'
+    ? 'Do you agree with Nono’s reading?'
     : disputed
-      ? 'Vigie is unsure about this link.'
+      ? 'Nono is unsure about this link.'
       : 'What reading would you suggest?';
   const firstStep: Phase = 'ask';
   const [saved, setSaved] = useState<Vote | null>(() => voteStore.get(linkId));
@@ -172,7 +172,7 @@ export function LinkVote({
             {saved.agree ? (
               <span className="lv-said-answer">
                 <ThumbsUp size={16} strokeWidth={2.2} aria-hidden="true" />
-                {tx('Yes, I agree with Vigie')}
+                {tx('Yes, I agree with Nono')}
               </span>
             ) : (
               <span className="lv-said-answer">
@@ -201,7 +201,7 @@ export function LinkVote({
                 {tx(question)}
               </h3>
               <p className="lv-reading">
-                <span>{tx('Vigie read:')}</span>
+                <span>{tx('Nono read:')}</span>
                 {reading ? (
                   <span className="lv-reading-cat">
                     <CategoryMark category={reading.category} size="sm" />
@@ -215,7 +215,7 @@ export function LinkVote({
                   <span className="lv-reading-cat">{tx('Topic match')}</span>
                 )}
                 {reading?.provisional && (
-                  <span className="lv-provisional" title={tx('Vigie will re-read this link with the four categories')}>
+                  <span className="lv-provisional" title={tx('Nono will re-read this link with the four categories')}>
                     {tx('provisional')}
                   </span>
                 )}
@@ -284,7 +284,7 @@ export function LinkVote({
                       <span className="lv-opt-text">
                         <span className="lv-opt-label">
                           {tx(c.label)}
-                          {isVigie && <span className="lv-opt-tag">{tx('Vigie’s reading')}</span>}
+                          {isVigie && <span className="lv-opt-tag">{tx('Nono’s reading')}</span>}
                         </span>
                         <span id={`${uid}-${c.key}-def`} className="lv-opt-def">
                           {tx(c.definition)}

@@ -92,7 +92,15 @@ export function ObservatoryView({
     setOpen(c.target);
     setCurtain({ ...c, covered: true });
   }, []);
-  const endCurtain = useCallback(() => setCurtain(null), []);
+  const endCurtain = useCallback(() => {
+    // if the circle never finished (a paused tab), still open the story the reader picked
+    const c = curtainRef.current;
+    if (c && !c.covered) {
+      if (c.fromHome) setHome(false);
+      setOpen(c.target);
+    }
+    setCurtain(null);
+  }, []);
 
   const openStory = useCallback((id: string, layer?: Open['layer'], signalId?: string | null, sheet = false) => {
     setHoverStory(null);

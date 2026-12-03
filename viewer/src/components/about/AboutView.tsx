@@ -29,8 +29,8 @@ const QA: { q: string; a: string }[] = [
     a: 'It follows how a rumour travels: from its first post, often on Telegram, to X and the press, up to the Community Note. It shows where the wording was twisted or the context cut along the way.',
   },
   {
-    q: 'Does Vigie decide what is true?',
-    a: 'No. Vigie never says true or false. It suggests links between posts, with how sure it is, and people check them. A link is only confirmed when enough separate groups of volunteers agree.',
+    q: 'Does Nono decide what is true?',
+    a: 'No. Nono never says true or false. It suggests links between posts, with how sure it is, and people check them. A link is only confirmed when enough separate groups of volunteers agree.',
   },
   {
     q: 'Who checks the links?',
@@ -38,7 +38,7 @@ const QA: { q: string; a: string }[] = [
   },
   {
     q: 'How do you stop fake accounts from gaming the votes?',
-    a: 'With Vigie guard: votes that arrive through one invite chain count once, so a coordinated group cannot outvote independent volunteers. In this demo the volunteers are simulated.',
+    a: 'With Nono guard: votes that arrive through one invite chain count once, so a coordinated group cannot outvote independent volunteers. In this demo the volunteers are simulated.',
   },
   {
     q: 'Where does the data come from?',

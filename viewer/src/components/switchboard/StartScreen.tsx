@@ -120,7 +120,7 @@ export function StartScreen({ profile, onStartShift, onOpenIdCard }: StartScreen
                   className="font-arcade text-xl sm:text-2xl xl:text-[26px] text-[#1C1C1C] leading-snug mb-1.5"
                   style={{ textShadow: '4px 4px 0 #D9D4C7' }}
                 >
-                  VIGIE <span className="text-[#1C1C1C]">SWITCHBOARD</span>
+                  NONO <span className="text-[#1C1C1C]">SWITCHBOARD</span>
                 </h1>
                 <p className="font-pixel text-sm sm:text-base text-[#3A3935] leading-snug m-0">
                   {tx('Two posts land on your desk. Stamp what happened between them. No true or false: only what changed.')}

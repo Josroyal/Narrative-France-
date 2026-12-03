@@ -74,14 +74,14 @@ const STATE_ITEMS: { key: AiVerificationState; label: string; tip: string }[] = 
 ];
 
 const AI_TOUR: TourStep[] = [
-  { title: 'Links Vigie found', body: 'Vigie reads the posts and suggests which ones repeat, twist or correct the same story. These are suggestions, not proof.' },
-  { target: '.af-root .acm-cat[data-cat="politics"]', title: 'Each bubble is a category', body: 'The pictures around it are its stories. Click a bubble to open it: its stories sit where Vigie finds them alike.' },
+  { title: 'Links Nono found', body: 'Nono reads the posts and suggests which ones repeat, twist or correct the same story. These are suggestions, not proof.' },
+  { target: '.af-root .acm-cat[data-cat="politics"]', title: 'Each bubble is a category', body: 'The pictures around it are its stories. Click a bubble to open it: its stories sit where Nono finds them alike.' },
   { target: '.af-legend-dock', title: 'Colours show the kind of link', body: 'Red: the post changed the wording. Green: it corrects the claim. Click one to show only that kind.' },
   { target: '.af-findings', title: 'Start here', body: 'Click a number to light up those links.' },
 ];
 
 const STORY_TOUR: TourStep[] = [
-  { target: '.acm-story.open', title: 'One story, split into groups', body: 'Each dot is a post. Vigie put posts that say much the same thing in the same group, and drew a line where it thinks one post links to another.' },
+  { target: '.acm-story.open', title: 'One story, split into groups', body: 'Each dot is a post. Nono put posts that say much the same thing in the same group, and drew a line where it thinks one post links to another.' },
   { target: '.acm-story.open .acm-marks', title: 'Colour says what kind of link', body: 'Red: the post changed the wording. Green: it corrects the claim. A plain line: the same story, or a link no one has checked yet.' },
   { target: '.acm-crumbs', title: 'Click a post to compare', body: 'You will see both texts side by side, with a link to each original. Back returns to the map.' },
 ];
@@ -89,7 +89,7 @@ const STORY_TOUR: TourStep[] = [
 const COMPARE_TOUR: TourStep[] = [
   { target: '#cs-title', title: 'The link in one sentence', body: 'How the post relates to its source, in plain words.' },
   { target: '.cs-pair', title: 'Read both in full', body: 'Source on the left, post on the right. Highlighted words are what changed. Each side links to the original.' },
-  { target: '.cs-sure', title: 'How sure is Vigie?', body: 'Click “What does this mean?” to learn how to read the percentage. Previous and Next show the story’s other links.' },
+  { target: '.cs-sure', title: 'How sure is Nono?', body: 'Click “What does this mean?” to learn how to read the percentage. Previous and Next show the story’s other links.' },
 ];
 
 /** singular / plural, in the reader's language (callers re-render on a language change) */
@@ -617,7 +617,7 @@ export function AiFieldView({
   if (status === 'loading') {
     return (
       <div className="af-root">
-        <div className="af-loading">{tx('Vigie is loading its links…')}</div>
+        <div className="af-loading">{tx('Nono is loading its links…')}</div>
       </div>
     );
   }
@@ -626,9 +626,9 @@ export function AiFieldView({
     return (
       <div className="af-root">
         <div className="af-setup">
-          <h2>{tx('Vigie’s links are unavailable')}</h2>
+          <h2>{tx('Nono’s links are unavailable')}</h2>
           <p>
-            {tx('Vigie’s link index could not be loaded from')} <code>{tx('/ai/ai_atlas.json')}</code>{tx('. Generate or restore the compiled atlas dataset, then reload this view.')}
+            {tx('Nono’s link index could not be loaded from')} <code>{tx('/ai/ai_atlas.json')}</code>{tx('. Generate or restore the compiled atlas dataset, then reload this view.')}
           </p>
         </div>
       </div>
@@ -664,14 +664,14 @@ export function AiFieldView({
           <div className="af-title">
             <div className="af-title-row">
               <h1>
-                {tx('Vigie’s links —')} {counts.visible} {plural(counts.visible, 'active link', 'active links')},{' '}
+                {tx('Nono’s links —')} {counts.visible} {plural(counts.visible, 'active link', 'active links')},{' '}
                 {atlas.cases.length} {plural(atlas.cases.length, 'story', 'stories')}
               </h1>
             </div>
             <div className="af-sub">
               {tx(mode === 'ecosystem'
-                ? 'Each bubble is a category. Open one to see its stories, placed by what Vigie reads in them; open a story to see the groups of posts and the links Vigie proposed.'
-                : 'Left to right: how sure Vigie is. Only the middle band goes to people to check.')}
+                ? 'Each bubble is a category. Open one to see its stories, placed by what Nono reads in them; open a story to see the groups of posts and the links Nono proposed.'
+                : 'Left to right: how sure Nono is. Only the middle band goes to people to check.')}
             </div>
           </div>
           <div className="af-head-stats">
@@ -729,7 +729,7 @@ export function AiFieldView({
             className={mode === 'triage' ? 'on' : ''}
             onClick={() => setMode('triage')}
           >
-            {tx('By how sure Vigie is')}
+            {tx('By how sure Nono is')}
           </button>
         </div>
 
@@ -809,7 +809,7 @@ export function AiFieldView({
           type="button"
           className="af-tb feed af-feed-btn"
           onClick={() => setSubmitterOpen(true)}
-          title={tx('Paste a post and a source to see what Vigie makes of it')}
+          title={tx('Paste a post and a source to see what Nono makes of it')}
         >
           {tx('+ Try your own post')}
         </button>
@@ -868,7 +868,7 @@ export function AiFieldView({
             onClick={() => setCollapsed((c) => !c)}
           >
             <span className="af-f-dot" aria-hidden="true" />
-            <span>{tx('What Vigie found')}</span>
+            <span>{tx('What Nono found')}</span>
             <span className="af-f-head-chev">{collapsed ? '+' : '−'}</span>
           </button>
           {!collapsed && (
@@ -899,7 +899,7 @@ export function AiFieldView({
                   </button>
                 );
               })}
-              <div className="af-f-foot">{tx('Vigie reads with Albert AI.')}</div>
+              <div className="af-f-foot">{tx('Nono reads with Albert AI.')}</div>
             </>
           )}
         </aside>
@@ -981,7 +981,7 @@ export function AiFieldView({
                 title={tx('Show only links where the two AI models disagreed')}
               >
                 <i className="af-swatch dispute" aria-hidden="true" />
-                <span>Vigie’s two readings disagree ({disputedCount})</span>
+                <span>Nono’s two readings disagree ({disputedCount})</span>
               </button>
             </div>
 

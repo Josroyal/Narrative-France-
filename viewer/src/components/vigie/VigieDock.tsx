@@ -12,7 +12,7 @@ export function VigieChips({ moves, onPick }: { moves: VigieMove[]; onPick: (m: 
   const tx = useT();
   if (!moves.length) return null;
   return (
-    <div className="vd-chips" role="group" aria-label={tx('What Vigie can show you')}>
+    <div className="vd-chips" role="group" aria-label={tx('What Nono can show you')}>
       {moves.slice(0, 3).map((m) => (
         <button key={m.id} type="button" className="vd-chip" onClick={() => onPick(m)}>
           {tx(m.label)} <span aria-hidden="true">›</span>
@@ -101,7 +101,7 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
               type="button"
               className="vd-me"
               aria-expanded={showChips}
-              aria-label={tx(showChips ? 'Hide what Vigie can show you' : 'Ask Vigie what to look at')}
+              aria-label={tx(showChips ? 'Hide what Nono can show you' : 'Ask Nono what to look at')}
               onClick={pinned ? undefined : toggle}
               disabled={compact}
             >
@@ -114,7 +114,7 @@ export function VigieDock({ id, line, mood, watch = null, moves, compact = false
               {showChips && <VigieChips moves={moves} onPick={fly} />}
               {!showChips && !compact && narrow && moves.length > 0 && (
                 <button type="button" className="vd-ask" onClick={toggle}>
-                  {tx('Ask Vigie')}
+                  {tx('Ask Nono')}
                 </button>
               )}
             </div>

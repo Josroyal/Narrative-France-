@@ -6,12 +6,6 @@ import type { VoteCategory } from './voteCategories';
  * Verified route), and the stories whose Verified route still needs readers.
  * Static for now, like the votes; a backend would serve the same shape.
  */
-export interface Contributor {
-  handle: string;
-  /** links this reader has checked across the Observatory */
-  checked: number;
-}
-
 export interface VerifiedLink {
   caseId: string;
   linkId: string;
@@ -24,7 +18,6 @@ export interface VerifiedLink {
   reading: VoteCategory;
   readers: number;
   agreed: number;
-  contributors: Contributor[];
 }
 
 const VERIFIED_LINKS: VerifiedLink[] = [
@@ -39,20 +32,6 @@ const VERIFIED_LINKS: VerifiedLink[] = [
     reading: 'ADDITION',
     readers: 128,
     agreed: 117,
-    contributors: [
-      { handle: 'lea_mrt', checked: 64 },
-      { handle: 'tom.rvl', checked: 51 },
-      { handle: 'samir_k', checked: 47 },
-      { handle: 'julie_dbs', checked: 39 },
-      { handle: 'noah.fact', checked: 33 },
-      { handle: 'ines_ve', checked: 28 },
-      { handle: 'marc_obs', checked: 22 },
-      { handle: 'chloe_lt', checked: 19 },
-      { handle: 'yanis_r', checked: 14 },
-      { handle: 'emma.vrf', checked: 11 },
-      { handle: 'hugo_pdl', checked: 9 },
-      { handle: 'sarah.nm', checked: 6 },
-    ],
   },
 ];
 
@@ -95,5 +74,6 @@ export function withVerifiedLinks(atlas: AiAtlasData): AiAtlasData {
 }
 
 export const verifiedLinkOf = (caseId: string) => VERIFIED_LINKS.find((v) => v.caseId === caseId) ?? null;
+export const verifiedLinkById = (linkId: string) => VERIFIED_LINKS.find((v) => v.linkId === linkId) ?? null;
 export const isVerifiedLink = (linkId: string) => VERIFIED_LINKS.some((v) => v.linkId === linkId);
 export const routeNeedsReaders = (caseId: string) => ROUTE_NEEDS_READERS.has(caseId);

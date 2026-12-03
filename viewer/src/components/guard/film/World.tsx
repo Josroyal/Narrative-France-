@@ -320,7 +320,7 @@ export function World({ data, layout }: { data: FilmData; layout: DotLayout }) {
           <p className="gw-out" id="gw-out-left">{tx('The rumour is labelled official, and people empty the shelves.')}</p>
         </div>
         <div className="gw-half" id="gw-split-right">
-          <h3>{tx('Vigie guard')}</h3>
+          <h3>{tx('Nono guard')}</h3>
           <div className="gw-held">
             <span className="gw-chip" id="gw-out-held">{tx('Held')}</span>
             <span className="gw-chip red" id="gw-out-twisted">{tx('Twisted')}</span>

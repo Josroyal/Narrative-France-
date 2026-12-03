@@ -9,8 +9,8 @@
 <style>
 /* ===========================================
    CSS CUSTOM PROPERTIES (THEME)
-   The paper-and-ink palette of the site. Red only for the context cut,
-   green only for the Community Note, Bleu France only for Vigie.
+   The paper-and-ink palette of the site. The four readings in the app's poll colours,
+   green only for the Community Note, Bleu France only for Nono.
    =========================================== */
 :root {
   --ink: #1C1C1C; --mute: #5E5E5E; --faint: #9C9C97; --paper: #F7F6F1; --rule: #DEDED9;
@@ -85,70 +85,13 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .stop-lbl.here { color: var(--ink); }
 
 /* ===========================================
-   VIGIE · the narrator riding the line (one element for the whole deck)
+   NONO · the narrator riding the line (one element for the whole deck)
    =========================================== */
 #narrator { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 40; pointer-events: none; }
 #narrator .rider { position: absolute; top: 884px; left: 0; width: 86px; height: 78px; margin-left: -43px; }
 #narrator .bubble { position: absolute; top: 878px; left: 0; padding: 9px 16px; background: #fff; border: 3px solid var(--ink); border-radius: 18px 18px 18px 4px; font: 700 26px/1.1 var(--font-display); white-space: nowrap; box-shadow: 0 16px 30px -20px rgba(0,0,0,.6); transform-origin: 0 100%; }
 #narrator.flip .bubble { border-radius: 18px 18px 4px 18px; transform-origin: 100% 100%; }
 #narrator.off { display: none; }
-
-/* ===========================================
-   1 · TITLE
-   =========================================== */
-.t-line { position: absolute; left: 0; right: 0; top: 760px; height: 16px; background: var(--ink); transform-origin: 0 50%; }
-.t-st { position: absolute; top: 738px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; background: var(--paper); border: 12px solid var(--ink); }
-.t-st.note { border-color: var(--note); }
-.t-lbl { position: absolute; top: 820px; transform: translateX(-50%); text-align: center; font: 700 30px var(--font-display); letter-spacing: .08em; }
-.t-lbl small { display: block; font: 600 22px var(--font-body); letter-spacing: 0; color: var(--mute); }
-.t-cut { position: absolute; left: 610px; top: 668px; padding: 8px 16px; border-radius: 6px; background: var(--cut); color: #fff; font: 700 28px var(--font-display); letter-spacing: .06em; }
-.t-rider { position: absolute; top: 704px; left: 300px; width: 120px; height: 108px; }
-
-/* ===========================================
-   2 · THE THREAT (two figures + the real race of 11 cases)
-   =========================================== */
-.fig b { display: block; font: 700 132px/0.85 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.fig p { margin-top: 12px; font: 500 25px/1.35 var(--font-body); color: #333; max-width: 560px; }
-.fig .src { display: inline-block; margin-top: 12px; font: 600 18px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-.race { position: absolute; left: 820px; top: 352px; width: 960px; height: 520px; }
-.race .row { position: absolute; left: 0; right: 0; height: 36px; display: flex; align-items: center; }
-.race .num { width: 52px; font: 700 22px var(--font-display); color: var(--mute); }
-.race .track { position: relative; flex: 1; height: 26px; }
-.race .bar { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; background: var(--ink); transform-origin: 0 50%; }
-.race .bar .post { position: absolute; left: -6px; top: -4px; width: 12px; height: 34px; border-radius: 3px; background: var(--cut); }
-.race .bar .nt { position: absolute; right: -8px; top: -5px; width: 36px; height: 36px; border-radius: 50%; background: var(--note); border: 4px solid var(--paper); }
-.race .val { position: absolute; top: 0; font: 700 22px var(--font-display); line-height: 26px; padding-left: 36px; white-space: nowrap; }
-.race .median { position: absolute; top: -40px; bottom: 0; width: 0; border-left: 3px dashed var(--ink); }
-.race .median span { position: absolute; top: -6px; left: 10px; white-space: nowrap; font: 700 22px var(--font-display); letter-spacing: .04em; }
-.race .axis { position: absolute; left: 52px; right: 0; bottom: -40px; display: flex; justify-content: space-between; font: 600 18px var(--font-display); color: var(--faint); }
-
-/* ===========================================
-   3 · THE TRAP (true / false gets crossed out)
-   =========================================== */
-.tf { position: absolute; left: 140px; top: 330px; display: flex; gap: 40px; }
-.tf .k { position: relative; width: 420px; height: 190px; display: grid; place-items: center; border: 6px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 0 14px 0 0 var(--ink); font: 700 110px var(--font-display); letter-spacing: .04em; }
-.tf .k .x { position: absolute; left: -30px; right: -30px; top: 50%; height: 14px; margin-top: -7px; background: var(--ink); border-radius: 7px; transform-origin: 0 50%; }
-.consq { position: absolute; left: 1080px; top: 300px; width: 700px; display: grid; gap: 26px; }
-.consq .c { padding: 26px 30px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; }
-.consq .c b { display: block; font: 700 46px/1 var(--font-display); }
-.consq .c p { margin-top: 10px; font: 500 26px/1.35 var(--font-body); color: #333; }
-.trap-line { position: absolute; left: 140px; top: 640px; width: 900px; font: 700 52px/1.05 var(--font-display); }
-.trap-line em { font-style: normal; color: var(--mute); }
-
-/* ===========================================
-   4 · THE IDEA (four stamps + a story riding the line)
-   =========================================== */
-.stamps { position: absolute; left: 140px; top: 400px; display: flex; gap: 22px; }
-.stamps .sk { padding: 0 30px; height: 96px; display: grid; place-items: center; border: 5px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 0 10px 0 0 var(--ink); font: 700 40px var(--font-display); white-space: nowrap; }
-.stamps .sk.tw { background: var(--ink); color: #fff; }
-.mini { position: absolute; left: 140px; top: 640px; width: 1640px; height: 200px; }
-.mini .rail { position: absolute; left: 0; right: 0; top: 60px; height: 10px; background: var(--ink); transform-origin: 0 50%; }
-.mini .st { position: absolute; top: 40px; width: 50px; height: 50px; margin-left: -25px; border-radius: 50%; background: var(--paper); border: 10px solid var(--ink); }
-.mini .st.note { border-color: var(--note); }
-.mini .lb { position: absolute; top: 110px; transform: translateX(-50%); text-align: center; font: 700 28px var(--font-display); letter-spacing: .06em; white-space: nowrap; }
-.mini .lb small { display: block; font: 600 22px var(--font-body); letter-spacing: 0; color: var(--mute); }
-.mini .cutmark { position: absolute; top: -8px; transform: translateX(-50%); padding: 6px 14px; border-radius: 6px; background: var(--cut); color: #fff; font: 700 24px var(--font-display); letter-spacing: .06em; white-space: nowrap; }
-.mini .story { position: absolute; top: 46px; left: 4%; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%; background: var(--bleu); box-shadow: 0 0 0 8px rgba(0,0,145,.15); }
 
 /* ===========================================
    LIVE SLIDES (the site in a window inside the slide)
@@ -166,73 +109,6 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .win-body iframe { background: #fff; }
 
 /* ===========================================
-   6 · THE AI'S DOUBT (220 real links by confidence)
-   =========================================== */
-.swarm { position: absolute; left: 140px; top: 330px; width: 1640px; height: 520px; }
-.swarm .zone { position: absolute; top: 0; bottom: 70px; border-radius: 14px; }
-.swarm .zone.g { background: var(--gray); }
-.swarm .zl { position: absolute; bottom: 0; transform: translateX(-50%); font: 700 24px var(--font-display); letter-spacing: .04em; text-align: center; white-space: nowrap; }
-.swarm .zl b { display: block; font: 700 50px/0.9 var(--font-display); }
-.swarm .tick { position: absolute; bottom: 72px; height: 460px; border-left: 3px solid var(--ink); }
-.swarm .tick span { position: absolute; top: -32px; left: -24px; font: 700 22px var(--font-display); }
-.swarm svg { position: absolute; left: 0; top: 0; }
-.swarm .dot { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
-.swarm .dot.g { fill: var(--ink); }
-.swarm .dot.a { fill: var(--ink); stroke: var(--ink); }
-
-/* ===========================================
-   9 · TODAY / NEXT
-   =========================================== */
-.tracks { position: absolute; left: 140px; top: 400px; width: 1640px; }
-.track { position: relative; height: 240px; }
-.track h3 { font: 700 34px var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
-.track .rail { position: absolute; left: 0; right: 0; top: 78px; height: 10px; background: var(--ink); transform-origin: 0 50%; }
-.track.next .rail { background: repeating-linear-gradient(90deg, #8C8C86 0 28px, transparent 28px 44px); background-size: 44px 10px; animation: flow 1.4s linear infinite; }
-@keyframes flow { to { background-position: 44px 0; } }
-.track .st { position: absolute; top: 60px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: var(--paper); border: 10px solid var(--ink); }
-.track.next .st { border-color: #8C8C86; border-style: dashed; }
-.track .lb { position: absolute; top: 122px; width: 320px; transform: translateX(-50%); text-align: center; font: 600 28px/1.25 var(--font-body); }
-
-/* ===========================================
-   10 · WHERE THE EVIDENCE GOES (three mini mock-ups)
-   =========================================== */
-.mocks { position: absolute; left: 140px; top: 270px; width: 1640px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.mock { height: 460px; border: 4px dashed #8C8C86; border-radius: 22px; background: #fff; position: relative; overflow: hidden; }
-.mock h4 { position: absolute; left: 28px; right: 28px; bottom: 22px; font: 700 34px/1.05 var(--font-display); }
-.mock h4 small { display: block; margin-top: 6px; font: 500 22px/1.3 var(--font-body); color: #333; }
-.paper { position: absolute; left: 50%; top: 34px; width: 250px; height: 300px; margin-left: -125px; background: #fff; border: 3px solid var(--ink); box-shadow: 10px 10px 0 0 var(--gray); padding: 18px; }
-.paper i { display: block; height: 10px; margin-bottom: 9px; border-radius: 5px; background: var(--gray); }
-.paper .qr { position: absolute; right: 16px; bottom: 16px; width: 74px; height: 74px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.paper .qr s { background: var(--ink); text-decoration: none; }
-.paper .qr s.o { background: transparent; }
-.paper .twist { display: inline-block; margin: 6px 0 10px; padding: 3px 8px; border-radius: 4px; background: var(--cut); color: #fff; font: 700 15px var(--font-display); letter-spacing: .06em; }
-.brow { position: absolute; left: 34px; right: 34px; top: 34px; height: 300px; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
-.brow .bb { height: 30px; border-bottom: 3px solid var(--ink); background: var(--paper); display: flex; align-items: center; gap: 6px; padding: 0 10px; }
-.brow .bb i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); }
-.brow .post { margin: 18px; padding: 14px; border: 2px solid var(--rule); border-radius: 10px; font: 600 17px/1.35 var(--font-body); }
-.brow .badge { position: absolute; right: 18px; top: 52px; padding: 8px 12px; border-radius: 8px; background: var(--ink); color: #fff; font: 700 17px var(--font-display); letter-spacing: .04em; box-shadow: 0 10px 20px -10px rgba(0,0,0,.6); }
-.brow .badge b { color: #FF8A84; }
-.code { position: absolute; left: 30px; right: 30px; top: 30px; height: 310px; padding: 18px 20px; border-radius: 12px; background: var(--ink); color: #E8E8E3; font: 500 17px/1.5 var(--font-mono); white-space: pre; overflow: hidden; }
-.code .k { color: #9C9C97; } .code .s { color: #fff; }
-.sixm { position: absolute; left: 140px; top: 790px; width: 1640px; font: 500 28px/1.4 var(--font-body); }
-
-/* ===========================================
-   11 · CLOSE (three speeds)
-   =========================================== */
-.speeds { position: absolute; left: 140px; top: 360px; width: 1640px; display: grid; gap: 26px; }
-.lane { position: relative; height: 92px; display: flex; align-items: center; }
-.lane .name { width: 380px; font: 700 34px/1 var(--font-display); }
-.lane .name small { display: block; margin-top: 4px; font: 600 20px var(--font-body); color: var(--mute); }
-.lane .road { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--gray); }
-.lane .runner { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--ink); }
-.lane.lie .runner { background: var(--cut); }
-.lane.us .runner { background: transparent; width: 72px; height: 66px; margin: -40px 0 0 -36px; border-radius: 0; }
-.close-q { position: absolute; left: 140px; top: 120px; width: 1640px; font: 700 96px/0.98 var(--font-display); letter-spacing: -0.015em; }
-.close-q .slow { color: var(--mute); }
-.close-lead { position: absolute; left: 140px; top: 720px; width: 1240px; font: 500 32px/1.4 var(--font-body); color: #333; }
-.team { position: absolute; left: 140px; top: 850px; font: 700 28px var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
-
-/* ===========================================
    APPENDIX (reading-first, data-led)
    =========================================== */
 .slide h4 { font: 700 30px/1.1 var(--font-display); letter-spacing: .02em; }
@@ -241,105 +117,11 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .lg { display: inline-block; width: 90px; height: 10px; border-radius: 5px; background: var(--ink); }
 .lg.dashed { background: repeating-linear-gradient(90deg, #8C8C86 0 18px, transparent 18px 30px); }
 .lg.cut { background: var(--cut); } .lg.note { background: var(--note); }
-/* A1 system map */
-.map { position: absolute; inset: 0; }
-.map .ln { fill: none; stroke: var(--ink); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
-.map .ln.thin { stroke-width: 6; }
-.map .ln.next { stroke: #8C8C86; stroke-width: 8; stroke-dasharray: 22 14; animation: dash 1.6s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -36; } }
-.map .ln-in { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linecap: round; }
-.map .st circle { fill: var(--paper); stroke: var(--ink); stroke-width: 7; }
-.map .st.x rect { fill: var(--paper); stroke: var(--ink); stroke-width: 7; }
-.map .st.next circle { stroke: #8C8C86; stroke-dasharray: 6 5; }
-.map .lbl { font: 600 22px var(--font-body); fill: var(--ink); }
-.map .lbl.c { text-anchor: middle; }
-.map .lbl.dim, .map .sub { fill: #6B6B66; }
-.map .sub { font: 500 18px var(--font-body); }
-.map .line-name { font: 700 20px var(--font-display); letter-spacing: .14em; fill: var(--faint); }
-.map .train { fill: var(--bleu); }
-.map .train.ink { fill: var(--ink); }
-/* A2 collect */
-.steps-v { position: absolute; left: 140px; top: 250px; width: 560px; display: grid; gap: 8px; }
-.sv { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 9px 14px; border-radius: 12px; border: 3px solid transparent; }
-.sv b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 7px solid var(--ink); background: var(--paper); font: 700 17px var(--font-display); }
-.sv h5 { font: 700 25px/1 var(--font-display); }
-.sv p { margin-top: 3px; font: 500 18px/1.3 var(--font-body); color: #444; }
-.sv.on { border-color: var(--ink); background: #fff; }
-.sv.on b { background: var(--ink); color: #fff; }
-.cascade { position: absolute; left: 760px; top: 250px; width: 1020px; height: 560px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; overflow: hidden; }
-.cascade .lanes span { position: absolute; left: 14px; padding: 3px 8px; border-radius: 4px; background: var(--ink); color: #fff; font: 700 15px var(--font-display); letter-spacing: .06em; }
-.cascade .lanes i { position: absolute; left: 0; right: 0; height: 2px; background: var(--rule); }
-.cascade svg { position: absolute; inset: 0; }
-.cascade .n { fill: #fff; stroke: var(--ink); stroke-width: 3; }
-.cascade .n.seed { fill: var(--ink); }
-.cascade .n.src { fill: var(--paper); stroke-width: 4; }
-.cascade .e { fill: none; stroke: var(--ink); stroke-width: 2; opacity: .55; }
-.cascade .e.note { stroke: var(--note); stroke-dasharray: 3 5; opacity: .9; stroke-width: 3; }
-.cascade .e.cite { stroke-width: 3; opacity: .8; }
-.cascade .meter { position: absolute; right: 16px; top: 14px; text-align: right; font: 700 15px var(--font-display); letter-spacing: .06em; color: var(--mute); }
-.cascade .meter b { display: block; font: 700 40px/1 var(--font-display); color: var(--ink); letter-spacing: 0; }
-.cascade .stepcap { position: absolute; left: 16px; bottom: 12px; font: 600 18px var(--font-body); color: var(--mute); }
-.budget { position: absolute; left: 760px; top: 830px; width: 1020px; display: flex; align-items: center; gap: 18px; font: 600 20px var(--font-body); }
-.budget .gauge { flex: 1; height: 16px; border-radius: 8px; background: var(--gray); position: relative; overflow: hidden; }
-.budget .gauge i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); border-radius: 8px; }
-/* A3 data */
-.er { position: absolute; left: 140px; top: 250px; width: 900px; height: 580px; }
-.er .tbl { position: absolute; width: 300px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; overflow: hidden; }
-.er .tbl h5 { padding: 8px 14px; background: var(--ink); color: #fff; font: 700 22px var(--font-mono); }
-.er .tbl p { padding: 4px 14px; font: 500 16px/1.45 var(--font-mono); color: #333; border-top: 1px solid var(--rule); }
-.er .tbl p b { color: var(--ink); }
-.er svg { position: absolute; inset: 0; }
-.er .rel { fill: none; stroke: var(--ink); stroke-width: 3; }
-.er .rl { font: 700 16px var(--font-display); fill: var(--mute); letter-spacing: .06em; }
-.json { position: absolute; left: 1090px; top: 250px; width: 690px; height: 380px; padding: 20px 24px; border-radius: 14px; background: var(--ink); color: #E8E8E3; font: 500 17px/1.55 var(--font-mono); white-space: pre; overflow: hidden; }
-.json .k { color: #9C9C97; } .json .c { color: #FF8A84; } .json .g { color: #7FD6A8; }
-.pseudo { position: absolute; left: 1090px; top: 660px; width: 690px; display: flex; align-items: center; gap: 18px; }
-.pseudo .chip { padding: 12px 16px; border: 3px solid var(--ink); border-radius: 10px; background: #fff; font: 600 21px var(--font-mono); }
-.pseudo .chip.blur { color: transparent; text-shadow: 0 0 9px rgba(0,0,0,.6); }
-.pseudo .arrow { flex: 0 0 60px; }
-.pseudo p { position: absolute; top: 74px; left: 0; width: 690px; font: 500 19px/1.4 var(--font-body); color: #444; }
+/* arrows */
 .arrow { position: relative; height: 24px; }
 .arrow::before { content: ''; position: absolute; left: 4px; right: 14px; top: 50%; height: 6px; margin-top: -3px; background: var(--ink); }
 .arrow::after { content: ''; position: absolute; right: 0; top: 50%; margin-top: -12px; border: 12px solid transparent; border-left: 16px solid var(--ink); border-right: 0; }
-/* A4 AI map */
-.emb { position: absolute; left: 140px; top: 240px; width: 1060px; height: 640px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; overflow: hidden; }
-.emb svg { position: absolute; inset: 0; }
-.emb .p { fill: var(--ink); opacity: .55; }
-.emb .p.f6 { fill: var(--bleu); opacity: .85; }
-.emb .lk { fill: none; stroke-width: 2.4; }
-.emb .lk.PRUNED { stroke: #C9C9C4; stroke-width: 1.4; }
-.emb .lk.GRAY_ZONE_SWITCHBOARD { stroke: var(--ink); stroke-dasharray: 5 5; }
-.emb .lk.AUTO_DRAFT { stroke: var(--ink); stroke-width: 4; }
-.emb .cl { font: 700 18px var(--font-display); fill: var(--ink); letter-spacing: .04em; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
-.emb .cap { position: absolute; left: 16px; bottom: 12px; font: 600 17px var(--font-body); color: var(--mute); }
-.pipe { position: absolute; left: 1240px; top: 240px; width: 540px; display: grid; gap: 12px; }
-.pn { padding: 14px 18px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; position: relative; }
-.pn small { display: block; font: 700 15px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.pn h5 { margin-top: 3px; font: 700 26px/1.05 var(--font-display); }
-.pn p { margin-top: 4px; font: 500 18px/1.3 var(--font-body); color: #333; }
-.pn.dark { background: var(--ink); color: #fff; } .pn.dark p, .pn.dark small { color: #C9C9C4; }
-.pn .legendrow { display: flex; gap: 14px; margin-top: 8px; font: 600 16px var(--font-body); color: #333; }
-.pn .legendrow span { display: flex; align-items: center; gap: 6px; }
-.pn .legendrow i { width: 34px; height: 0; border-top: 3px solid var(--ink); }
-/* A5 results */
-.bars { position: absolute; left: 140px; top: 250px; width: 880px; }
-.bar { display: grid; grid-template-columns: 330px 1fr 70px; align-items: center; gap: 16px; margin-top: 18px; font: 600 22px var(--font-body); }
-.bar .bt { height: 30px; position: relative; }
-.bar .bt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: #C9C9C4; transform-origin: 0 50%; }
-.bar.pick .bt i { background: var(--ink); }
-.bar b { font: 700 28px var(--font-display); }
-.bars .note { margin-top: 20px; font: 500 20px/1.4 var(--font-body); color: var(--mute); }
-.donut { position: absolute; left: 140px; top: 600px; width: 880px; display: flex; gap: 34px; align-items: center; }
-.donut svg { flex: 0 0 230px; }
-.donut .lg2 { display: grid; gap: 8px; font: 600 21px var(--font-body); }
-.donut .lg2 span { display: flex; align-items: center; gap: 10px; }
-.donut .lg2 i { width: 18px; height: 18px; border-radius: 4px; }
-.kpis { position: absolute; left: 1080px; right: 140px; top: 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.kpis div { padding: 20px 22px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
-.kpis b { font: 700 70px/0.9 var(--font-display); font-variant-numeric: tabular-nums; }
-.kpis p { margin-top: 10px; font: 500 19px/1.35 var(--font-body); color: #333; }
-.kpis div.warn { border-style: dashed; }
-/* A6 Vigie matching */
+/* A6 Nono matching */
 .match { position: absolute; left: 140px; top: 240px; width: 1060px; height: 640px; }
 .match svg { position: absolute; inset: 0; }
 .match .node rect { fill: #fff; stroke: var(--ink); stroke-width: 3; }
@@ -371,42 +153,166 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .arch .colh { font: 700 18px var(--font-display); letter-spacing: .12em; fill: var(--faint); }
 .guards { position: absolute; left: 140px; right: 140px; top: 800px; display: flex; flex-wrap: wrap; gap: 12px; }
 .guards span { padding: 8px 14px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; font: 700 19px var(--font-display); letter-spacing: .02em; }
-/* A8 Météo */
-.met-map { position: absolute; left: 140px; top: 240px; width: 640px; height: 600px; }
-.met-map svg { position: absolute; inset: 0; }
-.met-map .land { fill: var(--gray); stroke: #C9C9C4; stroke-width: 3; stroke-linejoin: round; }
-.met-map .cell { fill: none; stroke: #8C8C86; stroke-width: 2; stroke-dasharray: 4 4; }
-.met-map .hot { fill: var(--ink); }
-.met-map .ring { fill: none; stroke: var(--ink); stroke-width: 3; }
-.met-map .lbl { font: 700 18px var(--font-display); fill: var(--ink); letter-spacing: .04em; }
-.curves { position: absolute; left: 840px; top: 240px; width: 940px; height: 420px; border: 3px dashed #8C8C86; border-radius: 18px; background: #fff; }
-.curves svg { position: absolute; inset: 0; }
-.curves .ax { stroke: var(--ink); stroke-width: 3; fill: none; }
-.curves .thr { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8; }
-.curves .cv { fill: none; stroke-width: 6; stroke-linecap: round; }
-.curves .cv.up { stroke: var(--ink); }
-.curves .cv.down { stroke: #9C9C97; }
-.curves text { font: 700 20px var(--font-display); fill: var(--ink); letter-spacing: .04em; }
-.curves text.dim { fill: var(--mute); }
-.gates { position: absolute; left: 840px; top: 690px; width: 940px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.gates div { padding: 12px 14px; border: 3px dashed #8C8C86; border-radius: 12px; background: #fff; font: 500 17px/1.3 var(--font-body); color: #333; }
-.gates b { display: block; font: 700 21px var(--font-display); color: var(--ink); }
-/* A9 loop */
-.loopwrap { position: absolute; left: 610px; top: 230px; width: 700px; height: 640px; }
-.loopwrap svg { position: absolute; inset: 0; overflow: visible; }
-.loopwrap .ring { fill: none; stroke: var(--ink); stroke-width: 12; }
-.loopwrap .st circle { fill: var(--paper); stroke: var(--ink); stroke-width: 7; }
-.loopwrap .st.half circle { stroke-dasharray: 8 6; }
-.loopwrap .st text { font: 700 21px var(--font-display); fill: var(--ink); letter-spacing: .02em; }
-.loopwrap .st .s { font: 500 16px var(--font-body); fill: var(--mute); letter-spacing: 0; }
-.loopwrap .gz { fill: var(--gray); stroke: var(--ink); stroke-width: 3; }
-.loopwrap .gzt { font: 700 26px var(--font-display); fill: var(--ink); text-anchor: middle; }
-.side { position: absolute; top: 250px; width: 420px; display: grid; gap: 14px; }
-.side.left { left: 140px; } .side.right { right: 140px; }
-.side h4 { margin-bottom: 4px; }
-.side .it { padding: 12px 16px; border: 3px dashed #8C8C86; border-radius: 12px; background: #fff; }
-.side .it b { display: block; font: 700 22px var(--font-display); }
-.side .it p { margin-top: 3px; font: 500 17px/1.3 var(--font-body); color: #333; }
+/* ===========================================
+   THE FOUR READINGS (the app's poll colours) + extra tokens
+   =========================================== */
+:root { --faithful: #3E63B8; --omission: #7E57A8; --exag: #9A6A16; --addition: #2B7C8C; }
+
+/* ===========================================
+   1 · TITLE (the Jensen story, riding the line)
+   =========================================== */
+.t-line { position: absolute; left: 0; right: 0; top: 740px; height: 16px; background: var(--faithful); transform-origin: 0 50%; }
+.t-line .t-twist { position: absolute; left: 61%; right: 22%; top: 0; bottom: 0; background: var(--exag); }
+.t-line .t-note { position: absolute; left: 78%; right: 0; top: 0; bottom: 0; background: var(--note); }
+.t-st { position: absolute; top: 718px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; background: var(--paper); border: 12px solid var(--ink); }
+.t-st.twist { border-color: var(--exag); }
+.t-st.note { border-color: var(--note); background: var(--note); }
+.t-lbl { position: absolute; top: 800px; transform: translateX(-50%); text-align: center; font: 700 28px var(--font-display); letter-spacing: .08em; white-space: nowrap; }
+.t-lbl small { display: block; margin-top: 2px; font: 600 22px var(--font-body); letter-spacing: 0; color: var(--mute); }
+.t-mark { position: absolute; top: 650px; transform: translateX(-50%); padding: 8px 16px; border-radius: 6px; background: var(--exag); color: #fff; font: 700 26px var(--font-display); letter-spacing: .06em; white-space: nowrap; }
+.t-rider { position: absolute; top: 640px; left: 300px; width: 110px; height: 100px; margin-left: -55px; }
+
+/* ===========================================
+   2 · HOOK (the question, then the clock and the counter)
+   =========================================== */
+.hook-q { position: absolute; left: 140px; top: 150px; width: 1640px; font: 700 118px/0.95 var(--font-display); letter-spacing: -0.015em; }
+.hook-q2 { position: absolute; left: 140px; top: 420px; width: 1640px; font: 700 64px/1 var(--font-display); color: var(--mute); }
+.meters { position: absolute; left: 140px; top: 590px; display: flex; gap: 80px; align-items: flex-end; }
+.meter-b b { display: block; font: 700 120px/0.85 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.meter-b span { display: block; margin-top: 12px; font: 600 26px/1.3 var(--font-body); color: var(--mute); }
+.meter-b.note b { color: var(--note); }
+
+/* ===========================================
+   3 · PROBLEM (half the views in 80 minutes, a check in days)
+   =========================================== */
+.big-stat { position: absolute; left: 140px; top: 250px; width: 1640px; font: 700 96px/0.95 var(--font-display); letter-spacing: -0.012em; }
+.big-stat em { font-style: normal; color: var(--mute); }
+.tbar { position: absolute; left: 140px; top: 560px; width: 1640px; height: 230px; }
+.tbar .seg { position: absolute; top: 60px; height: 56px; border-radius: 8px; transform-origin: 0 50%; }
+.tbar .seg.first { left: 0; width: 330px; background: var(--ink); }
+.tbar .seg.rest { left: 340px; right: 0; background: var(--gray); }
+.tbar .seg b { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font: 700 30px var(--font-display); color: #fff; white-space: nowrap; }
+.tbar .seg.rest b { color: var(--mute); }
+.tbar .tk { position: absolute; top: 130px; transform: translateX(-50%); font: 700 24px var(--font-display); letter-spacing: .04em; white-space: nowrap; text-align: center; }
+.tbar .tk::before { content: ''; display: block; width: 3px; height: 22px; margin: 0 auto 6px; background: var(--ink); }
+.tbar .flag { position: absolute; top: 0; transform: translateX(-50%); padding: 7px 14px; border-radius: 6px; font: 700 24px var(--font-display); letter-spacing: .04em; white-space: nowrap; }
+.tbar .flag.note { background: var(--note); color: #fff; }
+.tbar .flag.fc { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); }
+.src-line { position: absolute; left: 140px; top: 820px; font: 600 18px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+
+/* ===========================================
+   4 · THE SHIFT (stop racing, start showing)
+   =========================================== */
+.qcard { position: absolute; top: 300px; width: 760px; padding: 40px 44px; border: 6px solid var(--ink); border-radius: 26px; background: #fff; font: 700 64px/1 var(--font-display); }
+.qcard small { display: block; margin-bottom: 16px; font: 700 24px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.qcard.old { left: 140px; color: var(--mute); border-color: #B9B9B4; box-shadow: none; }
+.qcard.old .strike { position: absolute; left: 30px; right: 30px; top: 58%; height: 12px; border-radius: 6px; background: var(--ink); transform-origin: 0 50%; }
+.qcard.new { left: 1020px; box-shadow: 0 16px 0 0 var(--ink); }
+.qarrow { position: absolute; left: 925px; top: 380px; width: 70px; }
+.asks { position: absolute; left: 1020px; top: 640px; display: grid; gap: 18px; }
+.asks span { display: inline-flex; align-items: center; gap: 14px; font: 700 40px var(--font-display); }
+.asks span i { width: 18px; height: 18px; border-radius: 50%; background: var(--bleu); }
+
+/* ===========================================
+   5 · WHAT WE BUILT (a story drawn as a line, in 90 seconds)
+   =========================================== */
+.route { position: absolute; left: 140px; top: 520px; width: 1640px; height: 260px; }
+.route .leg { position: absolute; top: 70px; height: 14px; border-radius: 7px; transform-origin: 0 50%; }
+.route .st { position: absolute; top: 52px; width: 50px; height: 50px; margin-left: -25px; border-radius: 50%; background: var(--paper); border: 11px solid var(--ink); }
+.route .st.note { border-color: var(--note); background: var(--note); }
+.route .lb { position: absolute; top: 120px; transform: translateX(-50%); text-align: center; font: 700 28px var(--font-display); letter-spacing: .06em; white-space: nowrap; }
+.route .lb small { display: block; font: 600 22px var(--font-body); letter-spacing: 0; color: var(--mute); }
+.route .chg { position: absolute; top: 0; transform: translateX(-50%); padding: 6px 14px; border-radius: 6px; background: var(--exag); color: #fff; font: 700 24px var(--font-display); letter-spacing: .06em; white-space: nowrap; }
+.secs { position: absolute; right: 140px; top: 120px; width: 300px; height: 300px; }
+.secs svg { position: absolute; inset: 0; }
+.secs b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 96px/1 var(--font-display); }
+.secs b small { display: block; margin-top: -10px; font: 700 26px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); text-align: center; }
+
+/* ===========================================
+   DEMO (the app, beat by beat)
+   =========================================== */
+.demo-head { position: absolute; left: 140px; right: 140px; top: 70px; }
+.demo-head .h3 { margin-top: 14px; }
+.window.demo { top: 228px; height: 640px; }
+.window.demo .win-body img { object-fit: cover; object-position: left top; }
+.window.half { top: 228px; width: 800px; height: 640px; }
+.window.half.r { left: 980px; }
+.tweet { position: absolute; left: 140px; top: 260px; width: 760px; padding: 34px 36px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 0 50px 90px -60px rgba(0,0,0,.65); }
+.tweet .who { display: flex; align-items: center; gap: 14px; font: 600 22px var(--font-body); color: var(--mute); }
+.tweet .who i { width: 54px; height: 54px; border-radius: 50%; background: var(--gray); }
+.tweet .who b { display: block; color: var(--ink); font: 700 26px var(--font-body); }
+.tweet p { margin-top: 24px; font: 700 50px/1.08 var(--font-body); text-transform: uppercase; letter-spacing: -0.01em; }
+.tweet .views { margin-top: 24px; font: 600 22px var(--font-body); color: var(--mute); }
+.wtf { position: absolute; left: 640px; top: 196px; padding: 10px 20px; border-radius: 14px; background: var(--bleu); color: #fff; font: 700 44px var(--font-display); transform: rotate(6deg); box-shadow: 0 16px 30px -18px rgba(0,0,0,.6); }
+.chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.chips span { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; font: 700 24px var(--font-display); letter-spacing: .02em; }
+.chips span i { width: 30px; height: 0; border-top: 6px solid; border-radius: 3px; }
+.chips span i.dot { border-top-style: dotted; }
+.demo-head .chips { position: absolute; right: 0; top: 0; margin: 0; }
+
+/* ===========================================
+   NONO (three jobs) and the extension
+   =========================================== */
+.nono-big { position: absolute; left: 150px; top: 300px; width: 330px; height: 300px; }
+.nono-name { position: absolute; left: 140px; top: 640px; width: 380px; text-align: center; font: 700 72px var(--font-display); }
+.jobs { position: absolute; left: 600px; top: 270px; width: 1180px; display: grid; gap: 24px; }
+.job { display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: center; padding: 24px 30px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; }
+.job .ic { width: 96px; height: 96px; border-radius: 20px; background: var(--paper); border: 3px solid var(--ink); display: grid; place-items: center; }
+.job .ic svg { width: 62px; height: 62px; }
+.job b { display: block; font: 700 46px/1 var(--font-display); }
+.job p { margin-top: 8px; font: 500 27px/1.3 var(--font-body); color: #333; }
+.job small { font: 700 20px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.steps3 { position: absolute; left: 140px; top: 330px; width: 780px; display: grid; gap: 26px; }
+.steps3 span { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 20px; font: 700 44px/1.05 var(--font-display); }
+.steps3 span b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bleu); color: #fff; font: 700 32px var(--font-display); }
+.steps3 span small { display: block; margin-top: 6px; font: 500 25px/1.3 var(--font-body); color: #333; }
+.window.ext { left: 980px; top: 228px; width: 800px; height: 640px; }
+.window.ext .win-body img { object-fit: cover; object-position: center top; }
+
+/* ===========================================
+   SCALE (machine work, people where it matters)
+   =========================================== */
+.flow { position: absolute; left: 140px; top: 300px; width: 1640px; display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; }
+.flow .fb { padding: 28px 28px 30px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; min-height: 220px; }
+.flow .fb small { font: 700 20px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.flow .fb b { display: block; margin-top: 10px; font: 700 46px/1 var(--font-display); }
+.flow .fb p { margin-top: 12px; font: 500 25px/1.3 var(--font-body); color: #333; }
+.flow .fb.dark { background: var(--ink); color: #fff; } .flow .fb.dark small, .flow .fb.dark p { color: #C9C9C4; }
+.flow .arrow { margin: 0 8px; }
+.grow { position: absolute; left: 140px; top: 620px; width: 1640px; display: flex; align-items: center; gap: 40px; }
+.grow .from, .grow .to { font: 700 110px/0.85 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.grow .from small, .grow .to small { display: block; margin-top: 8px; font: 600 24px var(--font-body); letter-spacing: 0; color: var(--mute); }
+.grow .arrow { flex: 0 0 140px; }
+.grow .eq { margin-left: 30px; padding-left: 40px; border-left: 4px solid var(--ink); font: 700 44px/1.1 var(--font-display); }
+.grow .eq em { display: block; font-style: normal; color: var(--mute); text-decoration: line-through; text-decoration-thickness: 4px; }
+
+/* next: three dashed tracks */
+.nexts { position: absolute; left: 140px; top: 330px; width: 1640px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.nx { position: relative; padding: 34px 30px 30px; border: 4px dashed #8C8C86; border-radius: 22px; background: #fff; min-height: 420px; }
+.nx .n { font: 700 90px/0.8 var(--font-display); color: #C9C9C4; }
+.nx b { display: block; margin-top: 20px; font: 700 50px/1 var(--font-display); }
+.nx .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.nx .tags span { padding: 7px 14px; border-radius: 999px; background: var(--paper); border: 2px solid var(--rule); font: 600 23px var(--font-body); }
+.nx .ico { position: absolute; right: 26px; top: 26px; width: 70px; height: 70px; }
+
+/* ===========================================
+   2027 (the clock is already running)
+   =========================================== */
+.close-q { position: absolute; left: 140px; top: 130px; width: 1700px; font: 700 88px/0.95 var(--font-display); letter-spacing: -0.015em; }
+.close-q span { display: block; }
+.close-q .slow { color: var(--mute); font-size: 64px; margin-top: 18px; }
+.cal { position: absolute; left: 140px; top: 390px; width: 1640px; height: 230px; }
+.cal .rail { position: absolute; left: 0; right: 0; top: 80px; height: 12px; background: var(--ink); transform-origin: 0 50%; }
+.cal .rail.ahead { left: 66%; background: repeating-linear-gradient(90deg, var(--ink) 0 26px, transparent 26px 40px); }
+.cal .ev { position: absolute; top: 60px; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; background: var(--paper); border: 11px solid var(--ink); }
+.cal .ev.now { background: var(--bleu); border-color: var(--bleu); box-shadow: 0 0 0 10px rgba(0,0,145,.15); }
+.cal .ev.vote { width: 72px; height: 72px; margin-left: -36px; top: 50px; background: var(--ink); }
+.cal .lb { position: absolute; top: 132px; width: 360px; transform: translateX(-50%); text-align: center; font: 600 24px/1.25 var(--font-body); color: #333; }
+.cal .lb b { display: block; font: 700 30px var(--font-display); letter-spacing: .04em; color: var(--ink); }
+.cal .up { top: -6px; }
+.close-lead { position: absolute; left: 140px; top: 700px; width: 1500px; font: 700 46px/1.15 var(--font-display); }
+.close-lead em { font-style: normal; color: var(--bleu); }
+.team { position: absolute; right: 140px; top: 120px; text-align: right; font: 700 26px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 
 /* ===========================================
    PRESENTER CHROME (outside the stage): progress, notes, edit
@@ -430,283 +336,223 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 
 <!-- ===================== 1 · TITLE ===================== -->
 <section class="slide" id="s-title" data-say="">
-  <div class="abs" style="left:140px; top:110px; width:1440px">
+  <div class="abs" style="left:140px; top:110px; width:1500px">
     <span class="kicker">Narrative Observatory France</span>
-    <h1 class="h1" style="margin-top:34px; max-width:1300px" data-split>Follow a story from its first post to the correction.</h1>
-    <p class="lead" style="margin-top:30px; max-width:1180px">We map how a rumour changes as it moves between platforms, and mark the stop where its context was cut. We never judge what is true.</p>
+    <h1 class="h1" style="margin-top:34px; max-width:1400px">See where a story came from, and what changed on the way.</h1>
   </div>
-  <div class="small abs" style="right:140px; top:126px; text-align:right">Team MX7<br>Artefact Adopt AI Hackathon</div>
-  <i class="t-line"></i>
-  <i class="t-st" style="left:330px"></i><span class="t-lbl" style="left:330px">TELEGRAM<small>04:44 · drone count</small></span>
-  <i class="t-st" style="left:960px"></i><span class="t-lbl" style="left:960px">X<small>15:20 · “assassination”</small></span>
-  <i class="t-st note" style="left:1390px"></i><span class="t-lbl" style="left:1390px; color:var(--note)">NOTE<small>+16.3 h</small></span>
-  <span class="t-cut">✂ CONTEXT CUT</span>
+  <div class="small abs" style="right:140px; top:126px; text-align:right">Team MX7</div>
+  <i class="t-line"><i class="t-twist"></i><i class="t-note"></i></i>
+  <i class="t-st" style="left:300px"></i><span class="t-lbl" style="left:300px">PRESS<small>9 Nov · an article</small></span>
+  <i class="t-st" style="left:820px"></i><span class="t-lbl" style="left:820px">X<small>11 Nov · a repost</small></span>
+  <i class="t-st twist" style="left:1300px"></i><span class="t-lbl" style="left:1300px; color:var(--exag)">X<small>12 Nov · a fake tweet</small></span>
+  <i class="t-st note" style="left:1650px"></i><span class="t-lbl" style="left:1650px; color:var(--note)">NOTE<small>+8.9 h</small></span>
+  <span class="t-mark" style="left:1300px">WHAT CHANGED</span>
   <svg class="t-rider" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>
-  <aside class="note-src">Welcome. We're Team MX7. (Then go straight to the threat.)</aside>
+  <aside class="note-src">Hi, we're Team MX7. (Go straight to the question.)</aside>
 </section>
 
-<!-- ===================== 2 · THE THREAT ===================== -->
-<section class="slide" id="s-threat" data-station="Threat" data-say="Every hour counts." data-mood="following">
-  <div class="head"><span class="kicker">The threat</span><h2 class="h2">Rumours move faster than corrections.</h2></div>
-  <div class="fig abs" style="left:140px; top:300px"><b data-count="152">152</b><p>foreign information manipulation campaigns against France, 2023–2024.</p><span class="src">Source to confirm</span></div>
-  <div class="fig abs" style="left:140px; top:570px"><b data-count="4">4</b><p>foreign operations aimed at the municipal elections, documented by VIGINUM this March.</p><span class="src">Source to confirm</span></div>
-  <div class="abs" style="left:820px; top:262px"><span class="tag-real">Our data</span> <span class="label" style="margin-left:10px">Hours from the post to its Community Note · 11 French cases</span></div>
-  <div class="race" id="race"></div>
-  <aside class="note-src">Between 2023 and 2024, France faced 152 foreign information manipulation campaigns. This March, VIGINUM documented four separate operations aimed at our municipal elections. And in the eleven French cases we traced, the correction, a Community Note on X, arrived a median of 16 hours after the post. By then, thousands had already shared it.</aside>
-</section>
-
-<!-- ===================== 3 · THE TRAP ===================== -->
-<section class="slide" id="s-trap" data-station="Threat" data-say="Not our job." data-mood="twisted">
-  <div class="head"><span class="kicker">The trap</span><h2 class="h2">Judging true or false is a losing game.</h2></div>
-  <div class="tf"><div class="k" id="kTrue">TRUE<i class="x"></i></div><div class="k" id="kFalse">FALSE<i class="x"></i></div></div>
-  <p class="trap-line">After the fact, a verdict <em>arrives too late</em> and <em>picks a political side.</em></p>
-  <div class="consq">
-    <div class="c" id="c1"><b>Too late</b><p>A median of 16.3 hours after the post, when the post has already peaked.</p></div>
-    <div class="c" id="c2"><b>Too political</b><p>Whoever stamps “false” is now a side in the argument, and loses half the audience.</p></div>
+<!-- ===================== 2 · HOOK ===================== -->
+<section class="slide" id="s-hook" data-station="Hook" data-say="Hmm…" data-mood="curious">
+  <p class="hook-q">How long does it take a fact-checker to debunk a false claim?</p>
+  <p class="hook-q2">And how many people have already seen it by then?</p>
+  <div class="meters">
+    <div class="meter-b"><b id="hookViews">0</b><span>views on one fake Trump tweet story</span></div>
+    <div class="meter-b note"><b id="hookHours">0 h</b><span>before the Community Note on X</span></div>
   </div>
-  <aside class="note-src">Telling people what's true after the fact loses the race against the clock, and drags you straight into political arguments.</aside>
+  <aside class="note-src">How long does it take a fact-checker to debunk a false claim, and how many people have already seen it by then? (The counters: the fake Trump tweet story from our demo. 24.9 million views, and the Community Note came 8.9 hours after the post.)</aside>
 </section>
 
-<!-- ===================== 4 · THE IDEA ===================== -->
-<section class="slide" id="s-idea" data-station="Idea" data-say="Map it instead." data-mood="noted">
-  <div class="head"><span class="kicker">Our idea</span><h2 class="h2" style="max-width:1400px">We record how two posts relate, not whether they are true.</h2></div>
-  <div class="stamps"><span class="sk">Same story</span><span class="sk tw">Twisted</span><span class="sk">Calls it out</span><span class="sk">Unrelated</span></div>
-  <div class="mini">
-    <i class="rail"></i>
-    <i class="st" style="left:4%"></i><span class="lb" style="left:4%">TELEGRAM<small>the source</small></span>
-    <span class="cutmark" style="left:28%">✂ CONTEXT CUT</span>
-    <i class="st" style="left:52%"></i><span class="lb" style="left:52%">X<small>the twist</small></span>
-    <i class="st note" style="left:94%"></i><span class="lb" style="left:94%; color:var(--note)">NOTE<small>the correction</small></span>
-    <i class="story"></i>
+<!-- ===================== 3 · PROBLEM ===================== -->
+<section class="slide" id="s-problem" data-station="Problem" data-say="Too late." data-mood="twisted">
+  <div class="head"><span class="kicker">The problem</span></div>
+  <p class="big-stat">Half of all views come in the first 80 minutes. <em>A fact-check takes up to days.</em></p>
+  <div class="tbar">
+    <i class="seg first"><b>50% of views</b></i><i class="seg rest"><b>the other 50%</b></i>
+    <span class="tk" style="left:0">post</span>
+    <span class="tk" style="left:335px">80 min</span>
+    <span class="tk" style="left:1640px; transform:translateX(-100%)">days later</span>
+    <span class="flag note" id="noteFlag" style="left:900px">Community Note · median <span id="noteMed">13 h</span></span>
+    <span class="flag fc" style="left:1640px; transform:translateX(-100%)">Fact-check · up to days</span>
   </div>
-  <aside class="note-src">So Narrative Observatory France does something simpler: we map how a story changes as it moves from one platform to another. We never ask an AI, or a citizen, whether it's true.</aside>
+  <p class="src-line">Views: Cambridge Open Engage preprint · Notes: our <span id="noteN">15</span> traced French stories · time not to scale</p>
+  <aside class="note-src">Roughly half of all impressions on a piece of misinformation happen in the first 80 minutes. Traditional fact-checking takes up to days. Even the Community Notes on X, the fastest correction we have, come a median of about 13 hours after the post in the French stories we traced. By then, the story has already done its work. (Source: cambridge.org/engage/coe/article-details/6a010b3dd1922e37d558a501)</aside>
 </section>
 
-<!-- ===================== 5 · LIVE · CASE VIEW ===================== -->
-<section class="slide" id="s-live-case" data-station="Case" data-live="../?view=case" data-say="Watch the cut." data-mood="curious">
-  <div class="live-head"><div><span class="kicker live">Live · Case View</span><h2 class="h3">One real case: Telegram to X.</h2></div>
-    <p class="lead">Russia’s defence ministry posts a drone count. Ten and a half hours later, French X calls it an assassination attempt. Then the Community Note.</p></div>
-  <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Case View · 006 Valdaï</span><span class="tag">LIVE</span></div>
-    <div class="win-body"><img src="assets/live-case.png" alt="Case View of the Valdaï case"></div></div>
-  <aside class="note-src">Here's a real case. At 4:44 in the morning, Russia's defence ministry posts a drone tally on Telegram. Ten and a half hours later it reaches French X as an assassination attempt on Putin, with the source gone. We call that a context cut. Here's the Community Note, sixteen hours after the post. And across our eleven cases, the map shows which accounts and sources these stories share.</aside>
+<!-- ===================== 4 · THE SHIFT ===================== -->
+<section class="slide" id="s-shift" data-station="Idea" data-say="Step back." data-mood="following">
+  <div class="head"><span class="kicker">A step back</span></div>
+  <div class="qcard old"><small>The race we lose</small>How do we debunk faster?<i class="strike"></i></div>
+  <i class="arrow qarrow"></i>
+  <div class="qcard new"><small>The question we ask</small>What can anyone check from minute one?</div>
+  <div class="asks"><span><i></i>Where did it come from?</span><span><i></i>What changed on the way?</span></div>
+  <aside class="note-src">How can we fix what the current systems get wrong? We take a step back. Let's not ask how to debunk faster. Let's ask how people can check a story, and judge it, from the very first minute it appears.</aside>
 </section>
 
-<!-- ===================== 6 · THE AI'S DOUBT ===================== -->
-<section class="slide" id="s-ai" data-station="AI" data-say="Not sure? Ask." data-mood="curious">
-  <div class="head"><span class="kicker">The AI’s doubt</span><h2 class="h2">When our AI isn’t sure, it asks people.</h2></div>
-  <div class="abs" style="left:140px; top:262px"><span class="tag-real">Real data</span> <span class="label" style="margin-left:10px">Each dot is one link the AI proposed across 11 cases, placed by its confidence</span></div>
-  <div class="swarm" id="swarm"></div>
-  <aside class="note-src">Our AI drafts this map. It reads public posts and web pages and finds where each post came from. But irony, cropped screenshots and local context trip it up. Of the 220 links it proposed, 155 fall in a gray zone where it isn't sure. When it isn't sure, it doesn't guess. It asks people.</aside>
-</section>
-
-<!-- ===================== 7 · LIVE · SWITCHBOARD ===================== -->
-<section class="slide" id="s-live-game" data-station="Game" data-live="../?view=switchboard" data-say="Your turn." data-mood="noted">
-  <div class="live-head"><div><span class="kicker live">Live · Vigie Switchboard</span><h2 class="h3">A 90-second daily game.</h2></div>
-    <p class="lead">Two posts, four stamps: same story, twisted, calls it out, unrelated. No true or false button; nobody asks for your politics.</p></div>
-  <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Vigie Switchboard</span><span class="tag">LIVE</span></div>
-    <div class="win-body"><img src="assets/live-switchboard.png" alt="Vigie Switchboard"></div></div>
-  <aside class="note-src">Nobody wakes up wanting to fact-check, so we made it a 90-second daily game. Two posts, four stamps: same story, twisted, calls it out, unrelated. There is no true or false button. I stamp this one Twisted and tap the words that changed, and the rumour's map pins itself together. Players pick everyday topics; we never ask for their politics.</aside>
-</section>
-
-<!-- ===================== 8 · LIVE · VIGIE GUARD ===================== -->
-<section class="slide" id="s-live-guard" data-station="Guard" data-live="../?view=guard" data-say="Same door." data-mood="following">
-  <div class="live-head"><div><span class="kicker live">Live · Vigie guard</span><h2 class="h3">What if someone rigs the game?</h2></div>
-    <p class="lead">200 fake accounts push a post telling Lyon not to drink its tap water. Three rules stop them. Simulated accounts.</p></div>
-  <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Vigie guard</span><span class="tag">LIVE</span></div>
-    <div class="win-body"><img src="assets/live-guard.png" alt="Vigie guard"></div></div>
-  <aside class="note-src">But the moment you open a game to the public, someone will try to rig it. That's Vigie guard. We simulated 300 volunteers in five cities, and an attack by 200 fake accounts pushing a post that tells Lyon not to drink its tap water. A site that just counts votes labels it official after twelve fake confirmations. Vigie guard applies three rules: a link needs three different groups of people to agree; accounts that come in through the same door and vote together count as one voice; and decoy stories cost blind bots ninety percent of their weight. Real volunteers, teachers in Lyon, students in Paris and retirees in Bordeaux, record the twist instead.</aside>
-</section>
-
-<!-- ===================== 9 · TODAY / NEXT ===================== -->
-<section class="slide" id="s-today" data-station="Next" data-say="And next…" data-mood="inviting">
-  <div class="head"><span class="kicker">What runs today, what comes next</span><h2 class="h2">Built and working. Then a weather map of rumours.</h2></div>
-  <div class="tracks">
-    <div class="track"><h3>Running today</h3><i class="rail"></i>
-      <i class="st" style="left:10%"></i><span class="lb" style="left:10%">11 traced French cases</span>
-      <i class="st" style="left:37%"></i><span class="lb" style="left:37%">The ecosystem map</span>
-      <i class="st" style="left:64%"></i><span class="lb" style="left:64%">Vigie Switchboard</span>
-      <i class="st" style="left:90%"></i><span class="lb" style="left:90%">Vigie guard (simulated)</span></div>
-    <div class="track next"><h3>Next · Météo Narrative</h3><i class="rail"></i>
-      <i class="st" style="left:18%"></i><span class="lb" style="left:18%">Tracks how fast a rumour accelerates</span>
-      <i class="st" style="left:50%"></i><span class="lb" style="left:50%">Flags known foreign networks</span>
-      <i class="st" style="left:82%"></i><span class="lb" style="left:82%">Keeps failed hoaxes out of sight</span></div>
+<!-- ===================== 5 · WHAT WE BUILT ===================== -->
+<section class="slide" id="s-built" data-station="Idea" data-say="Map it." data-mood="noted">
+  <div class="head" style="right:520px"><span class="kicker">That’s what we built</span>
+    <h2 class="h2" style="max-width:1200px">You can’t prove a claim false in an hour. You can see where it came from.</h2></div>
+  <div class="secs"><svg viewBox="0 0 300 300" width="300" height="300"><circle cx="150" cy="150" r="130" fill="none" stroke="#DEDED9" stroke-width="18"/><circle id="secsArc" cx="150" cy="150" r="130" fill="none" stroke="#000091" stroke-width="18" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="817" stroke-dashoffset="817"/></svg><b><span>90 s<small>to check</small></span></b></div>
+  <div class="route">
+    <i class="leg" style="left:2%; width:30%; background:var(--faithful)"></i>
+    <i class="leg" style="left:34%; width:30%; background:var(--exag)"></i>
+    <i class="leg" style="left:66%; width:31%; background:var(--note)"></i>
+    <i class="st" style="left:2%"></i><span class="lb" style="left:2%; transform:none">THE SOURCE<small>where it started</small></span>
+    <i class="st" style="left:33%"></i><span class="lb" style="left:33%">TOLD ON<small>same story</small></span>
+    <i class="st" style="left:65%; border-color:var(--exag)"></i><span class="lb" style="left:65%; color:var(--exag)">CHANGED<small>words added</small></span>
+    <i class="st note" style="left:97%"></i><span class="lb" style="left:97%; transform:translateX(-100%); text-align:right; color:var(--note)">THE NOTE<small>the correction</small></span>
+    <span class="chg" style="left:49%">+ “THE HORNY ONE”</span>
   </div>
-  <aside class="note-src">Everything you've just seen runs today: eleven traced cases, the game, and Vigie guard on simulated accounts. Next, these verified maps power Météo Narrative, a weather map of rumours across France that warns towns before a fringe story goes mainstream, without giving the failed ones free publicity.</aside>
+  <aside class="note-src">And the answer is simple. You can't prove a claim is false in an hour. But with the most powerful models available today, we can analyse the data that is out there and see where a story came from and what changed on the way. That's what we built. Narrative Observatory France maps how a story changes as it moves between platforms, and lets anyone check that in 90 seconds.</aside>
 </section>
 
-<!-- ===================== 10 · WHERE THE EVIDENCE GOES ===================== -->
-<section class="slide" id="s-out" data-station="Next" data-say="Where people are." data-mood="noted">
-  <div class="head"><span class="kicker next">Next · where the evidence goes</span><h2 class="h3">To where people already are.</h2></div>
-  <div class="mocks">
-    <div class="mock" id="m1"><div class="paper"><i style="width:60%; background:var(--ink)"></i><span class="twist">✂ TWISTED</span><i></i><i style="width:80%"></i><i></i><i style="width:70%"></i><i style="width:50%"></i><div class="qr" id="qr"></div></div>
-      <h4>Town halls and newsrooms<small>A printable bulletin with a QR code: the original fact and the twist.</small></h4></div>
-    <div class="mock" id="m2"><div class="brow"><div class="bb"><i></i><i></i><i></i></div>
-      <div class="post">« URGENT – Ne buvez pas l’eau du robinet à Lyon jusqu’à vendredi… »</div>
-      <div class="badge" id="badge">Vigie · <b>✂ Twisted</b> from a works notice</div></div>
-      <h4>Everyday readers<small>A browser extension that shows the twist where people scroll.</small></h4></div>
-    <div class="mock" id="m3"><div class="code" id="stix"></div>
-      <h4>VIGINUM<small>One-click export in STIX 2.1 and DISARM, the formats they already use.</small></h4></div>
-  </div>
-  <p class="sixm"><b>In six months:</b> live feeds including short video, paste-any-link tracing for journalists, and a first pilot with town halls and regional newsrooms.</p>
-  <aside class="note-src">We push the evidence to where people already are: a printable bulletin with a QR code for town halls and newsrooms, a browser extension, and one-click export in the STIX and DISARM formats VIGINUM already uses. In six months: live feeds including short video, paste-any-link tracing for journalists, and a first pilot with town halls and regional newsrooms.</aside>
+<!-- ===================== 6 · DEMO · I SAW THIS ===================== -->
+<section class="slide" id="s-d1" data-station="Demo" data-say="Wait, what?" data-mood="twisted">
+  <div class="demo-head"><span class="kicker live">Demo</span><h2 class="h3">I saw this on X. So I searched “Jensen”.</h2></div>
+  <div class="tweet"><div class="who"><i></i><div><b>“Donald Trump”</b>on X · 12 Nov</div></div>
+    <p>WTF is going on with Jensen! And we thought Elon was the horny one</p>
+    <div class="views">One post of a story seen 24.9M times</div></div>
+  <span class="wtf">WTF?</span>
+  <div class="window half r" style="top:228px"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · search</span></div>
+    <div class="win-body"><img src="assets/demo-search.png" alt="The Observatory search with “jensen” typed" style="object-position:50% 0"></div></div>
+  <aside class="note-src">I was on X and saw this post: Trump saying "we thought Elon was the horny one". I was like, what? So I went to Naro to check it. I just use the search bar with a common word, "Jensen", and there it is, the hot story. (Live: open the site, type jensen, open "Jensen Huang: fake Trump tweet on the affair".)</aside>
 </section>
 
-<!-- ===================== 11 · CLOSE ===================== -->
-<section class="slide" id="s-close" data-station="Close" data-say="Merci !" data-mood="inviting">
-  <p class="close-q"><span>Lies spread at machine speed.</span><br><span class="slow">Institutions react at committee speed.</span></p>
-  <div class="speeds">
-    <div class="lane lie"><div class="name">A twisted post<small>machine speed</small></div><div class="road"><i class="runner"></i></div></div>
-    <div class="lane"><div class="name">The correction<small>committee speed · median 16.3 h</small></div><div class="road"><i class="runner"></i></div></div>
-    <div class="lane us"><div class="name">Vigie Switchboard<small>90 seconds, every morning</small></div><div class="road"><svg class="runner" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg></div></div>
+<!-- ===================== 7 · DEMO · NONO'S LINKS ===================== -->
+<section class="slide" id="s-d2" data-station="Demo" data-say="My links!" data-mood="curious">
+  <div class="demo-head"><span class="kicker live">Demo · What Nono found</span><h2 class="h3">The AI links the sources to the posts.</h2>
+    <div class="chips"><span><i style="border-color:var(--faithful)" class="dot"></i>Faithful</span><span><i style="border-color:var(--exag)" class="dot"></i>Exaggeration</span><span><i style="border-color:var(--addition)"></i>Checked by readers</span><span>87% = how sure</span></div></div>
+  <div class="window demo"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · What Nono found</span></div>
+    <div class="win-body"><img src="assets/demo-links.png" alt="What Nono found: the AI's links between the sources and the posts"></div></div>
+  <aside class="note-src">The first view: the AI connects the original sources, on top, with the posts on X, at the bottom. Each colour is a different reading of the connection, and each one comes with a percentage: how sure the AI is. Dotted lines are the AI's guesses. The full line is one that readers have already verified.</aside>
+</section>
+
+<!-- ===================== 8 · DEMO · VERIFIED ROUTE ===================== -->
+<section class="slide" id="s-d3" data-station="Demo" data-say="Checked!" data-mood="noted">
+  <div class="demo-head"><span class="kicker live">Demo · Verified route</span><h2 class="h3">Readers checked it. Here is the story, start to finish.</h2></div>
+  <div class="window demo"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Verified route</span></div>
+    <div class="win-body"><img src="assets/demo-route.png" alt="The Verified route of the story, from the article to the Community Note"></div></div>
+  <aside class="note-src">This connection is highlighted because readers verified it. Thanks to them, we get the final result: the timeline of how the information began, how it changed, and how it arrived at the community's conclusion, the Community Note.</aside>
+</section>
+
+<!-- ===================== 9 · DEMO · HELP MAKE IT ===================== -->
+<section class="slide" id="s-d4" data-station="Demo" data-say="Help me?" data-mood="following">
+  <div class="demo-head"><span class="kicker live">Demo · Same topic, another story</span><h2 class="h3">Not made yet? Readers help build it.</h2></div>
+  <div class="window half" style="width:640px"><div class="win-bar"><i></i><i></i><i></i><span class="addr">Verified route</span></div>
+    <div class="win-body"><img src="assets/demo-pending.png" alt="This Verified route hasn’t been made yet. Help make it." style="object-position:center top"></div></div>
+  <div class="window half r" style="left:820px; width:960px"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · a link to check</span></div>
+    <div class="win-body"><img src="assets/demo-game.png" alt="The four answers: Faithful, Omission, Exaggeration, Addition" style="object-position:center top"></div></div>
+  <aside class="note-src">Now I check another story on the same topic, the fake staff revolt letter at Nvidia, and look for the same timeline. Oh no: this one hasn't been made yet. So the platform lets readers help build it: AI and humans together. It takes me to a connection no human has verified yet. I answer one simple question, how post 1 and post 2 relate, add an explanation if I want, and submit.</aside>
+</section>
+
+<!-- ===================== 10 · DEMO · EVERY TOPIC ===================== -->
+<section class="slide" id="s-d5" data-station="Demo" data-say="And more." data-mood="inviting">
+  <div class="demo-head"><span class="kicker live">Demo · The Observatory</span><h2 class="h3">Not just one story: politics, health, climate, tech…</h2></div>
+  <div class="window demo"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Observatory</span></div>
+    <div class="win-body"><img src="assets/demo-map.png" alt="The Observatory: stories by category" style="object-position:50% 0"></div></div>
+  <aside class="note-src">And we're not limited to gossip. The Observatory covers every kind of story, from tech to politics.</aside>
+</section>
+
+<!-- ===================== 11 · NONO ===================== -->
+<section class="slide" id="s-nono" data-station="Nono" data-say="That’s me!" data-mood="inviting">
+  <div class="head"><span class="kicker">Meet our guide</span></div>
+  <svg class="nono-big" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg>
+  <p class="nono-name">Nono</p>
+  <div class="jobs">
+    <div class="job"><span class="ic"><svg viewBox="0 0 62 62" fill="none" stroke="#1C1C1C" stroke-width="4" stroke-linecap="round"><circle cx="12" cy="14" r="7"/><circle cx="50" cy="48" r="7"/><path d="M17 19 C 30 30, 32 34, 45 43" stroke-dasharray="3 7"/></svg></span>
+      <div><small>1 · The AI engine</small><b>Proposes the first links</b><p>It reads the posts and the sources, and draws the map you just saw.</p></div></div>
+    <div class="job"><span class="ic"><svg viewBox="0 0 62 62" fill="none" stroke="#1C1C1C" stroke-width="4" stroke-linejoin="round"><path d="M31 6 L52 14 V30 C52 44 42 52 31 56 C20 52 10 44 10 30 V14 Z"/><path d="M22 31 l7 7 l12 -14" stroke-linecap="round"/></svg></span>
+      <div><small>2 · The guard</small><b>Keeps the crowd honest</b><p>It spots fake accounts and coordinated attacks, so no one can vote a rumour onto the map.</p></div></div>
+    <div class="job"><span class="ic"><svg viewBox="0 0 62 62" fill="none" stroke="#1C1C1C" stroke-width="4" stroke-linejoin="round"><rect x="6" y="10" width="50" height="42" rx="6"/><path d="M6 21 H56"/><circle cx="46" cy="36" r="6" fill="#000091" stroke="none"/></svg></span>
+      <div><small>3 · The extension</small><b>Comes with you</b><p>To X, Instagram and news sites: it links your favourite media back to Naro.</p></div></div>
   </div>
-  <p class="close-lead">We don’t tell anyone what to believe. We give them ninety seconds to see how a story was twisted, and to help stop it before it takes over the conversation.</p>
-  <p class="team">Narrative Observatory France · Team MX7 · Thank you</p>
-  <aside class="note-src">Lies spread at machine speed; institutions react at committee speed. We don't tell anyone what to believe. We give them ninety seconds to see how a story was twisted, and to help stop it before it takes over the conversation. We're Team MX7. Thank you.</aside>
+  <aside class="note-src">You might have noticed this little creature during the demo. This is Nono, and Nono guides every citizen on our platform. Nono has three jobs. First, Nono is the AI engine: it reads the posts and the sources, and proposes the first connections you saw on the map. Second, Nono is the guard: our security layer. It spots fake accounts and coordinated attacks, so no one can vote a rumour onto the map. And third, Nono leaves the platform and comes with you, as a browser extension.</aside>
+</section>
+
+<!-- ===================== 12 · NONO · THE EXTENSION ===================== -->
+<section class="slide" id="s-ext" data-station="Nono" data-say="I know this one!" data-mood="noted">
+  <div class="head"><span class="kicker">Nono · browser extension</span><h2 class="h3">Nono, wherever you read.</h2></div>
+  <div class="steps3">
+    <span><b>1</b><div>Nono lights up<small>“I know this one.”</small></div></span>
+    <span><b>2</b><div>One click, on the post<small>where the story started, and which words changed</small></div></span>
+    <span><b>3</b><div>Never seen it?<small>Send it to Nono, and readers check it on Naro.</small></div></span></div>
+  <div class="window ext"><div class="win-bar"><i></i><i></i><i></i><span class="addr">x.com · with Nono in the toolbar</span><span class="tag" style="background:var(--ink)">CONCEPT</span></div>
+    <div class="win-body"><img src="assets/nono-extension.png" alt="Nono underlines, right on the post, the words that are not in the source"></div></div>
+  <aside class="note-src">Because you don't meet rumours on our website: you meet them in your feed, on your favourite social media. Nono, in your toolbar, lights up: I know this one. One click, and right there on the post, you see where the story started and which words changed on the way. And if Nono has never seen it, you send it to Nono, and readers check it on Naro.</aside>
+</section>
+
+<!-- ===================== 13 · SCALE ===================== -->
+<section class="slide" id="s-scale" data-station="Scale" data-say="It scales." data-mood="following">
+  <div class="head"><span class="kicker">Why it scales</span><h2 class="h3">The machine does the volume. People check the doubt.</h2></div>
+  <div class="flow">
+    <div class="fb dark"><small>AI</small><b>Drafts every map</b><p>Each new source is work for the machine, not for experts.</p></div>
+    <i class="arrow"></i>
+    <div class="fb"><small>People</small><b>Check only the doubt</b><p>The links the AI isn’t sure about, 90 seconds each.</p></div>
+    <i class="arrow"></i>
+    <div class="fb"><small>Nono guard</small><b>Keeps it honest</b><p>No moderators needed against fake crowds.</p></div>
+  </div>
+  <div class="grow">
+    <div class="from"><span id="scaleN">15</span><small>stories traced today</small></div>
+    <i class="arrow"></i>
+    <div class="to">1000s<small>of stories</small></div>
+    <div class="eq"><em>thousands of fact-checkers</em>more players, 90 s each</div>
+  </div>
+  <aside class="note-src">Here's why this scales: the AI drafts every map, and people only confirm the links the AI isn't sure about. Each new source adds work for the machine, not for experts. Nono guard keeps that crowd honest with no moderators. So growing from the stories we trace today to thousands doesn't mean hiring thousands of fact-checkers. It means more players, each spending 90 seconds.</aside>
+</section>
+
+<!-- ===================== 14 · NEXT ===================== -->
+<section class="slide" id="s-next" data-station="Scale" data-say="And next…" data-mood="inviting">
+  <div class="head"><span class="kicker next">Next</span><h2 class="h3">This is where we stand today. Next, we multiply.</h2></div>
+  <div class="nexts">
+    <div class="nx"><span class="n">1</span><b>More sources</b><div class="tags"><span>cross-reference more of what is published</span></div>
+      <svg class="ico" viewBox="0 0 70 70" fill="none" stroke="#8C8C86" stroke-width="4"><circle cx="35" cy="35" r="9"/><circle cx="12" cy="14" r="6"/><circle cx="58" cy="14" r="6"/><circle cx="12" cy="56" r="6"/><circle cx="58" cy="56" r="6"/><path d="M17 18 L28 29 M53 18 L42 29 M17 52 L28 41 M53 52 L42 41"/></svg></div>
+    <div class="nx"><span class="n">2</span><b>More kinds of sources</b><div class="tags"><span>newspapers</span><span>institutional websites</span><span>media</span></div>
+      <svg class="ico" viewBox="0 0 70 70" fill="none" stroke="#8C8C86" stroke-width="4" stroke-linejoin="round"><rect x="8" y="12" width="44" height="48" rx="4"/><path d="M52 24 H62 V54 a6 6 0 0 1 -12 0 M16 24 H44 M16 34 H44 M16 44 H34"/></svg></div>
+    <div class="nx"><span class="n">3</span><b>More kinds of data</b><div class="tags"><span>video</span><span>audio</span><span>images</span></div>
+      <svg class="ico" viewBox="0 0 70 70" fill="none" stroke="#8C8C86" stroke-width="4" stroke-linejoin="round"><rect x="6" y="16" width="44" height="38" rx="6"/><path d="M50 30 L64 22 V48 L50 40 Z"/></svg></div>
+  </div>
+  <aside class="note-src">This is where the platform stands today, but there are many improvements we want to bring to life. First, multiply the sources we cross-reference, to capture as much of the available information as possible. Then multiply the types of sources: newspapers, institutional websites, media. And then multiply the nature of the data: video, audio and images.</aside>
+</section>
+
+<!-- ===================== 15 · 2027 ===================== -->
+<section class="slide" id="s-close" data-station="2027" data-say="Merci !" data-mood="inviting">
+  <p class="close-q"><span>In under five months, France elects a president.</span><span class="slow">The clock is already running.</span></p>
+  <div class="cal">
+    <i class="rail"></i><i class="rail ahead"></i>
+    <i class="ev" style="left:4%"></i><span class="lb" style="left:4%; width:300px; transform:none; text-align:left"><b>Romania · 2024</b>a presidential vote annulled over a social media campaign</span>
+    <i class="ev" style="left:36%"></i><span class="lb" style="left:36%"><b>France · March 2026</b>four suspected interference cases in the municipal elections</span>
+    <i class="ev now" style="left:66%"></i><span class="lb" style="left:66%"><b>Today</b>Narrative Observatory France</span>
+    <i class="ev vote" style="left:96%"></i><span class="lb" style="left:96%; transform:translateX(-100%); text-align:right"><b>April 2027</b>first round</span>
+  </div>
+  <p class="close-lead">The question isn’t whether rumours will flood 2027. It’s whether anyone will see the twist in time. <em>With Narrative Observatory France, millions of people could.</em></p>
+  <p class="team" style="left:140px; right:auto; top:850px; text-align:left">Help us get there before the first round · Team MX7 · Thank you</p>
+  <aside class="note-src">In under five months, France elects a president. Romania has already shown us an election can be won and lost on social media. France saw four suspected interference cases in its municipal elections this March. The question isn't whether rumours will flood 2027. It's whether anyone will see the twist in time. With Narrative Observatory France, millions of people could. Help us get there before the first round. We're Team MX7.</aside>
 </section>
 
 <!-- =====================================================================
-     APPENDIX · for Q&A and for reading after the pitch.
-     Solid ink = built and running. Dashed grey = next, logic only.
+     APPENDIX · for Q&A: how Nono works as a security layer.
      ===================================================================== -->
 
 <!-- A0 · DIVIDER -->
 <section class="slide" id="a-0" data-appendix="0" data-say="Under the hood!" data-mood="curious">
   <span class="kicker abs" style="left:140px; top:150px">Appendix</span>
-  <h2 class="h1 abs" style="left:140px; top:220px; width:1640px; font-size:104px">Under the hood: how every part works, and how the next parts will.</h2>
-  <p class="lead abs" style="left:140px; top:560px; width:1300px">Solid ink is built and running today. Dashed grey is the logic of what comes next. Every figure comes from our own data or from the simulation, and says which.</p>
-  <div class="legend abs" style="left:140px; top:740px">
-    <span><i class="lg"></i>Built and running</span><span><i class="lg dashed"></i>Next: logic only</span><span><i class="lg cut"></i>Context cut</span><span><i class="lg note"></i>Community Note</span>
-  </div>
-  <aside class="note-src">Appendix for Q&amp;A. Jump here with End or ?slide=12.</aside>
+  <h2 class="h1 abs" style="left:140px; top:220px; width:1640px; font-size:104px">How Nono keeps the crowd honest.</h2>
+  <p class="lead abs" style="left:140px; top:470px; width:1300px">Nono guard, the security layer: what happens when someone tries to rig the votes, the three rules that stop it, and how the whole system is built. The accounts in the attack are simulated, and the slides say so.</p>
+  <aside class="note-src">Appendix for Q&amp;A. Jump here with End.</aside>
 </section>
 
-<!-- A1 · SYSTEM MAP -->
-<section class="slide" id="a-1" data-appendix="1" data-say="Hop on." data-mood="inviting">
-  <div class="head"><span class="kicker">Appendix · System map</span><h2 class="h3">One network, five lines.</h2></div>
-  <svg class="map" viewBox="0 0 1920 1080" width="1920" height="1080" aria-label="System map"><g transform="translate(0 70)">
-    <path class="ln next" d="M 120 230 L 250 230 L 250 330"/>
-    <path class="ln next" d="M 380 210 L 380 330"/>
-    <path class="ln next" d="M 1030 760 L 360 760"/>
-    <path class="ln next" d="M 1580 640 C 1500 520, 1420 520, 1420 430"/>
-    <path class="ln draw" id="pCollect" d="M 250 330 L 1000 330 L 1080 410"/>
-    <path class="ln draw" id="pAI" d="M 1080 410 L 1580 410 L 1740 330"/><path class="ln-in" d="M 1080 410 L 1580 410 L 1740 330"/>
-    <path class="ln draw" id="pPeople" d="M 1580 410 L 1580 760 L 1080 760"/>
-    <path class="ln thin draw" id="pVer" d="M 1080 410 L 1080 760"/>
-    <path class="ln thin draw" id="pAuto" d="M 1740 330 L 1840 330 L 1840 820 L 1080 820 L 1080 786"/>
-    <g class="st"><circle cx="250" cy="330" r="17"/><text x="250" y="292" class="lbl c">Community Notes</text></g>
-    <g class="st"><circle cx="380" cy="330" r="17"/><text x="380" y="380" class="lbl c">Hydrate</text></g>
-    <g class="st"><circle cx="510" cy="330" r="17"/><text x="510" y="292" class="lbl c">Walk back</text></g>
-    <g class="st"><circle cx="640" cy="330" r="17"/><text x="640" y="380" class="lbl c">Sources</text></g>
-    <g class="st"><circle cx="770" cy="330" r="17"/><text x="770" y="292" class="lbl c">Forward on X</text></g>
-    <g class="st"><circle cx="900" cy="330" r="17"/><text x="900" y="380" class="lbl c">Telegram</text></g>
-    <g class="st x"><rect x="1040" y="384" width="80" height="52" rx="26"/><text x="1080" y="470" class="lbl c">Edges + QA</text></g>
-    <g class="st"><circle cx="1240" cy="410" r="17"/><text x="1240" y="372" class="lbl c">Embeddings</text></g>
-    <g class="st"><circle cx="1420" cy="410" r="17"/><text x="1420" y="372" class="lbl c">Link scoring</text></g>
-    <g class="st x"><rect x="1540" y="384" width="80" height="52" rx="26"/><text x="1580" y="470" class="lbl c">Triage</text></g>
-    <g class="st"><circle cx="1740" cy="330" r="17"/><text x="1740" y="292" class="lbl c">Auto-draft</text></g>
-    <g class="st"><circle cx="1580" cy="560" r="17"/><text x="1610" y="567" class="lbl">Switchboard game</text></g>
-    <g class="st"><circle cx="1580" cy="680" r="17"/><text x="1610" y="687" class="lbl">Vigie guard</text></g>
-    <g class="st x"><rect x="1030" y="734" width="100" height="52" rx="26"/><text x="1010" y="728" class="lbl" text-anchor="end">The map</text></g>
-    <g class="st next"><circle cx="120" cy="230" r="15"/><text x="120" y="192" class="lbl c dim">Live feeds · short video</text></g>
-    <g class="st next"><circle cx="380" cy="210" r="15"/><text x="380" y="172" class="lbl c dim">Paste any link</text></g>
-    <g class="st next"><circle cx="720" cy="760" r="15"/><text x="720" y="722" class="lbl c dim">Météo Narrative</text></g>
-    <g class="st next"><circle cx="360" cy="760" r="15"/><text x="360" y="722" class="lbl c dim">Bulletin · extension · STIX</text></g>
-    <text x="1250" y="540" class="lbl dim">Stamps retrain</text><text x="1250" y="566" class="sub">the scorer</text>
-    <text x="250" y="250" class="line-name">COLLECT</text><text x="1240" y="470" class="line-name">AI</text>
-    <text x="1400" y="790" class="line-name">PEOPLE</text><text x="1100" y="620" class="line-name">VERIFIED</text><text x="360" y="810" class="line-name">NEXT</text>
-    <g id="trains"></g>
-  </g></svg>
-  <aside class="note-src">Collect builds verified structure. The AI proposes extra links; unsure ones go to people through the game, guarded by Vigie. Everything lands on one map. Dashed: live feeds, paste-any-link, Météo Narrative, distribution, and stamps retraining the scorer.</aside>
+<!-- A1 · NONO GUARD, LIVE -->
+<section class="slide" id="a-g" data-appendix="1" data-live="../?view=guard" data-say="Same door." data-mood="following">
+  <div class="live-head"><div><span class="kicker live">Live · Nono guard</span><h2 class="h3">What if someone rigs the game?</h2></div>
+    <p class="lead">200 fake accounts push a post telling Lyon not to drink its tap water. Three rules stop them. Simulated accounts.</p></div>
+  <div class="window"><div class="win-bar"><i></i><i></i><i></i><span class="addr">narrative-observatory · Nono guard</span><span class="tag">LIVE</span></div>
+    <div class="win-body"><img src="assets/nono-guard.png" alt="Nono guard"></div></div>
+  <aside class="note-src">The moment you open a game to the public, someone will try to rig it. That's Nono guard. We simulated 300 volunteers in five cities, and an attack by 200 fake accounts pushing a post that tells Lyon not to drink its tap water. A site that just counts votes labels it official after twelve fake confirmations. Nono guard applies three rules: a link needs three different groups of people to agree; accounts that come in through the same door and vote together count as one voice; and decoy stories cost blind bots ninety percent of their weight.</aside>
 </section>
 
-<!-- A2 · COLLECT (the real Valdaï cascade, rebuilt in discovery order) -->
-<section class="slide" id="a-2" data-appendix="2" data-say="One note, a whole web." data-mood="curious">
-  <div class="head"><span class="kicker">Appendix · Collect</span><h2 class="h3">From one Community Note to a whole cascade.</h2></div>
-  <div class="steps-v" id="steps">
-    <div class="sv"><b>1</b><div><h5>Pick the seed</h5><p>X’s public Community Notes dump → helpful notes on misleading French posts, ranked, picked by hand</p></div></div>
-    <div class="sv"><b>2</b><div><h5>Hydrate</h5><p>the seed through X’s public embed endpoint · no login</p></div></div>
-    <div class="sv"><b>3</b><div><h5>Walk back</h5><p>quotes and replies upstream, up to 10 levels</p></div></div>
-    <div class="sv"><b>4</b><div><h5>Sources</h5><p>every cited article: title, date, lead, image</p></div></div>
-    <div class="sv"><b>5</b><div><h5>Forward on X</h5><p>quotes and replies · one throwaway account, cookies only</p></div></div>
-    <div class="sv"><b>6</b><div><h5>Telegram</h5><p>public channel pages, matched by link, phrase or image fingerprint</p></div></div>
-    <div class="sv"><b>7</b><div><h5>Edges + export</h5><p>time order checked · pseudonymised · 9-point QA</p></div></div>
-  </div>
-  <div class="cascade" id="cascade">
-    <div class="lanes"><i style="top:110px"></i><span style="top:98px">TELEGRAM</span><i style="top:300px"></i><span style="top:288px">X</span><i style="top:470px"></i><span style="top:458px">PRESS · WEB</span></div>
-    <svg viewBox="0 0 1020 560" width="1020" height="560"><g id="cEdges"></g><g id="cNodes"></g></svg>
-    <div class="meter"><b id="cCount">0</b>nodes collected</div>
-    <div class="stepcap"><span class="tag-real">Real case</span> fr-006 Valdaï, rebuilt in the order the collector found it</div>
-  </div>
-  <div class="budget"><span class="label">Logged-in X requests</span><div class="gauge"><i id="gauge" style="width:0%"></i></div><b class="mono" id="gaugeN">0 / 400</b></div>
-  <aside class="note-src">The collector starts from X's public Community Notes dump, walks each case backward and forward, fetches every cited source and public Telegram page, builds the edges and exports a pseudonymised graph. On screen, the real Valdaï case rebuilds itself in the order the collector found each post. Across all 11 cases it used 62 logged-in X requests out of a cap of 400.</aside>
-</section>
-
-<!-- A3 · DATA & EVIDENCE -->
-<section class="slide" id="a-3" data-appendix="3" data-say="Proof ≠ guess." data-mood="noted">
-  <div class="head"><span class="kicker">Appendix · Data and evidence</span><h2 class="h3">Proven links and guesses never look the same.</h2></div>
-  <div class="er">
-    <svg viewBox="0 0 900 580" width="900" height="580">
-      <path class="rel" d="M 300 70 C 360 70, 360 70, 420 70"/><text class="rl" x="330" y="58">1 → N</text>
-      <path class="rel" d="M 720 130 L 720 210"/><text class="rl" x="730" y="176">N → 1</text>
-      <path class="rel" d="M 570 270 C 570 340, 300 330, 300 380"/><text class="rl" x="430" y="318">2 POSTS PER EDGE</text>
-      <path class="rel" d="M 150 160 L 150 380"/><text class="rl" x="160" y="276">CITED SOURCES</text>
-    </svg>
-    <div class="tbl" style="left:0; top:20px"><h5>cases</h5><p><b>case_id</b> fr-006</p><p>seed post · note text + urls</p></div>
-    <div class="tbl" style="left:420px; top:20px; width:480px"><h5>posts</h5><p><b>post_id</b> x:… · tg:… · web:…</p><p>time · text · metrics · quoted / reply-to</p></div>
-    <div class="tbl" style="left:600px; top:210px"><h5>actors</h5><p><b>actor_id</b> · followers</p><p>public if press or ≥ 10k</p></div>
-    <div class="tbl" style="left:0; top:380px; width:560px"><h5>edges</h5><p><b>type</b> QUOTES · REPLIES_TO · CITES_SOURCE · NOTE_CITES · FORWARDED</p><p>upstream → downstream · delta_t_ms ≥ 0</p></div>
-    <div class="tbl" style="left:600px; top:400px"><h5>fetch_log</h5><p>every request · status · raw file</p><p>resumable, never fetched twice</p></div>
-  </div>
-  <div class="json" id="json"></div>
-  <div class="pseudo"><span class="chip blur">@private_handle</span><i class="arrow"></i><span class="chip">Compte X #3</span>
-    <p>At export, accounts under 10,000 followers become a per-case alias. Their handles are scrubbed from every text; links point to the post, never the profile.</p></div>
-  <aside class="note-src">One SQLite database with five tables. Every edge runs upstream to downstream with a time gap that must not be negative. On the map, verified structure is solid, note citations dotted, keyword-only matches dashed. Private accounts are aliased at export.</aside>
-</section>
-
-<!-- A4 · THE AI LINE (the real embedding map) -->
-<section class="slide" id="a-4" data-appendix="4" data-say="Same meaning, close by." data-mood="curious">
-  <div class="head"><span class="kicker">Appendix · The AI line</span><h2 class="h3">Albert maps meaning. The doubtful links go to people.</h2></div>
-  <div class="emb" id="emb"><svg viewBox="0 0 1060 640" width="1060" height="640"><g id="eLinks"></g><g id="ePosts"></g><g id="eLabels"></g></svg>
-    <div class="cap"><span class="tag-real">Real data</span> 756 posts placed by meaning (bge-m3), 220 proposed links · Valdaï in blue</div></div>
-  <div class="pipe">
-    <div class="pn"><small>Albert API · the French state’s AI service</small><h5>Embeddings · bge-m3</h5><p>French, English and Russian in one meaning space</p></div>
-    <div class="pn"><small>Scorer</small><h5>Similarity + time gap</h5><p>calibrated with leave-one-case-out validation</p></div>
-    <div class="pn"><small>Triage of 220 links</small><h5>51 dropped · 155 to people · 14 auto</h5>
-      <div class="legendrow"><span><i style="border-color:#C9C9C4"></i>&lt; 45%</span><span><i style="border-top-style:dashed"></i>45–80%</span><span><i style="border-top-width:5px"></i>&gt; 80%</span></div></div>
-    <div class="pn"><small>Albert LLM · openweight-medium</small><h5>Stamp + exact twisted words</h5><p>never true or false · splits escalated to openweight-large</p></div>
-    <div class="pn dark"><small>The gray zone</small><h5>Switchboard + Vigie guard</h5><p>people settle what the AI can’t</p></div>
-  </div>
-  <aside class="note-src">The AI line runs on Albert, the French state's AI API. Every post becomes a point in a multilingual meaning space; links are scored by similarity plus time gap and triaged. Here: the real 756 posts and 220 proposed links, the Valdaï case in blue.</aside>
-</section>
-
-<!-- A5 · AI RESULTS -->
-<section class="slide" id="a-5" data-appendix="5" data-say="Honest numbers." data-mood="noted">
-  <div class="head"><span class="kicker">Appendix · AI results</span><h2 class="h3">What we measured, including what didn’t work.</h2></div>
-  <div class="bars" id="bars">
-    <h4>Telling real links from false ones · ROC-AUC across 11 cases</h4>
-    <div class="bar"><span>Word overlap (TF-IDF)</span><div class="bt"><i data-v=".594"></i></div><b>0.59</b></div>
-    <div class="bar"><span>bge-m3 similarity</span><div class="bt"><i data-v=".681"></i></div><b>0.68</b></div>
-    <div class="bar"><span>+ Reranker</span><div class="bt"><i data-v=".575"></i></div><b>0.58</b></div>
-    <div class="bar pick"><span>Similarity + time gap ✓</span><div class="bt"><i data-v=".670"></i></div><b>0.67</b></div>
-    <p class="note">Chosen for its best F1 (0.64). The reranker made results worse, so it is not used.</p>
-  </div>
-  <div class="donut"><svg viewBox="0 0 230 230" width="230" height="230" id="donut"></svg>
-    <div class="lg2"><h4 style="margin-bottom:4px">49 links stamped by the LLM</h4>
-      <span><i style="background:#1C1C1C"></i>Twisted · 10</span><span><i style="background:#5E5E5E"></i>Same story · 9</span><span><i style="background:#9C9C97"></i>Calls it out · 7</span><span><i style="background:#DEDED9"></i>Unrelated · 23</span></div></div>
-  <div class="kpis">
-    <div><b data-count="83" data-suf="%">83%</b><p>of posts matched to the right story, with no labels given</p></div>
-    <div><b data-count="90" data-suf="%">90%</b><p>of “twisted” words quoted by the LLM are found verbatim in the post</p></div>
-    <div><b data-count="100" data-suf="%">100%</b><p>of unrelated control pairs rejected as unrelated</p></div>
-    <div><b data-count="67" data-suf="%">67%</b><p>agreement between the two LLMs on escalated links (κ 0.55)</p></div>
-    <div class="warn"><b data-count="40" data-suf="%">40%</b><p>of note-cited corrections caught by the LLM alone. Our weakest number, and why people check.</p></div>
-    <div><b data-count="63">63</b><p>web and Telegram sources in the source-finding benchmark · MRR 0.54</p></div>
-  </div>
-  <aside class="note-src">Honest numbers from the Albert notebooks: embeddings beat word overlap, the reranker did not help, and the LLM alone misses many corrections. That weakness is the reason the gray zone goes to people.</aside>
-</section>
-
-<!-- A6 · VIGIE ENGINE (the real three-group match) -->
-<section class="slide" id="a-6" data-appendix="6" data-say="Three, or nothing." data-mood="following">
-  <div class="head"><span class="kicker">Appendix · Vigie engine</span><h2 class="h3">Who is different, and who is really separate.</h2></div>
+<!-- A2 · NONO GUARD RULES (the real three-group match) -->
+<section class="slide" id="a-6" data-appendix="2" data-say="Three, or nothing." data-mood="following">
+  <div class="head"><span class="kicker">Appendix · Nono guard · the three rules</span><h2 class="h3">Who is different, and who is really separate.</h2></div>
   <div class="match"><svg viewBox="0 0 1060 640" width="1060" height="640" id="matchSvg"></svg></div>
   <div class="rules6">
     <div class="r"><small>Every vote is an event</small><h5>Deterministic replay</h5><code>state' = apply(state, event)  · seed 42</code></div>
@@ -717,19 +563,19 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
   <aside class="note-src">Here is the real match the engine found for the tap-water twist: three survey groups, each tied to a separate branch of the invite network. The 200 bots claimed profiles in all eight groups, but as one lockstep group they can tie to only one: a single dashed line, so nothing is released.</aside>
 </section>
 
-<!-- A7 · ARCHITECTURE & GUARDRAILS -->
-<section class="slide" id="a-7" data-appendix="7" data-say="No servers to hack." data-mood="noted">
+<!-- A3 · ARCHITECTURE & GUARDRAILS -->
+<section class="slide" id="a-7" data-appendix="3" data-say="No servers to hack." data-mood="noted">
   <div class="head"><span class="kicker">Appendix · Architecture and guardrails</span><h2 class="h3">Three engines, static files, one site.</h2></div>
   <div class="arch"><svg viewBox="0 0 1640 540" width="1640" height="540" id="archSvg">
     <text class="colh" x="0" y="20">ENGINES · PYTHON</text><text class="colh" x="610" y="20">STATIC DATA</text><text class="colh" x="1170" y="20">THE SITE · REACT</text>
     <g class="bx"><rect x="0" y="40" width="460" height="130" rx="14"/><text class="t" x="22" y="80">Collector</text><text x="22" y="112">X · Telegram · web → SQLite</text><text class="f" x="22" y="146">collector/s1…s10 · cache-first</text></g>
     <g class="bx"><rect x="0" y="205" width="460" height="130" rx="14"/><text class="t" x="22" y="245">Albert AI notebooks</text><text x="22" y="277">embeddings · scorer · LLM stamps</text><text class="f" x="22" y="311">Colab · 4 notebooks · cached calls</text></g>
-    <g class="bx"><rect x="0" y="370" width="460" height="130" rx="14"/><text class="t" x="22" y="410">Vigie engine</text><text x="22" y="442">event-sourced simulation</text><text class="f" x="22" y="476">vigie/ · 28 tests · byte-identical</text></g>
-    <g class="bx"><rect x="610" y="50" width="420" height="96" rx="12"/><text class="f" x="630" y="88">exports/fr-001…011.graph.json</text><text class="f" x="630" y="120">exports/ecosystem.json</text></g>
-    <g class="bx"><rect x="610" y="222" width="420" height="96" rx="12"/><text class="f" x="630" y="260">ai/ai_atlas.json</text><text class="f" x="630" y="292">220 links · 756 posts · metrics</text></g>
+    <g class="bx"><rect x="0" y="370" width="460" height="130" rx="14"/><text class="t" x="22" y="410">Nono engine</text><text x="22" y="442">event-sourced simulation</text><text class="f" x="22" y="476">vigie/ · 28 tests · byte-identical</text></g>
+    <g class="bx"><rect x="610" y="50" width="420" height="96" rx="12"/><text class="f" x="630" y="88">exports/*.graph.json · one per story</text><text class="f" x="630" y="120">exports/ecosystem.json</text></g>
+    <g class="bx"><rect x="610" y="222" width="420" height="96" rx="12"/><text class="f" x="630" y="260">ai/ai_atlas.json</text><text class="f" x="630" y="292">300 links · 1,080 posts · metrics</text></g>
     <g class="bx"><rect x="610" y="388" width="420" height="96" rx="12"/><text class="f" x="630" y="426">vigie/demo_run.json</text><text class="f" x="630" y="458">vigie/demo_run_naive.json</text></g>
     <g class="bx dark"><rect x="1170" y="40" width="470" height="460" rx="16"/><text class="t" x="1194" y="84">Narrative Observatory</text><text class="f" x="1194" y="116">React 18 · TypeScript · Vite · GSAP</text>
-      <text x="1194" y="176">Universe · the 11 crowds</text><text x="1194" y="220">Case View · one journey</text><text x="1194" y="264">AI Field · the AI’s links</text><text x="1194" y="308">Switchboard · the game</text><text x="1194" y="352">Vigie guard · the attack</text>
+      <text x="1194" y="176">Observatory · every story</text><text x="1194" y="220">What Nono found · the AI’s links</text><text x="1194" y="264">Verified route · start to finish</text><text x="1194" y="308">The link vote · readers check</text><text x="1194" y="352">Nono guard · the attack</text>
       <text class="f" x="1194" y="420">no backend · no tracking</text><text class="f" x="1194" y="452">runs offline from static JSON</text></g>
     <path class="wire" id="w1" d="M 460 105 C 540 105, 540 98, 610 98"/>
     <path class="wire" id="w2" d="M 460 270 C 540 270, 540 270, 610 270"/>
@@ -743,39 +589,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
   <aside class="note-src">Three Python engines write static JSON; the React site reads only those files. No backend, no tracking, and it runs offline. The guardrails are built into the data and the design.</aside>
 </section>
 
-<!-- A8 · MÉTÉO NARRATIVE (next · logic) -->
-<section class="slide" id="a-8" data-appendix="8" data-say="Forecast: rumours." data-mood="curious">
-  <div class="head"><span class="kicker next">Appendix · Next · Météo Narrative</span><h2 class="h3">A weather forecast for rumours, territory by territory.</h2></div>
-  <div class="met-map"><svg viewBox="0 0 640 600" width="640" height="600" id="metSvg"></svg></div>
-  <div class="curves"><svg viewBox="0 0 940 420" width="940" height="420" id="curveSvg"></svg></div>
-  <div class="gates">
-    <div><b>Acceleration</b>reach growth hour over hour, not raw size</div>
-    <div><b>Platform jumps</b>Telegram → X → press</div>
-    <div><b>Known networks</b>documented sources, e.g. Portal Kombat</div>
-    <div><b>Local weight</b>a commune, its hospital, its transit</div>
-  </div>
-  <p class="foot" style="top:870px"><span class="tag-ill">Illustration of the logic · no data yet</span>&nbsp; Built on the same verified links and the same guard on the people who check.</p>
-  <aside class="note-src">Météo Narrative watches acceleration rather than size, platform jumps, known foreign networks and local weight, per territory. A rising twist crosses the line and triggers a warning to the town hall and local newsroom. A fading one stays below and is never published, so failed hoaxes get no free publicity.</aside>
-</section>
-
-<!-- A9 · NEXT: IN, LOOP, OUT -->
-<section class="slide" id="a-9" data-appendix="9" data-say="It learns." data-mood="inviting">
-  <div class="head"><span class="kicker next">Appendix · Next · Inputs, loop, outputs</span><h2 class="h3">More ways in, a learning loop, more ways out.</h2></div>
-  <div class="side left"><h4>Ways in</h4>
-    <div class="it"><b>Live feeds</b><p>X, Telegram and the web, watched continuously</p></div>
-    <div class="it"><b>Short video</b><p>speech → text → the same pipeline</p></div>
-    <div class="it"><b>Paste any link</b><p>a URL is walked back and forward on demand</p></div>
-    <div class="it"><b>Tipline</b><p>people forward a link; it reads only what they send</p></div></div>
-  <div class="loopwrap"><svg viewBox="0 0 700 640" width="700" height="640" id="loopSvg"></svg></div>
-  <div class="side right"><h4>Ways out</h4>
-    <div class="it"><b>Printable bulletin</b><p>one page per case, QR code, the fact and the twist</p></div>
-    <div class="it"><b>Browser extension</b><p>checks the page you read against the verified map</p></div>
-    <div class="it"><b>STIX 2.1 · DISARM</b><p>case → report · posts → observed data · twist → attack pattern</p></div>
-    <div class="it"><b>Pilot</b><p>town halls and regional newsrooms, in six months</p></div></div>
-  <aside class="note-src">Ways in: live feeds, short video, paste-any-link and a tipline that reads only what people send. The loop: stamps become labels that retrain the scorer, so the gray zone shrinks; the notebooks already build game shifts from it. Ways out: bulletin, extension, STIX and DISARM export, and a pilot.</aside>
-</section>
-
-<!-- Vigie rides the line: one narrator for the whole deck -->
+<!-- Nono rides the line: one narrator for the whole deck -->
 <div id="narrator" aria-hidden="true"><svg class="rider" viewBox="-6 -4 84 72" data-vigie="curious"></svg><span class="bubble" id="say"></span></div>
 
 </main>
@@ -788,7 +602,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 
 <script>
 /* ===========================================
-   VIGIE, drawn by mood (the round bubble with its "retold" echo)
+   NONO, drawn by mood (the round bubble with its "retold" echo)
    =========================================== */
 const BUB = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
 function vigieMarkup(mood) {
@@ -808,8 +622,8 @@ document.querySelectorAll('svg[data-vigie]').forEach((svg) => { svg.innerHTML = 
 /* ===========================================
    THE LINES: section stations on main slides, A1–A9 on the appendix
    =========================================== */
-const STATIONS = ['Threat', 'Idea', 'Case', 'AI', 'Game', 'Guard', 'Next', 'Close'];
-const AP_STOPS = ['Map', 'Collect', 'Data', 'AI', 'Results', 'Vigie', 'Site', 'Météo', 'Next'];
+const STATIONS = ['Hook', 'Problem', 'Idea', 'Demo', 'Nono', 'Scale', '2027'];
+const AP_STOPS = ['Guard', 'Rules', 'Build'];
 const stopX = (i, n) => 140 + (i * (1920 - 280)) / (n - 1);
 function buildLine(slide, names, hereIndex, prefix, dashedFrom) {
   const line = document.createElement('i');
@@ -829,9 +643,9 @@ function buildLine(slide, names, hereIndex, prefix, dashedFrom) {
 }
 document.querySelectorAll('.slide').forEach((slide) => {
   if (slide.dataset.station) buildLine(slide, STATIONS, STATIONS.indexOf(slide.dataset.station));
-  else if (slide.dataset.appendix !== undefined) buildLine(slide, AP_STOPS, parseInt(slide.dataset.appendix, 10) - 1, 'A', 7);
+  else if (slide.dataset.appendix !== undefined) buildLine(slide, AP_STOPS, parseInt(slide.dataset.appendix, 10) - 1, 'A');
 });
-/* where Vigie stands on each slide */
+/* where Nono stands on each slide */
 function riderX(slide) {
   if (slide.dataset.station) return stopX(STATIONS.indexOf(slide.dataset.station), STATIONS.length);
   if (slide.dataset.appendix !== undefined) return stopX(Math.max(0, parseInt(slide.dataset.appendix, 10) - 1), AP_STOPS.length);
@@ -877,7 +691,7 @@ class SlidePresentation {
     else if (k === ' ' || k === 'PageDown') { e.preventDefault(); this.go(this.current + 1); }
     else if (k === 'PageUp') { e.preventDefault(); this.go(this.current - 1); }
     else if (k === 'Home') this.go(0);
-    else if (k === 'End') this.go(11);
+    else if (k === 'End') this.go(this.slides.findIndex((s) => s.dataset.appendix !== undefined));
     else if (k === 'n' || k === 'N') this.notes.classList.toggle('on');
   }
   setupWheelNav() {
@@ -947,7 +761,7 @@ class SlidePresentation {
    =========================================== */
 const editor = {
   isActive: false,
-  key: 'mx7-deck-edits-v2',
+  key: 'mx7-deck-edits-v3',
   targets() { return document.querySelectorAll('.slide h1, .slide h2, .slide .lead, .slide .kicker, .slide .lb, .slide h4'); },
   toggleEditMode() {
     this.isActive = !this.isActive;
@@ -1012,15 +826,15 @@ document.head.appendChild(style);
 /* ── data, loaded once ── */
 const data = {};
 const load = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-const ready = Promise.all([load('../ai/ai_atlas.json'), load('../exports/fr-006.graph.json')]).then(([atlas, valdai]) => { data.atlas = atlas; data.valdai = valdai; });
+const ready = load('../ai/ai_atlas.json').then((atlas) => { data.atlas = atlas; });
 
-/* ── Vigie on the line ── */
+/* ── Nono on the line ── */
 const narrator = $('#narrator');
 const rider = $('#narrator .rider');
 const bubble = $('#say');
 let riderAt = null;
 function moveNarrator(slide, exporting) {
-  const x = slide.dataset.station || slide.dataset.appendix !== undefined ? (slide.dataset.station ? 140 + (['Threat', 'Idea', 'Case', 'AI', 'Game', 'Guard', 'Next', 'Close'].indexOf(slide.dataset.station) * 1640) / 7 : 140 + (Math.max(0, parseInt(slide.dataset.appendix, 10) - 1) * 1640) / 8) : null;
+  const x = window.riderX ? window.riderX(slide) : null;
   if (x === null) { narrator.classList.add('off'); riderAt = null; return; }
   narrator.classList.remove('off');
   const flip = x > 1500;
@@ -1058,302 +872,127 @@ const running = new Map();
 const countUp = (node, to, dur = 1.2, suf = '', dec = 0) => { const o = { v: 0 }; return gsap.to(o, { v: to, duration: dur, ease: 'power2.out', onUpdate: () => { node.textContent = o.v.toFixed(dec) + suf; } }); };
 const rise = (targets, at = 0) => gsap.from(targets, { y: 34, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09 });
 
+const headUp = (s, tl) => tl.from($$('.head .kicker, .head h2, .demo-head .kicker, .demo-head h2', s), { y: 28, opacity: 0, duration: 0.6, stagger: 0.1 });
+const median = (xs) => { const v = [...xs].sort((a, b) => a - b); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+
 builders['s-title'] = (s, tl) => {
   tl.from($('h1', s), { y: 40, opacity: 0, duration: 0.9, ease: 'power4.out' })
-    .from([$('.kicker', s), $('.lead', s), $('.small', s)], { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 }, 0.15)
-    .fromTo($('.t-line', s), { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: 'power3.inOut' }, 0.3)
-    .from($$('.t-st', s), { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.35 }, 0.7)
-    .from($$('.t-lbl', s), { y: 14, opacity: 0, duration: 0.4, stagger: 0.35 }, 0.8)
-    .fromTo($('.t-rider', s), { left: 300 }, { left: 1360, duration: 2.6, ease: 'power2.inOut' }, 0.8)
-    .from($('.t-cut', s), { scale: 2.2, opacity: 0, rotation: -12, duration: 0.3, ease: 'power4.in' }, 1.6)
-    .to(s, { x: 6, duration: 0.05, yoyo: true, repeat: 3, ease: 'none' }, 1.9);
+    .from([$('.kicker', s), $('.small', s)], { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 }, 0.15)
+    .fromTo($('.t-line', s), { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, 0.4)
+    .from($$('.t-st', s), { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.3 }, 0.6)
+    .from($$('.t-lbl', s), { y: 14, opacity: 0, duration: 0.4, stagger: 0.3 }, 0.7)
+    .fromTo($('.t-rider', s), { left: 300 }, { left: 1300, duration: 2.2, ease: 'power2.inOut' }, 0.8)
+    .from($('.t-mark', s), { scale: 2.2, opacity: 0, rotation: -12, duration: 0.3, ease: 'power4.in' }, 2.8)
+    .to($('.t-rider', s), { left: 1650, duration: 0.9, ease: 'power2.inOut' }, 3.3);
 };
 
-builders['s-threat'] = (s, tl) => {
-  const race = $('#race', s);
-  if (!race.dataset.built && data.atlas) {
-    race.dataset.built = '1';
-    const cases = [...data.atlas.cases].sort((a, b) => a.noteDelayHours - b.noteDelayHours);
-    const max = 42, W = 960 - 52;
-    cases.forEach((c, i) => {
-      const row = document.createElement('div');
-      row.className = 'row';
-      row.style.top = `${i * 46}px`;
-      const w = (c.noteDelayHours / max) * W;
-      row.innerHTML = `<span class="num">${c.num}</span><div class="track"><div class="bar" style="width:${w}px"><i class="post"></i><i class="nt"></i></div><span class="val" style="left:${w}px">${c.noteDelayHours.toFixed(1)} h</span></div>`;
-      race.appendChild(row);
-    });
-    const med = document.createElement('div');
-    med.className = 'median';
-    med.style.left = `${52 + (16.32 / max) * W}px`;
-    med.innerHTML = '<span>median 16.3 h</span>';
-    race.appendChild(med);
-    const ax = document.createElement('div');
-    ax.className = 'axis';
-    ax.innerHTML = ['0 h', '10 h', '20 h', '30 h', '40 h'].map((t) => `<span>${t}</span>`).join('');
-    race.appendChild(ax);
+builders['s-hook'] = (s, tl) => {
+  const v = $('#hookViews', s), h = $('#hookHours', s);
+  const o = { v: 0, h: 0 };
+  tl.from($('.hook-q', s), { y: 40, opacity: 0, duration: 0.9, ease: 'power4.out' })
+    .from($('.hook-q2', s), { y: 24, opacity: 0, duration: 0.7 }, 0.9)
+    .from($$('.meter-b', s), { y: 30, opacity: 0, duration: 0.6, stagger: 0.2 }, 1.8)
+    .to(o, { v: 24.9, duration: 2.4, ease: 'power2.out', onUpdate: () => { v.textContent = o.v.toFixed(1) + 'M'; } }, 2.0)
+    .to(o, { h: 8.9, duration: 2.4, ease: 'power1.inOut', onUpdate: () => { h.textContent = o.h.toFixed(1) + ' h'; } }, 2.2);
+};
+
+builders['s-problem'] = (s, tl) => {
+  const cases = data.atlas?.cases?.filter((c) => typeof c.noteDelayHours === 'number') ?? [];
+  if (cases.length) {
+    $('#noteMed', s).textContent = `${Math.round(median(cases.map((c) => c.noteDelayHours)))} h`;
+    $('#noteN', s).textContent = cases.length;
   }
-  tl.from([$('.kicker', s), $('h2', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.1 })
-    .from($$('.fig', s), { y: 30, opacity: 0, duration: 0.6, stagger: 0.15 }, 0.2)
-    .add(countUp($('[data-count="152"]', s), 152, 1.3), 0.3)
-    .add(countUp($('[data-count="4"]', s), 4, 0.8), 0.5)
-    .fromTo($$('.bar', s), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.out', stagger: 0.08 }, 0.5)
-    .from($$('.val', s), { opacity: 0, duration: 0.3, stagger: 0.08 }, 1.2)
-    .from($$('.nt', s), { scale: 0, duration: 0.35, ease: 'back.out(3)', stagger: 0.08 }, 1.1)
-    .from($('.median', s), { scaleY: 0, transformOrigin: '50% 100%', opacity: 0, duration: 0.5 }, 2.1);
+  tl.from($('.kicker', s), { y: 24, opacity: 0, duration: 0.5 })
+    .from($('.big-stat', s), { y: 36, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.1)
+    .fromTo($('.seg.first', s), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power3.out' }, 0.8)
+    .fromTo($('.seg.rest', s), { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power1.inOut' }, 1.4)
+    .from($$('.tbar .tk', s), { opacity: 0, y: -10, duration: 0.4, stagger: 0.2 }, 1.0)
+    .from($('.flag.note', s), { y: -30, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, 2.4)
+    .from($('.flag.fc', s), { y: -30, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, 3.0)
+    .from($('.src-line', s), { opacity: 0, duration: 0.5 }, 3.2);
 };
 
-builders['s-trap'] = (s, tl) => {
-  tl.from([$('.kicker', s), $('h2', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.1 })
-    .from($$('.tf .k', s), { y: -60, opacity: 0, duration: 0.5, ease: 'back.out(1.8)', stagger: 0.12 }, 0.3)
-    .to('#kTrue', { y: 12, boxShadow: '0 2px 0 0 #1C1C1C', duration: 0.12, yoyo: true, repeat: 1 }, 1.0)
-    .to('#kFalse', { y: 12, boxShadow: '0 2px 0 0 #1C1C1C', duration: 0.12, yoyo: true, repeat: 1 }, 1.3)
-    .fromTo($$('.tf .x', s), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power4.in', stagger: 0.15 }, 1.7)
-    .to($$('.tf .k', s), { color: '#9C9C97', borderColor: '#9C9C97', boxShadow: '0 14px 0 0 #9C9C97', rotation: (i) => (i ? 3 : -3), duration: 0.3 }, 2.1)
-    .from($('.trap-line', s), { y: 20, opacity: 0, duration: 0.6 }, 2.2)
-    .from($$('.consq .c', s), { x: 60, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.25 }, 2.4);
+builders['s-shift'] = (s, tl) => {
+  tl.from($('.kicker', s), { y: 24, opacity: 0, duration: 0.5 })
+    .from($('.qcard.old', s), { x: -40, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.2)
+    .fromTo($('.qcard.old .strike', s), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power4.in' }, 1.2)
+    .from($('.qarrow', s), { x: -20, opacity: 0, duration: 0.4 }, 1.6)
+    .from($('.qcard.new', s), { x: 40, opacity: 0, duration: 0.6, ease: 'power3.out' }, 1.8)
+    .from($$('.asks span', s), { y: 20, opacity: 0, duration: 0.5, stagger: 0.25 }, 2.5);
 };
 
-builders['s-idea'] = (s, tl) => {
-  tl.from([$('.kicker', s), $('h2', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.1 })
-    .from($$('.sk', s), { y: -50, opacity: 0, rotation: (i) => [-6, 4, -3, 6][i], duration: 0.55, ease: 'back.out(2)', stagger: 0.12 }, 0.3)
-    .fromTo($('.mini .rail', s), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power3.inOut' }, 0.9)
-    .from($$('.mini .st, .mini .lb', s), { opacity: 0, scale: 0.6, duration: 0.35, stagger: 0.08 }, 1.2)
-    .fromTo($('.mini .story', s), { left: '4%' }, { left: '52%', duration: 1.4, ease: 'power2.inOut' }, 1.7)
-    .from($('.mini .cutmark', s), { scale: 2, opacity: 0, rotation: -10, duration: 0.3, ease: 'power4.in' }, 2.1)
-    .to($('.mini .story', s), { left: '94%', duration: 1.2, ease: 'power2.inOut' }, 3.2)
-    .to($('.mini .story', s), { backgroundColor: '#0E7C55', boxShadow: '0 0 0 8px rgba(14,124,85,.18)', duration: 0.3 }, 4.3)
-    .to($('.sk.tw', s), { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, 2.1);
+builders['s-built'] = (s, tl) => {
+  headUp(s, tl);
+  tl.from($('.secs', s), { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 0.4)
+    .fromTo($('#secsArc', s), { attr: { 'stroke-dashoffset': 817 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 2.2, ease: 'none' }, 0.8)
+    .from($$('.route .st', s), { scale: 0, duration: 0.35, ease: 'back.out(3)', stagger: 0.45 }, 0.9);
+  $$('.route .leg', s).forEach((l, i) => tl.fromTo(l, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power2.inOut' }, 1.05 + i * 0.45));
+  tl.from($$('.route .lb', s), { y: 14, opacity: 0, duration: 0.35, stagger: 0.45 }, 1.0)
+    .from($('.route .chg', s), { scale: 2, opacity: 0, rotation: -10, duration: 0.3, ease: 'power4.in' }, 2.0);
 };
 
-const liveB = (s, tl) => {
-  tl.from([$('.kicker', s), $('.h3', s), $('.lead', s)], { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 })
-    .from($('.window', s), { y: 60, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out' }, 0.15);
+const demoIn = (s, tl) => {
+  headUp(s, tl);
+  tl.from($$('.window', s), { y: 50, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out', stagger: 0.2 }, 0.15)
+    .from($$('.chips span', s), { y: 14, opacity: 0, duration: 0.35, stagger: 0.08 }, 0.6);
 };
-builders['s-live-case'] = liveB; builders['s-live-game'] = liveB; builders['s-live-guard'] = liveB;
-
-builders['s-ai'] = (s, tl) => {
-  const box = $('#swarm', s);
-  if (!box.dataset.built && data.atlas) {
-    box.dataset.built = '1';
-    const W = 1640, H = 450, lo = 0.45, hi = 0.8;
-    const X = (c) => c * W;
-    box.innerHTML = `<i class="zone g" style="left:${X(lo)}px; width:${X(hi) - X(lo)}px"></i>
-      <i class="tick" style="left:${X(lo)}px"><span>45%</span></i><i class="tick" style="left:${X(hi)}px"><span>80%</span></i>`;
-    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, box);
-    const bins = new Map();
-    const sigs = [...data.atlas.signals].sort((a, b) => a.confidence - b.confidence);
-    sigs.forEach((sg) => {
-      const b = Math.round(sg.confidence * 80);
-      const n = bins.get(b) || 0;
-      bins.set(b, n + 1);
-      const cls = sg.triageBand === 'GRAY_ZONE_SWITCHBOARD' ? 'dot g' : sg.triageBand === 'AUTO_DRAFT' ? 'dot a' : 'dot';
-      el('circle', { class: cls, cx: (b / 80) * W, cy: H - 16 - n * 17, r: 7.5 }, svg);
-    });
-    const count = (band) => data.atlas.signals.filter((x) => x.triageBand === band).length;
-    const zl = (x, n, t) => `<span class="zl" style="left:${x}px"><b data-n="${n}">${n}</b>${t}</span>`;
-    box.insertAdjacentHTML('beforeend', zl(X(lo / 2), count('PRUNED'), 'dropped · under 45%') + zl(X((lo + hi) / 2), count('GRAY_ZONE_SWITCHBOARD'), 'to people · unsure') + zl(X((hi + 1) / 2), count('AUTO_DRAFT'), 'auto-drafted'));
-  }
-  tl.from([$('.kicker', s), $('h2', s), $('.tag-real', s).parentElement], { y: 30, opacity: 0, duration: 0.7, stagger: 0.1 })
-    .from($$('.zone, .tick', s), { opacity: 0, duration: 0.5 }, 0.3)
-    .from($$('.dot', s), { attr: { cy: -20 }, opacity: 0, duration: 0.7, ease: 'bounce.out', stagger: { each: 0.008, from: 'random' } }, 0.5)
-    .from($$('.zl', s), { y: 20, opacity: 0, duration: 0.5, stagger: 0.15 }, 2.0);
-  $$('.zl b', s).forEach((b, i) => tl.add(countUp(b, +b.dataset.n, 1.1), 2.0 + i * 0.15));
+builders['s-d2'] = demoIn; builders['s-d3'] = demoIn; builders['s-d4'] = demoIn; builders['s-d5'] = demoIn;
+builders['s-d1'] = (s, tl) => {
+  headUp(s, tl);
+  tl.from($('.tweet', s), { y: 40, opacity: 0, rotation: -2, duration: 0.7, ease: 'power3.out' }, 0.1)
+    .from($('.wtf', s), { scale: 2.4, opacity: 0, rotation: -20, duration: 0.35, ease: 'power4.in' }, 1.0)
+    .to(s, { x: 6, duration: 0.05, yoyo: true, repeat: 3, ease: 'none' }, 1.35)
+    .from($('.window', s), { x: 60, opacity: 0, duration: 0.7, ease: 'power3.out' }, 1.6);
 };
 
-builders['s-today'] = (s, tl) => {
-  tl.from([$('.kicker', s), $('h2', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.1 });
-  $$('.track', s).forEach((t, i) => {
-    tl.from($('h3', t), { opacity: 0, x: -20, duration: 0.4 }, 0.4 + i * 1.2)
-      .fromTo($('.rail', t), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, 0.5 + i * 1.2)
-      .from($$('.st', t), { scale: 0, duration: 0.35, ease: 'back.out(3)', stagger: 0.15 }, 0.8 + i * 1.2)
-      .from($$('.lb', t), { y: 14, opacity: 0, duration: 0.35, stagger: 0.15 }, 0.9 + i * 1.2);
-  });
+builders['s-nono'] = (s, tl) => {
+  tl.from($('.kicker', s), { y: 24, opacity: 0, duration: 0.5 })
+    .from($('.nono-big', s), { y: 80, scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, 0.1)
+    .from($('.nono-name', s), { y: 20, opacity: 0, duration: 0.5 }, 0.6)
+    .from($$('.job', s), { x: 60, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.35 }, 0.9);
+  if (!reduce) tl.to($('.nono-big', s), { y: -14, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 1.0);
 };
 
-builders['s-out'] = (s, tl) => {
-  const qr = $('#qr', s);
-  if (!qr.dataset.built) {
-    qr.dataset.built = '1';
-    const pat = '1111111100000110111011011101101110110000011111111'.split('');
-    pat.forEach((v, i) => { const c = document.createElement('s'); if (v === '0' && ![0, 6, 42, 48].includes(i)) c.className = 'o'; qr.appendChild(c); });
-  }
-  const stix = $('#stix', s);
-  const stixText = `{\n  "type": "report",\n  "name": "fr-006 · Valdaï",\n  "object_refs": [\n    "observed-data--x-post",\n    "attack-pattern--twist"\n  ]\n}\n{\n  "type": "attack-pattern",\n  "name": "Decontextualised source",\n  "external_references": [\n    { "source_name": "DISARM" }\n  ]\n}`;
-  tl.from([$('.kicker', s), $('h2', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.1 })
-    .from($$('.mock', s), { y: 50, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.15 }, 0.2)
-    .from($('.paper', s), { rotation: -6, y: 30, duration: 0.8, ease: 'back.out(1.6)' }, 0.5)
-    .from($$('#qr s', s), { scale: 0, duration: 0.2, stagger: { each: 0.01, from: 'random' } }, 0.9)
-    .from($('#badge', s), { y: -30, scale: 0.7, opacity: 0, duration: 0.45, ease: 'back.out(2.4)' }, 1.3)
-    .add(() => { stix.textContent = ''; }, 0)
-    .to({}, { duration: 1.8, onUpdate() { stix.textContent = stixText.slice(0, Math.floor(this.progress() * stixText.length)); } }, 0.9)
-    .from($('.sixm', s), { y: 20, opacity: 0, duration: 0.5 }, 1.4);
+builders['s-ext'] = (s, tl) => {
+  headUp(s, tl);
+  tl.from($$('.steps3 span', s), { y: 18, opacity: 0, duration: 0.45, stagger: 0.3 }, 0.3)
+    .from($('.window', s), { y: 50, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out' }, 0.5);
+};
+
+builders['s-scale'] = (s, tl) => {
+  if (data.atlas?.cases) $('#scaleN', s).textContent = data.atlas.cases.length;
+  headUp(s, tl);
+  tl.from($$('.flow .fb', s), { y: 30, opacity: 0, duration: 0.55, stagger: 0.3 }, 0.3)
+    .from($$('.flow .arrow', s), { x: -16, opacity: 0, duration: 0.3, stagger: 0.3 }, 0.6)
+    .from($('.grow .from', s), { y: 20, opacity: 0, duration: 0.5 }, 1.6)
+    .from($('.grow .arrow', s), { scaleX: 0, transformOrigin: '0 50%', duration: 0.5 }, 2.0)
+    .from($('.grow .to', s), { scale: 0.5, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, 2.4)
+    .from($('.grow .eq', s), { x: 30, opacity: 0, duration: 0.5 }, 2.8);
+};
+
+builders['s-next'] = (s, tl) => {
+  headUp(s, tl);
+  tl.from($$('.nx', s), { y: 50, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.25 }, 0.3)
+    .from($$('.nx .tags span', s), { scale: 0.6, opacity: 0, duration: 0.3, stagger: 0.06 }, 1.1);
 };
 
 builders['s-close'] = (s, tl) => {
-  tl.from($$('.close-q span', s), { y: 40, opacity: 0, duration: 0.8, ease: 'power4.out', stagger: 0.25 })
-    .from($$('.lane', s), { opacity: 0, x: -30, duration: 0.5, stagger: 0.15 }, 0.6)
-    .fromTo($('.lane.lie .runner', s), { left: '0%' }, { left: '100%', duration: 0.9, ease: 'power2.in' }, 1.2)
-    .fromTo($$('.lane .runner', s)[1], { left: '0%' }, { left: '22%', duration: 3.5, ease: 'none' }, 1.2)
-    .fromTo($('.lane.us .runner', s), { left: '0%' }, { left: '100%', duration: 1.1, ease: 'power3.out' }, 1.6)
-    .from($('.close-lead', s), { y: 20, opacity: 0, duration: 0.6 }, 2.4)
-    .from($('.team', s), { y: 20, opacity: 0, duration: 0.6 }, 2.7);
+  tl.from($$('.close-q span', s), { y: 40, opacity: 0, duration: 0.8, ease: 'power4.out', stagger: 0.3 })
+    .fromTo($('.cal .rail', s), { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.8)
+    .from($('.cal .rail.ahead', s), { opacity: 0, duration: 0.6 }, 2.0)
+    .from($$('.cal .ev', s), { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.35 }, 0.9)
+    .from($$('.cal .lb', s), { y: 14, opacity: 0, duration: 0.4, stagger: 0.35 }, 1.0)
+    .from($('.close-lead', s), { y: 20, opacity: 0, duration: 0.7 }, 2.6)
+    .from($('.team', s), { y: 20, opacity: 0, duration: 0.6 }, 3.2);
+  if (!reduce) tl.to($('.cal .ev.now', s), { scale: 1.25, duration: 0.7, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 2.4);
 };
 
 /* ── appendix ── */
 const headIn = (s, tl) => tl.from([$('.kicker', s), $('.h3, .h1', s)], { y: 26, opacity: 0, duration: 0.6, stagger: 0.1 });
-
-builders['a-0'] = (s, tl) => { tl.from([$('.kicker', s), $('h2', s), $('.lead', s), $('.legend', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.15 }); };
-
-builders['a-1'] = (s, tl) => {
-  headIn(s, tl);
-  $$('.ln.draw', s).forEach((p, i) => {
-    const len = p.getTotalLength();
-    tl.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.3 + i * 0.45);
-  });
-  tl.from($$('.st, .lbl, .line-name, .sub', s), { opacity: 0, duration: 0.4, stagger: 0.02 }, 0.6);
-  const trains = $('#trains', s);
-  trains.innerHTML = '';
-  if (!reduce) {
-    [['pCollect', 'train ink', 4.2], ['pAI', 'train', 3.2], ['pPeople', 'train', 3.6], ['pVer', 'train ink', 2.4]].forEach(([id, cls, dur], i) => {
-      const path = $('#' + id, s);
-      const len = path.getTotalLength();
-      const dot = el('circle', { class: cls, r: 11 }, trains);
-      const o = { t: 0 };
-      tl.to(o, { t: 1, duration: dur, repeat: -1, ease: 'none', delay: i * 0.4, onUpdate: () => { const p = path.getPointAtLength(o.t * len); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); } }, 2.2);
-    });
-  }
-};
-
-builders['a-2'] = (s, tl) => {
-  headIn(s, tl);
-  const g = data.valdai;
-  const nodesG = $('#cNodes', s), edgesG = $('#cEdges', s);
-  if (g && !nodesG.dataset.built) {
-    nodesG.dataset.built = '1';
-    const times = g.nodes.map((n) => Date.parse(n.time_iso)).filter((t) => !isNaN(t));
-    const t0 = Math.min(...times), t1 = Math.max(...times);
-    const laneY = { telegram: 110, x: 300, press: 470, web: 470 };
-    const pos = {};
-    const laneCount = {};
-    g.nodes.forEach((n) => {
-      const t = Date.parse(n.time_iso);
-      const x = 150 + ((isNaN(t) ? t0 : t) - t0) / (t1 - t0 || 1) * 800;
-      const lane = laneY[n.lane] ?? 300;
-      const k = (laneCount[n.lane] = (laneCount[n.lane] || 0) + 1);
-      const y = lane + (n.role === 'reply' || n.kind === 'echo' ? ((k % 5) - 2) * 26 + 70 * Math.sign((k % 2) - 0.5) * (n.lane === 'x' ? 1 : 0) : 0);
-      pos[n.id] = { x, y: Math.max(60, Math.min(520, y)) };
-    });
-    g.edges.forEach((e) => {
-      const a = pos[e.source], b = pos[e.target];
-      if (!a || !b) return;
-      const cls = e.type === 'NOTE_CITES' ? 'e note' : e.type === 'CITES_SOURCE' ? 'e cite' : 'e';
-      el('path', { class: cls, d: `M ${a.x} ${a.y} C ${(a.x + b.x) / 2} ${a.y}, ${(a.x + b.x) / 2} ${b.y}, ${b.x} ${b.y}`, 'data-id': e.id }, edgesG);
-    });
-    g.nodes.forEach((n) => {
-      const p = pos[n.id];
-      const r = n.role === 'seed' ? 13 : n.kind === 'source' || n.lane === 'press' || n.lane === 'telegram' ? 11 : n.kind === 'echo' ? 6 : 8;
-      el('circle', { class: n.role === 'seed' ? 'n seed' : n.kind === 'source' || n.lane !== 'x' ? 'n src' : 'n', cx: p.x, cy: p.y, r, 'data-id': n.id }, nodesG);
-    });
-  }
-  const steps = $$('.sv', s);
-  tl.from(steps, { x: -30, opacity: 0, duration: 0.4, stagger: 0.06 }, 0.2)
-    .from($('#cascade', s), { opacity: 0, y: 30, duration: 0.6 }, 0.3);
-  if (g) {
-    const nodeEls = new Map($$('#cNodes circle', s).map((c) => [c.dataset.id, c]));
-    const edgeEls = new Map($$('#cEdges path', s).map((c) => [c.dataset.id, c]));
-    gsap.set([...nodeEls.values(), ...edgeEls.values()], { opacity: 0 });
-    const evs = g.events;
-    const per = 4.4 / evs.length;
-    let shown = 0;
-    const counter = $('#cCount', s);
-    evs.forEach((ev, i) => {
-      const at = 0.9 + i * per;
-      const node = ev.op === 'add_node' ? nodeEls.get(ev.id) : edgeEls.get(ev.id);
-      if (!node) return;
-      tl.to(node, { opacity: 1, duration: 0.25 }, at);
-      if (ev.op === 'add_node') { shown += 1; const n = shown; tl.from(node, { attr: { r: 0 }, duration: 0.3, ease: 'back.out(3)' }, at).call(() => { counter.textContent = n; }, null, at); }
-      const stepIdx = Math.min(6, Math.floor((i / evs.length) * 7));
-      tl.call(() => steps.forEach((st, k) => st.classList.toggle('on', k === stepIdx)), null, at);
-    });
-    tl.call(() => steps.forEach((st) => st.classList.remove('on')), null, 5.6);
-  }
-  tl.fromTo('#gauge', { width: '0%' }, { width: `${(62 / 400) * 100}%`, duration: 1.4, ease: 'power2.out' }, 1.2);
-  const gn = $('#gaugeN', s);
-  const o = { v: 0 };
-  tl.to(o, { v: 62, duration: 1.4, ease: 'power2.out', onUpdate: () => { gn.textContent = `${Math.round(o.v)} / 400`; } }, 1.2);
-};
-
-builders['a-3'] = (s, tl) => {
-  headIn(s, tl);
-  const js = $('#json', s);
-  const txt = `<span class="k">// the shape of a node and an edge in fr-006.graph.json</span>
-{
-  <span class="k">"id"</span>: "x:…",
-  <span class="k">"platform"</span>: "x",  <span class="k">"role"</span>: "patient_zero_x",
-  <span class="k">"author"</span>: "Compte X #1",
-  <span class="k">"time_iso"</span>: "2025-12-29T15:20:23Z"
-}
-{
-  <span class="k">"type"</span>: <span class="c">"QUOTES"</span>,
-  <span class="k">"source"</span>: "upstream post",  <span class="k">"target"</span>: "downstream post",
-  <span class="k">"delta_t_ms"</span>: ≥ 0,  <span class="k">"confidence"</span>: <span class="g">1.0</span>
-}
-<span class="k">// AI links are added only as "INFERRED", confidence &lt; 1.0</span>`;
-  js.innerHTML = txt;
-  tl.from($$('.er .tbl', s), { y: 30, opacity: 0, duration: 0.5, stagger: 0.12 }, 0.2);
-  $$('.er .rel', s).forEach((p, i) => { const len = p.getTotalLength(); tl.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6 }, 0.9 + i * 0.2); });
-  tl.from($$('.er .rl', s), { opacity: 0, duration: 0.3, stagger: 0.1 }, 1.4)
-    .from(js, { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'power2.inOut' }, 0.6)
-    .from($$('.pseudo .chip, .pseudo .arrow', s), { opacity: 0, x: -20, duration: 0.4, stagger: 0.3 }, 1.6)
-    .to($('.pseudo .chip.blur', s), { textShadow: '0 0 14px rgba(0,0,0,.25)', opacity: 0.5, duration: 0.6 }, 2.4)
-    .from($('.pseudo p', s), { opacity: 0, duration: 0.5 }, 2.6);
-};
-
-builders['a-4'] = (s, tl) => {
-  headIn(s, tl);
-  const a = data.atlas;
-  const P = $('#ePosts', s), L = $('#eLinks', s), T = $('#eLabels', s);
-  if (a && !P.dataset.built) {
-    P.dataset.built = '1';
-    const X = (v) => 30 + v * 1000, Y = (v) => 20 + v * 590;
-    const byId = new Map(a.posts.map((p) => [p.id, p]));
-    a.posts.forEach((p) => el('circle', { class: p.caseId === 'fr-006' ? 'p f6' : 'p', cx: X(p.sx), cy: Y(p.sy), r: p.caseId === 'fr-006' ? 5 : 4 }, P));
-    a.signals.forEach((sg) => {
-      const s1 = byId.get(sg.sourceId), s2 = byId.get(sg.targetId);
-      if (!s1 || !s2) return;
-      el('path', { class: `lk ${sg.triageBand}`, d: `M ${X(s1.sx)} ${Y(s1.sy)} Q ${(X(s1.sx) + X(s2.sx)) / 2} ${(Y(s1.sy) + Y(s2.sy)) / 2 - 30}, ${X(s2.sx)} ${Y(s2.sy)}` }, L);
-    });
-    a.cases.forEach((c) => { const t = el('text', { class: 'cl', x: X(c.centroidX), y: Y(c.centroidY) - 14, 'text-anchor': 'middle' }, T); t.textContent = c.num; });
-  }
-  tl.from($('#emb', s), { opacity: 0, y: 30, duration: 0.6 }, 0.2)
-    .from($$('#ePosts circle', s), { opacity: 0, attr: { r: 0 }, duration: 0.5, stagger: { each: 0.0018, from: 'random' } }, 0.5)
-    .from($$('#eLabels text', s), { opacity: 0, y: 8, duration: 0.4, stagger: 0.06 }, 1.6);
-  $$('#eLinks path', s).forEach((p, i) => { const len = p.getTotalLength(); tl.fromTo(p, { strokeDasharray: p.classList.contains('GRAY_ZONE_SWITCHBOARD') ? '5 5' : `${len} ${len}`, strokeDashoffset: len, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.8 }, 2.0 + (i % 60) * 0.02); });
-  tl.from($$('.pn', s), { x: 40, opacity: 0, duration: 0.5, stagger: 0.12 }, 0.6);
-};
-
-builders['a-5'] = (s, tl) => {
-  headIn(s, tl);
-  const W = 880 - 330 - 70 - 32;
-  $$('.bar .bt i', s).forEach((i) => { i.style.width = `${((+i.dataset.v - 0.5) / 0.25) * W}px`; });
-  tl.from($('#bars h4', s), { opacity: 0, duration: 0.4 }, 0.2)
-    .fromTo($$('.bar .bt i', s), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power3.out', stagger: 0.18 }, 0.4)
-    .from($$('.bar span, .bar b', s), { opacity: 0, duration: 0.3, stagger: 0.05 }, 0.4)
-    .from($('.bars .note', s), { opacity: 0, duration: 0.4 }, 1.4);
-  const d = $('#donut', s);
-  if (!d.dataset.built) {
-    d.dataset.built = '1';
-    const parts = [[10, '#1C1C1C'], [9, '#5E5E5E'], [7, '#9C9C97'], [23, '#DEDED9']];
-    const C = 2 * Math.PI * 80;
-    let off = 0;
-    parts.forEach(([n, col]) => { const len = (n / 49) * C; el('circle', { cx: 115, cy: 115, r: 80, fill: 'none', stroke: col, 'stroke-width': 46, 'stroke-dasharray': `${len} ${C - len}`, 'stroke-dashoffset': -off, transform: 'rotate(-90 115 115)', class: 'seg' }, d); off += len; });
-    const t = el('text', { x: 115, y: 126, 'text-anchor': 'middle', style: "font: 700 40px 'Barlow Condensed'" }, d); t.textContent = '49';
-  }
-  tl.from($$('#donut .seg', s), { opacity: 0, rotation: -90, transformOrigin: '115px 115px', duration: 0.6, stagger: 0.12 }, 1.0)
-    .from($$('.donut .lg2 span', s), { x: -16, opacity: 0, duration: 0.3, stagger: 0.08 }, 1.2)
-    .from($$('.kpis div', s), { y: 30, opacity: 0, duration: 0.5, stagger: 0.1 }, 0.5);
-  $$('.kpis b', s).forEach((b, i) => tl.add(countUp(b, +b.dataset.count, 1.2, b.dataset.suf || ''), 0.6 + i * 0.1));
+builders['a-0'] = (s, tl) => { tl.from([$('.kicker', s), $('h2', s), $('.lead', s)], { y: 30, opacity: 0, duration: 0.7, stagger: 0.15 }); };
+builders['a-g'] = (s, tl) => {
+  tl.from([$('.kicker', s), $('.h3', s), $('.lead', s)], { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 })
+    .from($('.window', s), { y: 60, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out' }, 0.15);
 };
 
 builders['a-6'] = (s, tl) => {
@@ -1397,75 +1036,6 @@ builders['a-7'] = (s, tl) => {
   tl.from($$('.guards span', s), { scale: 1.6, opacity: 0, rotation: () => gsap.utils.random(-8, 8), duration: 0.3, ease: 'power4.in', stagger: 0.12 }, 1.6);
 };
 
-builders['a-8'] = (s, tl) => {
-  headIn(s, tl);
-  const m = $('#metSvg', s), c = $('#curveSvg', s);
-  if (!m.dataset.built) {
-    m.dataset.built = '1';
-    // schematic outline of mainland France (illustration only)
-    const FR = [[330,40],[380,70],[455,105],[500,145],[480,205],[455,250],[470,300],[490,350],[478,385],[420,405],[390,412],[336,400],[312,440],[288,465],[228,452],[168,440],[138,432],[156,350],[144,295],[138,250],[90,208],[54,188],[78,170],[138,163],[180,138],[228,125],[258,94],[300,70]];
-    el('path', { class: 'land', d: 'M ' + FR.map((p) => p.join(' ')).join(' L ') + ' Z', transform: 'translate(20 60) scale(1.15)' }, m);
-    const cells = [[220, 220], [300, 200], [380, 240], [260, 320], [350, 330], [440, 300], [300, 420], [400, 420], [200, 400]];
-    cells.forEach(([x, y]) => el('rect', { class: 'cell', x: x - 34, y: y - 34, width: 68, height: 68, rx: 8 }, m));
-    const hot = el('circle', { class: 'hot', cx: 400, cy: 420, r: 10 }, m);
-    el('circle', { class: 'ring', cx: 400, cy: 420, r: 10, id: 'metRing' }, m);
-    const lb = el('text', { class: 'lbl', x: 420, y: 470 }, m); lb.textContent = 'rising · warn locally';
-    el('circle', { cx: 220, cy: 220, r: 7, fill: '#9C9C97' }, m);
-    const lb2 = el('text', { class: 'lbl', x: 150, y: 170, style: 'fill:#5E5E5E' }, m); lb2.textContent = 'fading · stay silent';
-    // curves: reach over hours
-    el('path', { class: 'ax', d: 'M 70 360 L 900 360 M 70 360 L 70 40' }, c);
-    el('line', { class: 'thr', x1: 70, y1: 150, x2: 900, y2: 150 }, c);
-    const t1 = el('text', { x: 90, y: 138 }, c); t1.textContent = 'warning threshold';
-    el('path', { class: 'cv down', id: 'cvDown', d: 'M 70 350 C 220 320, 300 260, 420 250 S 700 320, 890 340' }, c);
-    el('path', { class: 'cv up', id: 'cvUp', d: 'M 70 352 C 300 345, 420 320, 540 250 S 700 90, 760 50' }, c);
-    const t2 = el('text', { x: 430, y: 66 }, c); t2.textContent = 'accelerating → alert';
-    const t3 = el('text', { class: 'dim', x: 600, y: 300 }, c); t3.textContent = 'fading → never published';
-    const t4 = el('text', { class: 'dim', x: 80, y: 396 }, c); t4.textContent = 'hours after the first post';
-  }
-  tl.from($('.met-map', s), { opacity: 0, y: 20, duration: 0.6 }, 0.2)
-    .from($$('#metSvg .cell', s), { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 0.3, stagger: 0.05 }, 0.6)
-    .from($('.curves', s), { opacity: 0, y: 20, duration: 0.6 }, 0.4);
-  ['#cvDown', '#cvUp'].forEach((id, i) => { const p = $(id, s); const len = p.getTotalLength(); tl.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 1.0 + i * 0.6); });
-  tl.from($$('#curveSvg text', s), { opacity: 0, duration: 0.4, stagger: 0.1 }, 2.2)
-    .from($$('.gates div', s), { y: 20, opacity: 0, duration: 0.4, stagger: 0.1 }, 1.4)
-    .from($('.foot', s), { opacity: 0, duration: 0.4 }, 2.4);
-  if (!reduce) tl.fromTo('#metRing', { attr: { r: 10 }, opacity: 0.9 }, { attr: { r: 60 }, opacity: 0, duration: 1.6, repeat: -1, ease: 'power2.out' }, 2.4);
-};
-
-builders['a-9'] = (s, tl) => {
-  headIn(s, tl);
-  const svg = $('#loopSvg', s);
-  if (!svg.dataset.built) {
-    svg.dataset.built = '1';
-    const cx = 350, cy = 320, R = 230;
-    el('circle', { class: 'ring', cx, cy, r: R, id: 'ringPath' }, svg);
-    el('circle', { class: 'gz', cx, cy, r: 120, id: 'gz' }, svg);
-    const gt = el('text', { class: 'gzt', x: cx, y: cy - 4 }, svg); gt.textContent = 'gray zone';
-    const gt2 = el('text', { class: 'gzt', x: cx, y: cy + 28, style: "font: 600 20px 'Barlow'; fill:#5E5E5E" }, svg); gt2.textContent = '155 links today';
-    const stops = [['Switchboard', 'people stamp', -90], ['Vigie guard', 'agreement found', -18], ['Labels', 'agreed stamps', 54, true], ['Retrain', 'the link scorer', 126, true], ['Smaller gray zone', 'fewer to check', 198, true]];
-    stops.forEach(([t, sub, deg, half]) => {
-      const a = (deg * Math.PI) / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
-      const g = el('g', { class: `st ${half ? 'half' : ''}` }, svg);
-      el('circle', { cx: x, cy: y, r: 22 }, g);
-      const top = Math.sin(a) < -0.9;
-      const right = Math.cos(a) >= -0.1;
-      const lx = top ? x : x + (right ? 34 : -34), anchor = top ? 'middle' : right ? 'start' : 'end';
-      const tx = el('text', { x: lx, y: top ? y - 56 : y - 4, 'text-anchor': anchor }, g); tx.textContent = t;
-      const ts = el('text', { class: 's', x: lx, y: top ? y - 34 : y + 20, 'text-anchor': anchor }, g); ts.textContent = sub;
-    });
-    el('circle', { cx: cx, cy: cy - R, r: 12, fill: '#000091', id: 'token' }, svg);
-    const half = el('text', { x: cx, y: 618, 'text-anchor': 'middle', style: "font: 600 18px 'Barlow'; fill:#5E5E5E" }, svg); half.textContent = 'dashed stops: half built in the AI notebooks, not wired to the site';
-  }
-  tl.from($$('.side .it', s), { opacity: 0, x: (i) => (i < 4 ? -30 : 30), duration: 0.4, stagger: 0.08 }, 0.4)
-    .from($('#ringPath', s), { opacity: 0, scale: 0.8, transformOrigin: '350px 320px', duration: 0.7 }, 0.3)
-    .from($$('#loopSvg .st', s), { opacity: 0, scale: 0.5, transformOrigin: '50% 50%', duration: 0.4, stagger: 0.15 }, 0.8);
-  if (!reduce) {
-    const o = { a: -90 };
-    tl.to(o, { a: 270, duration: 5, repeat: -1, ease: 'none', onUpdate: () => { const r = (o.a * Math.PI) / 180; const t = $('#token', s); t.setAttribute('cx', 350 + 230 * Math.cos(r)); t.setAttribute('cy', 320 + 230 * Math.sin(r)); } }, 1.6);
-    tl.to('#gz', { attr: { r: 96 }, duration: 2.5, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 1.6);
-  }
-};
-
 /* ── run the right choreography on every slide change ── */
 function play(slide, exporting) {
   running.forEach((tl) => tl.kill());
@@ -1487,6 +1057,7 @@ else window.deck = new window.SlidePresentationCtor();
 <script>
 /* expose helpers to the module, then start the deck */
 window.vigieMarkup = vigieMarkup;
+window.riderX = riderX;
 window.SlidePresentationCtor = SlidePresentation;
 // If the motion layer can't load (no network for the vendor file), start the deck without it.
 setTimeout(() => { if (!window.deck) window.deck = new SlidePresentation(); }, 4000);

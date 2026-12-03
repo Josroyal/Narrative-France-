@@ -927,7 +927,7 @@ export const ShiftSummary: React.FC<ShiftSummaryProps> = ({
 
               <div className="text-center sm:text-left min-w-0">
                 <div className="font-arcade text-[7.5px] text-[#1C1C1C] uppercase">
-                  {tx('VIGIE SIGNAL CORPS · OPERATOR REPORT')}
+                  {tx('NONO SIGNAL CORPS · OPERATOR REPORT')}
                 </div>
                 <h2 className="font-arcade text-sm sm:text-lg text-[#1C1C1C] mt-1.5 leading-snug">
                   {tx(summary.rankBadge.label).toUpperCase()}

@@ -151,10 +151,10 @@ function GuardCard() {
         <i />
         <i />
         <i />
-        <span className="eg-addr">{tx('Vigie guard · checking who votes, not what is true')}</span>
+        <span className="eg-addr">{tx('Nono guard · checking who votes, not what is true')}</span>
       </div>
       <header>
-        <h4>{tx('Vigie guard')}</h4>
+        <h4>{tx('Nono guard')}</h4>
         <p>{tx('Keeps fake crowds from voting a rumour onto the map.')}</p>
       </header>
       <svg className="gd" viewBox="0 0 420 172" role="img" aria-label={tx('Fake accounts moving together count as one vote; a link is confirmed only when separate people agree')}>
@@ -227,7 +227,7 @@ export function EngineDiagram() {
 
   return (
     <div className="eg" ref={ref}>
-      <Card browser title={tx('Vigie extension')} note="concept" sub="A browser extension: Vigie sits in your toolbar on X, Instagram and news sites." rules={EXTENSION} />
+      <Card browser title={tx('Nono extension')} note="concept" sub="A browser extension: Nono sits in your toolbar on X, Instagram and news sites." rules={EXTENSION} />
       <GuardCard />
     </div>
   );

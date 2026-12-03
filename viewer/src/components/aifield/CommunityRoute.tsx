@@ -6,25 +6,19 @@ import { VOTE_CATEGORY } from '../../aifield/voteCategories';
 import type { VerifiedLink } from '../../aifield/communityRoutes';
 import './communityRoute.css';
 
-const initials = (handle: string) => handle.replace(/[^a-z]/gi, '').slice(0, 2).toUpperCase();
-
 /**
- * Top of the link panel when readers have already verified the link: who did it, what they read,
+ * Top of the link panel when readers have already verified the link: how many, what they read,
  * and the way to the Verified route it belongs to. Takes the place of the poll.
  */
 export function VerifiedBand({
   link,
   onOpenRoute,
-  onNext,
 }: {
   link: VerifiedLink;
   onOpenRoute: () => void;
-  onNext: (() => void) | null;
 }) {
   const tx = useT();
   const cat = VOTE_CATEGORY[link.reading];
-  const shown = link.contributors;
-  const more = link.readers - shown.length;
   return (
     <section className="cr-verified" aria-labelledby="cr-verified-title">
       <div className="cr-v-head">
@@ -46,32 +40,6 @@ export function VerifiedBand({
           <Route size={17} strokeWidth={2.2} aria-hidden="true" />
           {tx('See the Verified route')} <span aria-hidden="true">›</span>
         </button>
-      </div>
-
-      <div className="cr-v-people">
-        <h4>{tx('The readers who built it')}</h4>
-        <ol>
-          {shown.map((c, i) => (
-            <li key={c.handle} style={{ animationDelay: `${i * 40}ms` }}>
-              <span className="cr-v-av" aria-hidden="true">
-                {initials(c.handle)}
-              </span>
-              <span className="cr-v-who">
-                <b>@{c.handle}</b>
-                <small>{tx('{n} links checked', { n: c.checked })}</small>
-              </span>
-            </li>
-          ))}
-          {more > 0 && <li className="cr-v-more">{tx('+ {n} more readers', { n: more })}</li>}
-        </ol>
-        {onNext && (
-          <p className="cr-v-join">
-            {tx('Want your name here?')}{' '}
-            <button type="button" onClick={onNext}>
-              {tx('Check a link Vigie isn’t sure about')} <span aria-hidden="true">›</span>
-            </button>
-          </p>
-        )}
       </div>
     </section>
   );

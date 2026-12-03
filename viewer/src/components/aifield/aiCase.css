@@ -594,6 +594,16 @@
   color: var(--aic-note-text);
 }
 
+.aic-wp-tag.tone-faithful {
+  background: #ECF0F8;
+  color: #3E63B8;
+}
+
+.aic-wp-tag.tone-exaggeration {
+  background: #F5F0E8;
+  color: #9A6A16;
+}
+
 .aic-wp-tag.tone-ink {
   background: var(--aic-rail);
   color: var(--aic-ink);
@@ -2513,8 +2523,9 @@
 @keyframes aicNudge { 0%, 100% { outline-offset: 3px; } 50% { outline-offset: 7px; } }
 @media (prefers-reduced-motion: reduce) { .aic-wire-pill.is-nudged { animation: none; } }
 
-/* the link readers verified: green, the thickest line, with a green frame on its pill */
-.aic-wire-pill.is-verified { border: 2px solid var(--aic-note); background: var(--aic-note-tint); }
+/* the link readers verified: the thickest line, in the colour of their reading, with a frame of that colour on its pill */
+.aic-wire-pill.is-verified { border: 2px solid var(--vc); background: #FFFFFF; }
+.aic-wire-pill.is-verified .aic-wp-tag { background: transparent; color: var(--vc); }
 
 /* "Help make it": the button under the link the reader is asked to check */
 .aic-root .aic-play { position: absolute; z-index: 14; transform: translate(-50%, 0); display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 18px; border: 2px solid var(--aic-ink); border-radius: 6px; background: var(--aic-ink); color: #FFFFFF; font: 700 19px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; white-space: nowrap; cursor: pointer; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5); animation: aicPlayIn 320ms var(--aic-ease) 250ms both; transition: background-color 150ms ease; }

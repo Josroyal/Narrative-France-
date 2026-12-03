@@ -493,7 +493,7 @@ export const OperatorIdCard: React.FC<OperatorIdCardProps> = ({
                 {tx('PRESS')}
               </span>
               <span className="font-arcade text-[9px] sm:text-[10px] text-[#1C1C1C]">
-                {tx('VIGIE SIGNAL CORPS · FRANCE')}
+                {tx('NONO SIGNAL CORPS · FRANCE')}
               </span>
             </div>
             <div className="flex items-center gap-2">

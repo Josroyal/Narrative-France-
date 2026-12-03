@@ -11,6 +11,7 @@ import { useTour, type TourStep } from '../tour/Tour';
 import { CaseLayerSwitch, CaseTitlePicker } from '../CaseLayerSwitch';
 import { LinkLegend } from '../LinkLegend';
 import { verifiedLinkOf } from '../../aifield/communityRoutes';
+import { VOTE_CATEGORY } from '../../aifield/voteCategories';
 import { BadgeCheck } from 'lucide-react';
 import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { assetUrl } from '../../assetUrl';
@@ -22,6 +23,9 @@ const CardTag = ({ from }: { from: string | null }) => (from ? <span className="
 
 const CARD_W: Record<Stop['kind'], number> = { telegram: 270, x: 220, press: 230, note: 210, shown: 160 };
 const cardWidth = (s: Stop) => (s.noted ? 250 : CARD_W[s.kind]);
+// the route's legs use the poll's colours: Faithful for the story told on, Exaggeration where it changed
+const FAITHFUL = VOTE_CATEGORY.FAITHFUL.color;
+const EXAGGERATION = VOTE_CATEGORY.EXAGGERATION.color;
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtCompact = (n: number) =>
   n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${n >= 10_000 ? Math.round(n / 1_000) : (n / 1_000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
@@ -195,7 +199,7 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
 const CASE_TOUR: TourStep[] = [
   { target: '.rm-wrap', title: 'One story, start to finish', body: 'Read left to right. Each card is a real post, each line a platform, and the label on a line is the time in between.' },
   { target: '.rm-card', title: 'Click any card to read it', body: 'Green is the Community Note that put the context back.' },
-  { target: '.rm-scrub', title: 'Watch it happen', body: 'The journey plays when the story opens. Drag the time bar, or ask Vigie to replay it.' },
+  { target: '.rm-scrub', title: 'Watch it happen', body: 'The journey plays when the story opens. Drag the time bar, or ask Nono to replay it.' },
 ];
 
 interface RouteMapViewProps {
@@ -779,7 +783,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
       <div className="rm-canvas">
       {/* what the lines mean, always in the timeline's top-right corner */}
       <div className="rm-legend rm-legend-corner" role="note" aria-label={t('What the lines mean')}>
-        <LinkLegend verified={Boolean(verifiedLinkOf(graph.case.id))} />
+        <LinkLegend />
       </div>
       <div className="rm-wrap" ref={wrapRef}>
         <div className="rm-sizer" style={{ width: W * scale, height: H * scale }}>
@@ -838,21 +842,21 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                   className={dimLeg(l.from, l.to) ? 'rm-dim' : ''}
                   d={l.d}
                   fill="none"
-                  stroke={l.kind === 'cut' ? '#D7261E' : l.kind === 'note' ? '#12925F' : '#1C1C1C'}
+                  stroke={l.kind === 'cut' ? EXAGGERATION : l.kind === 'note' ? '#12925F' : FAITHFUL}
                   strokeWidth={l.kind === 'cut' ? 7 : l.kind === 'note' ? (l.from === 'note' ? 9 : 6) : 9}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               ))}
-              {/* the link readers verified in What Vigie found: the same green line, here between its two stops */}
+              {/* the link readers verified in What Nono found: the same line, in the colour of their reading, here between its two stops */}
               {vLink && (
-                <path data-verified d={vLink.d} fill="none" stroke="#12925F" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+                <path data-verified d={vLink.d} fill="none" stroke={VOTE_CATEGORY[verified!.reading].color} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
               )}
               {model.legs.map(
                 (l) =>
                   l.pill && (
                     <g key={`p:${l.id}`} data-pill={l.id} className={dimLeg(l.from, l.to) ? 'rm-dim' : ''}>
-                      <rect x={l.pill.x - 30} y={l.pill.y - 11} width={60} height={22} rx={11} fill="#fff" stroke={l.kind === 'note' ? '#12925F' : '#1C1C1C'} strokeWidth={1.5} />
+                      <rect x={l.pill.x - 30} y={l.pill.y - 11} width={60} height={22} rx={11} fill="#fff" stroke={l.kind === 'note' ? '#12925F' : FAITHFUL} strokeWidth={1.5} />
                       <text x={l.pill.x} y={l.pill.y + 5} textAnchor="middle" className={`rm-pill ${l.kind === 'note' ? 'note' : ''}`}>
                         {l.label}
                       </text>
@@ -873,7 +877,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                   onMouseLeave={() => setHover(null)}
                 >
                   <g data-cutsign transform={`translate(${cutLeg.sign.x},${cutLeg.sign.y})`}>
-                    <rect x={-84} y={-15} width={168} height={30} rx={4} fill="#D7261E" />
+                    <rect x={-84} y={-15} width={168} height={30} rx={4} fill={EXAGGERATION} />
                     <text x={0} y={5} textAnchor="middle" className="rm-cut-txt">
                       ✂ CONTEXT CUT · {cutLeg.label}
                     </text>
@@ -975,10 +979,10 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                 type="button"
                 data-verified
                 className="rm-verified-pill"
-                style={{ left: vLink.px, top: vLink.py }}
+                style={{ left: vLink.px, top: vLink.py, ['--vc' as string]: VOTE_CATEGORY[verified.reading].color }}
                 onClick={() => onOpenAi?.(verified.linkId)}
                 disabled={!onOpenAi}
-                aria-label={t('Verified by {n} readers. Open this link in What Vigie found', { n: verified.readers })}
+                aria-label={t('Verified by {n} readers. Open this link in What Nono found', { n: verified.readers })}
               >
                 <BadgeCheck size={15} strokeWidth={2.4} aria-hidden="true" />
                 {t('Verified by {n} readers', { n: verified.readers })}

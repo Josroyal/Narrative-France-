@@ -205,8 +205,8 @@ export default function App() {
         </button>
         <nav aria-label="Surfaces" className="flex items-center self-stretch gap-1 min-w-0 overflow-x-auto overflow-y-hidden">
           {tab('observatory', t('Observatory'), appMode === 'observatory')}
-          {tab('guard', t('Vigie guard'), appMode === 'guard')}
-          {tab('extension', t('Vigie extension'), appMode === 'extension')}
+          {tab('guard', t('Nono guard'), appMode === 'guard')}
+          {tab('extension', t('Nono extension'), appMode === 'extension')}
           {tab('about', t('About us'), appMode === 'about')}
         </nav>
         {/* the whole platform in English or French */}

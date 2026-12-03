@@ -624,7 +624,7 @@ export function SwitchboardHud({
           ) : (
             <div className="hidden lg:flex items-center gap-2 order-2">
               <span className="font-arcade text-[10px] text-[#1C1C1C] tracking-wider">
-                VIGIE <span className="text-[#1C1C1C]">SWITCHBOARD</span>
+                NONO <span className="text-[#1C1C1C]">SWITCHBOARD</span>
               </span>
               <span className="crt-well px-2 py-1 font-arcade text-[7px] text-[#1C1C1C]">
                 {tx('8-BIT DISPATCH CONSOLE')}

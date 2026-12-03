@@ -32,7 +32,8 @@ import { VigieDock, type VigieMove } from '../vigie/VigieDock';
 import { useAnyTourOpen } from '../vigie/tourState';
 import { AddSourceBar, LinkVote } from './LinkVote';
 import { voteStore } from '../../aifield/voteStore';
-import { isVerifiedLink, routeNeedsReaders, verifiedLinkOf, withVerifiedLinks } from '../../aifield/communityRoutes';
+import { VOTE_CATEGORY } from '../../aifield/voteCategories';
+import { isVerifiedLink, routeNeedsReaders, verifiedLinkById, verifiedLinkOf, withVerifiedLinks } from '../../aifield/communityRoutes';
 import { RoutePendingCard, VerifiedBand } from './CommunityRoute';
 import { linkStatus, STATUS_SENTENCE } from '../../aifield/linkStatus';
 import { assetUrl } from '../../assetUrl';
@@ -128,13 +129,19 @@ function ExternalIcon() {
 }
 
 /* Line colour by kind of link (the same key as the AI Draft map) */
-const KIND_COLOR: Partial<Record<string, string>> = { TWISTED_IT: '#D7261E', CALLS_IT_OUT: '#12925F', SAME_STORY: '#1C1C1C', UNSURE: '#5E5E5E', VERIFIED: '#12925F' };
-const KIND_TONE: Partial<Record<string, 'cut' | 'note' | 'ink' | 'muted'>> = { TWISTED_IT: 'cut', CALLS_IT_OUT: 'note', SAME_STORY: 'ink', UNSURE: 'muted', VERIFIED: 'note' };
-const KIND_LABEL: Partial<Record<string, string>> = { TWISTED_IT: 'Wording changed', CALLS_IT_OUT: 'Calls out', SAME_STORY: 'Same story', UNSURE: 'Unsure', VERIFIED: 'Verified by readers' };
+// the same colours as the four answers in the poll (Faithful, Exaggeration…)
+const KIND_COLOR: Partial<Record<string, string>> = { TWISTED_IT: VOTE_CATEGORY.EXAGGERATION.color, CALLS_IT_OUT: '#12925F', SAME_STORY: VOTE_CATEGORY.FAITHFUL.color, UNSURE: '#5E5E5E', VERIFIED: '#12925F' };
+const KIND_TONE: Partial<Record<string, 'exaggeration' | 'note' | 'faithful' | 'muted'>> = { TWISTED_IT: 'exaggeration', CALLS_IT_OUT: 'note', SAME_STORY: 'faithful', UNSURE: 'muted', VERIFIED: 'note' };
+const KIND_LABEL: Partial<Record<string, string>> = { TWISTED_IT: 'Exaggeration', CALLS_IT_OUT: 'Calls out', SAME_STORY: 'Faithful', UNSURE: 'Unsure', VERIFIED: 'Verified by readers' };
 /** a link readers verified is drawn as such; a link whose two readings disagree is drawn as "Unsure",
  *  never as one of the two readings */
 const linkKind = (br: { id: string; relation: string; disputed: boolean }) =>
   isVerifiedLink(br.id) ? 'VERIFIED' : br.disputed ? 'UNSURE' : br.relation;
+/** a link's colour: for a link readers verified, the reading they gave; otherwise Nono's */
+const linkColor = (br: { id: string; relation: string; disputed: boolean }) => {
+  const v = verifiedLinkById(br.id);
+  return v ? VOTE_CATEGORY[v.reading].color : KIND_COLOR[linkKind(br)] ?? '#9C9C97';
+};
 
 /* ── Inline highlighted text with verbatim Kept Yellow twisted_spans ── */
 function HighlightedText({ text, spans }: { text: string; spans: string[] }) {
@@ -194,7 +201,7 @@ function resolveBridgeView(bridge: AiRouteBridge): EffectiveBridgeView {
       badgeText: sybil ? 'BLOCKED (SIMULATED)' : 'TWO READINGS',
       sublineText: sybil
         ? `Blocked (simulated): ${bridge.vigieRawVotes || 200} votes through one invite chain count once`
-        : 'Vigie read this two ways · people need to decide',
+        : 'Nono read this two ways · people need to decide',
       // volunteer groups only exist in the simulation: a split link has none
       clustersReached: sybil ? 1 : 0,
       rawVotes: bridge.vigieRawVotes,
@@ -225,7 +232,7 @@ function resolveBridgeView(bridge: AiRouteBridge): EffectiveBridgeView {
         ? 'Strong match · not checked by people yet'
         : bridge.confidence < 0.55 && bridge.relation === 'UNLABELED'
           ? 'Weak topic overlap · not checked by people yet'
-          : 'Link Vigie found · not checked by people yet',
+          : 'Link Nono found · not checked by people yet',
     clustersReached: 0,
     rawVotes: 0,
     effWeight: 0,
@@ -474,11 +481,11 @@ function TargetCard({
   );
 }
 
-/* Vigie's readings in sentence case, for the link panel */
+/* Nono's readings in sentence case, for the link panel: the poll's names, as in the legend */
 const READING_LABEL: Record<AiStamp, string> = {
-  TWISTED_IT: 'Wording changed',
+  TWISTED_IT: 'Exaggeration',
   CALLS_IT_OUT: 'Calls out',
-  SAME_STORY: 'Same story',
+  SAME_STORY: 'Faithful',
   UNRELATED: 'Unrelated',
   UNLABELED: 'Topic match',
 };
@@ -598,11 +605,7 @@ function TransferSheet({
         {/* A link readers already verified shows who did it; any other opens on the poll, where readers
             say how Vigie read it. Votes never change Vigie's % or reading */}
         {verified ? (
-          <VerifiedBand
-            link={verified}
-            onOpenRoute={onOpenRoute}
-            onNext={nextToAnswer ? () => onSelectBridge(nextToAnswer.id) : null}
-          />
+          <VerifiedBand link={verified} onOpenRoute={onOpenRoute} />
         ) : (
           <LinkVote
             key={bridge.id}
@@ -622,7 +625,7 @@ function TransferSheet({
         )}
 
         {/* Vigie's confidence and its reading, in one short band */}
-        <section className={`aic-hero-compact ${!reduced ? 'is-live' : ''}`} aria-label={tx('What Vigie read')}>
+        <section className={`aic-hero-compact ${!reduced ? 'is-live' : ''}`} aria-label={tx('What Nono read')}>
           <svg className="aic-gauge-svg" width="56" height="56" viewBox="0 0 76 76" aria-hidden="true">
             <circle cx="38" cy="38" r="31" fill="none" stroke="#ECECE8" strokeWidth="7" />
             <circle
@@ -644,7 +647,7 @@ function TransferSheet({
           </svg>
           <div className="aic-hc-text">
             <p className="aic-hc-line">
-              <b>{tx('How sure is Vigie?')}</b> {stateChipLabel}
+              <b>{tx('How sure is Nono?')}</b> {stateChipLabel}
             </p>
             {bridge.framingShift && <p className="aic-hero-takeaway">{bridge.framingShift}</p>}
           </div>
@@ -828,7 +831,7 @@ function TransferSheet({
           <span>{prev ? `${prev.sourceAuthor} → ${prev.targetAuthor}` : 'First link'}</span>
         </button>
 
-        <div className="aic-rt-dots" role="navigation" aria-label={tx('Vigie’s links in this story')}>
+        <div className="aic-rt-dots" role="navigation" aria-label={tx('Nono’s links in this story')}>
           {model.bridges.map((b) => {
             const st = b.state;
             const isCur = b.id === bridge.id;
@@ -893,7 +896,7 @@ function NoteBenchmarkSheet({
         </button>
       </div>
       <div className="aic-note-body">
-        <h2 id="aic-note-title">{tx('Community Note vs. Vigie’s links')}</h2>
+        <h2 id="aic-note-title">{tx('Community Note vs. Nono’s links')}</h2>
         <p className="aic-sh-quote" lang={model.noteStop?.lang ?? 'fr'}>
           <Title text={model.noteText ?? ""} />
         </p>
@@ -942,14 +945,14 @@ function NoteBenchmarkSheet({
 
 /* ── Main Exported Component: AiCaseView ── */
 const AI_CASE_TOUR: TourStep[] = [
-  { target: '.aic-stage-shell', title: 'What Vigie found for one story', body: 'Top line: the original sources. Bottom line: posts on X. Each line between them is a link Vigie found.' },
+  { target: '.aic-stage-shell', title: 'What Nono found for one story', body: 'Top line: the original sources. Bottom line: posts on X. Each line between them is a link Nono found.' },
   { target: '.aic-legend', title: 'What the lines mean', body: 'Colour says what kind of link: red, the post changed the wording; green, it corrects the claim. Dashed: no person has checked it yet. Click any line to compare the two posts.' },
-  { target: '.rm-scrub', title: 'Watch it happen', body: 'The links build up when the story opens: the sources, then Vigie’s search, then the posts. Drag the time bar, or ask Vigie to replay it.' },
+  { target: '.rm-scrub', title: 'Watch it happen', body: 'The links build up when the story opens: the sources, then Nono’s search, then the posts. Drag the time bar, or ask Nono to replay it.' },
 ];
 
 const AI_CASE_SHEET_TOUR: TourStep[] = [
   { target: '.aic-sh-top', title: 'Which two posts', body: 'Where the link starts and ends, the kind of link, and the time between them.' },
-  { target: '.aic-studio-hero', title: 'What Vigie thinks', body: 'Left: how sure it is. Middle: what Vigie’s two readings said and which framing tricks they spotted. Right: whether volunteers have checked it yet.' },
+  { target: '.aic-studio-hero', title: 'What Nono thinks', body: 'Left: how sure it is. Middle: what Nono’s two readings said and which framing tricks they spotted. Right: whether volunteers have checked it yet.' },
   { target: '.aic-compare-grid', title: 'Read both posts', body: 'Highlighted words are what changed. Use “Read full text” for the whole post and the link under each card for the original.' },
 ];
 
@@ -1502,7 +1505,7 @@ export function AiCaseView({
     return (
       <div className="aic-root aic-empty">
         <Vigie mood="following" size={64} />
-        <p>{tx('Vigie is loading this story…')}</p>
+        <p>{tx('Nono is loading this story…')}</p>
       </div>
     );
   }
@@ -1511,7 +1514,7 @@ export function AiCaseView({
     return (
       <div className="aic-root aic-empty">
         <Vigie mood="twisted" size={64} />
-        <p>{tx('Vigie could not load this story.')}</p>
+        <p>{tx('Nono could not load this story.')}</p>
         <button type="button" className="aic-btn primary" onClick={onOpenField}>
           {tx('Return to AI Field')}
         </button>
@@ -1529,7 +1532,6 @@ export function AiCaseView({
     model.bridges.find((b) => !voteStore.get(b.id) && !isVerifiedLink(b.id)) ??
     model.bridges.find((b) => !isVerifiedLink(b.id)) ??
     null;
-  const hasVerified = Boolean(verifiedLinkOf(model.caseId));
   const spotlightBridge = model.bridges.find((b) => b.id === spotlightId) ?? model.bridges[0] ?? null;
 
   return (
@@ -1591,9 +1593,9 @@ export function AiCaseView({
             )}
           </div>
         </div>
-        <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenField} aria-label={tx('Have a look at all the Vigie links')}>
+        <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenField} aria-label={tx('Have a look at all the Nono links')}>
           <MapIcon size={20} strokeWidth={2} aria-hidden="true" />
-          <span className="rm-open-map-tip" aria-hidden="true">{tx('Have a look at all the Vigie links')}</span>
+          <span className="rm-open-map-tip" aria-hidden="true">{tx('Have a look at all the Nono links')}</span>
         </button>
       </header>
 
@@ -1621,7 +1623,7 @@ export function AiCaseView({
       <div className="aic-stage-shell">
         {/* what the lines mean, always in the tree's top-right corner, as on the Verified route */}
         <div ref={legendRef} className={`aic-legend aic-legend-corner ${legendLeft ? 'left' : ''}`} role="note" aria-label={tx('What the lines mean')}>
-          <LinkLegend verified={hasVerified} />
+          <LinkLegend />
         </div>
         <div className="aic-wrap" ref={wrapRef}>
           <div className="aic-sizer" style={{ width: model.width * scale, height: model.height * scale, marginLeft: 0 }}>
@@ -1672,7 +1674,7 @@ export function AiCaseView({
                 {/* Middle AI Field Line Sign */}
                 <rect x={4} y={model.bridgeMidY - 12} width={88} height={24} rx={4} fill="#1C1C1C" />
                 <text x={48} y={model.bridgeMidY + 5} textAnchor="middle" className="aic-lane-sign">
-                  {tx('VIGIE’S LINKS')}
+                  {tx('NONO’S LINKS')}
                 </text>
 
                 {/* Bottom Track Rail & Line Sign */}
@@ -1792,7 +1794,7 @@ export function AiCaseView({
                           y1={br.curveY}
                           x2={br.pillX}
                           y2={br.pillY}
-                          stroke={KIND_COLOR[linkKind(br)] ?? '#9C9C97'}
+                          stroke={linkColor(br)}
                           strokeWidth={1.2}
                           strokeDasharray="2 3"
                           opacity={0.7}
@@ -1800,14 +1802,14 @@ export function AiCaseView({
                         />
                       )}
 
-                      {/* One line per link: colour = kind of link, dashed = no person has checked it yet */}
+                      {/* One line per link: colour = kind of link; dotted until readers verify it, then a full line */}
                       <path
                         data-wire-main={br.id}
                         d={br.d}
                         fill="none"
-                        stroke={KIND_COLOR[linkKind(br)] ?? '#9C9C97'}
+                        stroke={linkColor(br)}
                         strokeWidth={isVerifiedLink(br.id) ? (isSpot ? 8 : 7) : eff.state === 'consensus' ? (isSpot ? 5 : 4) : isSpot ? 3.8 : 2.8}
-                        strokeDasharray={eff.state === 'consensus' || isVerifiedLink(br.id) ? undefined : '9 6'}
+                        strokeDasharray={isVerifiedLink(br.id) ? undefined : '2 7'}
                         strokeLinecap="round"
                         pointerEvents="none"
                       />
@@ -1872,7 +1874,7 @@ export function AiCaseView({
                       cy={st.y}
                       r={12}
                       fill={st.noted ? '#1C1C1C' : st.isUserSubmission ? '#12925F' : '#FFFFFF'}
-                      stroke={st.twistedSpans.length > 0 ? '#D7261E' : st.isUserSubmission ? '#12925F' : '#1C1C1C'}
+                      stroke={st.twistedSpans.length > 0 ? VOTE_CATEGORY.EXAGGERATION.color : st.isUserSubmission ? '#12925F' : '#1C1C1C'}
                       strokeWidth={4}
                     />
                   </g>
@@ -1930,7 +1932,7 @@ export function AiCaseView({
                 const dashOffset = Number((ringCirc * (1 - pctClamped / 100)).toFixed(2));
 
                 const kind = linkKind(br);
-                const ringColor = KIND_COLOR[kind] ?? '#9C9C97';
+                const ringColor = linkColor(br);
                 const tagTone = KIND_TONE[kind] ?? 'muted';
                 const pillTag = KIND_LABEL[kind] ? tx(KIND_LABEL[kind]!) : null;
 
@@ -1941,7 +1943,7 @@ export function AiCaseView({
                     data-wire-pill={br.id}
                     aria-label={`${eff.confidencePct}% ${pillTag ?? 'topic match'}, ${br.sourceAuthor} to ${br.targetAuthor}`}
                     className={`aic-wire-pill st-${eff.state} ${isSpot ? 'is-spotlight' : ''} ${dim ? 'aic-dim' : ''} ${br.id === gameId ? 'is-nudged' : ''} ${kind === 'VERIFIED' ? 'is-verified' : ''}`}
-                    style={{ left: br.pillX, top: br.pillY }}
+                    style={{ left: br.pillX, top: br.pillY, ...(kind === 'VERIFIED' ? { ['--vc' as string]: ringColor } : {}) }}
                     onClick={(e) => openBridgeSheet(br.id, e.currentTarget)}
                     onMouseEnter={() => setHoverKey(br.id)}
                     onMouseLeave={() => setHoverKey(null)}

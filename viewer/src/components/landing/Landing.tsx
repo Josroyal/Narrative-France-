@@ -36,7 +36,7 @@ const TALL = BIG * 0.9;
  * closing board), so the guide moves left and right with the page and never covers anything.
  */
 const STOPS: { id: string; line: string; mood: VigieMood; tone: string; spot: string; look?: string }[] = [
-  { id: 'hero', line: 'Hi! I’m Vigie.\nScroll, I’ll show you around.', mood: 'curious', tone: 'big', spot: '.ld-hero-spot' },
+  { id: 'hero', line: 'Hi! I’m Nono.\nScroll, I’ll show you around.', mood: 'curious', tone: 'big', spot: '.ld-hero-spot' },
   { id: 'how', line: 'Come explore with me!', mood: 'curious', tone: '', spot: '[data-spot="how"]', look: '.ld-how-head h2' },
   { id: 'step-0', line: '', mood: 'curious', tone: '', spot: '[data-spot="step-0"]', look: '.ld-card.tg' },
   { id: 'step-1', line: '', mood: 'twisted', tone: 'cut', spot: '[data-spot="step-1"]', look: '.ld-card.x' },
@@ -453,7 +453,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                     <rect x="7" y="18" width="26" height="8" rx="2" fill="#1C1C1C" />
                     <rect x="5" y="30" width="30" height="6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeDasharray="4 2" />
                   </svg>
-                  Vigie Switchboard
+                  Nono Switchboard
                 </h3>
                 <p>{tx('A 90-second daily game. Compare two posts and stamp what happened between them. You pick everyday topics; nobody asks for your politics. Try one:')}</p>
                 <div className="ld-row">
@@ -476,10 +476,10 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                         <circle cx="20" cy="27" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
                         <path d="M 16 27 l 3 3 l 6 -6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      {tx('The Vigie engine')}
+                      {tx('The Nono engine')}
                     </h3>
                     <p>
-                      {tx('Vigie extension spots stories where people read and sends the pairs it is unsure about to the Switchboard. Vigie guard then checks the people who stamp them, so that only links that separate groups agree on reach the map.')}
+                      {tx('Nono extension spots stories where people read and sends the pairs it is unsure about to the Switchboard. Nono guard then checks the people who stamp them, so that only links that separate groups agree on reach the map.')}
                     </p>
                   </div>
                 </div>
