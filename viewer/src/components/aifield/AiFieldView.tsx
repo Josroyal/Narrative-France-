@@ -9,7 +9,6 @@ import {
   filterVisibleSignal,
 } from '../../aifield/physics';
 import { fetchPublicXHandles, sanitizeAtlasForPrivacy } from '../../aifield/privacy';
-import { useVigieSim } from '../../aifield/vigieSimStore';
 import type {
   AiAtlasData,
   AiBandCounts,
@@ -110,7 +109,8 @@ export function AiFieldView({
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>('loading');
 
   const [mode, setMode] = useState<AiFieldMode>('ecosystem');
-  const [vigieOn, setVigieOn] = useVigieSim();
+  /* volunteers are never simulated: links show only what Vigie and real Community Notes say */
+  const vigieOn = false;
   const [grayLow, setGrayLow] = useState(0.45);
   const [grayHigh, setGrayHigh] = useState(0.8);
   const [draggingRail, setDraggingRail] = useState(false);
@@ -536,9 +536,6 @@ export function AiFieldView({
       const cm = caseMap.get(refFocus.id);
       if (cm) return cm.title;
     }
-    if (vigieOn) {
-      return 'Simulation on: volunteers confirm links, and votes from fake accounts are blocked.';
-    }
     return 'Click a story to see the links I found.';
   }, [
     draggingRail,
@@ -669,11 +666,6 @@ export function AiFieldView({
                 {tx('Vigie’s links —')} {counts.visible} {plural(counts.visible, 'active link', 'active links')},{' '}
                 {atlas.cases.length} {plural(atlas.cases.length, 'story', 'stories')}
               </h1>
-              {vigieOn && (
-                <span className="af-sim-banner" role="status">
-                  {tx('Simulation, not real volunteers')}
-                </span>
-              )}
             </div>
             <div className="af-sub">
               {tx(mode === 'ecosystem'
@@ -694,7 +686,7 @@ export function AiFieldView({
                 </div>
                 <div className="af-head-stat note">
                   <b>{stateCounts.consensus}</b>
-                  <span>{vigieOn ? 'Confirmed (simulated)' : 'Confirmed'}</span>
+                  <span>{tx('Confirmed')}</span>
                 </div>
               </>
             ) : (
@@ -703,9 +695,9 @@ export function AiFieldView({
                   <b>{counts.gray}</b>
                   <span>{tx('Review zone')}</span>
                 </div>
-                <div className={`af-head-stat ${vigieOn ? 'note' : ''}`}>
+                <div className="af-head-stat">
                   <b>{counts.auto}</b>
-                  <span>{vigieOn ? 'Auto + Sim' : 'Auto-Draft'}</span>
+                  <span>{tx('Auto-Draft')}</span>
                 </div>
                 <div className="af-head-stat">
                   <b>{counts.pruned}</b>
@@ -802,16 +794,6 @@ export function AiFieldView({
 
         <button
           type="button"
-          aria-pressed={vigieOn}
-          className={`af-tb shield ${vigieOn ? 'on' : ''}`}
-          onClick={() => setVigieOn((v) => !v)}
-          title={tx('Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked')}
-        >
-          {tx('Simulate volunteers')}
-        </button>
-
-        <button
-          type="button"
           className="tour-help"
           onClick={() => (sheetOpen ? compareTour.start() : storyOpen ? storyTour.start() : tour.start())}
         >
@@ -830,11 +812,6 @@ export function AiFieldView({
         >
           {tx('+ Try your own post')}
         </button>
-        {embedded && vigieOn && (
-          <span className="af-sim-banner" role="status">
-            {tx('Simulation, not real volunteers')}
-          </span>
-        )}
       </div>
 
       <div className="af-stage">

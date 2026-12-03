@@ -2,6 +2,7 @@ import { currentLang, translate, useLang, usePostText, useT } from '../../i18n/i
 import { Title, TranslatedTag } from '../../i18n/PostTranslation';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import gsap from 'gsap';
+import { Map as MapIcon } from 'lucide-react';
 import {
   buildAiRoute,
   excerptAroundSpans,
@@ -19,7 +20,6 @@ import {
   type AiRouteStop,
 } from '../../aifield/buildAiRoute';
 import { fetchPublicXHandles, isValidHttpUrl, sanitizeAtlasForPrivacy } from '../../aifield/privacy';
-import { useVigieSim } from '../../aifield/vigieSimStore';
 import type {
   AiAtlasData,
   AiStamp,
@@ -118,14 +118,6 @@ function PlusIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true">
       <path d="M7 2.5 V11.5 M2.5 7 H11.5" />
-    </svg>
-  );
-}
-
-function ArrowLeftIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9.5 3 L4.5 7 L9.5 11" />
     </svg>
   );
 }
@@ -1030,7 +1022,6 @@ function NoteBenchmarkSheet({
 /* ── Main Exported Component: AiCaseView ── */
 const AI_CASE_TOUR: TourStep[] = [
   { target: '.aic-stage-shell', title: 'What Vigie found for one story', body: 'Top line: the original sources. Bottom line: posts on X. Each line between them is a link Vigie found.' },
-  { target: '.aic-head-stats', title: 'The numbers', body: 'How many links Vigie found for this story, and how many of those posts change the wording of their source.' },
   { target: '.aic-legend', title: 'What the lines mean', body: 'Colour says what kind of link: red, the post changed the wording; green, it corrects the claim. Dashed: no person has checked it yet. Click any line to compare the two posts.' },
   { target: '.aic-tb.primary', title: 'Watch it happen', body: 'Replay shows the sources, then Vigie’s search, then the posts, step by step.' },
 ];
@@ -1058,7 +1049,8 @@ export function AiCaseView({
   const [graph, setGraph] = useState<CaseGraph | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  const [vigieOn, setVigieOn] = useVigieSim();
+  /* volunteers are never simulated: links show only what Vigie and real Community Notes say */
+  const vigieOn = false;
   const [spotlightId, setSpotlightId] = useState<string | null>(initialSignalId ?? null);
   const [sheetBridgeId, setSheetBridgeId] = useState<string | null>(null);
   const [noteSheetOpen, setNoteSheetOpen] = useState(false);
@@ -1236,11 +1228,8 @@ export function AiCaseView({
           setVigieText(`I am ${Math.round(br.confidence * 100)}% sure about this link. Click it to compare both posts.`);
         }
       }
-    } else if (vigieOn) {
-      setVigieMood('noted');
-      setVigieText('Simulation on: volunteers confirm links, and votes from fake accounts are blocked.');
     }
-  }, [hoverKey, model, vigieOn]);
+  }, [hoverKey, model]);
 
   /* ── Scrubbable 4-Phase GSAP Discovery Replay ── */
   useLayoutEffect(() => {
@@ -1279,11 +1268,7 @@ export function AiCaseView({
             );
           } else {
             setVigieMood('noted');
-            setVigieText(
-              vigieOn
-                ? '4 · Volunteers confirm the strongest links (simulated).'
-                : '4 · The Community Note only arrives later.'
-            );
+            setVigieText('4 · The Community Note only arrives later.');
           }
         } else {
           setVigieMood(model.counts.consensus > 0 ? 'noted' : 'inviting');
@@ -1550,23 +1535,6 @@ export function AiCaseView({
         return '.aic-sheet';
       },
     });
-  const promoted = model?.bridges.find((b) => b.vigieStatus === 'promoted');
-  if (promoted) {
-    let simWas = vigieOn;
-    vigieMoves.push({
-      id: 'confirmed',
-      label: 'Show me a confirmed link (simulated)',
-      line: 'Separate groups of volunteers agreed on this one.',
-      mood: 'noted',
-      run: () => {
-        simWas = vigieOn;
-        setVigieOn(true);
-        openBridgeSheet(promoted.id);
-        return '.aic-sheet';
-      },
-      onHome: () => setVigieOn(simWas),
-    });
-  }
   vigieMoves.push({ id: 'replay', label: 'Replay', line: '', mood: 'following', stay: true, run: () => (handleReplay(), null) });
 
   if (loadState === 'loading') {
@@ -1614,17 +1582,12 @@ export function AiCaseView({
             <VigieDock
               id="case-vigie"
               inline
-              resting={playing}
               line={sheetBridgeId ? 'Here it is. Close it when you are done.' : 'What I found for this story.'}
               mood={sheetBridgeId ? 'following' : 'inviting'}
               moves={vigieMoves}
               compact={Boolean(sheetBridgeId)}
               onReady={(api) => (vigieHome.current = api.home)}
             />
-
-            <button type="button" className="aic-btn ghost" onClick={onOpenField}>
-              <ArrowLeftIcon /> {tx('All Vigie links on the map')}
-            </button>
 
             {onOpenSubmitter && (
               <button
@@ -1647,14 +1610,10 @@ export function AiCaseView({
             )}
           </div>
         </div>
-
-        <div className="aic-head-stats">
-          <div className="aic-stat-label">{tx('Links Vigie found')}</div>
-          <strong>{model.bridges.length}</strong>
-          <div className="aic-stat-sub">
-            {tx(model.counts.twisted === 1 ? '{n} changes the wording' : '{n} change the wording', { n: model.counts.twisted })}
-          </div>
-        </div>
+        <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenField} aria-label={tx('Have a look at all the Vigie links')}>
+          <MapIcon size={20} strokeWidth={2} aria-hidden="true" />
+          <span className="rm-open-map-tip" aria-hidden="true">{tx('Have a look at all the Vigie links')}</span>
+        </button>
       </header>
 
       {/* ── Dual-Purpose Toolbar: Scrubbable Replay + 4-State Connection Sandbox ── */}
@@ -1711,20 +1670,6 @@ export function AiCaseView({
           <button type="button" className="tour-help" onClick={() => (sheetBridgeId ? sheetTour.start() : tour.start())}>
             {tx('How to read this')}
           </button>
-          <button
-            type="button"
-            aria-pressed={vigieOn}
-            className={`aic-btn ${vigieOn ? 'active-note' : ''}`}
-            onClick={() => setVigieOn((v) => !v)}
-            title={tx('Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked')}
-          >
-            {tx('Simulate volunteers')}
-          </button>
-          {vigieOn && (
-            <span className="aic-sim-banner" role="status">
-              {tx('Simulation, not real volunteers')}
-            </span>
-          )}
           <div className="aic-legend" aria-label={tx('What the lines mean')}>
             {(['TWISTED_IT', 'CALLS_IT_OUT', 'SAME_STORY'] as const).map((k) => (
               <span key={k} className="aic-legend-item">
@@ -2163,13 +2108,6 @@ export function AiCaseView({
                 </div>
               )}
 
-              {/* Vigie Mascot riding along the bottom timeline axis */}
-              <div className={`aic-vigie ${playing ? '' : 'resting'}`} data-vigie aria-live="polite" aria-hidden={!playing}>
-                <Vigie mood={vigieMood} size={64} />
-                <div className="aic-vigie-say">
-                  {vigieText}
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { AiVerificationState, AiVigieStatus } from './types';
 
 /**
  * One status per link, said the same way everywhere (Compare sheet, case sheet, volunteer panel).
- * Volunteer outcomes only exist while "Simulate volunteers" is on; the derived state already encodes that.
+ * Volunteers are not simulated in the viewer, so the derived state never carries a volunteer outcome here.
  */
 export type LinkStatus = 'confirmed' | 'blocked' | 'split' | 'weak' | 'open';
 

@@ -362,6 +362,7 @@ export const FR: Record<string, string> = {
   'One story, start to finish.': 'Une histoire, du début à la fin.',
   'Open the map': 'Ouvrir la carte',
   'Have a look at all the topics': 'Jetez un œil à tous les sujets',
+  'Have a look at all the Vigie links': 'Jetez un œil à tous les liens de Vigie',
   'Journey time': 'Durée du trajet',
   '1 context cut': '1 coupure de contexte',
   '{n} platform': '{n} plateforme',
@@ -572,10 +573,6 @@ export const FR: Record<string, string> = {
   Replay: 'Rejouer',
   'Replay progress': 'Progression de la relecture',
   'Show every link Vigie found, including the weak ones': 'Afficher tous les liens trouvés par Vigie, y compris les plus faibles',
-  'Simulate volunteers checking the links: real agreement confirms a link, fake-account votes are blocked':
-    'Simuler des bénévoles qui vérifient les liens : un vrai accord confirme un lien, les votes de faux comptes sont bloqués',
-  'Simulate volunteers': 'Simuler des bénévoles',
-  'Simulation, not real volunteers': 'Simulation, pas de vrais bénévoles',
   'Same topic': 'Même sujet',
   'Not checked by a person yet': 'Pas encore vérifié par une personne',
   'MATCHED BY MEANING, NOT TIME ORDER': 'RAPPROCHÉS PAR LE SENS, PAS PAR L’ORDRE CHRONOLOGIQUE',
@@ -833,8 +830,6 @@ export const FR: Record<string, string> = {
   'They don’t match, so people decide which is right.': 'Elles ne concordent pas : ce sont des personnes qui tranchent.',
   'Simulated raid collapsed 200 → 1.0.': 'Le raid simulé est retombé de 200 à 1,0.',
   'Primary & second AI disagreed — needs Switchboard tie-break.': 'Les deux IA divergent — Switchboard doit trancher.',
-  'Simulation on: volunteers confirm links, and votes from fake accounts are blocked.':
-    'Simulation active : les bénévoles confirment les liens, et les votes de faux comptes sont bloqués.',
   '1 · First, the original sources appear on the top line.': '1 · D’abord, les sources originales apparaissent sur la ligne du haut.',
   '2 · I look for posts that repeat them.': '2 · Je cherche les posts qui les reprennent.',
   'Click a line to compare the two posts side by side.': 'Cliquez sur une ligne pour comparer les deux posts côte à côte.',
