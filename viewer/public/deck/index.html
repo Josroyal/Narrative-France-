@@ -369,6 +369,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .mo.vote .ballot { position: absolute; right: 36px; bottom: 30px; width: 74px; height: 74px; }
 #s-close .twist { left: 140px; top: 270px; width: 1640px; font: 800 200px/0.98 var(--font-display); letter-spacing: -0.02em; }
 #s-close .twist em { position: relative; display: inline-block; font-style: normal; color: var(--cut); }
+html[lang=fr] #s-close .twist { font-size: 160px; }
 #s-close .twist .sq { position: absolute; left: 0; bottom: -34px; width: 100%; height: 56px; overflow: visible; }
 #s-close .could { left: 140px; top: 470px; display: flex; align-items: center; gap: 40px; }
 #s-close .could b { font: 800 190px/0.9 var(--font-display); color: var(--bleu); letter-spacing: -0.02em; }
@@ -399,7 +400,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .ap .q { position: absolute; right: 120px; top: 78px; font: 600 21px var(--font-body); color: var(--faint); }
 .ap .body { position: absolute; left: 120px; right: 120px; top: 260px; bottom: 140px; }
 .ap .cols { display: grid; gap: 28px; height: 100%; }
-.ap .card { padding: 26px 28px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
+.ap .card { position: relative; padding: 26px 28px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
 .ap .card.dark { background: var(--ink); color: var(--paper); }
 .ap .card small { display: block; font: 700 20px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 .ap .card.dark small { color: #BDBDB6; }
@@ -433,6 +434,11 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .edit-toggle { position: fixed; top: 16px; left: 16px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 10001; padding: 6px 12px; border-radius: 8px; border: 2px solid #1C1C1C; background: #fff; font: 700 14px 'Barlow', sans-serif; }
 .edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
 .edit-toggle.active { background: #1C1C1C; color: #fff; }
+.lang-toggle { position: fixed; top: 16px; right: 16px; z-index: 10001; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 10px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1.5px solid rgba(28,28,28,.15); color: #1C1C1C; opacity: .35; transition: opacity .25s; }
+.lang-toggle:hover { opacity: 1; }
+.lang-toggle svg { width: 18px; height: 18px; margin-right: 4px; }
+.lang-toggle button { border: 0; background: none; padding: 4px 9px; border-radius: 999px; font: 700 13px 'Barlow', sans-serif; letter-spacing: .5px; color: inherit; cursor: pointer; }
+.lang-toggle button.on { background: #000091; color: #fff; }
 </style>
 </head>
 <body>
@@ -801,9 +807,11 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 <div class="notes" id="notes"></div>
 <div class="edit-hotzone"></div>
 <button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
+<div class="lang-toggle" id="langToggle" title="English / Français (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10 5c-1 4-3.5 7-6 8.5M6 9c1.2 2 3 3.5 5 4.5"/><path d="M12.5 21l4-9 4 9M14 18h5"/></svg><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
 
 <script type="module">
 import { gsap } from '../vendor/gsap.module.js';
+import { FR, FR_UI, FR_NOTES } from './fr.js';
 
 /* ===========================================
    NONO, drawn by mood: the round bubble with its "retold" echo
@@ -832,6 +840,48 @@ const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS,
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const exporting = navigator.webdriver === true;
 const EASE = 'expo.out';
+
+/* ===========================================
+   LANGUAGE: English in the page, French from fr.js (?lang=fr, the EN/FR switch, or the L key)
+   =========================================== */
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') localStorage.setItem('deckLang', q);
+  return localStorage.getItem('deckLang') === 'fr' ? 'fr' : 'en';
+})();
+document.documentElement.lang = LANG;
+// French typography: a narrow no-break space before ? ! : ; » % and after «
+const nb = (v) => (typeof v === 'string' ? v.replace(/ ([?!:;»%])/g, ' $1').replace(/« /g, '« ') : v);
+const L = (en, fr) => (LANG === 'fr' ? nb(fr) : en);
+if (LANG === 'fr') {
+  for (const [sel, mode, val] of FR) {
+    const nodes = $$(sel);
+    if (!nodes.length) console.warn('fr: nothing matches', sel);
+    nodes.forEach((n, i) => {
+      const v = nb(Array.isArray(val) ? val[i] : val);
+      if (v === undefined) return;
+      if (mode === 'h') n.innerHTML = v;
+      else if (mode[0] === '@') n.setAttribute(mode.slice(1), v);
+      else {
+        const t = Array.from(n.childNodes).find((c) => c.nodeType === 3 && c.textContent.trim());
+        if (t) t.textContent = v; else n.appendChild(document.createTextNode(v));
+      }
+    });
+  }
+  document.querySelectorAll('section.slide > .note-src').forEach((a) => { const id = a.parentElement.id; if (FR_NOTES[id]) a.innerHTML = nb(FR_NOTES[id]); });
+}
+function switchLang() {
+  localStorage.setItem('deckLang', LANG === 'fr' ? 'en' : 'fr');
+  const u = new URL(location.href); u.searchParams.delete('lang');
+  location.replace(u.href);
+}
+$$('#langToggle button').forEach((b) => {
+  b.classList.toggle('on', b.dataset.lang === LANG);
+  b.addEventListener('click', () => { if (b.dataset.lang !== LANG) switchLang(); });
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'l' || e.key === 'L') && !e.target.isContentEditable && !e.metaKey && !e.ctrlKey) switchLang();
+});
 
 /* ===========================================
    LOOPS: small motions that keep going while a slide is on screen
@@ -882,13 +932,13 @@ scene('s-problem', (tl, s) => {
   el('line', { x1: 0, y1: y(1), x2: W, y2: y(1), stroke: '#DEDED9', 'stroke-width': 3, 'stroke-dasharray': '8 10' }, svg);
   el('line', { x1: 0, y1: Y0, x2: 0, y2: y(1) - 24, stroke: '#1C1C1C', 'stroke-width': 5 }, svg);
   [[0, '0%'], [0.5, '50%'], [1, '100%']].forEach(([f, t]) => txt({ x: -16, y: y(f) + 10, 'text-anchor': 'end', 'font-size': 28, 'font-weight': 700, fill: '#5E5E5E' }, t));
-  txt({ x: 18, y: y(1) - 24, 'font-size': 26, 'font-weight': 700, fill: '#1C1C1C', 'letter-spacing': 1.5 }, 'SHARE OF ALL THE VIEWS A POST WILL EVER GET');
-  txt({ x: W, y: Y0 + 96, 'text-anchor': 'end', 'font-size': 26, 'font-weight': 700, fill: '#1C1C1C', 'letter-spacing': 1.5 }, 'TIME SINCE THE POST →');
+  txt({ x: 18, y: y(1) - 24, 'font-size': 26, 'font-weight': 700, fill: '#1C1C1C', 'letter-spacing': 1.5 }, L('SHARE OF ALL THE VIEWS A POST WILL EVER GET', FR_UI.shareAxis));
+  txt({ x: W, y: Y0 + 96, 'text-anchor': 'end', 'font-size': 26, 'font-weight': 700, fill: '#1C1C1C', 'letter-spacing': 1.5 }, L('TIME SINCE THE POST →', FR_UI.timeAxis));
   const area = el('path', { fill: 'rgba(215,38,30,.09)' }, svg);
   const curve = el('path', { fill: 'none', stroke: '#D7261E', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
   el('line', { x1: 0, y1: Y0, x2: W, y2: Y0, stroke: '#1C1C1C', 'stroke-width': 5 }, svg);
-  txt({ x: 0, y: Y0 + 46, 'font-size': 28, 'font-weight': 700, fill: '#5E5E5E' }, 'the post');
-  const TICKS = [[60, '1 h', 0], [120, '2 h', 0], [180, '3 h', 0], [240, '4 h', 0], [1440, '1 day', 1], [2880, '2 days', 1], [4320, '3 days', 1]];
+  txt({ x: 0, y: Y0 + 46, 'font-size': 28, 'font-weight': 700, fill: '#5E5E5E' }, L('the post', FR_UI.thePost));
+  const TICKS = [[60, '1 h', 0], [120, '2 h', 0], [180, '3 h', 0], [240, '4 h', 0], [1440, L('1 day', FR_UI.day(1)), 1], [2880, L('2 days', FR_UI.day(2)), 1], [4320, L('3 days', FR_UI.day(3)), 1]];
   const ticks = TICKS.map(([m, t, day]) => {
     const g = el('g', {}, svg);
     el('line', { y1: Y0, y2: Y0 + 14, stroke: '#1C1C1C', 'stroke-width': 4 }, g);
@@ -898,7 +948,7 @@ scene('s-problem', (tl, s) => {
   const vline = el('line', { y1: Y0, y2: y(0.5), stroke: '#1C1C1C', 'stroke-width': 4, 'stroke-dasharray': '6 8' }, svg);
   const hline = el('line', { x1: 0, y1: y(0.5), y2: y(0.5), stroke: '#1C1C1C', 'stroke-width': 4, 'stroke-dasharray': '6 8' }, svg);
   const dot = el('circle', { cy: y(0.5), r: 14, fill: '#D7261E', stroke: '#fff', 'stroke-width': 5 }, svg);
-  const lab80 = txt({ y: y(0.5) + 60, 'font-size': 46, 'font-weight': 800, fill: '#D7261E' }, 'half of all its views');
+  const lab80 = txt({ y: y(0.5) + 60, 'font-size': 46, 'font-weight': 800, fill: '#D7261E' }, L('half of all its views', FR_UI.halfViews));
   const tick80 = el('g', {}, svg);
   el('rect', { x: -52, y: Y0 + 14, width: 104, height: 40, rx: 20, fill: '#1C1C1C' }, tick80);
   txt({ x: 0, y: Y0 + 43, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#fff' }, '80 min', tick80);
@@ -927,22 +977,22 @@ scene('s-problem', (tl, s) => {
     const tipOn = st.span === 240 && end > 4 ? 1 : 0;
     tip.setAttribute('opacity', tipOn);
     tip.setAttribute('transform', `translate(${x(end)} ${y(views(end))})`);
-    tipT.textContent = `${Math.round(views(end) * 100)}% seen`;
+    tipT.textContent = L(`${Math.round(views(end) * 100)}% seen`, FR_UI.seen(Math.round(views(end) * 100)));
   };
   // the wait: a flag far away
   const later = el('g', {}, svg);
   const FX = W - 170;
   el('line', { x1: FX, y1: Y0, x2: FX, y2: 30, stroke: '#1C1C1C', 'stroke-width': 5 }, later);
   el('path', { d: `M ${FX} 30 h 180 l -28 32 l 28 32 h -180 Z`, fill: '#1C1C1C' }, later);
-  txt({ x: FX + 14, y: 73, 'font-size': 30, 'font-weight': 800, fill: '#fff' }, 'FACT-CHECK', later);
-  txt({ x: FX - 22, y: 112, 'font-size': 42, 'font-weight': 800, 'text-anchor': 'end', fill: '#1C1C1C' }, 'hours… days', later);
-  txt({ x: FX - 22, y: 152, 'font-size': 30, 'font-weight': 800, 'text-anchor': 'end', fill: '#D7261E' }, 'by then, almost every view has happened', later);
-  txt({ x: FX - 22, y: 190, 'font-size': 28, 'font-weight': 700, 'text-anchor': 'end', fill: '#5E5E5E' }, 'Crowd notes: too late on X · none on Instagram or TikTok in Europe', later);
+  txt({ x: FX + 14, y: 73, 'font-size': 30, 'font-weight': 800, fill: '#fff' }, L('FACT-CHECK', FR_UI.factCheck), later);
+  txt({ x: FX - 22, y: 112, 'font-size': 42, 'font-weight': 800, 'text-anchor': 'end', fill: '#1C1C1C' }, L('hours… days', FR_UI.hoursDays), later);
+  txt({ x: FX - 22, y: 152, 'font-size': 30, 'font-weight': 800, 'text-anchor': 'end', fill: '#D7261E' }, L('by then, almost every view has happened', FR_UI.byThen), later);
+  txt({ x: FX - 22, y: 190, 'font-size': 28, 'font-weight': 700, 'text-anchor': 'end', fill: '#5E5E5E' }, L('Crowd notes: too late on X · none on Instagram or TikTok in Europe', FR_UI.crowdNotes), later);
   const pc = $('#probClock'), pv = $('#probViews'), ph = $('#probHand'), TOTAL = 24903118;
   const paintM = () => {
     const m = Math.max(240, st.upto);
-    pc.textContent = m >= 1440 ? `${Math.floor(m / 1440)} day${m >= 2880 ? 's' : ''}` : `${Math.round(m / 60)} h`;
-    pv.textContent = Math.round(TOTAL * views(m)).toLocaleString('en-US');
+    pc.textContent = m >= 1440 ? L(`${Math.floor(m / 1440)} day${m >= 2880 ? 's' : ''}`, FR_UI.day(Math.floor(m / 1440))) : `${Math.round(m / 60)} h`;
+    pv.textContent = Math.round(TOTAL * views(m)).toLocaleString(L('en-US', 'fr-FR')).replace(/\u202f/g, '\u00a0');
     ph.setAttribute('transform', `rotate(${(m / 60) * 30} 43 43)`);
   };
   draw(); paintM();
@@ -972,7 +1022,7 @@ scene('s-shift', (tl, s) => {
 });
 
 /* ── idea: what was kept from the real article, what was added; then the name and the journey ── */
-const fmtViews = (n) => (n < 1e6 ? `${Math.round(n / 1e3)}k` : `${(n / 1e6).toFixed(1)}M`);
+const fmtViews = (n) => (n < 1e6 ? `${Math.round(n / 1e3)}k` : L(`${(n / 1e6).toFixed(1)}M`, `${(n / 1e6).toFixed(1).replace('.', ',')}\u00a0M`));
 scene('s-idea', (tl, s) => {
   const vw = { n: 0 }, vEl = $('#ideaViews');
   const ring = { n: 0 }, ringN = $('#ringN');
@@ -1066,7 +1116,7 @@ function playBeat(slide, index, animate) {
 function setBeatChrome(slide, index) {
   const meta = demo.meta, b = meta && meta.beats[index];
   $('.beat .n', slide).textContent = index + 1;
-  $('.beat .lbl', slide).textContent = b ? b.label : '';
+  $('.beat .lbl', slide).textContent = b ? L(b.label, FR_UI.beats[b.id] || b.label) : '';
   const dots = $('.beat .dots', slide);
   if (!dots.children.length) for (let i = 0; i < 6; i++) dots.appendChild(document.createElement('i'));
   Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i <= index));
@@ -1079,7 +1129,7 @@ function demoStep(slide, k, animate) {
   if (what === 'intro') {
     gsap.set(veil, { opacity: 1, y: 0 });
     cue(false);
-    $('.beat .n', slide).textContent = '0'; $('.beat .lbl', slide).textContent = 'On my feed';
+    $('.beat .n', slide).textContent = '0'; $('.beat .lbl', slide).textContent = L('On my feed', FR_UI.onMyFeed);
     $$('.beat .dots i', slide).forEach((d) => d.classList.remove('on'));
     gsap.set($('.legend', slide), { opacity: 0 });
     const video = $('video', slide); cancelAnimationFrame(video._raf); video.pause(); video.style.transform = '';
@@ -1133,13 +1183,13 @@ function buildJobViz() {
 
   const gd = $('#guardViz'); gd.innerHTML = '';
   const t = (x, y2, s2, size, fill, anchor = 'start') => { const n = el('text', { x, y: y2, 'font-size': size, 'font-weight': 800, fill, 'text-anchor': anchor, 'letter-spacing': size < 24 ? 1.2 : 0 }, gd); n.textContent = s2; return n; };
-  t(0, 18, 'FAKE CROWD', 20, '#9C9C97');
+  t(0, 18, L('FAKE CROWD', FR_UI.fakeCrowd), 20, '#9C9C97');
   for (let i = 0; i < 12; i++) el('circle', { class: 'bot', cx: 22 + (i % 4) * 30 + (Math.floor(i / 4) % 2) * 12, cy: 46 + Math.floor(i / 4) * 24, r: 10, fill: '#D7261E' }, gd);
   el('path', { class: 'ar', d: 'M 160 70 H 212 M 200 60 l 12 10 l -12 10', stroke: '#1C1C1C', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gd);
   const one = el('g', { class: 'one' }, gd);
   el('circle', { cx: 244, cy: 70, r: 18, fill: '#D7261E' }, one);
-  const ot = el('text', { x: 274, y: 81, 'font-size': 32, 'font-weight': 800, fill: '#1C1C1C' }, one); ot.textContent = '= 1 voice';
-  t(0, 142, 'REAL PEOPLE, SEPARATE GROUPS', 20, '#9C9C97');
+  const ot = el('text', { x: 274, y: 81, 'font-size': 32, 'font-weight': 800, fill: '#1C1C1C' }, one); ot.textContent = L('= 1 voice', FR_UI.oneVoice);
+  t(0, 142, L('REAL PEOPLE, SEPARATE GROUPS', FR_UI.realPeople), 20, '#9C9C97');
   [['#3E63B8', 30], ['#7E57A8', 100], ['#2B7C8C', 170]].forEach(([c, x2]) => {
     const g2 = el('g', { class: 'grp' }, gd);
     el('circle', { cx: x2, cy: 190, r: 22, fill: c }, g2);
@@ -1150,7 +1200,7 @@ function buildJobViz() {
   const ok = el('g', { class: 'ok' }, gd);
   el('circle', { cx: 290, cy: 190, r: 24, fill: '#0E7C55' }, ok);
   el('path', { d: 'M 279 190 l 7 8 l 14 -16', stroke: '#fff', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, ok);
-  const okt = el('text', { x: 324, y: 201, 'font-size': 32, 'font-weight': 800, fill: '#0E7C55' }, ok); okt.textContent = 'confirmed';
+  const okt = el('text', { x: 324, y: 201, 'font-size': 32, 'font-weight': 800, fill: '#0E7C55' }, ok); okt.textContent = L('confirmed', FR_UI.confirmed);
 
   const ex = $('#extViz'); ex.innerHTML = '';
   el('rect', { x: 4, y: 10, width: 462, height: 212, rx: 16, fill: '#fff', stroke: '#1C1C1C', 'stroke-width': 4 }, ex);
@@ -1297,16 +1347,16 @@ function buildPipe() {
       ic.setAttribute('transform', `translate(${-w / 2 + 16} -14)`); t.setAttribute('x', -w / 2 + 58);
     });
   };
-  pill(1000, 70, 'AI is sure', '#000091', 'sure');
-  pill(760, 330, 'AI unsure', '#D7261E', 'unsure');
+  pill(1000, 70, L('AI is sure', FR_UI.aiSure), '#000091', 'sure');
+  pill(760, 330, L('AI unsure', FR_UI.aiUnsure), '#D7261E', 'unsure');
   const fit = () => pills.forEach((f) => f());
   fit(); if (document.fonts) document.fonts.ready.then(fit);
   // legend under the map
   const lg = el('g', { class: 'lbl' }, svg);
   el('line', { x1: 1250, y1: 500, x2: 1320, y2: 500, stroke: '#000091', 'stroke-width': 8, 'stroke-dasharray': '18 12' }, lg);
-  const l1 = el('text', { x: 1336, y: 510, 'font-size': 28, 'font-weight': 800, fill: '#1C1C1C' }, lg); l1.textContent = 'AI only, anyone can challenge it';
+  const l1 = el('text', { x: 1336, y: 510, 'font-size': 28, 'font-weight': 800, fill: '#1C1C1C' }, lg); l1.textContent = L('AI only, anyone can challenge it', FR_UI.legendAi);
   el('line', { x1: 1250, y1: 550, x2: 1320, y2: 550, stroke: '#0E7C55', 'stroke-width': 8, 'stroke-linecap': 'round' }, lg);
-  const l2 = el('text', { x: 1336, y: 560, 'font-size': 28, 'font-weight': 800, fill: '#1C1C1C' }, lg); l2.textContent = 'checked by people';
+  const l2 = el('text', { x: 1336, y: 560, 'font-size': 28, 'font-weight': 800, fill: '#1C1C1C' }, lg); l2.textContent = L('checked by people', FR_UI.legendPeople);
   const parts = el('g', { id: 'parts' }, svg);
   const node = (key, fill, stroke, icon, title, sub) => {
     const [x, y2] = PIPE[key];
@@ -1317,10 +1367,10 @@ function buildPipe() {
     if (sub) { const t2 = el('text', { y: 136, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#5E5E5E' }, g); t2.textContent = sub; }
     return g;
   };
-  node('src', '#fff', '#1C1C1C', '<g fill="#fff" stroke="#1C1C1C" stroke-width="4" stroke-linejoin="round"><rect x="16" y="2" width="40" height="30" rx="5"/><rect x="10" y="14" width="40" height="30" rx="5"/><rect x="4" y="26" width="40" height="30" rx="5"/></g><path d="M12 38 h24 M12 46 h16" stroke="#9C9C97" stroke-width="4" stroke-linecap="round"/>', '1,000s of stories', 'every day');
-  const aiNode = node('ai', '#000091', '#000091', `<g transform="translate(-2 -2) scale(0.9)">${nonoMarkup('noted', 1)}</g>`, 'Nono AI', 'drafts every link');
-  node('ppl', '#fff', '#D7261E', '<g fill="#D7261E"><circle cx="20" cy="16" r="9"/><path d="M4 50c0-12 7-18 16-18s16 6 16 18z"/><circle cx="44" cy="20" r="7"/><path d="M34 50c0-10 4-15 10-15s12 5 12 15z" opacity=".7"/></g>', 'Citizens', '90 s each · Nono guards the vote');
-  const mapNode = node('map', '#0E7C55', '#0E7C55', '<path d="M8 32 l14 14 l30 -32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>', 'The observatory', 'for everyone');
+  node('src', '#fff', '#1C1C1C', '<g fill="#fff" stroke="#1C1C1C" stroke-width="4" stroke-linejoin="round"><rect x="16" y="2" width="40" height="30" rx="5"/><rect x="10" y="14" width="40" height="30" rx="5"/><rect x="4" y="26" width="40" height="30" rx="5"/></g><path d="M12 38 h24 M12 46 h16" stroke="#9C9C97" stroke-width="4" stroke-linecap="round"/>', L('1,000s of stories', FR_UI.stories[0]), L('every day', FR_UI.stories[1]));
+  const aiNode = node('ai', '#000091', '#000091', `<g transform="translate(-2 -2) scale(0.9)">${nonoMarkup('noted', 1)}</g>`, L('Nono AI', FR_UI.nonoAi[0]), L('drafts every link', FR_UI.nonoAi[1]));
+  node('ppl', '#fff', '#D7261E', '<g fill="#D7261E"><circle cx="20" cy="16" r="9"/><path d="M4 50c0-12 7-18 16-18s16 6 16 18z"/><circle cx="44" cy="20" r="7"/><path d="M34 50c0-10 4-15 10-15s12 5 12 15z" opacity=".7"/></g>', L('Citizens', FR_UI.citizens[0]), L('90 s each · Nono guards the vote', FR_UI.citizens[1]));
+  const mapNode = node('map', '#0E7C55', '#0E7C55', '<path d="M8 32 l14 14 l30 -32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>', L('The observatory', FR_UI.observatory[0]), L('for everyone', FR_UI.observatory[1]));
   mapNode.querySelectorAll('text').forEach((t, i) => t.setAttribute('y', i ? 222 : 190)); // below the lower lane, clear of the line
   aiNode.querySelector('circle').setAttribute('id', 'aiCore');
   for (let i = 0; i < 14; i++) el('circle', { class: 'pt', r: 9, cx: 80, cy: 200, fill: '#9C9C97', opacity: 0 }, parts);
@@ -1471,7 +1521,7 @@ class Deck {
     this.slides.forEach((s, j) => { s.classList.toggle('active', j === index); s.classList.toggle('visible', j === index); });
     $('#progress').style.width = `${((index + 1) / this.slides.length) * 100}%`;
     const src = $('.note-src', slide);
-    this.notes.innerHTML = `<b>Slide ${index + 1} / ${this.slides.length}</b><br>${src ? src.innerHTML : ''}`;
+    this.notes.innerHTML = `<b>${L('Slide', FR_UI.slide)} ${index + 1} / ${this.slides.length}</b><br>${src ? src.innerHTML : ''}`;
     document.dispatchEvent(new CustomEvent('slidechange', { detail: { slide } }));
     if (animate && !slide.classList.contains('demo')) { const tl = timelineFor(slide); tl.pause(0); }
     this.render(slide, Math.min(step, this.steps(slide)), animate, true);
