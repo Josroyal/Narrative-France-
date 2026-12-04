@@ -1,0 +1,78 @@
+{
+  "duration": 118.11,
+  "beats": [
+    {
+      "id": "search",
+      "label": "I search \u201cJensen\u201d",
+      "start": 0,
+      "end": 13.61
+    },
+    {
+      "id": "found",
+      "label": "What Nono found",
+      "start": 13.61,
+      "end": 25.6
+    },
+    {
+      "id": "route",
+      "label": "The Verified route",
+      "start": 28.94,
+      "end": 55.53
+    },
+    {
+      "id": "pending",
+      "label": "\u201cNot made yet\u201d",
+      "start": 55.53,
+      "end": 70.57
+    },
+    {
+      "id": "vote",
+      "label": "Help make it",
+      "start": 70.57,
+      "end": 103.49
+    },
+    {
+      "id": "map",
+      "label": "Every topic",
+      "start": 103.49,
+      "end": 118.09
+    }
+  ],
+  "zooms": [
+    {
+      "start": 1.23,
+      "x": 960,
+      "y": 415,
+      "s": 1.6,
+      "end": 7.19
+    },
+    {
+      "start": 18.81,
+      "x": 1180,
+      "y": 530,
+      "s": 1.35,
+      "end": 25.05
+    },
+    {
+      "start": 33.33,
+      "x": 1001,
+      "y": 328,
+      "s": 1.7,
+      "end": 36.34
+    },
+    {
+      "start": 67.13,
+      "x": 1110,
+      "y": 587,
+      "s": 1.6,
+      "end": 70.57
+    },
+    {
+      "start": 88.73,
+      "x": 1110,
+      "y": 446,
+      "s": 1.35,
+      "end": 98.66
+    }
+  ]
+}
