@@ -127,74 +127,23 @@ export const FR = [
   /* 11 · merci */
   ['#s-thanks .who', 't', 'Équipe MX7'],
   ['#s-thanks .team img', '@alt', 'L’équipe MX7 au hackathon'],
+  ['#s-thanks .qr img', '@alt', 'QR code vers le site mobile de Narro'],
 
   /* appendix */
   ['#a-0 .head .sign', 'h', 'Annexe'],
   ['#a-0 .head .h3', 'h', 'Sous le capot.'],
   ['#a-0 .index button', 'h', [
-    'A1 · Les données<small>d’où elles viennent, comment on les lit</small>',
-    'A2 · L’IA<small>comment Nono relie deux posts</small>',
-    'A3 · Sa fiabilité<small>les tests, et ses points faibles</small>',
-    'A4 · Les citoyens<small>comment ils participent</small>',
-    'A5 · Nono garde<small>comment les votes restent honnêtes</small>',
-    'A6 · Construction et vie privée<small>architecture et garde-fous</small>',
+    'A1 · Les données<small>le collecteur en neuf étapes</small>',
+    'A2 · Le score de l’IA<small>d’où vient le %</small>',
+    'A3 · La lecture par l’IA<small>ce qui a changé, mot pour mot</small>',
+    'A4 · Sa fiabilité<small>les tests, et ses points faibles</small>',
+    'A5 · Les citoyens<small>comment ils participent</small>',
+    'A6 · Nono garde<small>comment les votes restent honnêtes</small>',
+    'A7 · Construction et vie privée<small>architecture et garde-fous</small>',
   ]],
   ['#a-0 .foot', 'h', 'Banque de questions : docs/pitch/2026-12-04-qa-bank.md'],
 
-  ['#a-1 .head .sign', 'h', 'A1 · Les données'],
-  ['#a-1 .head .h3', 'h', 'Que des sources publiques, remontées dans les deux sens.'],
-  ['#a-1 .card', 'h', [
-    '<small>Départ</small><h5>Un post signalé</h5><p>On part de posts qui ont reçu une Note de la communauté sur X (données ouvertes). La foule a déjà levé la main.</p><p style="margin-top:18px"><code>s1 notes TSV → candidates</code></p>',
-    '<small>En amont</small><h5>Jusqu’à l’origine</h5><p>Ce qu’il citait ou à quoi il répondait, les articles qu’il cite (lecture de page : trafilatura), les chaînes Telegram publiques d’où il vient (<code>t.me/s/</code>).</p><p><code>s2 hydrate · s3 backward · s4 sources · s6 telegram</code></p>',
-    '<small>En aval</small><h5>Jusqu’aux partages</h5><p>Citations, partages de l’article, réponses. La même image retrouvée grâce à une empreinte visuelle de 64 bits (dHash).</p><p><code>s5 forward · s7 edges · s9 export</code></p>',
-  ]],
-  ['#a-1 .foot', 'h', 'Aujourd’hui : 15 histoires · 1 080 posts · X, Telegram et le web · mis en cache, débit limité (5 à 10 s entre deux requêtes, plafond fixe par histoire). Ensuite : TikTok, Instagram, YouTube et la presse via les API officielles et l’accès chercheurs de l’article 40 du DSA.'],
-
-  ['#a-2 .head .sign', 'h', 'A2 · L’IA'],
-  ['#a-2 .head .h3', 'h', 'Trois étapes, sur Albert, l’IA de l’État.'],
-  ['#a-2 .card', 'h', [
-    '<small>1 · Empreinte</small><h5>Chaque post réduit à son sens</h5><p>Un modèle d’embeddings multilingue transforme chaque post et chaque article en vecteur : la même histoire se retrouve d’une langue à l’autre.</p><p><code>bge-m3 · /v1/embeddings</code></p>',
-    '<small>2 · Score</small><h5>À quel point est-elle sûre ?</h5><p>Proximité de sens + un reranker + l’écart de temps → une seule confiance, calibrée sur des histoires qu’elle n’a jamais vues (leave-one-story-out).</p><p><code>bge-reranker-v2-m3 · LOCO-CV</code></p>',
-    '<small>3 · Lecture</small><h5>Qu’est-ce qui a changé ?</h5><p>Un modèle de langue qualifie le lien : fidèle, omission, exagération, ajout, et pointe les mots exacts qui ont changé. Jamais vrai / faux.</p><p><code>Albert medium + large · /v1/chat</code></p>',
-  ]],
-  ['#a-2 .body > div:last-child .cap', 'h', ['Au-dessus de 80 % · proposé', '45–80 % · aux citoyens', 'En dessous de 45 % · écarté']],
-  ['#a-2 .body > div:last-child .lead', 'h', ['<b>18</b> liens sur 300', '<b>204</b> liens sur 300', '<b>78</b> liens sur 300']],
-  ['#a-2 .foot', 'h', 'Fournisseur : API Albert (Etalab / DINUM), modèles open-weight. Les comptes de moins de 10 000 abonnés sont pseudonymisés avant tout appel. Les appels sont mis en cache et reproductibles.'],
-
-  ['#a-3 .head .sign', 'h', 'A3 · Sa fiabilité'],
-  ['#a-3 .head .h3', 'h', 'Meilleure que la référence, et honnête sur le doute.'],
-  ['#a-3 .body > .cols > .card:first-child', 'h', '<small>Trouver le bon lien · ROC-AUC (plus c’est haut, mieux c’est)</small><table class="tbl" style="margin-top:10px"><tr><th>Modèle</th><th>Toutes les paires</th><th>Paires difficiles</th></tr><tr><td>Mots-clés TF-IDF (référence)</td><td class="n">0,64</td><td class="n">0,60</td></tr><tr class="hi"><td>Sens bge-m3</td><td class="n">0,74</td><td class="n">0,71</td></tr><tr><td>Reranker seul</td><td class="n">0,63</td><td class="n">0,60</td></tr><tr><td>Hybride : sens + rerank + temps</td><td class="n">0,72</td><td class="n">0,68</td></tr></table><p style="margin-top:14px">Trouver la source d’un post : juste du premier coup <b>54 %</b>, dans les cinq premiers <b>75 %</b> (mots-clés : 37 % / 53 %). Classer un nouveau post dans la bonne histoire : <b>82 %</b> du premier coup.</p>'],
-  ['#a-3 .cols .cols .card', 'h', [
-    '<small>Ancrage</small><h5>81 % des « mots changés » sont vraiment dans le post</h5><p>Le reste est filtré avant que quiconque le voie.</p>',
-    '<small>Pourquoi les humains décident</small><h5>Deux modèles Albert ne sont d’accord qu’à 36 % sur les liens difficiles</h5><p>Donc l’IA ne décide jamais seule : le doute part chez les citoyens.</p>',
-  ]],
-  ['#a-3 .foot', 'h', 'Banc d’essai construit sans fuite à partir de nos 15 histoires (notebooks Colab 01–03). Chiffres : viewer/public/ai/ai_atlas.json → meta.'],
-
-  ['#a-4 .head .sign', 'h', 'A4 · Les citoyens'],
-  ['#a-4 .head .h3', 'h', 'Un lien, quatre réponses, quatre-vingt-dix secondes.'],
-  ['#a-4 .card', 'h', [
-    '<small>La question</small><h5>Comment le post 2 a-t-il modifié le post 1 ?</h5><p><span style="color:var(--faithful); font-weight:700">Fidèle</span> · <span style="color:var(--omission); font-weight:700">Omission</span> · <span style="color:var(--exag); font-weight:700">Exagération</span> · <span style="color:var(--addition); font-weight:700">Ajout</span>. Plus une ligne d’explication facultative. Pas de bouton vrai / faux.</p>',
-    '<small>Qui est sollicité</small><h5>Seulement là où l’IA hésite</h5><p>La zone 45–80 %. Chaque réponse prend environ 90 secondes, comme un jeu : un lien à la fois.</p>',
-    '<small>Quand un lien compte</small><h5>Trois groupes différents sont d’accord</h5><p>Ville, âge, métier différents, arrivés par des branches d’invitation différentes. Un court questionnaire, jamais de politique : ville, tranche d’âge, métier, moment où vous scrollez, deux centres d’intérêt.</p>',
-  ]],
-  ['#a-4 .foot', 'h', 'Les partenaires amènent des joueurs : écoles (éducation aux médias), associations, rédactions, bibliothèques. Dans ce prototype, les votants sont simulés (300 volontaires dans cinq villes).'],
-
-  ['#a-5 .head .sign', 'h', 'A5 · Nono garde'],
-  ['#a-5 .head .h3', 'h', 'On peut fabriquer un profil. Pas un comportement.'],
-  ['#a-5 .body > .cols .card', 'h', [
-    '<small>Règle 1 · accord</small><h5>Trois groupes distincts</h5><p>Un lien n’est confirmé que lorsque trois groupes de profils différents sont d’accord, chacun venu par une branche distincte du réseau d’invitations.</p><p><code>max matching ≥ 3 · weight ≥ 1.0</code></p>',
-    '<small>Règle 2 · une seule voix</small><h5>Même porte, même timing</h5><p>Les comptes qui partagent la plupart de leurs votes, ou qui votent en rafale, comptent ensemble pour une seule voix.</p><p><code>Jaccard ≥ 0.75 or ≥ 6 votes / 5 s → Σw ≤ 1</code></p>',
-    '<small>Règle 3 · leurres</small><h5>Les bots aveugles perdent du poids</h5><p>Des histoires leurres sont glissées dans le jeu. Confirmez-en une, et votre vote ne pèse plus qu’un dixième.</p><p><code>w × 0.1 · floor 0.05</code></p>',
-  ]],
-  ['#a-5 .body > .card.dark', 'h', '<div><small>Test d’attaque · 200 faux comptes</small><h5>Une rumeur sur l’eau du robinet à Lyon</h5></div><div><p style="margin:0">Simple comptage des votes : publiée après <b>12</b> faux comptes · précision 0,8</p><p style="margin:6px 0 0">Nono garde : <b>rien</b> de publié · précision 1,0</p></div>'],
-  ['#a-5 .foot', 'h', 'Moteur déterministe (seed 42), journal d’événements, 28 tests. Les comptes du test sont simulés, et l’export le précise.'],
-
-  ['#a-6 .head .sign', 'h', 'A6 · Construction et vie privée'],
-  ['#a-6 .head .h3', 'h', 'Des fichiers statiques, aucun pistage, la vie privée par défaut.'],
-  ['#a-6 .card', 'h', [
-    '<small>Architecture</small><h5>Moteurs → fichiers → site</h5><p><b>Collecteur</b> (Python) : X, Telegram, web → SQLite.<br><b>Notebooks IA</b> (Albert) : embeddings, scores, étiquettes.<br><b>Nono garde</b> (Python) : le moteur de vote.<br>Tous écrivent du JSON ; le <b>site</b> (React, TypeScript, Vite) ne fait que le lire. Pas de backend, pas de base de données à pirater, fonctionne hors ligne.</p><p><b>Ensuite :</b> un petit backend de vote sur un hébergement souverain français.</p>',
-    '<small>Garde-fous</small><h5>Intégrés aux données et au design</h5><p>· Comptes de moins de 10 000 abonnés → « Compte X #N », @mentions effacées<br>· Aucun vrai / faux nulle part ; on ne demande jamais de verdict à l’IA<br>· Liens prouvés et liens supposés n’ont pas le même aspect<br>· Le questionnaire ne parle jamais de politique<br>· Les simulations disent qu’elles sont des simulations</p><p><b>Ensuite :</b> une AIPD et un examen par la CNIL avant le lancement public.</p>',
-  ]],
+  /* A1–A6: the French sits next to the English in index.html (data-fr) */
 ];
 
 /* labels the JS draws (charts, diagrams, demo chrome) */
@@ -248,9 +197,10 @@ export const FR_NOTES = {
   's-thanks': 'Merci. Des questions ? (Annexe : touche Fin, ou ouvrir ?slide=12.)',
   'a-0': 'Annexe pour les questions. Cliquer sur une carte pour y aller.',
   'a-1': 'D’où viennent les données et comment on les collecte.',
-  'a-2': 'Comment l’IA fait les liens et ce que veut dire le pourcentage.',
-  'a-3': 'La précision, et pourquoi les humains restent dans la boucle.',
-  'a-4': 'Comment se passe l’intervention humaine.',
-  'a-5': 'Comment fonctionne la couche de protection.',
-  'a-6': 'Architecture et sécurité.',
+  'a-2': 'Comment le pourcentage de confiance est calculé, et pourquoi on peut s’y fier.',
+  'a-3': 'Comment le modèle de langue lit une paire, et comment on le garde honnête.',
+  'a-4': 'La précision, et pourquoi les humains restent dans la boucle.',
+  'a-5': 'Comment se passe l’intervention humaine.',
+  'a-6': 'Comment fonctionne la couche de protection.',
+  'a-7': 'Architecture et sécurité.',
 };

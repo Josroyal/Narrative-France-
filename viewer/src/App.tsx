@@ -303,7 +303,7 @@ export default function App() {
         ) : appMode === 'extension' ? (
           <ExtensionView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : appMode === 'about' ? (
-          <AboutView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
+          <AboutView onExplore={() => setAppMode('universe')} />
         ) : appMode === 'guard' ? (
           <GuardView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : graph ? (

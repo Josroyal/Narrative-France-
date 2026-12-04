@@ -8,7 +8,6 @@ import './about.css';
 /* About us: the team, the hackathon and challenge behind the project, then questions people ask. */
 
 interface Props {
-  onPlay: () => void;
   onExplore: () => void;
 }
 
@@ -25,32 +24,40 @@ const COUNTRIES: Country[] = ['UK', 'Peru', 'Canada', 'China', 'Netherlands', 'F
 
 const QA: { q: string; a: string }[] = [
   {
-    q: 'What is Narrative Observatory France?',
-    a: 'It follows how a rumour travels: from its first post, often on Telegram, to X and the press, up to the Community Note. It shows where the wording was twisted or the context cut along the way.',
+    q: 'What is Narro?',
+    a: 'Narrative Observatory France, Narro for short, maps how a story changes as it moves across platforms, and lets anyone check it in 90 seconds. We are not another fact-checker: we never say what is true or false. We show what changed.',
   },
   {
     q: 'Does Nono decide what is true?',
-    a: 'No. Nono never says true or false. It suggests links between posts, with how sure it is, and people check them. A link is only confirmed when enough separate groups of volunteers agree.',
+    a: 'No. Nono, our AI, reads the posts and the sources and suggests the links between them, with how sure it is. Anything it puts on the map is marked as not checked by people yet, and anyone can challenge it.',
   },
   {
     q: 'Who checks the links?',
-    a: 'Citizens, in Switchboard: a short daily game where you stamp pairs of posts as Same story, Twisted, Calls it out or Unrelated. Each stamp is one vote.',
+    a: 'Citizens, in 90 seconds. When the AI is unsure about a link, you see the source and the post side by side and pick one of four answers: faithful, omission, exaggeration or addition. There is no true or false button.',
   },
   {
     q: 'How do you stop fake accounts from gaming the votes?',
-    a: 'With Nono guard: votes that arrive through one invite chain count once, so a coordinated group cannot outvote independent volunteers. In this demo the volunteers are simulated.',
-  },
-  {
-    q: 'Where does the data come from?',
-    a: 'From 15 real stories, each ending in a Community Note: 12 on French politics and 3 on global tech, in English. Public posts on X and Telegram and articles from news sites. Small accounts are shown as aliases.',
+    a: 'With Nono guard. Accounts that team up to cheat count as one voice, and a link only reaches the map when separate groups of people agree. In this demo the voters are simulated.',
   },
   {
     q: 'What makes the network durable?',
-    a: 'It asks little of each person: a few pairs a day in Switchboard, or one click in the browser extension we imagine next. Trust comes from independent groups agreeing, not from a single moderator.',
+    a: 'It asks little of each person. The AI does the heavy work on every story, and people only step in where it is unsure. Going from a few stories to thousands doesn’t mean hiring thousands of fact-checkers: it means more citizens, 90 seconds each.',
+  },
+  {
+    q: 'Why now?',
+    a: 'France elects its president in April 2027, and Romania showed in 2024 that an election can be won, and lost, on social media. We want millions of people to see the twist in time.',
+  },
+  {
+    q: 'Where does the data come from?',
+    a: 'From 15 real stories: 12 on French politics and 3 on global tech. Public posts on X and Telegram, and news articles. Small accounts are never named.',
+  },
+  {
+    q: 'What comes next?',
+    a: 'Nono as a browser extension, right where you scroll. Then more sources, like newspapers and official websites, and more kinds of content: video, audio, images.',
   },
 ];
 
-export function AboutView({ onPlay, onExplore }: Props) {
+export function AboutView({ onExplore }: Props) {
   const tx = useT();
   const { lang } = useLang();
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
@@ -186,9 +193,6 @@ export function AboutView({ onPlay, onExplore }: Props) {
         <div className="ab-end-ctas">
           <button type="button" className="ab-btn primary" onClick={onExplore}>
             {tx('Open the map')}
-          </button>
-          <button type="button" className="ab-btn" onClick={onPlay}>
-            {tx('Play today’s shift')}
           </button>
         </div>
       </section>
