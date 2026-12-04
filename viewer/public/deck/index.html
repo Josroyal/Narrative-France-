@@ -10,7 +10,7 @@
 <style>
 /* ===========================================
    THEME
-   Paper and ink. Bleu France belongs to Nono, red only to the twist,
+   Paper and ink. Bleu France belongs to Narro, red only to the twist,
    green only to the Note. The four link colours are the app's own.
    =========================================== */
 :root {
@@ -62,29 +62,41 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .nono { display: block; overflow: visible; }
 
 /* ===========================================
-   HOOK: the question, typed, then the clock and the views
+   HOOK: the question, typed, over ten pieces of fake news
    =========================================== */
-#s-hook .q { left: 140px; top: 260px; width: 1640px; font: 800 118px/0.98 var(--font-display); letter-spacing: -0.015em; }
+#s-hook .q { left: 140px; top: 170px; width: 1640px; font: 800 118px/0.98 var(--font-display); letter-spacing: -0.015em; }
 #s-hook .q .caret { display: inline-block; width: 8px; height: 0.82em; margin-left: 8px; background: var(--bleu); vertical-align: -0.06em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-#s-hook .q2 { left: 140px; top: 580px; width: 1640px; font: 800 82px/1 var(--font-display); color: var(--cut); }
 .meter { display: flex; align-items: center; gap: 28px; }
 .meter svg { width: 96px; height: 96px; }
 .meter b { display: block; min-width: 300px; font: 800 132px/0.9 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; transform-origin: 0 50%; }
 .meter span { display: block; margin-top: 8px; font: 700 26px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+/* ten pieces of fake news, shared by the hook and the problem */
+.fks { position: absolute; left: 140px; width: 1640px; display: flex; gap: 24px; }
+.fk { position: relative; flex: 1; height: 200px; border: 4px solid var(--ink); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 30px 50px -40px rgba(0,0,0,.6); }
+.fk .ln { position: absolute; left: 18px; right: 18px; height: 10px; border-radius: 5px; background: #E4E4DF; }
+.fk .ln:nth-of-type(1) { top: 24px; right: 40px; } .fk .ln:nth-of-type(2) { top: 46px; } .fk .ln:nth-of-type(3) { top: 68px; right: 56px; }
+.fk b { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font: 800 76px/1 var(--font-display); color: #C9C9C3; }
+.fk .fab, .fk .rec { position: absolute; top: 0; bottom: 0; transform-origin: 0 50%; }
+.fk .fab { background: var(--ink); }
+.fk .rec { background: var(--cut); }
+#s-hook .fks { top: 640px; }
 
 /* ===========================================
-   PROBLEM: the race, drawn
+   PROBLEM: under 4 in 10 are made up; about 6 in 10 are twisted
    =========================================== */
 #s-problem .head { left: 140px; top: 90px; width: 1640px; }
 #s-problem .head .h2 { font-size: 92px; }
 #s-problem .head .h2 em { font-style: normal; color: var(--cut); }
-#s-problem .chart { left: 220px; top: 360px; width: 1560px; height: 560px; overflow: visible; }
-.chart text { font-family: var(--font-display); }
-#s-problem .pmeters { left: 500px; top: 590px; display: flex; gap: 70px; padding: 24px 44px; background: #fff; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 40px 60px -44px rgba(0,0,0,.6); }
-#s-problem .pmeters .meter svg { width: 76px; height: 76px; }
-#s-problem .pmeters .meter b { font-size: 96px; min-width: 250px; }
-#s-problem .pmeters #probViews { min-width: 440px; }
+#s-problem .fks { top: 390px; }
+#s-problem .stat { position: absolute; top: 640px; }
+#s-problem .stat b { display: block; font: 800 120px/0.9 var(--font-display); letter-spacing: -0.01em; }
+#s-problem .stat span { display: block; margin-top: 10px; font: 700 34px/1.25 var(--font-display); }
+#s-problem .stat small { display: block; margin-top: 8px; font: 600 26px/1.3 var(--font-body); color: var(--mute); }
+#s-problem .src { left: 140px; bottom: 110px; line-height: 1.4; }
+#probFab { left: 140px; width: 620px; }
+#probRec { left: 806px; width: 980px; }
+#probRec b, #probRec span { color: var(--cut); }
 
 /* ===========================================
    STEP BACK
@@ -100,10 +112,8 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .qcard.new .nono { position: absolute; right: 46px; top: -64px; width: 130px; height: 118px; }
 
 /* ===========================================
-   IDEA: a real article, twisted on the way
+   IDEA: the name, and the journey it maps
    =========================================== */
-#s-idea .title { left: 140px; top: 90px; width: 1640px; font: 800 124px/0.92 var(--font-display); letter-spacing: -0.02em; }
-#s-idea .title em { font-style: normal; color: var(--cut); }
 .card { position: absolute; padding: 28px 32px 30px; background: #fff; border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 40px 60px -48px rgba(0,0,0,.6); }
 .card .who { display: flex; align-items: center; gap: 16px; font: 700 28px var(--font-display); letter-spacing: .03em; }
 .card .who .av { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; flex: none; }
@@ -114,34 +124,6 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .card .meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
 mark.kept { background: none; box-shadow: inset 0 -14px 0 var(--kept); color: inherit; }
 mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgba(215,38,30,.22); }
-#ideaReal { left: 140px; top: 470px; width: 660px; }
-#ideaReal .row { display: flex; gap: 24px; margin-top: 20px; align-items: flex-start; }
-#ideaReal .row img { width: 200px; height: 200px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; flex: none; }
-#ideaReal .row p { margin-top: 0; font-size: 32px; }
-#ideaFake .shotimg { position: relative; margin-top: 18px; border: 2px solid #E1E1DC; border-radius: 14px; overflow: hidden; background: #fff; }
-#ideaFake .shotimg img { display: block; width: 100%; height: auto; }
-#ideaFake .hl { position: absolute; transform-origin: 0 50%; mix-blend-mode: multiply; border-radius: 3px; }
-#ideaFake .hl.k { background: var(--kept); }
-#ideaFake .hl.a { background: rgba(215,38,30,.16); border-bottom: 5px solid var(--cut); }
-#ideaFake { left: 1080px; top: 470px; width: 700px; }
-#ideaFake .shot { margin-top: 18px; padding: 18px 22px; border: 2px solid #E1E1DC; border-radius: 14px; background: #FAFAF8; }
-#ideaFake .shot p { margin-top: 0; }
-#ideaFake .shot .by { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font: 700 22px var(--font-body); }
-#ideaFake .shot .by i { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#d9b48a,#9a6a3c); }
-#ideaFake .shot .by small { font: 500 18px var(--font-body); color: var(--mute); }
-#s-idea .hop { left: 815px; top: 560px; width: 250px; height: 140px; }
-#s-idea .hop text { font: 700 24px var(--font-display); letter-spacing: .06em; fill: var(--mute); }
-.pin { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px; border-radius: 999px; font: 800 34px var(--font-display); white-space: nowrap; box-shadow: 0 18px 30px -20px rgba(0,0,0,.6); }
-.pin i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-style: normal; }
-.pin i svg { width: 26px; height: 26px; }
-.pin.start { background: var(--ink); color: #fff; } .pin.start i { background: #fff; }
-.pin.chg { background: var(--cut); color: #fff; } .pin.chg i { background: #fff; }
-.pin::after { content: ''; position: absolute; left: 34px; bottom: -14px; border: 9px solid transparent; border-top: 9px solid currentColor; }
-.pin.start::after { border-top-color: var(--ink); } .pin.chg::after { border-top-color: var(--cut); }
-#ideaPin1 { left: 150px; top: 380px; } #ideaPin2 { left: 1260px; top: 380px; }
-#s-idea .keys { left: 140px; top: 880px; display: flex; gap: 40px; font: 700 26px var(--font-display); letter-spacing: .04em; color: var(--mute); }
-#s-idea .keys span { display: flex; align-items: center; gap: 12px; }
-#s-idea .keys i { width: 40px; height: 16px; border-radius: 4px; }
 /* the name, and the journey it maps */
 #s-idea .lockup { left: 140px; top: 110px; }
 #s-idea .lockup .display { font-size: 150px; }
@@ -230,7 +212,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 #s-nono .hero b { display: block; margin-top: 6px; font: 800 84px/1 var(--font-display); color: var(--bleu); }
 #s-nono .wires { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
 .job { position: absolute; top: 420px; width: 520px; height: 520px; padding: 30px 34px; background: #fff; border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 40px 70px -50px rgba(0,0,0,.6); }
-.job.j1 { left: 140px; } .job.j2 { left: 700px; } .job.j3 { left: 1260px; }
+.job.j1 { left: 420px; } .job.j3 { left: 980px; }
 .job .hd { display: flex; align-items: center; gap: 16px; }
 .job .ic { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 18px; background: var(--bleu); flex: none; }
 .job .ic svg { width: 40px; height: 40px; }
@@ -240,7 +222,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .job .viz text { font-family: var(--font-display); }
 
 /* ===========================================
-   EXTENSION: Nono in your feed
+   EXTENSION: Narro in your feed
    =========================================== */
 #s-ext .browser { left: 140px; top: 70px; width: 1640px; height: 940px; transform-origin: 0 50%; }
 #s-ext .bar .addr { width: 760px; }
@@ -561,54 +543,32 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
 <main class="deck-stage" id="deckStage">
 
 <!-- ===================== 1 · HOOK ===================== -->
-<section class="slide" id="s-hook" data-steps="1">
-  <h2 class="abs q" id="hookQ" data-text="How long does it take to prove a story is fake?"><span class="t"></span><i class="caret"></i></h2>
-  <p class="abs q2" id="hookQ2">…and how many people have seen it by then?</p>
-  <aside class="note-src">"Okay, I want to start with a quick question for all of you. Do you know how long it takes a fact-checker to prove a false story is fake… [click] and how many people have already seen it by then?" (Pause a second, let people throw out a guess.)</aside>
+<section class="slide" id="s-hook" data-steps="0">
+  <h2 class="abs q" id="hookQ" data-text="Out of 10 pieces of fake news, how many are completely made up?"><span class="t"></span><i class="caret"></i></h2>
+  <div class="fks"><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><b>?</b></div></div>
+  <aside class="note-src">"Okay, I want to start with a quick question for all of you. Out of 10 pieces of fake news, how many are completely made up?" (Pause a second, let people throw out a guess.)</aside>
 </section>
 
 <!-- ===================== 2 · PROBLEM ===================== -->
 <section class="slide" id="s-problem" data-steps="1">
-  <div class="abs head"><h2 class="h2" id="probH1">Half the views: the first 80 minutes.</h2><h2 class="h2" id="probH2" style="margin-top:6px"><em>The fact-check: hours, even days.</em></h2></div>
-  <svg class="abs chart" id="probChart" viewBox="0 0 1560 560"></svg>
-  <div class="abs pmeters" id="probMeters">
-    <div class="meter"><svg viewBox="0 0 86 86" fill="none" stroke="#1C1C1C" stroke-width="6"><circle cx="43" cy="43" r="36"/><path id="probHand" d="M43 43 V17" stroke-linecap="round"/></svg>
-      <div><b id="probClock">4 h</b><span>since the post</span></div></div>
-    <div class="meter"><svg viewBox="0 0 86 86" fill="none" stroke="#D7261E" stroke-width="6" stroke-linejoin="round"><path d="M6 43 C 20 18, 66 18, 80 43 C 66 68, 20 68, 6 43 Z"/><circle cx="43" cy="43" r="11" fill="#D7261E"/></svg>
-      <div><b id="probViews" style="color:var(--cut)">21,790,228</b><span>views</span></div></div>
-  </div>
-  <p class="src">Pfeffer, Matter &amp; Sargsyan, <i>The Half-Life of a Tweet</i>, ICWSM 2023 · Fan, Cambridge Open Engage, 2026</p>
-  <aside class="note-src">"Okay, almost! The truth is, roughly half of all the views a post will ever get happen in its first 80 minutes. [click] Meanwhile, traditional fact-checking takes up to days. Even crowd notes on X show up way too late, and on Instagram or TikTok, here in Europe, there's nothing like them at all. By the time a correction arrives, millions of people have already seen the rumour and moved on."</aside>
+  <div class="abs head"><h2 class="h2" id="probH1" data-fr="Moins de 4 sur 10 sont inventées de toutes pièces.">Under 4 in 10 are completely made up.</h2><h2 class="h2" id="probH2" style="margin-top:6px" data-fr="&lt;em&gt;Environ 6 sur 10 : de vraies infos, déformées.&lt;/em&gt;"><em>About 6 in 10: real information, twisted.</em></h2></div>
+  <div class="fks"><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="fab" style="left:0;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="fab" style="left:0;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="fab" style="left:0;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="fab" style="left:0;width:80%"></i><i class="rec" style="left:80%;width:20%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="rec" style="left:0%;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="rec" style="left:0%;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="rec" style="left:0%;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="rec" style="left:0%;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="rec" style="left:0%;width:100%"></i></div><div class="fk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><i class="rec" style="left:0%;width:70%"></i></div></div>
+  <div class="stat" id="probFab"><b data-fr="38 %">38%</b><span data-fr="entièrement inventées">completely made up</span></div>
+  <div class="stat" id="probRec"><b data-fr="59 %">59%</b><span data-fr="de vraies infos, souvent exactes, retravaillées">existing, often true information, reworked</span><small data-fr="détournées · déformées · sorties de leur contexte · remaniées">spun · twisted · recontextualised · reworked</small></div>
+  <p class="src" data-fr="Brennen, Simon, Howard et Nielsen, &lt;i&gt;Types, sources, and claims of COVID-19 misinformation&lt;/i&gt;, Reuters Institute, Oxford, 2020 · 225 infox vérifiées, en anglais, janv.–mars 2020 · les 3 % restants ne sont pas détaillés">Brennen, Simon, Howard &amp; Nielsen, <i>Types, sources, and claims of COVID-19 misinformation</i>, Reuters Institute, Oxford, 2020 · 225 fact-checked claims in English, Jan–Mar 2020 · the other 3% is not broken down</p>
+  <aside class="note-src">"The real answer is under 4. [click] This means that roughly 60% of misinformation involves reconfiguration: existing, often true information that is spun, twisted, recontextualised, or reworked."</aside>
 </section>
 
 <!-- ===================== 3 · STEP BACK ===================== -->
 <section class="slide" id="s-shift" data-steps="1">
-  <div class="qcard old" id="oldQ"><small><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="20" cy="22" r="14"/><path d="M20 22 V13 M16 4 H24" stroke-linecap="round"/></svg>The race we keep losing</small><p>How do we prove it false, faster?</p><i class="strike"></i></div>
-  <div class="qcard new" id="newQ"><small><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="17" cy="17" r="11"/><path d="M25 25 L36 36" stroke-linecap="round"/></svg>The question we ask instead</small><p>How can anyone check a story themselves, from minute one?</p>
+  <div class="qcard old" id="oldQ"><small><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="20" cy="22" r="14"/><path d="M20 22 V13 M16 4 H24" stroke-linecap="round"/></svg>What we usually ask</small><p>How do we prove things?</p><i class="strike"></i></div>
+  <div class="qcard new" id="newQ"><small><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="17" cy="17" r="11"/><path d="M25 25 L36 36" stroke-linecap="round"/></svg>The question we ask instead</small><p>How can citizens understand the full picture of a story, from minute one?</p>
     <svg class="nono" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg></div>
-  <aside class="note-src">"So how do we fix what current systems get wrong? Well, we decided to take a step back. [click] Instead of asking 'how do we prove things false faster?', let's ask: how can regular citizens check a story for themselves, from minute one?"</aside>
+  <aside class="note-src">"So how do we fix what current systems get wrong? Well, we decided to take a step back. [click] Instead of asking 'how do we prove things?', let's ask: how can regular citizens understand the full picture of a story for themselves, from minute one?"</aside>
 </section>
 
 <!-- ===================== 4 · IDEA ===================== -->
-<section class="slide" id="s-idea" data-steps="1">
-  <div id="ideaA">
-    <h2 class="abs title"><span class="l1">Most rumours aren’t made up.</span><br><em class="l2">They’re twisted.</em></h2>
-    <div class="card" id="ideaReal">
-      <div class="who"><span class="av" style="background:var(--ink)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M8 12h36v38a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z M44 22h12v28a6 6 0 0 1-12 0 M16 22h20 M16 32h20 M16 42h12"/></svg></span><div>businessinsider.com<small>a real article · 9 Nov</small></div></div>
-      <div class="row"><img src="assets/idea-article.jpg" alt=""><p><mark class="kept">Trump</mark> backs <mark class="kept">Jensen Huang</mark> after the Nvidia CEO confirmed his <mark class="kept">affair</mark>.</p></div>
-    </div>
-    <svg class="abs hop" viewBox="0 0 250 140" fill="none"><path id="ideaArrow" d="M10 80 C 70 20, 160 130, 225 72" stroke="#1C1C1C" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 14"/><path d="M204 56 L228 72 L208 94" stroke="#1C1C1C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="125" y="20" text-anchor="middle" stroke="none">2 days later</text></svg>
-    <div class="card" id="ideaFake">
-      <div class="who"><span class="av" style="background:var(--gray)"><svg viewBox="0 0 64 64" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="round"><path d="M14 26 a14 14 0 0 1 14-14h20 M40 4 l8 8 l-8 8 M50 38 a14 14 0 0 1-14 14H16 M24 60 l-8-8 l8-8"/></svg></span><div>a viral post<small>a screenshot, shared everywhere</small></div></div>
-      <div class="shotimg"><img src="assets/idea-fake-tweet.jpg" alt="The fake Trump tweet screenshot">
-        <i class="hl k" style="left:16%;top:5%;width:32%;height:11%"></i><i class="hl k" style="left:70%;top:44%;width:26%;height:12%"></i>
-        <i class="hl a" style="left:2.5%;top:60%;width:87%;height:12%"></i><i class="hl a" style="left:2.5%;top:76%;width:51%;height:12%"></i></div>
-      <div class="meta"><span><b id="ideaViews">0</b> views</span><span>no source</span></div>
-    </div>
-    <span class="pin start" id="ideaPin1"><i><svg viewBox="0 0 34 34" fill="none" stroke="#1C1C1C" stroke-width="4"><circle cx="17" cy="14" r="8"/><path d="M17 22 V31" stroke-linecap="round"/></svg></i>Where did it start?</span>
-    <span class="pin chg" id="ideaPin2"><i><svg viewBox="0 0 34 34" fill="none" stroke="#D7261E" stroke-width="4.5" stroke-linecap="round"><path d="M6 17 H28 M17 6 V28"/></svg></i>What changed?</span>
-    <div class="abs keys"><span><i style="background:var(--kept)"></i>from the real article</span><span><i style="background:var(--cut)"></i>added on the way</span></div>
-  </div>
+<section class="slide" id="s-idea" data-steps="0">
   <div id="ideaB">
     <div class="abs lockup"><span class="sign">That’s what we built</span><h2 class="display" style="margin-top:26px">Narrative<br>Observatory France</h2><p class="aka">or simply <b>Narro</b></p><p class="not">Not a verdict. <b>A map of what changed</b>, checked by people.</p></div>
     <div class="abs ring"><svg viewBox="0 0 360 360"><circle cx="180" cy="180" r="150" fill="none" stroke="#DEDED9" stroke-width="24"/><circle id="ringArc" cx="180" cy="180" r="150" fill="none" stroke="#000091" stroke-width="24" stroke-linecap="round" transform="rotate(-90 180 180)" stroke-dasharray="943" stroke-dashoffset="943"/></svg><div class="in"><span><b id="ringN">0 s</b><small>to check a story</small></span></div></div>
@@ -629,7 +589,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
       <svg class="rider nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>
     </div>
   </div>
-  <aside class="note-src">"Because honestly, most viral rumours aren't even 100% made up. They take a real news article, or a real event, and twist it. You can't fact-check the whole internet by hand in an hour. But seeing where a story came from, and what changed on the way? With the AI we have today, that takes minutes. [click] So that's what we built. Narrative Observatory France, or Narro, maps how a story changes as it moves across platforms, and lets anyone check it in 90 seconds. And we're not another fact-checker: we never say what's true or false. We show what changed, and people confirm the route. Let me show you how it works."</aside>
+  <aside class="note-src">"With today's AI, that takes minutes. So that's what we built. Narrative Observatory France, or Narro, maps how a story changes as it moves across platforms, and lets anyone check it in 90 seconds. Let me show you how it works."</aside>
 </section>
 
 <!-- ===================== 5 · DEMO (6 clips, with AI + humans in the middle) ===================== -->
@@ -655,21 +615,19 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     </div>
     <p class="tg-h">AI <b>+</b> humans, together.</p>
   </div></div>
-  <aside class="note-src">0 · "The other day I was scrolling my feed, and I saw this crazy post, supposedly from Donald Trump: 'WTF is going on with Jensen! And we thought Elon was the horny one?' Almost 25 million views, and no context at all. And I was literally like… wait, what? Did he actually say that? [click] So I go on Narro. I click the search bar, type a simple word, 'Jensen', and there it is, that exact story. I click on it."<br><br>1 · [click] "What loads first is what Nono found: the first step of our AI. On top, the original news sources. At the bottom, the posts. And the AI draws the links between them. Each colour tells you how a post changed the source: told it the same, left something out, exaggerated it, or added something. And this percentage? That's how sure the AI is."<br><br>2 · [click] "Now look at this solid line. I click on it, and it's already been verified by 128 citizens. Once a story goes through the AI and through people, Narro builds the full picture: the verified route. Look how clear it is. The real article where it started, how it moved onto social media, the exact moment someone added that fake Trump screenshot, and what the community concluded. Nobody tells you what to think. You just see the whole journey."<br><br>3 · [click] "Now, what if I want to see the same thing for another story on the same topic? Let's try this one: a letter supposedly written by Nvidia's staff. I open its verified route and… oh. It hasn't been made yet. And that's exactly where you come in. When the AI isn't sure, it doesn't guess. It asks people."<br><br>[click] "AI and humans, together." (Shake hands on stage.)<br><br>4 · [click] "So I click 'Help make it', and Narro takes me to a link nobody has checked yet. Here's the source, here's the post. How are they related? I pick an answer, I can add a little explanation if I want, and… submit. That's it. I just added my grain of sand, for everyone."<br><br>5 · [click] "And it's not only about Jensen Huang. Economy, politics, health, tech… every story has its place on this map, and you can see how they connect."<br><br>The blue "next" chip lights up when a clip has finished.</aside>
+  <aside class="note-src">0 · "The other day I was scrolling my feed, and I saw this crazy post, supposedly from Donald Trump: 'WTF is going on with Jensen! And we thought Elon was the horny one?' Almost 25 million views, and no context at all. And I was literally like… wait, what? Did he actually say that? [click] So I go on Narro. I click the search bar, type a simple word, 'Jensen', and there it is, that exact story. I click on it."<br><br>1 · [click] "What loads first is what Narro found: the first step of our AI. On top, the original news sources. At the bottom, the posts. And the AI draws the links between them. Each colour tells you how a post changed the source: told it the same, left something out, exaggerated it, or added something. And this percentage? That's how sure the AI is."<br><br>2 · [click] "Now look at this solid line. I click on it, and it's already been verified by 128 citizens. Once a story goes through the AI and through people, Narro builds the full picture: the verified route. Look how clear it is. The real article where it started, how it moved onto social media, the exact moment someone added that fake Trump screenshot, and what the community concluded. Nobody tells you what to think. You just see the whole journey."<br><br>3 · [click] "Now, what if I want to see the same thing for another story on the same topic? Let's try this one: a letter supposedly written by Nvidia's staff. I open its verified route and… oh. It hasn't been made yet. And that's exactly where you come in. When the AI isn't sure, it doesn't guess. It asks people."<br><br>[click] "AI and humans, together." (Shake hands on stage.)<br><br>4 · [click] "So I click 'Help make it', and Narro takes me to a link nobody has checked yet. Here's the source, here's the post. How are they related? I pick an answer, I can add a little explanation if I want, and… submit. That's it. I just added my grain of sand, for everyone."<br><br>5 · [click] "And it's not only about Jensen Huang. Economy, politics, health, tech… every story has its place on this map, and you can see how they connect."<br><br>The blue "next" chip lights up when a clip has finished.</aside>
 </section>
 
 <!-- ===================== 6 · MEET NONO ===================== -->
-<section class="slide" id="s-nono" data-steps="3">
+<section class="slide" id="s-nono" data-steps="2">
   <svg class="abs wires" id="nonoWires" viewBox="0 0 1920 1080" fill="none" stroke="#000091" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round">
-    <path id="w1" d="M880 270 C 640 320, 420 340, 400 420"/><path id="w2" d="M960 372 V 420"/><path id="w3" d="M1040 270 C 1280 320, 1500 340, 1520 420"/></svg>
-  <div class="abs hero"><svg class="nono" id="nonoHero" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg><b>Nono</b></div>
+    <path id="w1" d="M880 270 C 760 320, 680 340, 680 420"/><path id="w3" d="M1040 270 C 1160 320, 1240 340, 1240 420"/></svg>
+  <div class="abs hero"><svg class="nono" id="nonoHero" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg><b>Narro</b></div>
   <div class="job j1"><div class="hd"><span class="ic"><svg viewBox="0 0 64 64" fill="#fff"><path d="M28 6 L33 25 L52 30 L33 35 L28 54 L23 35 L4 30 L23 25 Z"/><path d="M50 4 L52.5 11.5 L60 14 L52.5 16.5 L50 24 L47.5 16.5 L40 14 L47.5 11.5 Z"/></svg></span><h4>The AI</h4></div><p>Reads the posts and the sources, and suggests the first links.</p>
     <svg class="viz" viewBox="0 0 470 230"><g id="engViz"></g></svg></div>
-  <div class="job j2"><div class="hd"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 4 L56 13 V31 C56 46 45 56 32 60 C19 56 8 46 8 31 V13 Z"/><path d="M21 32 l8 8 l14 -16"/></svg></span><h4>The guard</h4></div><p>A fake crowd counts as one voice. A link needs separate groups to agree.</p>
-    <svg class="viz" viewBox="0 0 470 230"><g id="guardViz"></g></svg></div>
   <div class="job j3"><div class="hd"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><rect x="6" y="10" width="52" height="44" rx="7"/><path d="M6 23h52"/><path d="M28 34h6a4 4 0 1 1 8 0h5v13H28z" fill="#fff" stroke="none"/></svg></span><h4>With you</h4></div><p>A browser extension, right where you scroll.</p>
     <svg class="viz" viewBox="0 0 470 230"><g id="extViz"></g></svg></div>
-  <aside class="note-src">"Now, maybe you noticed this little guy during the demo. Say hi to Nono. Nono is here to guide everyone who uses the platform, and Nono has three jobs. [click] First, Nono is the AI. It reads the posts and the sources, and suggests those first links you saw. [click] Second, Nono is the guard. When accounts team up to cheat the votes, Nono spots them, so a fake crowd can't push a link onto the map. [click] And third, Nono goes with you, as a browser extension. Because let's be honest: you don't find rumours on our website. You find them scrolling your feed."</aside>
+  <aside class="note-src">"Now, maybe you noticed this little guy during the demo. Say hi to Narro. Narro is here to guide everyone who uses the platform, and Narro has two jobs. [click] First, Narro is the AI. It reads the posts and the sources, and suggests those first links you saw. [click] And second, Narro goes with you, as a browser extension. Because let's be honest: you don't find rumours on our website. You find them scrolling your feed."</aside>
 </section>
 
 <!-- ===================== 7 · THE EXTENSION ===================== -->
@@ -688,14 +646,14 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
         </div>
         <div class="xpost" id="extPost2" style="top:560px">
           <div class="who"><i style="background:linear-gradient(135deg,#9FB3C8,#4E6A86)"></i><div><b>NewsNow24</b><small>@newsnow24 · 3 h</small></div></div>
-          <span class="nchip q" id="extChip2"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>New to Nono</span>
+          <span class="nchip q" id="extChip2"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>New to Narro</span>
           <div class="shot"><p style="margin-top:0">You won’t believe what this minister just said 😳</p><div class="vthumb"><i><svg viewBox="0 0 30 30" width="30" height="30"><path d="M10 6 L24 15 L10 24 Z" fill="#1C1C1C"/></svg></i></div></div>
           <div class="stats"><span><b>1.2M</b> views</span><span>no source</span></div>
         </div>
       </div>
       <div class="panel" id="extPanel">
         <div class="pv" id="pKnown">
-          <h5><svg class="nono" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg>Nono knows this one</h5>
+          <h5><svg class="nono" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg>Narro knows this one</h5>
           <div class="row"><small>Where it started</small><div class="src"><span class="th"><svg viewBox="0 0 64 64" fill="none" stroke="#1C1C1C" stroke-width="4.5" stroke-linejoin="round"><path d="M8 12h36v38a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z M44 22h12v28a6 6 0 0 1-12 0 M16 22h20 M16 32h20 M16 42h12"/></svg></span><div><b>businessinsider.com · 9 Nov</b><span>“Trump backs Jensen Huang after the Nvidia CEO confirmed his affair”</span></div></div></div>
           <div class="row"><small>What changed</small><div class="diff"><div class="k"><i style="background:var(--kept)"></i>Kept: Trump, Jensen, the affair</div><div class="a"><i style="background:var(--cut)"></i>Added: a tweet Trump never posted</div></div></div>
           <svg class="mini" viewBox="0 0 500 90"><path d="M24 40 H170" stroke="#1C1C1C" stroke-width="7"/><path d="M170 40 H330" stroke="#1C1C1C" stroke-width="7"/><path d="M330 40 H400" stroke="#D7261E" stroke-width="7"/><path d="M400 40 H476" stroke="#0E7C55" stroke-width="7"/><circle cx="24" cy="40" r="15" fill="#fff" stroke="#1C1C1C" stroke-width="6"/><circle cx="170" cy="40" r="15" fill="#fff" stroke="#1C1C1C" stroke-width="6"/><circle cx="330" cy="40" r="15" fill="#fff" stroke="#D7261E" stroke-width="6"/><circle cx="476" cy="40" r="15" fill="#0E7C55"/><g font-family="Barlow Condensed" font-size="17" font-weight="700" text-anchor="middle" fill="#5E5E5E"><text x="24" y="82">SOURCE</text><text x="170" y="82">SHARED</text><text x="330" y="82" fill="#D7261E">TWISTED</text><text x="470" y="82" fill="#0E7C55">NOTE</text></g></svg>
@@ -705,7 +663,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
         <div class="pv" id="pNew">
           <h5><svg class="nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>Never seen this one</h5>
           <p class="newq">I don’t know where this video comes from yet.</p>
-          <span class="sendbtn" id="sendBtn"><svg viewBox="0 0 34 34" fill="#fff"><path d="M4 16 L30 4 L24 30 L16 20 Z"/></svg>Send it to Nono</span>
+          <span class="sendbtn" id="sendBtn"><svg viewBox="0 0 34 34" fill="#fff"><path d="M4 16 L30 4 L24 30 L16 20 Z"/></svg>Send it to Narro</span>
         </div>
       </div>
     </div>
@@ -719,7 +677,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
       <div class="checkers"><span style="background:#3E63B8"><svg viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="13" r="8"/><path d="M5 38c0-10 7-15 15-15s15 5 15 15z"/></svg><em><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9 l3 3 l7-7"/></svg></em></span><span style="background:#7E57A8"><svg viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="13" r="8"/><path d="M5 38c0-10 7-15 15-15s15 5 15 15z"/></svg><em><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9 l3 3 l7-7"/></svg></em></span><span style="background:#2B7C8C"><svg viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="13" r="8"/><path d="M5 38c0-10 7-15 15-15s15 5 15 15z"/></svg><em><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9 l3 3 l7-7"/></svg></em></span></div>
       <p class="sec">90 seconds each</p></div>
   </div>
-  <aside class="note-src">"So Nono lights up: 'hey, I know this one.' [click] One click, and right there on the post you see where it started and what changed. [click] And if Nono has never seen it? You send it, and people check it on Narro."</aside>
+  <aside class="note-src">"So Narro lights up: 'hey, I know this one.' [click] One click, and right there on the post you see where it started and what changed. [click] And if Narro has never seen it? You send it, and people check it on Narro."</aside>
 </section>
 
 <!-- ===================== 8 · SCALE ===================== -->
@@ -731,7 +689,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     <svg class="arrow-r" viewBox="0 0 70 34" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 H62 M48 5 L64 17 L48 29"/></svg>
     <div class="yes"><b>more citizens, 90 s each</b></div>
   </div>
-  <aside class="note-src">"Now you might be wondering: okay, but thousands of new stories come out every day. How does this keep up? [click] Here's the thing: the AI does the heavy work on every story, and people only step in where the AI isn't sure, or where they think it got something wrong. Anything the AI puts on the map is marked as not checked by people yet, and anyone can challenge it. AI and people, working together. Nono keeps the voting honest, without an army of moderators. So going from a few stories to thousands doesn't mean hiring thousands of fact-checkers. It means more citizens, 90 seconds each."</aside>
+  <aside class="note-src">"Now you might be wondering: okay, but thousands of new stories come out every day. How does this keep up? [click] Here's the thing: the AI does the heavy work on every story, and people only step in where the AI isn't sure, or where they think it got something wrong. Anything the AI puts on the map is marked as not checked by people yet, and anyone can challenge it. AI and people, working together. Narro keeps the voting honest, without an army of moderators. So going from a few stories to thousands doesn't mean hiring thousands of fact-checkers. It means more citizens, 90 seconds each."</aside>
 </section>
 
 <!-- ===================== 9 · NEXT ===================== -->
@@ -807,7 +765,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     <button data-go="a-3">A3 · The AI reader<small>what changed, word for word</small></button>
     <button data-go="a-4">A4 · How good it is<small>tests, and where it is weak</small></button>
     <button data-go="a-5">A5 · The people<small>how citizens take part</small></button>
-    <button data-go="a-6">A6 · Nono guard<small>how votes stay honest</small></button>
+    <button data-go="a-6">A6 · Narro guard<small>how votes stay honest</small></button>
     <button data-go="a-7">A7 · Build &amp; privacy<small>architecture and guardrails</small></button>
   </div>
   <p class="foot">Q&amp;A bank: docs/pitch/2026-12-04-qa-bank.md</p>
@@ -870,7 +828,7 @@ Jensen Huang is resigning, a detail not present in Post A…"</span></pre></div>
 <section class="slide ap" id="a-5" data-appendix="5" data-steps="0">
   <div class="head"><span class="sign" data-fr="A5 · Les citoyens">A5 · The people</span><h3 class="h3" data-fr="Un lien, quatre réponses, quatre-vingt-dix secondes.">One link, four answers, ninety seconds.</h3></div>
   <p class="q">Q13–Q16</p>
-  <div class="blk" style="top:250px"><div class="flow "><div class="st "><i class="ic" data-ic="gauge"></i><b data-fr="L’IA hésite">The AI is unsure</b><span data-fr="un lien noté entre 45 et 80 % (A2)">a link scored 45–80% (A2)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="link"></i><b data-fr="Un lien">One link</b><span data-fr="une source et un post, côte à côte">a source and a post, side by side</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st wide"><i class="ic" data-ic="clock"></i><b data-fr="Quatre réponses · 90 s">Four answers · 90 s</b><div class="ans"><i style="background:var(--faithful)" data-fr="Fidèle">Faithful</i><i style="background:var(--omission)" data-fr="Omission">Omission</i><i style="background:var(--exag)" data-fr="Exagération">Exaggeration</i><i style="background:var(--addition)" data-fr="Ajout">Addition</i></div><span data-fr="pas de bouton vrai / faux">no true / false button</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="shield"></i><b data-fr="Nono garde">Nono guard</b><span data-fr="pondère chaque vote (A6)">weighs every vote (A6)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st green"><i class="ic" data-ic="check"></i><b data-fr="Un lien plein">A solid link</b><span data-fr="sur la carte, pour tout le monde">on the map, for everyone</span></div></div></div>
+  <div class="blk" style="top:250px"><div class="flow "><div class="st "><i class="ic" data-ic="gauge"></i><b data-fr="L’IA hésite">The AI is unsure</b><span data-fr="un lien noté entre 45 et 80 % (A2)">a link scored 45–80% (A2)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="link"></i><b data-fr="Un lien">One link</b><span data-fr="une source et un post, côte à côte">a source and a post, side by side</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st wide"><i class="ic" data-ic="clock"></i><b data-fr="Quatre réponses · 90 s">Four answers · 90 s</b><div class="ans"><i style="background:var(--faithful)" data-fr="Fidèle">Faithful</i><i style="background:var(--omission)" data-fr="Omission">Omission</i><i style="background:var(--exag)" data-fr="Exagération">Exaggeration</i><i style="background:var(--addition)" data-fr="Ajout">Addition</i></div><span data-fr="pas de bouton vrai / faux">no true / false button</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="shield"></i><b data-fr="Narro garde">Narro guard</b><span data-fr="pondère chaque vote (A6)">weighs every vote (A6)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st green"><i class="ic" data-ic="check"></i><b data-fr="Un lien plein">A solid link</b><span data-fr="sur la carte, pour tout le monde">on the map, for everyone</span></div></div></div>
   <div class="blk" style="top:600px"><div class="chips"><span class="lbl" data-fr="Court questionnaire, jamais de politique :">Short survey, never about politics:</span><span class="chip"><i class="ic" data-ic="pin"></i><span data-fr="ville">city</span></span><span class="chip"><i class="ic" data-ic="people"></i><span data-fr="tranche d’âge">age band</span></span><span class="chip"><i class="ic" data-ic="work"></i><span data-fr="métier">work</span></span><span class="chip"><i class="ic" data-ic="clock"></i><span data-fr="quand vous scrollez">when you scroll</span></span><span class="chip"><i class="ic" data-ic="star"></i><span data-fr="deux centres d’intérêt">two interests</span></span></div></div>
   <div class="tn"><div class="today"><small data-fr="Aujourd’hui">Today</small><span data-fr="L’écran de vote est construit. Les votants de la démo sont simulés (300 volontaires, 5 villes).">The vote screen is built. The voters in the demo are simulated (300 volunteers, 5 cities).</span></div><div class="ar2"><svg viewBox="0 0 36 36" width="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="next"><small data-fr="Ensuite">Next</small><span data-fr="Un premier pilote avec une école ou une rédaction régionale ; les partenaires amènent des joueurs : écoles, associations, rédactions, bibliothèques.">A first pilot with a school or a regional newsroom; partners bring players: schools, associations, newsrooms, libraries.</span></div></div>
   <p class="foot" data-fr="viewer/src/aifield/voteCategories.ts · vigie/config.yaml (profils du questionnaire)">viewer/src/aifield/voteCategories.ts · vigie/config.yaml (survey profiles)</p>
@@ -879,10 +837,10 @@ Jensen Huang is resigning, a detail not present in Post A…"</span></pre></div>
 
 <!-- A6 · GUARD -->
 <section class="slide ap" id="a-6" data-appendix="6" data-steps="0">
-  <div class="head"><span class="sign" data-fr="A6 · Nono garde">A6 · Nono guard</span><h3 class="h3" data-fr="On peut fabriquer un profil. Pas un comportement.">You can fake a profile. Not a behaviour.</h3></div>
+  <div class="head"><span class="sign" data-fr="A6 · Narro garde">A6 · Narro guard</span><h3 class="h3" data-fr="On peut fabriquer un profil. Pas un comportement.">You can fake a profile. Not a behaviour.</h3></div>
   <p class="q">Q17–Q20</p>
   <div class="blk" style="top:250px"><div class="flow tight"><div class="st "><i class="ic" data-ic="check"></i><b data-fr="Un vote">A vote</b><span data-fr="un citoyen confirme un lien">a citizen confirms a link</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="share"></i><b data-fr="Qui vient avec qui">Who came with whom</b><span data-fr="graphe d’invitations découpé en communautés">invite graph split into communities</span><code>Louvain · seed 42</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="people"></i><b data-fr="Qui est différent">Who is different</b><span data-fr="réponses au questionnaire en 8 profils">survey answers grouped into 8 profiles</span><code>k-means · k = 8</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="bot"></i><b data-fr="Audit de coordination">Coordination audit</b><span data-fr="mêmes votes, ou 6 en 5 s → le groupe = une voix">same votes, or 6 in 5 s → the group is one voice</span><code>Jaccard ≥ 0.75</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="decoy"></i><b data-fr="Leurres">Decoys</b><span data-fr="confirmez une fausse histoire, votre poids chute">confirm a fake story, your weight drops</span><code>w × 0.1 · floor 0.05</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st green"><i class="ic" data-ic="shield"></i><b data-fr="Publication">Release</b><span data-fr="3 paires profil × communauté indépendantes">3 independent profile × community pairs</span><code>matching ≥ 3 · w ≥ 1</code></div></div></div>
-  <div class="blk" style="top:560px"><div class="attack"><p class="cap" data-fr="Test d’attaque · 200 faux comptes · une rumeur sur l’eau du robinet à Lyon">Attack test · 200 fake accounts · a tap-water rumour in Lyon</p><div class="row bad"><span class="who" data-fr="Simple comptage">Plain vote count</span><span class="what" data-fr="rumeur publiée après &lt;b&gt;12&lt;/b&gt; faux comptes">rumour published after <b>12</b> fake accounts</span><span class="p" data-fr="précision &lt;b&gt;0,8&lt;/b&gt;">precision <b>0.8</b></span></div><div class="row good"><span class="who" data-fr="Nono garde">Nono guard</span><span class="what" data-fr="&lt;b&gt;rien&lt;/b&gt; de publié · &lt;b&gt;2&lt;/b&gt; attaques bloquées"><b>nothing</b> published · <b>2</b> attacks blocked</span><span class="p" data-fr="précision &lt;b&gt;1,0&lt;/b&gt;">precision <b>1.0</b></span></div></div></div>
+  <div class="blk" style="top:560px"><div class="attack"><p class="cap" data-fr="Test d’attaque · 200 faux comptes · une rumeur sur l’eau du robinet à Lyon">Attack test · 200 fake accounts · a tap-water rumour in Lyon</p><div class="row bad"><span class="who" data-fr="Simple comptage">Plain vote count</span><span class="what" data-fr="rumeur publiée après &lt;b&gt;12&lt;/b&gt; faux comptes">rumour published after <b>12</b> fake accounts</span><span class="p" data-fr="précision &lt;b&gt;0,8&lt;/b&gt;">precision <b>0.8</b></span></div><div class="row good"><span class="who" data-fr="Narro garde">Narro guard</span><span class="what" data-fr="&lt;b&gt;rien&lt;/b&gt; de publié · &lt;b&gt;2&lt;/b&gt; attaques bloquées"><b>nothing</b> published · <b>2</b> attacks blocked</span><span class="p" data-fr="précision &lt;b&gt;1,0&lt;/b&gt;">precision <b>1.0</b></span></div></div></div>
   <div class="tn"><div class="today"><small data-fr="Aujourd’hui">Today</small><span data-fr="Un moteur déterministe (seed 42), 28 tests, l’attaque simulée.">A deterministic engine (seed 42), 28 tests, the attack simulated.</span></div><div class="ar2"><svg viewBox="0 0 36 36" width="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="next"><small data-fr="Ensuite">Next</small><span data-fr="Contre les attaquants patients : quotas d’invitations, âge des comptes, et tests d’intrusion externes.">Against patient attackers: invite budgets, account age, and outside red-team tests.</span></div></div>
   <p class="foot" data-fr="vigie/ · engine.py, audit.py (appariement Hopcroft–Karp), communities.py, survey_clusters.py · tous les seuils dans config.yaml">vigie/ · engine.py, audit.py (Hopcroft–Karp matching), communities.py, survey_clusters.py · all numbers in config.yaml</p>
   <aside class="note-src">How the layer of protection works.</aside>
@@ -892,7 +850,7 @@ Jensen Huang is resigning, a detail not present in Post A…"</span></pre></div>
 <section class="slide ap" id="a-7" data-appendix="7" data-steps="0">
   <div class="head"><span class="sign" data-fr="A7 · Construction et vie privée">A7 · Build &amp; privacy</span><h3 class="h3" data-fr="Des fichiers statiques, aucun pistage, la vie privée par défaut.">Static files, no tracking, private by design.</h3></div>
   <p class="q">Q3, Q21</p>
-  <div class="blk" style="top:250px"><div class="flow arch"><div class="engs"><div class="eng"><i class="ic" data-ic="code"></i><div><b data-fr="Collecteur">Collector</b><span data-fr="Python · X, Telegram, web → SQLite">Python · X, Telegram, web → SQLite</span></div></div><div class="eng"><i class="ic" data-ic="finger"></i><div><b data-fr="Notebooks IA">AI notebooks</b><span data-fr="Albert · empreintes, scores, étiquettes">Albert · fingerprints, scores, labels</span></div></div><div class="eng"><i class="ic" data-ic="shield"></i><div><b data-fr="Nono garde">Nono guard</b><span data-fr="Python · le moteur de vote">Python · the vote engine</span></div></div></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="file"></i><b data-fr="Fichiers JSON">JSON files</b><span data-fr="la seule chose que lit le site">the only thing the site reads</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st dark"><i class="ic" data-ic="site"></i><b data-fr="Le site">The website</b><span data-fr="React · TypeScript · Vite">React · TypeScript · Vite</span></div></div></div>
+  <div class="blk" style="top:250px"><div class="flow arch"><div class="engs"><div class="eng"><i class="ic" data-ic="code"></i><div><b data-fr="Collecteur">Collector</b><span data-fr="Python · X, Telegram, web → SQLite">Python · X, Telegram, web → SQLite</span></div></div><div class="eng"><i class="ic" data-ic="finger"></i><div><b data-fr="Notebooks IA">AI notebooks</b><span data-fr="Albert · empreintes, scores, étiquettes">Albert · fingerprints, scores, labels</span></div></div><div class="eng"><i class="ic" data-ic="shield"></i><div><b data-fr="Narro garde">Narro guard</b><span data-fr="Python · le moteur de vote">Python · the vote engine</span></div></div></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="file"></i><b data-fr="Fichiers JSON">JSON files</b><span data-fr="la seule chose que lit le site">the only thing the site reads</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st dark"><i class="ic" data-ic="site"></i><b data-fr="Le site">The website</b><span data-fr="React · TypeScript · Vite">React · TypeScript · Vite</span></div></div></div>
   <div class="blk" style="top:560px"><div class="chips"><span class="chip"><i class="ic" data-ic="lock"></i><span data-fr="pas de backend, pas de base à pirater">no backend, no database to break into</span></span><span class="chip"><i class="ic" data-ic="eye"></i><span data-fr="aucun pistage">no tracking</span></span><span class="chip"><i class="ic" data-ic="mask"></i><span data-fr="comptes de moins de 10 000 abonnés → « Compte X #N »">accounts under 10,000 followers → “X account #N”</span></span><span class="chip"><i class="ic" data-ic="mask"></i><span data-fr="@mentions effacées">@mentions scrubbed</span></span><span class="chip"><i class="ic" data-ic="check"></i><span data-fr="aucun vrai / faux nulle part">no true / false anywhere</span></span><span class="chip"><i class="ic" data-ic="link"></i><span data-fr="liens prouvés et supposés n’ont pas le même aspect">proven and guessed links look different</span></span><span class="chip"><i class="ic" data-ic="people"></i><span data-fr="le questionnaire ne parle jamais de politique">the survey never asks about politics</span></span><span class="chip"><i class="ic" data-ic="bot"></i><span data-fr="les simulations disent qu’elles en sont">simulations say they are simulations</span></span></div></div>
   <div class="tn"><div class="today"><small data-fr="Aujourd’hui">Today</small><span data-fr="Un site statique : pas de serveur, fonctionne hors ligne.">A static site: no server, works offline.</span></div><div class="ar2"><svg viewBox="0 0 36 36" width="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="next"><small data-fr="Ensuite">Next</small><span data-fr="Un petit backend de vote sur un hébergement souverain français, et une AIPD plus un examen CNIL avant tout lancement public.">A small vote backend on French sovereign hosting, and a DPIA plus a CNIL review before any public launch.</span></div></div>
   <p class="foot" data-fr="Dépôt : collector/ · vigie/ · viewer/">Repo: collector/ · vigie/ · viewer/</p>
@@ -1038,102 +996,27 @@ function timelineFor(slide) {
   return timelines.get(slide);
 }
 
-/* ── hook: the question, typed; then the second question ── */
+/* ── hook: the question, typed; then ten pieces of fake news ── */
 scene('s-hook', (tl, s) => {
   const q = $('#hookQ'), t = $('.t', q), text = q.dataset.text;
   const typed = { n: 0 };
   tl.set(t, { textContent: '' })
-    .set('#hookQ2', { opacity: 0 })
     .to(typed, { n: text.length, duration: text.length * 0.04, ease: 'none', onUpdate: () => { t.textContent = text.slice(0, Math.round(typed.n)); } })
-    .addLabel('s0')
-    .fromTo('#hookQ2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE })
-    .addLabel('s1');
+    .fromTo($$('.fk', s), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: EASE })
+    .addLabel('s0');
 });
 
-/* ── problem: the share of all views a post gets, over time; then the days and the views pile up ── */
+/* ── problem: under 4 in 10 fill as made up; then about 6 in 10 fill as twisted ── */
 scene('s-problem', (tl, s) => {
-  const svg = $('#probChart'); svg.innerHTML = '';
-  const W = 1560, Y0 = 420, H = 360, y = (f) => Y0 - f * H;
-  const views = (m) => 1 - Math.pow(2, -m / 80); // half of all views by 80 minutes
-  const st = { span: 240, upto: 0 };              // minutes across the width, minutes drawn
-  const txt = (attrs, s2, parent = svg) => { const n = el('text', attrs, parent); n.textContent = s2; return n; };
-  el('line', { x1: 0, y1: y(1), x2: W, y2: y(1), stroke: '#DEDED9', 'stroke-width': 3, 'stroke-dasharray': '8 10' }, svg);
-  el('line', { x1: 0, y1: Y0, x2: 0, y2: y(1) - 24, stroke: '#1C1C1C', 'stroke-width': 5 }, svg);
-  [[0, '0%'], [0.5, '50%'], [1, '100%']].forEach(([f, t]) => txt({ x: -16, y: y(f) + 10, 'text-anchor': 'end', 'font-size': 28, 'font-weight': 700, fill: '#5E5E5E' }, t));
-  txt({ x: 18, y: y(1) - 24, 'font-size': 26, 'font-weight': 700, fill: '#1C1C1C', 'letter-spacing': 1.5 }, L('SHARE OF ALL THE VIEWS A POST WILL EVER GET', FR_UI.shareAxis));
-  txt({ x: W, y: Y0 + 96, 'text-anchor': 'end', 'font-size': 26, 'font-weight': 700, fill: '#1C1C1C', 'letter-spacing': 1.5 }, L('TIME SINCE THE POST →', FR_UI.timeAxis));
-  const area = el('path', { fill: 'rgba(215,38,30,.09)' }, svg);
-  const curve = el('path', { fill: 'none', stroke: '#D7261E', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
-  el('line', { x1: 0, y1: Y0, x2: W, y2: Y0, stroke: '#1C1C1C', 'stroke-width': 5 }, svg);
-  txt({ x: 0, y: Y0 + 46, 'font-size': 28, 'font-weight': 700, fill: '#5E5E5E' }, L('the post', FR_UI.thePost));
-  const TICKS = [[60, '1 h', 0], [120, '2 h', 0], [180, '3 h', 0], [240, '4 h', 0], [1440, L('1 day', FR_UI.day(1)), 1], [2880, L('2 days', FR_UI.day(2)), 1], [4320, L('3 days', FR_UI.day(3)), 1]];
-  const ticks = TICKS.map(([m, t, day]) => {
-    const g = el('g', {}, svg);
-    el('line', { y1: Y0, y2: Y0 + 14, stroke: '#1C1C1C', 'stroke-width': 4 }, g);
-    txt({ y: Y0 + 46, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 700, fill: '#5E5E5E' }, t, g);
-    return { m, day, g };
-  });
-  const vline = el('line', { y1: Y0, y2: y(0.5), stroke: '#1C1C1C', 'stroke-width': 4, 'stroke-dasharray': '6 8' }, svg);
-  const hline = el('line', { x1: 0, y1: y(0.5), y2: y(0.5), stroke: '#1C1C1C', 'stroke-width': 4, 'stroke-dasharray': '6 8' }, svg);
-  const dot = el('circle', { cy: y(0.5), r: 14, fill: '#D7261E', stroke: '#fff', 'stroke-width': 5 }, svg);
-  const lab80 = txt({ y: y(0.5) + 60, 'font-size': 46, 'font-weight': 800, fill: '#D7261E' }, L('half of all its views', FR_UI.halfViews));
-  const tick80 = el('g', {}, svg);
-  el('rect', { x: -52, y: Y0 + 14, width: 104, height: 40, rx: 20, fill: '#1C1C1C' }, tick80);
-  txt({ x: 0, y: Y0 + 43, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#fff' }, '80 min', tick80);
-  // the tip: how much has been seen so far
-  const tip = el('g', {}, svg);
-  el('circle', { r: 12, fill: '#D7261E', stroke: '#fff', 'stroke-width': 4 }, tip);
-  el('rect', { x: -232, y: -70, width: 214, height: 46, rx: 12, fill: '#fff', stroke: '#D7261E', 'stroke-width': 3 }, tip);
-  const tipT = txt({ x: -125, y: -37, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#D7261E' }, '', tip);
-  const draw = () => {
-    const x = (m) => (m / st.span) * W;
-    const end = Math.min(st.upto, st.span);
-    let d = 'M 0 ' + Y0;
-    const step = st.span / 400;
-    for (let m = step; m <= end + 1e-6; m += step) d += ` L ${x(m).toFixed(1)} ${y(views(m)).toFixed(1)}`;
-    curve.setAttribute('d', d);
-    area.setAttribute('d', end > 0 ? d + ` L ${x(end).toFixed(1)} ${Y0} Z` : '');
-    const x80 = x(80), on = st.upto >= 80 ? 1 : 0;
-    [vline, hline, dot].forEach((n) => n.setAttribute('opacity', on));
-    lab80.setAttribute('opacity', on * Math.max(0, 1 - (st.span - 240) / 400));
-    vline.setAttribute('x1', x80); vline.setAttribute('x2', x80); hline.setAttribute('x2', x80); dot.setAttribute('cx', x80);
-    lab80.setAttribute('x', x80 + 28);
-    tick80.setAttribute('transform', `translate(${x80} 0)`);
-    tick80.setAttribute('opacity', on * Math.max(0, 1 - (st.span - 240) / 500));
-    const hours = Math.max(0, Math.min(1, 1 - (st.span - 240) / 300)), days = Math.max(0, Math.min(1, (st.span - 1000) / 1500));
-    ticks.forEach((k) => { const xx = x(k.m); k.g.setAttribute('transform', `translate(${xx} 0)`); k.g.setAttribute('opacity', xx > W + 1 ? 0 : k.day ? days : hours); });
-    const tipOn = st.span === 240 && end > 4 ? 1 : 0;
-    tip.setAttribute('opacity', tipOn);
-    tip.setAttribute('transform', `translate(${x(end)} ${y(views(end))})`);
-    tipT.textContent = L(`${Math.round(views(end) * 100)}% seen`, FR_UI.seen(Math.round(views(end) * 100)));
-  };
-  // the wait: a flag far away
-  const later = el('g', {}, svg);
-  const FX = W - 170;
-  el('line', { x1: FX, y1: Y0, x2: FX, y2: 30, stroke: '#1C1C1C', 'stroke-width': 5 }, later);
-  el('path', { d: `M ${FX} 30 h 180 l -28 32 l 28 32 h -180 Z`, fill: '#1C1C1C' }, later);
-  txt({ x: FX + 14, y: 73, 'font-size': 30, 'font-weight': 800, fill: '#fff' }, L('FACT-CHECK', FR_UI.factCheck), later);
-  txt({ x: FX - 22, y: 112, 'font-size': 42, 'font-weight': 800, 'text-anchor': 'end', fill: '#1C1C1C' }, L('hours… days', FR_UI.hoursDays), later);
-  txt({ x: FX - 22, y: 152, 'font-size': 30, 'font-weight': 800, 'text-anchor': 'end', fill: '#D7261E' }, L('by then, almost every view has happened', FR_UI.byThen), later);
-  txt({ x: FX - 22, y: 190, 'font-size': 28, 'font-weight': 700, 'text-anchor': 'end', fill: '#5E5E5E' }, L('Crowd notes: too late on X · none on Instagram or TikTok in Europe', FR_UI.crowdNotes), later);
-  const pc = $('#probClock'), pv = $('#probViews'), ph = $('#probHand'), TOTAL = 24903118;
-  const paintM = () => {
-    const m = Math.max(240, st.upto);
-    pc.textContent = m >= 1440 ? L(`${Math.floor(m / 1440)} day${m >= 2880 ? 's' : ''}`, FR_UI.day(Math.floor(m / 1440))) : `${Math.round(m / 60)} h`;
-    pv.textContent = Math.round(TOTAL * views(m)).toLocaleString(L('en-US', 'fr-FR')).replace(/\u202f/g, '\u00a0');
-    ph.setAttribute('transform', `rotate(${(m / 60) * 30} 43 43)`);
-  };
-  draw(); paintM();
-  tl.set('#probH2', { opacity: 0 }).set(later, { opacity: 0 }).set('#probMeters', { opacity: 0 })
-    .from('#probH1', { y: 40, opacity: 0, duration: 0.6, ease: EASE })
-    .fromTo(st, { upto: 0 }, { upto: 240, duration: 2.6, ease: 'power1.inOut', onUpdate: draw }, '<0.2')
-    .fromTo(dot, { attr: { r: 14 } }, { attr: { r: 22 }, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false })
+  tl.fromTo('#probH1', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE })
+    .set(['#probH2', '#probRec'], { opacity: 0 }, 0)
+    .fromTo($$('.fk', s), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.04, ease: EASE }, '<0.1')
+    .fromTo($$('.fk .fab', s), { scaleX: 0 }, { scaleX: 1, duration: 0.3, stagger: 0.3, ease: 'none' })
+    .fromTo('#probFab', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE })
     .addLabel('s0')
     .fromTo('#probH2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE })
-    .fromTo('#probMeters', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE }, '<0.2')
-    .to(st, { span: 4320, upto: 4320, duration: 2.4, ease: 'power3.inOut', onUpdate: () => { draw(); paintM(); } })
-    .fromTo('#probClock', { scale: 1.18 }, { scale: 1, duration: 0.45, ease: 'back.out(3)', immediateRender: false })
-    .to(later, { opacity: 1, duration: 0.6 }, '-=0.6')
+    .fromTo($$('.fk .rec', s), { scaleX: 0 }, { scaleX: 1, duration: 0.22, stagger: 0.22, ease: 'none' }, '<0.2')
+    .fromTo('#probRec', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE })
     .addLabel('s1');
 });
 
@@ -1149,31 +1032,13 @@ scene('s-shift', (tl, s) => {
     .addLabel('s1');
 });
 
-/* ── idea: what was kept from the real article, what was added; then the name and the journey ── */
-const fmtViews = (n) => (n < 1e6 ? `${Math.round(n / 1e3)}k` : L(`${(n / 1e6).toFixed(1)}M`, `${(n / 1e6).toFixed(1).replace('.', ',')}\u00a0M`));
+/* ── idea: the name, and the journey it maps ── */
 scene('s-idea', (tl, s) => {
-  const vw = { n: 0 }, vEl = $('#ideaViews');
   const ring = { n: 0 }, ringN = $('#ringN');
   const rider = $('#journey .rider');
   const stn = $$('#journey .stn'), lb = $$('#journey .lb'), tag = $$('#journey .tag');
   gsap.set([...lb, ...tag], { xPercent: -50 });
-  tl.set('#ideaB', { opacity: 0 })
-    .from('#s-idea .title .l1', { y: 50, opacity: 0, duration: 0.6, ease: EASE })
-    .from('#s-idea .title .l2', { y: 50, opacity: 0, duration: 0.6, ease: EASE }, '<0.25')
-    .from('#ideaReal', { x: -80, opacity: 0, duration: 0.6, ease: EASE }, '<0.2')
-    .fromTo('#ideaReal mark.kept', { boxShadow: 'inset 0 0px 0 #FFE58A' }, { boxShadow: 'inset 0 -14px 0 #FFE58A', duration: 0.35, stagger: 0.12 })
-    .fromTo('#ideaArrow', { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.7, ease: 'none' })
-    .from('#s-idea .hop text', { opacity: 0, duration: 0.3 }, '<')
-    .from('#ideaFake', { x: 80, opacity: 0, duration: 0.6, ease: EASE }, '<0.35')
-    .fromTo('#ideaFake .hl.k', { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.12, ease: 'power2.out' })
-    .fromTo('#ideaFake .hl.a', { scaleX: 0 }, { scaleX: 1, duration: 0.4, stagger: 0.15, ease: 'power2.out' })
-    .to(vw, { n: 24900000, duration: 1.2, ease: 'power2.out', onUpdate: () => { vEl.textContent = fmtViews(vw.n); } }, '<')
-    .from('#ideaPin1', { y: -30, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, '<0.3')
-    .from('#ideaPin2', { y: -30, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, '<0.2')
-    .from('#s-idea .keys span', { opacity: 0, y: 10, duration: 0.3, stagger: 0.1 }, '<0.2')
-    .addLabel('s0')
-    .to('#ideaA', { opacity: 0, y: -40, duration: 0.45, ease: 'power2.in' })
-    .set('#ideaB', { opacity: 1 })
+  tl
     .from('#ideaB .lockup .sign', { y: 20, opacity: 0, duration: 0.4, ease: EASE })
     .from('#ideaB .lockup .display', { y: 60, opacity: 0, duration: 0.8, ease: EASE }, '<0.1')
     .from('#ideaB .lockup .aka', { y: 20, opacity: 0, duration: 0.5, ease: EASE }, '<0.3')
@@ -1192,7 +1057,7 @@ scene('s-idea', (tl, s) => {
       .fromTo(tag[i], { opacity: 0, y: 24, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '<')
       .to(rider, { y: -22, duration: 0.16, yoyo: true, repeat: 1, ease: 'power2.out' }, '<');
   });
-  tl.addLabel('s1');
+  tl.addLabel('s0');
 });
 
 /* ── demo: one recorded video; each step plays one beat, with zooms, then waits ── */
@@ -1294,7 +1159,7 @@ function demoStep(slide, k, animate) {
   playBeat(slide, what, animate);
 }
 
-/* ── meet Nono: each job grows out of Nono ── */
+/* ── meet Narro: each job grows out of Narro ── */
 function buildJobViz() {
   const eng = $('#engViz'); eng.innerHTML = '';
   const tops = [80, 235, 390], bots = [40, 140, 230, 330, 430];
@@ -1308,27 +1173,6 @@ function buildJobViz() {
   const pill = el('g', { class: 'pill' }, eng);
   el('rect', { x: 185, y: 98, width: 96, height: 40, rx: 20, fill: '#fff', stroke: '#9A6A16', 'stroke-width': 4 }, pill);
   const pt = el('text', { x: 233, y: 127, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#1C1C1C' }, pill); pt.textContent = '87%';
-
-  const gd = $('#guardViz'); gd.innerHTML = '';
-  const t = (x, y2, s2, size, fill, anchor = 'start') => { const n = el('text', { x, y: y2, 'font-size': size, 'font-weight': 800, fill, 'text-anchor': anchor, 'letter-spacing': size < 24 ? 1.2 : 0 }, gd); n.textContent = s2; return n; };
-  t(0, 18, L('FAKE CROWD', FR_UI.fakeCrowd), 20, '#9C9C97');
-  for (let i = 0; i < 12; i++) el('circle', { class: 'bot', cx: 22 + (i % 4) * 30 + (Math.floor(i / 4) % 2) * 12, cy: 46 + Math.floor(i / 4) * 24, r: 10, fill: '#D7261E' }, gd);
-  el('path', { class: 'ar', d: 'M 160 70 H 212 M 200 60 l 12 10 l -12 10', stroke: '#1C1C1C', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gd);
-  const one = el('g', { class: 'one' }, gd);
-  el('circle', { cx: 244, cy: 70, r: 18, fill: '#D7261E' }, one);
-  const ot = el('text', { x: 274, y: 81, 'font-size': 32, 'font-weight': 800, fill: '#1C1C1C' }, one); ot.textContent = L('= 1 voice', FR_UI.oneVoice);
-  t(0, 142, L('REAL PEOPLE, SEPARATE GROUPS', FR_UI.realPeople), 20, '#9C9C97');
-  [['#3E63B8', 30], ['#7E57A8', 100], ['#2B7C8C', 170]].forEach(([c, x2]) => {
-    const g2 = el('g', { class: 'grp' }, gd);
-    el('circle', { cx: x2, cy: 190, r: 22, fill: c }, g2);
-    el('circle', { cx: x2, cy: 183, r: 6, fill: '#fff' }, g2);
-    el('path', { d: `M ${x2 - 10} 201 c 0 -8 20 -8 20 0`, fill: '#fff' }, g2);
-    el('path', { class: 'gl', d: `M ${x2 + 22} 190 L 266 190`, stroke: c, 'stroke-width': 4, 'stroke-dasharray': '3 8', 'stroke-linecap': 'round', fill: 'none' }, g2);
-  });
-  const ok = el('g', { class: 'ok' }, gd);
-  el('circle', { cx: 290, cy: 190, r: 24, fill: '#0E7C55' }, ok);
-  el('path', { d: 'M 279 190 l 7 8 l 14 -16', stroke: '#fff', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, ok);
-  const okt = el('text', { x: 324, y: 201, 'font-size': 32, 'font-weight': 800, fill: '#0E7C55' }, ok); okt.textContent = L('confirmed', FR_UI.confirmed);
 
   const ex = $('#extViz'); ex.innerHTML = '';
   el('rect', { x: 4, y: 10, width: 462, height: 212, rx: 16, fill: '#fff', stroke: '#1C1C1C', 'stroke-width': 4 }, ex);
@@ -1352,7 +1196,7 @@ function buildJobViz() {
 scene('s-nono', (tl, s) => {
   buildJobViz();
   const hero = $('#nonoHero');
-  const wires = ['#w1', '#w2', '#w3'].map((id) => $(id));
+  const wires = ['#w1', '#w3'].map((id) => $(id));
   gsap.set(wires, { opacity: 0 });
   tl.set($$('.job', s), { opacity: 0 })
     .from(hero, { scale: 0.2, rotation: -25, duration: 0.8, ease: 'back.out(2)', transformOrigin: '50% 80%' })
@@ -1360,10 +1204,11 @@ scene('s-nono', (tl, s) => {
     .to(hero, { y: -14, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' })
     .addLabel('s0');
   const grow = (n, extra) => {
+    const j = [1, 3][n - 1];
     tl.to(wires[n - 1], { opacity: 1, duration: 0.3 })
-      .fromTo(`#s-nono .j${n}`, { opacity: 0, scale: 0.15, x: [560, 0, -560][n - 1], y: -300, transformOrigin: '50% 0%' }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.8, ease: 'back.out(1.4)' }, '<0.05')
-      .fromTo(`#s-nono .j${n} .ic`, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.5)' }, '-=0.3')
-      .to(hero, { rotation: [-10, 0, 10][n - 1], duration: 0.4, ease: 'power2.out' }, '<');
+      .fromTo(`#s-nono .j${j}`, { opacity: 0, scale: 0.15, x: [280, -280][n - 1], y: -300, transformOrigin: '50% 0%' }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.8, ease: 'back.out(1.4)' }, '<0.05')
+      .fromTo(`#s-nono .j${j} .ic`, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.5)' }, '-=0.3')
+      .to(hero, { rotation: [-10, 10][n - 1], duration: 0.4, ease: 'power2.out' }, '<');
     extra();
     tl.addLabel('s' + n);
   };
@@ -1372,17 +1217,6 @@ scene('s-nono', (tl, s) => {
       .from('#engViz .pill', { scale: 0, transformOrigin: '233px 118px', duration: 0.4, ease: 'back.out(2.5)' });
   });
   grow(2, () => {
-    tl.call(() => drawNono(hero, 'following'))
-      .from('#guardViz .bot', { scale: 0, transformOrigin: '50% 50%', duration: 0.3, stagger: 0.03, ease: 'back.out(3)' }, '-=0.2')
-      .from('#guardViz .ar', { opacity: 0, x: -10, duration: 0.3 })
-      .to('#guardViz .bot', { attr: { cx: 244, cy: 70 }, duration: 0.7, ease: 'power3.in', stagger: 0.02 })
-      .set('#guardViz .bot', { opacity: 0 })
-      .from('#guardViz .one', { scale: 0.3, opacity: 0, transformOrigin: '244px 70px', duration: 0.4, ease: 'back.out(2)' })
-      .from('#guardViz .grp circle', { scale: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: 0.1, ease: 'back.out(2.5)' })
-      .fromTo('#guardViz .gl', { strokeDashoffset: 120, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.5, stagger: 0.1 }, '<0.2')
-      .from('#guardViz .ok', { scale: 0, opacity: 0, transformOrigin: '290px 190px', duration: 0.45, ease: 'back.out(2.5)' });
-  });
-  grow(3, () => {
     tl.call(() => drawNono(hero, 'noted'))
       .from('#extViz .tb', { scale: 0, transformOrigin: '430px 30px', duration: 0.5, ease: 'back.out(2.5)' }, '-=0.2')
       .from('#extViz .under', { scaleX: 0, transformOrigin: '24px 112px', duration: 0.5, ease: 'power2.out' })
@@ -1391,7 +1225,7 @@ scene('s-nono', (tl, s) => {
 });
 document.addEventListener('slidechange', (e) => { if (e.detail.slide.id === 's-nono') drawNono($('#nonoHero'), 'inviting'); });
 
-/* ── extension: Nono knows the post; then a post it has never seen goes to citizens ── */
+/* ── extension: Narro knows the post; then a post it has never seen goes to citizens ── */
 scene('s-ext', (tl, s) => {
   const hidden = ['#pNew', '#extFlow h3', '#naroCard', '#extFlyer', '#extChip', '#extChip2', '#extKnow', '#extCursor'];
   tl.set(hidden, { opacity: 0 })
@@ -1496,8 +1330,8 @@ function buildPipe() {
     return g;
   };
   node('src', '#fff', '#1C1C1C', '<g fill="#fff" stroke="#1C1C1C" stroke-width="4" stroke-linejoin="round"><rect x="16" y="2" width="40" height="30" rx="5"/><rect x="10" y="14" width="40" height="30" rx="5"/><rect x="4" y="26" width="40" height="30" rx="5"/></g><path d="M12 38 h24 M12 46 h16" stroke="#9C9C97" stroke-width="4" stroke-linecap="round"/>', L('1,000s of stories', FR_UI.stories[0]), L('every day', FR_UI.stories[1]));
-  const aiNode = node('ai', '#000091', '#000091', `<g transform="translate(-2 -2) scale(0.9)">${nonoMarkup('noted', 1)}</g>`, L('Nono AI', FR_UI.nonoAi[0]), L('drafts every link', FR_UI.nonoAi[1]));
-  node('ppl', '#fff', '#D7261E', '<g fill="#D7261E"><circle cx="20" cy="16" r="9"/><path d="M4 50c0-12 7-18 16-18s16 6 16 18z"/><circle cx="44" cy="20" r="7"/><path d="M34 50c0-10 4-15 10-15s12 5 12 15z" opacity=".7"/></g>', L('Citizens', FR_UI.citizens[0]), L('90 s each · Nono guards the vote', FR_UI.citizens[1]));
+  const aiNode = node('ai', '#000091', '#000091', `<g transform="translate(-2 -2) scale(0.9)">${nonoMarkup('noted', 1)}</g>`, L('Narro AI', FR_UI.nonoAi[0]), L('drafts every link', FR_UI.nonoAi[1]));
+  node('ppl', '#fff', '#D7261E', '<g fill="#D7261E"><circle cx="20" cy="16" r="9"/><path d="M4 50c0-12 7-18 16-18s16 6 16 18z"/><circle cx="44" cy="20" r="7"/><path d="M34 50c0-10 4-15 10-15s12 5 12 15z" opacity=".7"/></g>', L('Citizens', FR_UI.citizens[0]), L('90 s each · Narro guards the vote', FR_UI.citizens[1]));
   const mapNode = node('map', '#0E7C55', '#0E7C55', '<path d="M8 32 l14 14 l30 -32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>', L('The observatory', FR_UI.observatory[0]), L('for everyone', FR_UI.observatory[1]));
   mapNode.querySelectorAll('text').forEach((t, i) => t.setAttribute('y', i ? 222 : 190)); // below the lower lane, clear of the line
   aiNode.querySelector('circle').setAttribute('id', 'aiCore');
