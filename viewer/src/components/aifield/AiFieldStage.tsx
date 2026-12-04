@@ -2357,7 +2357,7 @@ export function AiFieldStage({
         className={`af-svg ${mode === 'triage' ? 'triage-mode' : 'ecosystem-mode'} ${litSignals ? 'focused' : ''}`}
         tabIndex={0}
         role="application"
-        aria-label={`Nono’s links in ${mode === 'ecosystem' ? 'Open Field' : 'Triage Lanes'} mode showing ${visibleIds.size} of ${atlas.signals.length} links across ${atlas.cases.length} stories. Click any animated bridge or use arrow keys to inspect.`}
+        aria-label={`Narro’s links in ${mode === 'ecosystem' ? 'Open Field' : 'Triage Lanes'} mode showing ${visibleIds.size} of ${atlas.signals.length} links across ${atlas.cases.length} stories. Click any animated bridge or use arrow keys to inspect.`}
         onKeyDown={handleStageKeyDown}
         onClick={(e) => {
           if (justDraggedRef.current) return;
@@ -2978,7 +2978,7 @@ export function AiFieldStage({
                 <div className="af-pi-head">
                   <i className={`af-pi-dot tone-${sem.tone}`} aria-hidden="true" />
                   <span className="af-pi-author">{short(mc.author, 18)}</span>
-                  <span className="af-pi-pct" title={tx('How sure Nono is that this post is linked to the story')}>
+                  <span className="af-pi-pct" title={tx('How sure Narro is that this post is linked to the story')}>
                     {Math.round(mc.signal.confidence * 100)}%
                   </span>
                 </div>

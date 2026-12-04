@@ -201,12 +201,12 @@ export const VERIFICATION_STATE_META: Record<
   uncertain: {
     label: 'Weak match',
     shortLabel: 'WEAK MATCH',
-    tip: 'Nono is less than 45% sure, so it is not sent to people to check.',
+    tip: 'Narro is less than 45% sure, so it is not sent to people to check.',
   },
   unverified_ai: {
     label: 'Needs a person',
     shortLabel: 'NEEDS A PERSON',
-    tip: 'Nono is fairly sure, but no person has checked it yet.',
+    tip: 'Narro is fairly sure, but no person has checked it yet.',
   },
   consensus: {
     label: '✓ Confirmed',
@@ -216,7 +216,7 @@ export const VERIFICATION_STATE_META: Record<
   contested: {
     label: '✕ Disputed',
     shortLabel: '✕ DISPUTED',
-    tip: 'Volunteers or Nono’s two readings disagree, so it is not confirmed.',
+    tip: 'Volunteers or Narro’s two readings disagree, so it is not confirmed.',
   },
 };
 
@@ -267,7 +267,7 @@ export function formatConsensusBreakdown(
     return {
       quorumPct: 0,
       weightPct: 0,
-      headline: 'Nono’s two readings disagree',
+      headline: 'Narro’s two readings disagree',
       detail: 'No person has checked it yet.',
     };
   }
@@ -283,7 +283,7 @@ export function formatConsensusBreakdown(
     quorumPct: 0,
     weightPct: 0,
     headline: 'Not checked by people yet',
-    detail: 'Nono suggested this link. Three volunteer groups need to check it.',
+    detail: 'Narro suggested this link. Three volunteer groups need to check it.',
   };
 }
 

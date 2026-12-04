@@ -381,6 +381,13 @@
   outline: 2px solid var(--aic-ink);
   outline-offset: 2px;
 }
+/* Yes is focused when the panel opens: its ring shows only to someone moving with the keyboard */
+.lv .lv-yn-btn:focus-visible {
+  outline: none;
+}
+html[data-kbd] .lv .lv-yn-btn:focus-visible {
+  outline: 2px solid var(--aic-ink);
+}
 
 /* the "Add a source" box, right under the thank-you once the reader has answered */
 .lv-src {

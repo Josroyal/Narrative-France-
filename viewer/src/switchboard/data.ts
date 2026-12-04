@@ -807,7 +807,7 @@ export function buildShareReceipt(
 ): string {
   const emojis = results.map((r) => ACTION_META[r.action].emoji).join(' ');
   return [
-    tr('NONO SWITCHBOARD · Case #{c} ({city})', { c: shift.caseNum, city }),
+    tr('NARRO SWITCHBOARD · Case #{c} ({city})', { c: shift.caseNum, city }),
     tr('Rank {r} · {s}% Clarity · ahead of {p}% of simulated players', { r: rank, s: score, p: 100 - topPct }),
     emojis,
     tr('Max Combo: x{m} · {a}', { m: maxCombo, a: tr(archetype.fullLabel) }),

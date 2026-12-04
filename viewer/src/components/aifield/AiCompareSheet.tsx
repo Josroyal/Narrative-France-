@@ -37,7 +37,7 @@ const KIND: Record<AiStamp, { tag: string; tone: 'cut' | 'note' | 'ink' | 'muted
   CALLS_IT_OUT: { tag: 'Calls out', tone: 'note', sentence: (a, b) => `${b} pushes back on what ${a} says.` },
   SAME_STORY: { tag: 'Same story', tone: 'ink', sentence: (a, b) => `${b} tells the same story as ${a}.` },
   UNLABELED: { tag: 'Same topic', tone: 'muted', sentence: (a, b) => `${b} talks about the same topic as ${a}.` },
-  UNRELATED: { tag: 'Probably not linked', tone: 'muted', sentence: () => 'Nono thinks these two are probably not linked.' },
+  UNRELATED: { tag: 'Probably not linked', tone: 'muted', sentence: () => 'Narro thinks these two are probably not linked.' },
 };
 
 const PLATFORM_NAME: Record<AiPlatform, string> = { web: 'Article', x: 'Post on X', telegram: 'Telegram post' };
@@ -178,7 +178,7 @@ export function AiCompareSheet({
       </header>
 
       <div key={signal.id} className="cs-body">
-        <h2 id="cs-title">{status === 'split' ? `${b} is linked to ${a}, but Nono read the link two ways.` : kind.sentence(a, b)}</h2>
+        <h2 id="cs-title">{status === 'split' ? `${b} is linked to ${a}, but Narro read the link two ways.` : kind.sentence(a, b)}</h2>
         {detail && <p className="cs-detail">{detail}</p>}
         {settled && <VolunteerCheck signal={signal} status={status} />}
 
@@ -206,7 +206,7 @@ export function AiCompareSheet({
         {signal.twistedSpans.length > 0 && <p className="cs-hl-key"><mark>{tx('Highlighted')}</mark> {tx('words the post changed or added.')}</p>}
 
         <div className="cs-sure">
-          <span className="cs-sure-label">{tx('How sure is Nono?')}</span>
+          <span className="cs-sure-label">{tx('How sure is Narro?')}</span>
           <span className="cs-bar" aria-hidden="true">
             <i style={{ width: `${pct}%` }} />
           </span>
@@ -219,10 +219,10 @@ export function AiCompareSheet({
         {!settled && <VolunteerCheck signal={signal} status={status} />}
         {why && (
           <div className="cs-why-box">
-            <p>{tx('Nono compares what the two texts say, not just their words. The percentage is how sure it is that they are about the same claim.')}</p>
+            <p>{tx('Narro compares what the two texts say, not just their words. The percentage is how sure it is that they are about the same claim.')}</p>
             <p>{tx('Under 45%: too weak, it is not shown to people. 45–80%: likely, a person should check. Above 80%: strong.')}</p>
-            <p>{tx('Nono never says what is true or false. People check each link, and a link is only confirmed when enough separate groups of volunteers, invited through different chains, agree.')}</p>
-            {signal.disputed && <p>{tx('Here Nono’s two readings of the link did not agree, so it needs a person even more.')}</p>}
+            <p>{tx('Narro never says what is true or false. People check each link, and a link is only confirmed when enough separate groups of volunteers, invited through different chains, agree.')}</p>
+            {signal.disputed && <p>{tx('Here Narro’s two readings of the link did not agree, so it needs a person even more.')}</p>}
           </div>
         )}
       </div>
@@ -242,7 +242,7 @@ export function AiCompareSheet({
           {tx('Check it in Switchboard')}
         </button>
         <button type="button" className="cs-btn primary" onClick={onOpenAiCase}>
-          {tx('Open what Nono found ›')}
+          {tx('Open what Narro found ›')}
         </button>
       </footer>
     </aside>

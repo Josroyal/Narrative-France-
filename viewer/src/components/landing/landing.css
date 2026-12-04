@@ -13,7 +13,7 @@
 
 /* the line every section is a stop on */
 .ld-line { position: absolute; left: 42px; top: 0; bottom: 0; width: 5px; border-radius: 3px; background: var(--ink); }
-.ld-stn { position: absolute; left: -96px; top: 74px; transform: translateY(-50%); display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 4px; background: var(--ink); color: #fff; font: 600 14px 'Barlow Condensed', sans-serif; letter-spacing: .04em; white-space: nowrap; z-index: 2; }
+.ld-stn { position: absolute; left: -96px; top: 30px; transform: translateY(-50%); display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 4px; background: var(--ink); color: #fff; font: 600 14px 'Barlow Condensed', sans-serif; letter-spacing: .04em; white-space: nowrap; z-index: 2; }
 .ld-stn::before { content: ''; position: absolute; left: -8px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
 
 /* the guide: one Vigie above the page that walks the reader from stop to stop (moved by GSAP) */
@@ -61,7 +61,7 @@
 .ld-step h4 { margin: 0; font: 700 clamp(30px, 3.4vw, 42px)/1.02 'Barlow Condensed', sans-serif; }
 .ld-step p { margin: 0; font-size: 18px; line-height: 1.5; color: #333; max-width: 34em; }
 
-.ld-art { position: sticky; top: 24px; align-self: start; width: 100%; max-width: 520px; height: 640px; margin: 0 auto; overflow: hidden; }
+.ld-art { position: sticky; top: 24px; align-self: start; width: 100%; max-width: 520px; height: 560px; margin: 0 auto; overflow: hidden; }
 .ld-cards { position: absolute; left: 50%; top: 14px; width: 460px; height: 540px; transform: translateX(-50%); }
 .ld-lines { position: absolute; inset: 0; width: 460px; height: 560px; overflow: visible; }
 .ld-draw { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 700ms cubic-bezier(0.77, 0, 0.175, 1); }
@@ -71,18 +71,28 @@
 .ld-card p { margin: 6px 0 0; }
 .ld-card.tg { left: 0; top: 0; width: 270px; padding: 10px 12px; opacity: 1; transform: none; }
 .ld-card.tg .ld-msg { background: var(--rail); border-radius: 10px 10px 10px 2px; padding: 7px 9px; }
-.ld-card.x { left: 196px; top: 176px; width: 264px; }
+.ld-card.tg.news { width: 300px; padding: 0; }
+/* on the story cards, translation tags hang on the bottom edge, clear of the masthead and the screenshot */
+.ld-card .tr.tag .tr-badge { top: auto; bottom: -12px; }
+.ld-news-mast { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 7px 12px 6px; border-bottom: 1.5px solid var(--ink); }
+.ld-news-mast span { font: 800 15px/1 Georgia, 'Times New Roman', serif; letter-spacing: .01em; }
+.ld-news-mast small { font: 600 13px 'Barlow Condensed', sans-serif; color: var(--mute); }
+.ld-news-body { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 12px 11px; }
+.ld-news-body img { display: block; width: 84px; height: 64px; object-fit: cover; border-radius: 3px; }
+.ld-news-body h5 { margin: 0; font: 700 16px/1.22 Georgia, 'Times New Roman', serif; }
+.ld-card.x { left: 196px; top: 150px; width: 264px; }
 .ld-card.x .ld-cb { padding: 9px 12px 11px; }
 .ld-thumb { height: 72px; overflow: hidden; background: var(--rail); border-radius: 7px 7px 0 0; }
 .ld-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ld-thumb.shot { height: auto; aspect-ratio: 2 / 1; border-bottom: 1px solid var(--rule); }
 .ld-alias-note { display: block; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--mute); line-height: 1.3; }
-.ld-card.note { left: 30px; top: 478px; width: 250px; border-color: var(--note); }
+.ld-card.note { left: 30px; top: 406px; width: 250px; border-color: var(--note); }
 .ld-nh { border-radius: 6px 6px 0 0; background: var(--note-text); color: #fff; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .03em; padding: 6px 11px; }
 .ld-card.note p { padding: 0 11px 10px; }
 .ld-who { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; }
 .ld-who small { font: 600 13px 'Barlow Condensed', sans-serif; color: var(--mute); margin-left: auto; }
 .ld-added { font-weight: 700; text-decoration: underline 3px var(--cut); text-underline-offset: 3px; }
-.ld-cutsign { position: absolute; left: 120px; translate: -50% 0; top: 182px; padding: 5px 10px; border-radius: 4px; background: var(--cut); color: #fff; font: 700 15px 'Barlow Condensed', sans-serif; letter-spacing: .02em; opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
+.ld-cutsign { position: absolute; left: 120px; translate: -50% 0; top: 166px; padding: 5px 10px; border-radius: 4px; background: var(--cut); color: #fff; font: 700 15px 'Barlow Condensed', sans-serif; letter-spacing: .02em; opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
 .ld-art.s1 .ld-draw.cut, .ld-art.s2 .ld-draw.cut { stroke-dashoffset: 0; opacity: 1; }
 .ld-art.s1 .ld-cutsign, .ld-art.s2 .ld-cutsign { opacity: 1; transform: none; transition-delay: 350ms; }
 .ld-art.s1 .ld-card.x, .ld-art.s2 .ld-card.x { opacity: 1; transform: none; transition-delay: 550ms; }
@@ -134,7 +144,6 @@
 .ld-stations::before { content: ''; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 6px; border-radius: 3px; background: var(--ink); }
 .ld-station { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 22px; align-items: start; position: relative; }
 .ld-stop { width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); z-index: 1; }
-.ld-station:last-child .ld-stop { background: var(--ink); }
 .ld-station-body { min-width: 0; }
 .ld-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; }
 .ld-row > :first-child { flex: 0 1 auto; min-width: 0; }
@@ -148,7 +157,7 @@
 
 
 /* go: a station board beside the real map */
-.ld-go { position: relative; display: grid; grid-template-columns: minmax(320px, 0.8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; padding: 72px 0 96px; border-top: 1px solid var(--rule); }
+.ld-go { position: relative; display: grid; grid-template-columns: minmax(0, 760px); padding: 72px 0 96px; border-top: 1px solid var(--rule); }
 .ld-board { display: grid; justify-items: start; gap: 16px; padding: 28px; background: var(--ink); color: #fff; border-radius: 12px; }
 .ld-board-spot { display: block; width: 70px; height: 63px; }
 .ld-board h2 { margin: 0; font: 700 clamp(38px, 4.4vw, 58px)/1 'Barlow Condensed', sans-serif; }
@@ -156,14 +165,12 @@
 .ld-counts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .ld-counts dd { margin: 0; font: 700 40px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
 .ld-counts dt { font-size: 13.5px; color: #CFCFCA; margin-top: 4px; }
-.ld-board p { margin: 0; font-size: 17px; line-height: 1.45; color: #E6E6E1; max-width: 30em; }
+.ld-board p { margin: 0; font-size: 17px; line-height: 1.45; color: #E6E6E1; }
 .ld-board-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .ld-board .ld-btn { border-color: #fff; }
 .ld-board .ld-btn.primary { background: #fff; color: var(--ink); }
 .ld-board .ld-btn:not(.primary) { background: transparent; color: #fff; }
 @media (hover: hover) { .ld-board .ld-btn.primary:hover { background: #E6E6E1; } .ld-board .ld-btn:not(.primary):hover { background: #2c2c2c; } }
-.ld-go-map { height: min(640px, 72vh); border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; overflow: hidden; }
-.ld-go-map .mm { width: 100%; height: 100%; }
 
 /* ── the Switchboard desk: the game's own 8-bit identity, contained ── */
 .sd { margin-top: 18px; padding: 18px; background: #F6F4EF; border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); max-width: 720px; }
@@ -187,8 +194,43 @@
 @media (hover: hover) { .sd-btn:hover { background: #FFF8E1; } }
 .sd-foot { margin: 12px 0 0 !important; font-size: 14px !important; color: var(--mute) !important; }
 
-/* the Vigie engine: two cards, three rules each (EngineDiagram.tsx) */
-.eg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: stretch; margin-top: 28px; }
+/* the link vote: the same poll as on a story's links, on one pair from the Jensen story */
+.ld-vote {
+  --aic-ground: #FFFFFF; --aic-rail: #F4F4F2; --aic-band: #F6F6F3; --aic-ink: #1C1C1C; --aic-mute: #5E5E5E; --aic-rule: #DEDED9; --aic-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  min-width: 0; display: grid; gap: 14px; margin-top: 18px;
+}
+.ld-row > .ld-vote { flex: 0 1 720px; }
+.ld-vote p { max-width: none; }
+.ld-pair { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; }
+.ld-post { position: relative; margin: 0; display: grid; grid-template-rows: auto 1fr; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; box-shadow: 0 14px 30px -20px rgba(0,0,0,.35); }
+.ld-post img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-bottom: 1px solid var(--rule); }
+.ld-post figcaption { display: grid; gap: 3px; padding: 9px 12px 11px; font-size: 15px; line-height: 1.35; font-weight: 600; }
+.ld-post figcaption small { font: 600 13px 'Barlow Condensed', sans-serif; color: var(--mute); letter-spacing: .02em; }
+.ld-post-n { position: absolute; right: 8px; top: 8px; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: #fff; font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: .04em; }
+.ld-pair-arrow { align-self: center; justify-self: center; width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid var(--ink); }
+/* Narro rides beside the vote while the reader scrolls through it */
+.ld-vote ~ .ld-spot-zone { align-self: stretch; align-items: flex-start; }
+.ld-vote ~ .ld-spot-zone .ld-spot { position: sticky; top: 45%; margin-top: 150px; }
+/* on scroll, No presses itself, then the questions come in one after another */
+.ld-vote .lv-yn-btn[aria-pressed='true'] { animation: ldPress 420ms var(--ease); }
+@keyframes ldPress { 0% { transform: scale(1); } 35% { transform: scale(0.9); } 100% { transform: scale(1); } }
+.ld-vote .lv-why { animation-delay: 220ms; }
+.ld-vote .lv-why-q, .ld-vote .lv-opt, .ld-vote .lv-comment, .ld-vote .lv-why-foot { animation: ldRise 420ms var(--ease) both; }
+.ld-vote .lv-why-q { animation-delay: 300ms; }
+.ld-vote .lv-opt:nth-child(1) { animation-delay: 400ms; }
+.ld-vote .lv-opt:nth-child(2) { animation-delay: 470ms; }
+.ld-vote .lv-opt:nth-child(3) { animation-delay: 540ms; }
+.ld-vote .lv-opt:nth-child(4) { animation-delay: 610ms; }
+.ld-vote .lv-comment { animation-delay: 700ms; }
+.ld-vote .lv-why-foot { animation-delay: 760ms; }
+@keyframes ldRise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ld-vote .lv-yn-btn[aria-pressed='true'], .ld-vote .lv-why-q, .ld-vote .lv-opt, .ld-vote .lv-comment, .ld-vote .lv-why-foot { animation: none; }
+}
+.ld-vote .aic-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Narro extension: one card, three rules (EngineDiagram.tsx) */
+.eg { display: grid; grid-template-columns: minmax(0, 560px); margin-top: 28px; }
 .eg-card { display: grid; align-content: start; gap: 12px; padding: 16px 18px 4px; border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; }
 .eg-card header { display: grid; gap: 4px; }
 .eg-card h4 { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 24px/1.05 'Barlow Condensed', sans-serif; }
@@ -220,27 +262,11 @@
 .eg-vigie .vg { transition: opacity 150ms ease; }
 .ld-root[data-landed="engine"] .eg-vigie > .vg { opacity: 0; }
 
-/* the guard: an app window where a fake crowd counts once and real people confirm the link */
-.gd { display: block; width: 100%; height: auto; overflow: visible; }
-.gd-post { fill: #fff; stroke: var(--ink); stroke-width: 1.8; }
-.gd-soft { fill: none; stroke: #CFCFCA; stroke-width: 4; stroke-linecap: round; }
-.gd-link { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
-.gd-ok circle { fill: #000091; stroke: #fff; stroke-width: 3; }
-.gd-ok path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.gd-ok-t { font: 700 16px 'Barlow Condensed', sans-serif; fill: #000091; }
-.gd-gate { fill: none; stroke: #000091; stroke-width: 5; stroke-linecap: round; }
-.gd-fake { fill: #fff; stroke: var(--ink); stroke-width: 1.8; opacity: 0; }
-.gd-one { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
-.gd-one-t { font: 700 14px 'Barlow Condensed', sans-serif; fill: var(--ink); }
-.gd-person { fill: var(--ink); }
-.gd-foot { margin: 0 0 12px; font-size: 14.5px; color: var(--mute); }
-
 /* the hand-off: a circle grows from the button into the map */
 .ld-curtain { position: fixed; inset: 0; z-index: 100; background: #1C1C1C; display: grid; place-items: center; pointer-events: none; }
 .ld-curtain span { color: #fff; font: 700 28px 'Barlow Condensed', sans-serif; letter-spacing: .02em; }
 
 @media (max-width: 1200px) {
-  .eg { grid-template-columns: minmax(0, 1fr); }
   .ld-story { gap: 24px; }
   .ld-cards { zoom: 0.92; }
 }
@@ -251,7 +277,6 @@
 }
 @media (max-width: 900px) {
   .ld-go { grid-template-columns: minmax(0, 1fr); }
-  .ld-go-map { height: 380px; }
   .ld-counts dd { font-size: 32px; }
   .ld-hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 24px; padding-bottom: 96px; }
   .ld-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -262,6 +287,8 @@
   .ld-step { min-height: 56vh; }
 }
 @media (max-width: 700px) {
+  .ld-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ld-pair-arrow { transform: rotate(90deg); }
   .sd-slips { grid-template-columns: minmax(0, 1fr); }
   .sd-arrow { justify-self: center; transform: rotate(90deg); }
   .sd-stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); }

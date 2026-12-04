@@ -12,7 +12,6 @@ import './extension.css';
    Real: story 006's posts, words, times and links. Invented: the extension, the Instagram post, the reminder. */
 
 interface Props {
-  onPlay: () => void;
   onExplore: () => void;
 }
 
@@ -33,15 +32,15 @@ const STEPS: Step[] = [
     mood: 'curious',
     label: 'On X',
     title: 'A post you have seen before',
-    body: () => 'You are scrolling X. This post is going viral. Nono, in your toolbar, recognises it and lights up.',
+    body: () => 'You are scrolling X. This post is going viral. Narro, in your toolbar, recognises it and lights up.',
   },
   {
     scene: 'feed',
     panel: 'known',
     mood: 'following',
     label: 'One click',
-    title: 'Nono already followed this story',
-    body: (d) => tr('Click Nono and it flies in with what it knows: the story came from {a}, travelled for {b}, and a Community Note arrived {c} after the post on X.', { a: d.route[0], b: d.journey, c: d.noteAfter }),
+    title: 'Narro already followed this story',
+    body: (d) => tr('Click Narro and it flies in with what it knows: the story came from {a}, travelled for {b}, and a Community Note arrived {c} after the post on X.', { a: d.route[0], b: d.journey, c: d.noteAfter }),
   },
   {
     scene: 'feed',
@@ -49,15 +48,15 @@ const STEPS: Step[] = [
     mood: 'twisted',
     label: 'On the post',
     title: 'The words that changed, marked in place',
-    body: (d) => tr('Nono underlines, right on the post, the phrases that are not in the {a} source it repeats. It never says true or false; it shows what changed.', { a: d.post.sourceAuthor }),
+    body: (d) => tr('Narro underlines, right on the post, the phrases that are not in the {a} source it repeats. It never says true or false; it shows what changed.', { a: d.post.sourceAuthor }),
   },
   {
     scene: 'insta',
     panel: 'send',
     mood: 'curious',
     label: 'On Instagram',
-    title: 'Something Nono has not seen yet',
-    body: () => 'Send it to Nono. It looks for where the claim came from. When it is unsure, the link goes to people to check, never straight to a verdict.',
+    title: 'Something Narro has not seen yet',
+    body: () => 'Send it to Narro. It looks for where the claim came from. When it is unsure, the link goes to people to check, never straight to a verdict.',
   },
   {
     scene: 'article',
@@ -65,7 +64,7 @@ const STEPS: Step[] = [
     mood: 'following',
     label: 'On a news site',
     title: 'Who repeated this article, and who twisted it',
-    body: (d) => tr('On {a}, Nono works backwards: {b} posts repeat this article, and {c} of them changed its wording.', { a: d.article.domain, b: d.article.repeats, c: d.article.changed }),
+    body: (d) => tr('On {a}, Narro works backwards: {b} posts repeat this article, and {c} of them changed its wording.', { a: d.article.domain, b: d.article.repeats, c: d.article.changed }),
   },
   {
     scene: 'tab',
@@ -80,7 +79,7 @@ const STEPS: Step[] = [
     panel: 'promise',
     mood: 'noted',
     label: 'Your browsing',
-    title: 'Nono only looks when you ask',
+    title: 'Narro only looks when you ask',
     body: () => 'It reads a page only when you click it, never asks your politics, and what you read stays in your browser.',
   },
 ];
@@ -88,7 +87,7 @@ const STEPS: Step[] = [
 const IDEAS: { name: string; line: string; who: string }[] = [
   { name: 'Note watch', line: 'Tells you when a post you saw gets a Community Note, days later.', who: 'Everyone' },
   { name: 'Source trail', line: 'Select any quote on a page, right-click, and see where it first appeared.', who: 'Journalists' },
-  { name: 'Screenshot check', line: 'Drop a screenshot of a post; Nono reads it and says if it knows the story.', who: 'Everyone' },
+  { name: 'Screenshot check', line: 'Drop a screenshot of a post; Narro reads it and says if it knows the story.', who: 'Everyone' },
   { name: 'Language bridge', line: 'Shows the original Russian or English source next to the French post, translated.', who: 'Fact-checkers' },
   { name: 'Share the route', line: 'Send a friend the story’s route card instead of an argument.', who: 'Young people' },
   { name: 'Local watch', line: 'Follow rumours about your own city: transit, water, schools.', who: 'Town halls, local newsrooms' },
@@ -114,7 +113,7 @@ function marked(text: string, spans: string[], on: boolean) {
   );
 }
 
-export function ExtensionView({ onPlay, onExplore }: Props) {
+export function ExtensionView({ onExplore }: Props) {
   const tx = useT();
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -207,7 +206,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
     <div className="xv-root" ref={rootRef}>
       {/* hero: the idea in one sentence, Vigie sitting on a toolbar */}
       <section className="xv-hero">
-        <h1>{tx('Nono, wherever you read.')}</h1>
+        <h1>{tx('Narro, wherever you read.')}</h1>
         <p>
           {tx('The same guide, as a browser extension for X, Instagram and news sites. It recognises stories it has already followed, marks the words that changed, and takes what it hasn’t seen to people. Scroll through one day with it.')}
         </p>
@@ -252,7 +251,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
               </aside>
 
               {/* the browser window */}
-              <div className="xv-window" role="img" aria-label={`Browser showing ${url}${panelOpen ? ', with the Nono panel open' : ''}`}>
+              <div className="xv-window" role="img" aria-label={`Browser showing ${url}${panelOpen ? ', with the Narro panel open' : ''}`}>
                 <div className="xv-chrome">
                   <span className="xv-dots"><i /><i /><i /></span>
                   <span className="xv-url">{url}</span>
@@ -334,7 +333,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                         <Vigie mood={s.mood} size={44} />
                       </span>
                       <div>
-                        <b>{tx('Nono')}</b>
+                        <b>{tx('Narro')}</b>
                         <span>
                           {s.panel === 'known' || s.panel === 'words'
                             ? tx('Story {n} · already on the map', { n: data.caseNum })
@@ -344,7 +343,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                                 ? 'Source mode'
                                 : s.panel === 'shift'
                                   ? 'Daily shift'
-                                  : 'How Nono behaves')}
+                                  : 'How Narro behaves')}
                         </span>
                       </div>
                     </div>
@@ -363,7 +362,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                         <div className="xv-figs">
                           <div><b>{data.journey}</b><span>{tx('on the move')}</span></div>
                           <div><b>{data.noteAfter}</b><span>{tx('from post to Note')}</span></div>
-                          <div><b>{data.stories}</b><span>{tx('stories Nono follows')}</span></div>
+                          <div><b>{data.stories}</b><span>{tx('stories Narro follows')}</span></div>
                         </div>
                         <span className="xv-cta">{tx('Follow the story on the map ›')}</span>
                       </div>
@@ -377,13 +376,13 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                             <li key={sp}><mark className="xv-mark on">{sp}</mark></li>
                           ))}
                         </ul>
-                        <p className="xv-note">{tx('Nono never says true or false. It shows what changed on the way.')}</p>
+                        <p className="xv-note">{tx('Narro never says true or false. It shows what changed on the way.')}</p>
                       </div>
                     )}
 
                     {s.panel === 'send' && (
                       <div className="xv-pane" key="send">
-                        <span className={`xv-send ${sendPhase > 0 ? 'sent' : ''}`}>{sendPhase > 0 ? tx('Sent to Nono ✓') : tx('Send it to Nono')}</span>
+                        <span className={`xv-send ${sendPhase > 0 ? 'sent' : ''}`}>{sendPhase > 0 ? tx('Sent to Narro ✓') : tx('Send it to Narro')}</span>
                         <ol className="xv-progress">
                           <li className={sendPhase >= 1 ? 'on' : ''}>{tx('Reading the post')}</li>
                           <li className={sendPhase >= 2 ? 'on' : ''}>{tx('Possible source: a transit notice')} <em>{tx('(example)')}</em></li>
@@ -430,16 +429,13 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
                         <p className="xv-note">
                           {stamp ? tx('Stamped “{s}”. That is one vote; a link counts once enough separate groups agree.', { s: tx(stamp) }) : tx('Is the post the same story as the article?')}
                         </p>
-                        <button type="button" className="xv-cta link" onClick={onPlay} tabIndex={panelOpen ? 0 : -1}>
-                          {tx('Play today’s full shift ›')}
-                        </button>
                       </div>
                     )}
 
                     {s.panel === 'promise' && (
                       <div className="xv-pane" key="promise">
                         <ul className="xv-promise">
-                          <li><b>{tx('Only on click.')}</b> {tx('Nono reads a page when you ask, never in the background.')}</li>
+                          <li><b>{tx('Only on click.')}</b> {tx('Narro reads a page when you ask, never in the background.')}</li>
                           <li><b>{tx('Nothing leaves your browser')}</b> {tx('except what you choose to send.')}</li>
                           <li><b>{tx('No politics, no verdicts.')}</b> {tx('It shows where a story came from and what changed.')}</li>
                           <li><b>{tx('Small accounts stay aliases,')}</b> {tx('as on the site.')}</li>
@@ -456,7 +452,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
 
       {/* ideas, as stations on one line */}
       <section className="xv-ideas">
-        <h2>{tx('What else Nono could do in your browser')}</h2>
+        <h2>{tx('What else Narro could do in your browser')}</h2>
         <p className="xv-ideas-sub">{tx('Ideas to grow the extension, and to bring people back to the map.')}</p>
         <ol className="xv-line">
           {IDEAS.map((idea) => (
@@ -476,8 +472,7 @@ export function ExtensionView({ onPlay, onExplore }: Props) {
         <Vigie mood="inviting" size={96} />
         <h2>{tx('The extension is next. The map is here today.')}</h2>
         <div className="xv-end-ctas">
-          <button type="button" className="xv-btn primary" onClick={onExplore}>{tx('Open the map')}</button>
-          <button type="button" className="xv-btn" onClick={onPlay}>{tx('Play today’s shift')}</button>
+          <button type="button" className="xv-btn primary" onClick={onExplore}>{tx('Open the Observatory')}</button>
         </div>
         <p className="xv-foot">
           {tx('Real: story')} {data?.caseNum ?? '006'}’s posts, phrases, times and links, read from the case files. Invented: the

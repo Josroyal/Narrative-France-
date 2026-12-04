@@ -137,7 +137,7 @@ const KIND_LABEL: Partial<Record<string, string>> = { TWISTED_IT: 'Exaggeration'
  *  never as one of the two readings */
 const linkKind = (br: { id: string; relation: string; disputed: boolean }) =>
   isVerifiedLink(br.id) ? 'VERIFIED' : br.disputed ? 'UNSURE' : br.relation;
-/** a link's colour: for a link readers verified, the reading they gave; otherwise Nono's */
+/** a link's colour: for a link readers verified, the reading they gave; otherwise Narro's */
 const linkColor = (br: { id: string; relation: string; disputed: boolean }) => {
   const v = verifiedLinkById(br.id);
   return v ? VOTE_CATEGORY[v.reading].color : KIND_COLOR[linkKind(br)] ?? '#9C9C97';
@@ -201,7 +201,7 @@ function resolveBridgeView(bridge: AiRouteBridge): EffectiveBridgeView {
       badgeText: sybil ? 'BLOCKED (SIMULATED)' : 'TWO READINGS',
       sublineText: sybil
         ? `Blocked (simulated): ${bridge.vigieRawVotes || 200} votes through one invite chain count once`
-        : 'Nono read this two ways · people need to decide',
+        : 'Narro read this two ways · people need to decide',
       // volunteer groups only exist in the simulation: a split link has none
       clustersReached: sybil ? 1 : 0,
       rawVotes: bridge.vigieRawVotes,
@@ -232,7 +232,7 @@ function resolveBridgeView(bridge: AiRouteBridge): EffectiveBridgeView {
         ? 'Strong match · not checked by people yet'
         : bridge.confidence < 0.55 && bridge.relation === 'UNLABELED'
           ? 'Weak topic overlap · not checked by people yet'
-          : 'Link Nono found · not checked by people yet',
+          : 'Link Narro found · not checked by people yet',
     clustersReached: 0,
     rawVotes: 0,
     effWeight: 0,
@@ -481,7 +481,7 @@ function TargetCard({
   );
 }
 
-/* Nono's readings in sentence case, for the link panel: the poll's names, as in the legend */
+/* Narro's readings in sentence case, for the link panel: the poll's names, as in the legend */
 const READING_LABEL: Record<AiStamp, string> = {
   TWISTED_IT: 'Exaggeration',
   CALLS_IT_OUT: 'Calls out',
@@ -625,7 +625,7 @@ function TransferSheet({
         )}
 
         {/* Vigie's confidence and its reading, in one short band */}
-        <section className={`aic-hero-compact ${!reduced ? 'is-live' : ''}`} aria-label={tx('What Nono read')}>
+        <section className={`aic-hero-compact ${!reduced ? 'is-live' : ''}`} aria-label={tx('What Narro read')}>
           <svg className="aic-gauge-svg" width="56" height="56" viewBox="0 0 76 76" aria-hidden="true">
             <circle cx="38" cy="38" r="31" fill="none" stroke="#ECECE8" strokeWidth="7" />
             <circle
@@ -647,7 +647,7 @@ function TransferSheet({
           </svg>
           <div className="aic-hc-text">
             <p className="aic-hc-line">
-              <b>{tx('How sure is Nono?')}</b> {stateChipLabel}
+              <b>{tx('How sure is Narro?')}</b> {stateChipLabel}
             </p>
             {bridge.framingShift && <p className="aic-hero-takeaway">{bridge.framingShift}</p>}
           </div>
@@ -831,7 +831,7 @@ function TransferSheet({
           <span>{prev ? `${prev.sourceAuthor} → ${prev.targetAuthor}` : 'First link'}</span>
         </button>
 
-        <div className="aic-rt-dots" role="navigation" aria-label={tx('Nono’s links in this story')}>
+        <div className="aic-rt-dots" role="navigation" aria-label={tx('Narro’s links in this story')}>
           {model.bridges.map((b) => {
             const st = b.state;
             const isCur = b.id === bridge.id;
@@ -896,7 +896,7 @@ function NoteBenchmarkSheet({
         </button>
       </div>
       <div className="aic-note-body">
-        <h2 id="aic-note-title">{tx('Community Note vs. Nono’s links')}</h2>
+        <h2 id="aic-note-title">{tx('Community Note vs. Narro’s links')}</h2>
         <p className="aic-sh-quote" lang={model.noteStop?.lang ?? 'fr'}>
           <Title text={model.noteText ?? ""} />
         </p>
@@ -945,14 +945,14 @@ function NoteBenchmarkSheet({
 
 /* ── Main Exported Component: AiCaseView ── */
 const AI_CASE_TOUR: TourStep[] = [
-  { target: '.aic-stage-shell', title: 'What Nono found for one story', body: 'Top line: the original sources. Bottom line: posts on X. Each line between them is a link Nono found.' },
+  { target: '.aic-stage-shell', title: 'What Narro found for one story', body: 'Top line: the original sources. Bottom line: posts on X. Each line between them is a link Narro found.' },
   { target: '.aic-legend', title: 'What the lines mean', body: 'Colour says what kind of link: red, the post changed the wording; green, it corrects the claim. Dashed: no person has checked it yet. Click any line to compare the two posts.' },
-  { target: '.rm-scrub', title: 'Watch it happen', body: 'The links build up when the story opens: the sources, then Nono’s search, then the posts. Drag the time bar, or ask Nono to replay it.' },
+  { target: '.rm-scrub', title: 'Watch it happen', body: 'The links build up when the story opens: the sources, then Narro’s search, then the posts. Drag the time bar, or ask Narro to replay it.' },
 ];
 
 const AI_CASE_SHEET_TOUR: TourStep[] = [
   { target: '.aic-sh-top', title: 'Which two posts', body: 'Where the link starts and ends, the kind of link, and the time between them.' },
-  { target: '.aic-studio-hero', title: 'What Nono thinks', body: 'Left: how sure it is. Middle: what Nono’s two readings said and which framing tricks they spotted. Right: whether volunteers have checked it yet.' },
+  { target: '.aic-studio-hero', title: 'What Narro thinks', body: 'Left: how sure it is. Middle: what Narro’s two readings said and which framing tricks they spotted. Right: whether volunteers have checked it yet.' },
   { target: '.aic-compare-grid', title: 'Read both posts', body: 'Highlighted words are what changed. Use “Read full text” for the whole post and the link under each card for the original.' },
 ];
 
@@ -1505,7 +1505,7 @@ export function AiCaseView({
     return (
       <div className="aic-root aic-empty">
         <Vigie mood="following" size={64} />
-        <p>{tx('Nono is loading this story…')}</p>
+        <p>{tx('Narro is loading this story…')}</p>
       </div>
     );
   }
@@ -1514,7 +1514,7 @@ export function AiCaseView({
     return (
       <div className="aic-root aic-empty">
         <Vigie mood="twisted" size={64} />
-        <p>{tx('Nono could not load this story.')}</p>
+        <p>{tx('Narro could not load this story.')}</p>
         <button type="button" className="aic-btn primary" onClick={onOpenField}>
           {tx('Return to AI Field')}
         </button>
@@ -1593,9 +1593,9 @@ export function AiCaseView({
             )}
           </div>
         </div>
-        <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenField} aria-label={tx('Have a look at all the Nono links')}>
+        <button type="button" className="rm-tb primary rm-open-map" onClick={onOpenField} aria-label={tx('Have a look at all the Narro links')}>
           <MapIcon size={20} strokeWidth={2} aria-hidden="true" />
-          <span className="rm-open-map-tip" aria-hidden="true">{tx('Have a look at all the Nono links')}</span>
+          <span className="rm-open-map-tip" aria-hidden="true">{tx('Have a look at all the Narro links')}</span>
         </button>
       </header>
 
@@ -1674,7 +1674,7 @@ export function AiCaseView({
                 {/* Middle AI Field Line Sign */}
                 <rect x={4} y={model.bridgeMidY - 12} width={88} height={24} rx={4} fill="#1C1C1C" />
                 <text x={48} y={model.bridgeMidY + 5} textAnchor="middle" className="aic-lane-sign">
-                  {tx('NONO’S LINKS')}
+                  {tx('NARRO’S LINKS')}
                 </text>
 
                 {/* Bottom Track Rail & Line Sign */}

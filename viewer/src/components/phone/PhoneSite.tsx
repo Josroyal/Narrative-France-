@@ -40,10 +40,10 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
   );
 }
 
-/* Nono reacts once its section is on screen */
+/* Narro reacts once its section is on screen */
 function NonoAt({ mood, size = 64 }: { mood: VigieMood; size?: number }) {
   return (
-    <span className="ph-nono" aria-hidden="true">
+    <span className="ph-narro" aria-hidden="true">
       <Vigie mood={mood} size={size} />
     </span>
   );
@@ -121,7 +121,7 @@ function Home({ t, onAbout }: { t: ReturnType<typeof useT>; onAbout: () => void 
       <section className="ph-hero">
         <div className="ph-hello">
           <Vigie mood="curious" size={92} />
-          <span className="ph-say">{t('Hi! I’m Nono.')}</span>
+          <span className="ph-say">{t('Hi! I’m Narro.')}</span>
         </div>
         <h1>
           {t('Rumours aren’t made up.')} <em>{t('They’re twisted.')}</em>
@@ -189,7 +189,7 @@ function Home({ t, onAbout }: { t: ReturnType<typeof useT>; onAbout: () => void 
           <span className="ph-stop note" aria-hidden="true" />
           <span className="ph-n note">3</span>
           <h3>{t('On Narro, you see the whole journey.')}</h3>
-          <p>{t('Nono links each post to where it came from. Citizens check each link. The verified route shows the real article where it started, and the moment the fake screenshot was added.')}</p>
+          <p>{t('Narro links each post to where it came from. Citizens check each link. The verified route shows the real article where it started, and the moment the fake screenshot was added.')}</p>
           <div className="ph-route">
             <span>
               <i className="k" />
@@ -218,7 +218,7 @@ function Home({ t, onAbout }: { t: ReturnType<typeof useT>; onAbout: () => void 
             <Vigie mood="noted" size={40} tone="light" />
           </div>
           <div>
-            <h3>{t('Nono, the AI')}</h3>
+            <h3>{t('Narro, the AI')}</h3>
             <p>{t('Reads the posts and the sources, and suggests the first links, with how sure it is.')}</p>
           </div>
         </Reveal>
@@ -251,7 +251,7 @@ function Home({ t, onAbout }: { t: ReturnType<typeof useT>; onAbout: () => void 
             </svg>
           </div>
           <div>
-            <h3>{t('Nono guard')}</h3>
+            <h3>{t('Narro guard')}</h3>
             <p>{t('A fake crowd counts as one voice. A link needs separate groups to agree.')}</p>
           </div>
         </Reveal>
@@ -265,9 +265,9 @@ function Home({ t, onAbout }: { t: ReturnType<typeof useT>; onAbout: () => void 
           </div>
           <div>
             <h3>
-              {t('Nono extension')} <span className="ph-chip">{t('NEXT')}</span>
+              {t('Narro extension')} <span className="ph-chip">{t('NEXT')}</span>
             </h3>
-            <p>{t('Right where you scroll: Nono tells you where a post started and what changed.')}</p>
+            <p>{t('Right where you scroll: Narro tells you where a post started and what changed.')}</p>
           </div>
         </Reveal>
       </section>
@@ -322,8 +322,8 @@ const QA: { q: string; a: string }[] = [
     a: 'Narrative Observatory France, Narro for short, maps how a story changes as it moves across platforms, and lets anyone check it in 90 seconds. We are not another fact-checker: we never say what is true or false. We show what changed.',
   },
   {
-    q: 'Does Nono decide what is true?',
-    a: 'No. Nono, our AI, reads the posts and the sources and suggests the links between them, with how sure it is. Anything it puts on the map is marked as not checked by people yet, and anyone can challenge it.',
+    q: 'Does Narro decide what is true?',
+    a: 'No. Narro, our AI, reads the posts and the sources and suggests the links between them, with how sure it is. Anything it puts on the map is marked as not checked by people yet, and anyone can challenge it.',
   },
   {
     q: 'Who checks the links?',
@@ -331,7 +331,7 @@ const QA: { q: string; a: string }[] = [
   },
   {
     q: 'How do you stop fake accounts from gaming the votes?',
-    a: 'With Nono guard. Accounts that team up to cheat count as one voice, and a link only reaches the map when separate groups of people agree. In this demo the voters are simulated.',
+    a: 'With Narro guard. Accounts that team up to cheat count as one voice, and a link only reaches the map when separate groups of people agree. In this demo the voters are simulated.',
   },
   {
     q: 'What makes the network durable?',
@@ -347,7 +347,7 @@ const QA: { q: string; a: string }[] = [
   },
   {
     q: 'What comes next?',
-    a: 'Nono as a browser extension, right where you scroll. Then more sources, like newspapers and official websites, and more kinds of content: video, audio, images.',
+    a: 'Narro as a browser extension, right where you scroll. Then more sources, like newspapers and official websites, and more kinds of content: video, audio, images.',
   },
 ];
 

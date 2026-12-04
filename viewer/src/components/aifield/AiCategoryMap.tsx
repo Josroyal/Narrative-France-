@@ -776,11 +776,11 @@ class MapEngine {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const REL_LINE: Record<string, string> = {
-  TWISTED_IT: 'Nono says the wording changed',
-  CALLS_IT_OUT: 'Nono says it calls the claim out',
-  SAME_STORY: 'Nono says it is the same story',
-  UNRELATED: 'Nono says it is not linked',
-  UNLABELED: 'Nono matched it by topic only',
+  TWISTED_IT: 'Narro says the wording changed',
+  CALLS_IT_OUT: 'Narro says it calls the claim out',
+  SAME_STORY: 'Narro says it is the same story',
+  UNRELATED: 'Narro says it is not linked',
+  UNLABELED: 'Narro matched it by topic only',
 };
 
 export function AiCategoryMap(props: AiCategoryMapProps) {
@@ -830,7 +830,7 @@ export function AiCategoryMap(props: AiCategoryMapProps) {
     subTitle: title,
     tipStory: (st, catOpen, open) =>
       `<b>${esc(title(st.title))}</b><br><span class="m">${esc(str.posts(model.cats.find((c) => c.id === st.cat)!.stories.find((x) => x.id === st.id)!.postCount))}${
-        open ? '' : catOpen ? ` · ${esc(tx('click to see the groups Nono found'))}` : ''
+        open ? '' : catOpen ? ` · ${esc(tx('click to see the groups Narro found'))}` : ''
       }</span>`,
     tipCat: (c) =>
       c.live
@@ -889,7 +889,7 @@ export function AiCategoryMap(props: AiCategoryMapProps) {
   const openStory = activeCaseId ? model.stories.get(activeCaseId) : undefined;
   return (
     <div className="acm-wrap">
-      <svg ref={svgRef} className="acm-svg" role="application" aria-label={tx('Nono’s map of stories by category')}>
+      <svg ref={svgRef} className="acm-svg" role="application" aria-label={tx('Narro’s map of stories by category')}>
         <defs>
           <clipPath id="acm-round" clipPathUnits="objectBoundingBox">
             <circle cx=".5" cy=".5" r=".5" />

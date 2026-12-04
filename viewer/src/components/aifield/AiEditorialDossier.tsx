@@ -325,7 +325,7 @@ export function AiEditorialDossier({
                 className="af-btn primary af-btn-sm"
                 onClick={() => onOpenAiCase(sub.caseId)}
               >
-                {tx('Open what Nono found ›')}
+                {tx('Open what Narro found ›')}
               </button>
             </div>
           </div>
@@ -385,7 +385,7 @@ export function AiEditorialDossier({
               className="af-btn primary af-btn-sm"
               onClick={() => onOpenAiCase(activeCase.id)}
             >
-              {tx('Open what Nono found ›')}
+              {tx('Open what Narro found ›')}
             </button>
             <button
               type="button"
@@ -449,7 +449,7 @@ export function AiEditorialDossier({
           {/* Right: Wide 2-column grid of Albert AI links immediately visible above the fold */}
           <div className="af-story-right">
             <div className="af-deck-micro-head">
-              <span>{tx('Nono’s links · click one to compare')}</span>
+              <span>{tx('Narro’s links · click one to compare')}</span>
               <span className="af-story-state-tally">
                 {stateCounts.consensus > 0 && (
                   <b className="note">{stateCounts.consensus} {tx('consensus')}</b>
@@ -498,7 +498,7 @@ export function AiEditorialDossier({
                         <i className={`af-vdot ${vState}`} aria-hidden="true" />
                         <span className={`af-mini-stamp ${st.tone}`}>{tx(st.label)}</span>
                         {sig.disputed && (
-                          <span className="af-mini-dispute" title={tx('Nono’s two readings disagreed')}>
+                          <span className="af-mini-dispute" title={tx('Narro’s two readings disagreed')}>
                             {tx('TWO READINGS')}
                           </span>
                         )}

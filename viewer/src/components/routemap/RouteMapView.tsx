@@ -199,7 +199,7 @@ function StopCard({ model, stop, dim, onOpen, onHover }: {
 const CASE_TOUR: TourStep[] = [
   { target: '.rm-wrap', title: 'One story, start to finish', body: 'Read left to right. Each card is a real post, each line a platform, and the label on a line is the time in between.' },
   { target: '.rm-card', title: 'Click any card to read it', body: 'Green is the Community Note that put the context back.' },
-  { target: '.rm-scrub', title: 'Watch it happen', body: 'The journey plays when the story opens. Drag the time bar, or ask Nono to replay it.' },
+  { target: '.rm-scrub', title: 'Watch it happen', body: 'The journey plays when the story opens. Drag the time bar, or ask Narro to replay it.' },
 ];
 
 interface RouteMapViewProps {
@@ -848,7 +848,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                   strokeLinejoin="round"
                 />
               ))}
-              {/* the link readers verified in What Nono found: the same line, in the colour of their reading, here between its two stops */}
+              {/* the link readers verified in What Narro found: the same line, in the colour of their reading, here between its two stops */}
               {vLink && (
                 <path data-verified d={vLink.d} fill="none" stroke={VOTE_CATEGORY[verified!.reading].color} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
               )}
@@ -982,7 +982,7 @@ export function RouteMapView({ graph, stories, currentStory, onPickStory, onOpen
                 style={{ left: vLink.px, top: vLink.py, ['--vc' as string]: VOTE_CATEGORY[verified.reading].color }}
                 onClick={() => onOpenAi?.(verified.linkId)}
                 disabled={!onOpenAi}
-                aria-label={t('Verified by {n} readers. Open this link in What Nono found', { n: verified.readers })}
+                aria-label={t('Verified by {n} readers. Open this link in What Narro found', { n: verified.readers })}
               >
                 <BadgeCheck size={15} strokeWidth={2.4} aria-hidden="true" />
                 {t('Verified by {n} readers', { n: verified.readers })}

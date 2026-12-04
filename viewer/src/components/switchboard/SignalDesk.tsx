@@ -189,7 +189,7 @@ function PixelShredderBar({ shredding }: { shredding: boolean }) {
             <PixelText text={tx(shredding ? 'SHREDDING NOISE...' : '✂ NOISE SHREDDER ARMED')} />
           </span>
         </div>
-        <span className="font-arcade text-[6px] text-[#6B6862]">NONO-CUT 8B</span>
+        <span className="font-arcade text-[6px] text-[#6B6862]">NARRO-CUT 8B</span>
       </div>
     </div>
   );

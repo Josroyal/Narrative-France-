@@ -26,6 +26,10 @@ function CategoryMark({ category, size = 'md' }: { category: VoteCategory; size?
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Tab marks keyboard use, a click or tap clears it (linkVote.css shows Yes's focus ring only then)
+window.addEventListener('keydown', (e) => e.key === 'Tab' && (document.documentElement.dataset.kbd = ''), true);
+window.addEventListener('pointerdown', () => delete document.documentElement.dataset.kbd, true);
+
 /** The nearest ancestor that scrolls vertically (the link panel's body). */
 function scrollParent(el: HTMLElement): HTMLElement | null {
   for (let p = el.parentElement; p; p = p.parentElement) {
@@ -55,6 +59,7 @@ export function LinkVote({
   disputed,
   readings = [],
   fresh = false,
+  openWhy = false,
   confidencePct,
   hasNext,
   onNext,
@@ -67,6 +72,8 @@ export function LinkVote({
   readings?: string[];
   /** open on the question even if the reader answered before (they were sent here to play) */
   fresh?: boolean;
+  /** when it turns true, open the categories as if the reader had pressed No (the home page does this on scroll) */
+  openWhy?: boolean;
   confidencePct: number;
   /** another link in this story still waits for the reader's answer */
   hasNext: boolean;
@@ -80,9 +87,9 @@ export function LinkVote({
   const reading = disputed ? null : vigieReading(relation);
   const askedAs: Vote['askedAs'] = reading ? undefined : disputed ? 'unsure' : 'suggest';
   const question = reading
-    ? 'Do you agree with Nono’s reading?'
+    ? 'Do you agree with Narro’s reading?'
     : disputed
-      ? 'Nono is unsure about this link.'
+      ? 'Narro is unsure about this link.'
       : 'What reading would you suggest?';
   const firstStep: Phase = 'ask';
   const [saved, setSaved] = useState<Vote | null>(() => voteStore.get(linkId));
@@ -95,6 +102,17 @@ export function LinkVote({
   const whyRef = useRef<HTMLFieldSetElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const mounted = useRef(false);
+  /** the categories were opened by the page, not by the reader: leave focus and scroll alone */
+  const opened = useRef(false);
+
+  useEffect(() => {
+    if (!openWhy) return;
+    setPhase((p) => {
+      if (p !== 'ask') return p;
+      opened.current = true;
+      return 'why';
+    });
+  }, [openWhy]);
 
   // focus follows the step (not on first render: the sheet places focus itself when it opens)
   useEffect(() => {
@@ -103,7 +121,8 @@ export function LinkVote({
       return;
     }
     if (phase === 'ask') yesRef.current?.focus({ preventScroll: true });
-    if (phase === 'why') {
+    if (phase === 'why' && opened.current) opened.current = false;
+    else if (phase === 'why') {
       whyRef.current?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus({ preventScroll: true });
       whyRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -172,7 +191,7 @@ export function LinkVote({
             {saved.agree ? (
               <span className="lv-said-answer">
                 <ThumbsUp size={16} strokeWidth={2.2} aria-hidden="true" />
-                {tx('Yes, I agree with Nono')}
+                {tx('Yes, I agree with Narro')}
               </span>
             ) : (
               <span className="lv-said-answer">
@@ -201,7 +220,7 @@ export function LinkVote({
                 {tx(question)}
               </h3>
               <p className="lv-reading">
-                <span>{tx('Nono read:')}</span>
+                <span>{tx('Narro read:')}</span>
                 {reading ? (
                   <span className="lv-reading-cat">
                     <CategoryMark category={reading.category} size="sm" />
@@ -215,7 +234,7 @@ export function LinkVote({
                   <span className="lv-reading-cat">{tx('Topic match')}</span>
                 )}
                 {reading?.provisional && (
-                  <span className="lv-provisional" title={tx('Nono will re-read this link with the four categories')}>
+                  <span className="lv-provisional" title={tx('Narro will re-read this link with the four categories')}>
                     {tx('provisional')}
                   </span>
                 )}
@@ -284,7 +303,7 @@ export function LinkVote({
                       <span className="lv-opt-text">
                         <span className="lv-opt-label">
                           {tx(c.label)}
-                          {isVigie && <span className="lv-opt-tag">{tx('Nono’s reading')}</span>}
+                          {isVigie && <span className="lv-opt-tag">{tx('Narro’s reading')}</span>}
                         </span>
                         <span id={`${uid}-${c.key}-def`} className="lv-opt-def">
                           {tx(c.definition)}

@@ -158,11 +158,11 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
       <div className="ld-page">
         <i className="ld-line" aria-hidden="true" />
         <section className="ld-hero gd-hero">
-          <span className="ld-stn">{tx('NONO GUARD')}</span>
+          <span className="ld-stn">{tx('NARRO GUARD')}</span>
           <div className="ld-hero-copy">
-            <h1>{tx('How Nono guard stops fake accounts from rewriting our map.')}</h1>
+            <h1>{tx('How Narro guard stops fake accounts from rewriting our map.')}</h1>
             <p className="ld-lead">
-              {tx('Our AI traces where viral posts come from. When it isn’t sure, real people check the link in a quick daily game. Nono guard makes sure those people are real and different, so a crowd of fake accounts can’t vote a rumour onto the map.')}
+              {tx('Our AI traces where viral posts come from. When it isn’t sure, real people check the link in a quick daily game. Narro guard makes sure those people are real and different, so a crowd of fake accounts can’t vote a rumour onto the map.')}
             </p>
             <p className="ld-lead">{tx('Scroll to watch one attack fail, step by step. It takes about 90 seconds; the accounts are simulated.')}</p>
             <div className="ld-ctas">
@@ -246,7 +246,7 @@ export function GuardView({ onPlay, onExplore }: GuardProps) {
           <div className="ld-board">
             <Vigie mood="inviting" size={70} tone="light" />
             <h2>{tx('Now take a shift yourself.')}</h2>
-            <p>{tx('Nono guard sits behind every stamp in the game and every link on the map.')}</p>
+            <p>{tx('Narro guard sits behind every stamp in the game and every link on the map.')}</p>
             <div className="ld-board-ctas">
               <button className="ld-btn primary big" onClick={onPlay}>
                 {tx('Play today’s shift')}

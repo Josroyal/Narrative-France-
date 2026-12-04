@@ -205,8 +205,7 @@ export default function App() {
         </button>
         <nav aria-label="Surfaces" className="flex items-center self-stretch gap-1 min-w-0 overflow-x-auto overflow-y-hidden">
           {tab('observatory', t('Observatory'), appMode === 'observatory')}
-          {tab('guard', t('Nono guard'), appMode === 'guard')}
-          {tab('extension', t('Nono extension'), appMode === 'extension')}
+          {tab('extension', t('Narro extension'), appMode === 'extension')}
           {tab('about', t('About us'), appMode === 'about')}
         </nav>
         {/* the whole platform in English or French */}
@@ -234,7 +233,7 @@ export default function App() {
 
       <main className="flex-1 flex min-h-0 overflow-hidden relative">
         {appMode === 'landing' ? (
-          <Landing availableFiles={availableFiles} onExplore={explore} onPlay={() => setAppMode('switchboard')} />
+          <Landing availableFiles={availableFiles} onExplore={explore} onAbout={() => setAppMode('about')} />
         ) : appMode === 'observatory' ? (
           <>
             <ObservatoryView
@@ -301,9 +300,9 @@ export default function App() {
         ) : appMode === 'switchboard' ? (
           <SwitchboardView />
         ) : appMode === 'extension' ? (
-          <ExtensionView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
+          <ExtensionView onExplore={() => setAppMode('observatory')} />
         ) : appMode === 'about' ? (
-          <AboutView onExplore={() => setAppMode('universe')} />
+          <AboutView onExplore={() => setAppMode('observatory')} />
         ) : appMode === 'guard' ? (
           <GuardView onPlay={() => setAppMode('switchboard')} onExplore={() => setAppMode('universe')} />
         ) : graph ? (

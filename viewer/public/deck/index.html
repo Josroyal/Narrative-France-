@@ -10,7 +10,7 @@
 <style>
 /* ===========================================
    THEME
-   Paper and ink. Bleu France belongs to Nono, red only to the twist,
+   Paper and ink. Bleu France belongs to Narro, red only to the twist,
    green only to the Note. The four link colours are the app's own.
    =========================================== */
 :root {
@@ -59,7 +59,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .cap { font: 700 22px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
 .src { position: absolute; right: 140px; bottom: 150px; text-align: right; font: 500 20px var(--font-body); color: var(--faint); }
 .note-src { display: none; }
-.nono { display: block; overflow: visible; }
+.narro { display: block; overflow: visible; }
 
 /* ===========================================
    HOOK: the question, typed, then the clock and the views
@@ -97,7 +97,7 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .qcard.old .strike { position: absolute; left: 40px; right: 40px; top: 58%; height: 10px; background: var(--cut); transform-origin: 0 50%; transform: scaleX(0); border-radius: 5px; }
 .qcard.new { top: 520px; background: var(--ink); color: var(--paper); box-shadow: 0 60px 90px -60px rgba(0,0,0,.7); }
 .qcard.new small { color: #BDBDB6; }
-.qcard.new .nono { position: absolute; right: 46px; top: -64px; width: 130px; height: 118px; }
+.qcard.new .narro { position: absolute; right: 46px; top: -64px; width: 130px; height: 118px; }
 
 /* ===========================================
    IDEA: a real article, twisted on the way
@@ -207,7 +207,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .xpost .stats b { color: var(--ink); }
 .xpost .ctx { margin-top: 14px; display: inline-block; padding: 6px 12px; border-radius: 6px; background: var(--gray); font: 700 20px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .wtf { position: absolute; left: 1350px; top: 250px; display: flex; align-items: flex-start; gap: 6px; }
-.wtf .nono { width: 150px; height: 136px; }
+.wtf .narro { width: 150px; height: 136px; }
 .wtf .say { margin-top: 10px; padding: 14px 22px; background: #fff; border: 3px solid var(--ink); border-radius: 22px 22px 22px 4px; font: 800 44px var(--font-display); white-space: nowrap; }
 /* AI + humans: a quiet card over the paused app */
 .together { position: absolute; left: 140px; top: 141px; width: 1640px; height: 927px; display: grid; place-items: center; background: rgba(247,246,241,.72); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; }
@@ -215,7 +215,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .tg-pair { position: relative; height: 260px; }
 .tg-ai, .tg-you { position: absolute; top: 10px; width: 260px; }
 .tg-ai { left: 190px; } .tg-you { right: 190px; }
-.tg-ai .nono { width: 200px; height: 182px; margin: 18px auto 0; }
+.tg-ai .narro { width: 200px; height: 182px; margin: 18px auto 0; }
 .tg-you svg { display: block; width: 200px; height: 208px; margin: 0 auto; }
 .tg-pair small { display: block; margin-top: 10px; font: 700 26px var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .tg-spark { position: absolute; left: 50%; top: 70px; width: 90px; height: 90px; margin-left: -45px; }
@@ -223,12 +223,12 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .tg-h b { color: var(--bleu); }
 
 /* ===========================================
-   NONO: three jobs that grow out of one character
+   NARRO: three jobs that grow out of one character
    =========================================== */
-#s-nono .hero { left: 810px; top: 50px; width: 300px; text-align: center; }
-#s-nono .hero .nono { width: 250px; height: 228px; margin: 0 auto; }
-#s-nono .hero b { display: block; margin-top: 6px; font: 800 84px/1 var(--font-display); color: var(--bleu); }
-#s-nono .wires { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#s-narro .hero { left: 810px; top: 50px; width: 300px; text-align: center; }
+#s-narro .hero .narro { width: 250px; height: 228px; margin: 0 auto; }
+#s-narro .hero b { display: block; margin-top: 6px; font: 800 84px/1 var(--font-display); color: var(--bleu); }
+#s-narro .wires { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
 .job { position: absolute; top: 420px; width: 520px; height: 520px; padding: 30px 34px; background: #fff; border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 40px 70px -50px rgba(0,0,0,.6); }
 .job.j1 { left: 140px; } .job.j2 { left: 700px; } .job.j3 { left: 1260px; }
 .job .hd { display: flex; align-items: center; gap: 16px; }
@@ -240,14 +240,14 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 .job .viz text { font-family: var(--font-display); }
 
 /* ===========================================
-   EXTENSION: Nono in your feed
+   EXTENSION: Narro in your feed
    =========================================== */
 #s-ext .browser { left: 140px; top: 70px; width: 1640px; height: 940px; transform-origin: 0 50%; }
 #s-ext .bar .addr { width: 760px; }
 #s-ext .bar .exts { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 #s-ext .bar .exts .g { width: 26px; height: 26px; border-radius: 7px; background: var(--rule); border: 0; }
 #s-ext .bar .ext { position: relative; width: 52px; height: 40px; display: grid; place-items: center; border-radius: 10px; }
-#s-ext .bar .ext .nono { width: 40px; height: 36px; }
+#s-ext .bar .ext .narro { width: 40px; height: 36px; }
 #s-ext .bar .ext .badge { position: absolute; right: -2px; top: -2px; width: 16px; height: 16px; border-radius: 50%; background: var(--cut); border: 2.5px solid var(--paper); transform: scale(0); }
 #s-ext .feed { position: absolute; left: 0; right: 0; top: 49px; bottom: 0; background: #F3F3F0; overflow: hidden; }
 #s-ext .side { position: absolute; left: 0; top: 0; bottom: 0; width: 150px; padding: 34px 0 0 46px; border-right: 2px solid #E1E1DC; background: #fff; }
@@ -258,7 +258,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 #s-ext .col .xpost mark { background: none; color: inherit; }
 #s-ext .col .xpost mark.on { color: var(--cut); box-shadow: inset 0 -7px 0 rgba(215,38,30,.28); }
 #s-ext .nchip { position: absolute; right: 22px; top: 22px; display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: #E9E9FF; color: var(--bleu); font: 800 22px var(--font-display); letter-spacing: .04em; }
-#s-ext .nchip .nono { width: 34px; height: 31px; }
+#s-ext .nchip .narro { width: 34px; height: 31px; }
 #s-ext .nchip.q { background: var(--gray); color: var(--mute); }
 #s-ext .vthumb { margin-top: 16px; height: 200px; border-radius: 14px; background: linear-gradient(135deg, #5B5B66, #2A2A33); display: grid; place-items: center; }
 #s-ext .vthumb i { width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; }
@@ -266,7 +266,7 @@ mark.added { background: none; color: var(--cut); box-shadow: inset 0 -7px 0 rgb
 #s-ext .panel { position: absolute; right: 0; top: 0; bottom: 0; width: 580px; padding: 36px 40px; background: #fff; border-left: 4px solid var(--ink); }
 #s-ext .panel .pv { position: absolute; inset: 36px 40px; }
 #s-ext .panel h5 { display: flex; align-items: center; gap: 12px; font: 800 42px var(--font-display); }
-#s-ext .panel h5 .nono { width: 56px; height: 51px; }
+#s-ext .panel h5 .narro { width: 56px; height: 51px; }
 #s-ext .panel .row { margin-top: 26px; }
 #s-ext .panel .row small { display: block; font: 700 21px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 #s-ext .panel .src { position: static; display: flex; gap: 16px; margin-top: 10px; text-align: left; color: var(--ink); }
@@ -373,7 +373,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
 #s-close .twist .sq { position: absolute; left: 0; bottom: -34px; width: 100%; height: 56px; overflow: visible; }
 #s-close .could { left: 140px; top: 470px; display: flex; align-items: center; gap: 40px; }
 #s-close .could b { font: 800 190px/0.9 var(--font-display); color: var(--bleu); letter-spacing: -0.02em; }
-#s-close .could .nono { width: 190px; height: 172px; }
+#s-close .could .narro { width: 190px; height: 172px; }
 #s-close .help { left: 140px; top: 740px; font: 800 76px/1 var(--font-display); letter-spacing: -0.01em; }
 #s-close .help b { color: var(--bleu); }
 
@@ -393,7 +393,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
 #s-thanks .qr p { margin: 0; width: 330px; font: 600 27px/1.3 var(--font-body); }
 #s-thanks .qr p b { display: block; margin-bottom: 6px; font: 800 36px/1.05 var(--font-display); color: var(--bleu); }
 #s-thanks .qr img { display: block; width: 190px; height: 190px; }
-#s-thanks .nono { position: absolute; left: 880px; top: 700px; width: 240px; height: 218px; }
+#s-thanks .narro { position: absolute; left: 880px; top: 700px; width: 240px; height: 218px; }
 
 /* ===========================================
    APPENDIX (reading-first, for Q&A)
@@ -585,7 +585,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
 <section class="slide" id="s-shift" data-steps="1">
   <div class="qcard old" id="oldQ"><small><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="20" cy="22" r="14"/><path d="M20 22 V13 M16 4 H24" stroke-linecap="round"/></svg>The race we keep losing</small><p>How do we prove it false, faster?</p><i class="strike"></i></div>
   <div class="qcard new" id="newQ"><small><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="17" cy="17" r="11"/><path d="M25 25 L36 36" stroke-linecap="round"/></svg>The question we ask instead</small><p>How can anyone check a story themselves, from minute one?</p>
-    <svg class="nono" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg></div>
+    <svg class="narro" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg></div>
   <aside class="note-src">"So how do we fix what current systems get wrong? Well, we decided to take a step back. [click] Instead of asking 'how do we prove things false faster?', let's ask: how can regular citizens check a story for themselves, from minute one?"</aside>
 </section>
 
@@ -626,7 +626,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
       <span class="tag" style="left:34%"><span class="plats"><i style="background:#000"></i><i style="background:#29A9EB"></i><i style="background:#111"></i></span>shared, quoted</span>
       <span class="tag tw" style="left:66%">+ a fake quote</span>
       <span class="tag nt" style="left:100%">✓ 128 people confirmed</span>
-      <svg class="rider nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>
+      <svg class="rider narro" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>
     </div>
   </div>
   <aside class="note-src">"Because honestly, most viral rumours aren't even 100% made up. They take a real news article, or a real event, and twist it. You can't fact-check the whole internet by hand in an hour. But seeing where a story came from, and what changed on the way? With the AI we have today, that takes minutes. [click] So that's what we built. Narrative Observatory France, or Narro, maps how a story changes as it moves across platforms, and lets anyone check it in 90 seconds. And we're not another fact-checker: we never say what's true or false. We show what changed, and people confirm the route. Let me show you how it works."</aside>
@@ -636,7 +636,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
 <section class="slide demo" id="s-demo" data-steps="7">
   <div class="beat"><span class="n">0</span><span class="lbl">On my feed</span><span class="dots"></span><span class="cue" id="cue"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="11"/><path d="M8 13h9 M13 9l4 4-4 4"/></svg>next</span></div>
   <div class="legend" style="opacity:0"><span><i style="background:var(--faithful)"></i>Faithful</span><span><i style="background:var(--omission)"></i>Omission</span><span><i style="background:var(--exag)"></i>Exaggeration</span><span><i style="background:var(--addition)"></i>Addition</span><span class="pct">87% = how sure</span></div>
-  <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="addr">naro.fr</span></div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="addr">narro.fr</span></div>
     <div class="screen"><video muted playsinline preload="auto" src="assets/demo/demo.webm"></video></div><div class="missing">Demo video</div></div>
   <div class="feed-veil"></div>
   <div class="xpost">
@@ -646,56 +646,56 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     <div class="stats"><span><b>24.9M</b> views</span><span><b>182k</b> reposts</span><span><b>1.1M</b> likes</span></div>
     <span class="ctx">No context</span>
   </div>
-  <div class="wtf"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="twisted" aria-hidden="true"></svg><span class="say">Wait… WTF?</span></div>
+  <div class="wtf"><svg class="narro" viewBox="-6 -4 84 72" data-vigie="twisted" aria-hidden="true"></svg><span class="say">Wait… WTF?</span></div>
   <div class="together" id="together"><div class="tg-card">
     <div class="tg-pair">
-      <div class="tg-ai"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg><small>The AI</small></div>
+      <div class="tg-ai"><svg class="narro" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg><small>The AI</small></div>
       <svg class="tg-spark" viewBox="0 0 120 120" fill="none" stroke="#000091" stroke-width="8" stroke-linecap="round"><path d="M60 8 V32 M60 88 V112 M8 60 H32 M88 60 H112 M23 23 L40 40 M80 80 L97 97 M97 23 L80 40 M40 80 L23 97"/></svg>
       <div class="tg-you"><svg viewBox="0 0 200 208" fill="#1C1C1C"><circle cx="100" cy="62" r="46"/><path d="M18 204c0-56 36-80 82-80s82 24 82 80z"/></svg><small>You</small></div>
     </div>
     <p class="tg-h">AI <b>+</b> humans, together.</p>
   </div></div>
-  <aside class="note-src">0 · "The other day I was scrolling my feed, and I saw this crazy post, supposedly from Donald Trump: 'WTF is going on with Jensen! And we thought Elon was the horny one?' Almost 25 million views, and no context at all. And I was literally like… wait, what? Did he actually say that? [click] So I go on Narro. I click the search bar, type a simple word, 'Jensen', and there it is, that exact story. I click on it."<br><br>1 · [click] "What loads first is what Nono found: the first step of our AI. On top, the original news sources. At the bottom, the posts. And the AI draws the links between them. Each colour tells you how a post changed the source: told it the same, left something out, exaggerated it, or added something. And this percentage? That's how sure the AI is."<br><br>2 · [click] "Now look at this solid line. I click on it, and it's already been verified by 128 citizens. Once a story goes through the AI and through people, Narro builds the full picture: the verified route. Look how clear it is. The real article where it started, how it moved onto social media, the exact moment someone added that fake Trump screenshot, and what the community concluded. Nobody tells you what to think. You just see the whole journey."<br><br>3 · [click] "Now, what if I want to see the same thing for another story on the same topic? Let's try this one: a letter supposedly written by Nvidia's staff. I open its verified route and… oh. It hasn't been made yet. And that's exactly where you come in. When the AI isn't sure, it doesn't guess. It asks people."<br><br>[click] "AI and humans, together." (Shake hands on stage.)<br><br>4 · [click] "So I click 'Help make it', and Narro takes me to a link nobody has checked yet. Here's the source, here's the post. How are they related? I pick an answer, I can add a little explanation if I want, and… submit. That's it. I just added my grain of sand, for everyone."<br><br>5 · [click] "And it's not only about Jensen Huang. Economy, politics, health, tech… every story has its place on this map, and you can see how they connect."<br><br>The blue "next" chip lights up when a clip has finished.</aside>
+  <aside class="note-src">0 · "The other day I was scrolling my feed, and I saw this crazy post, supposedly from Donald Trump: 'WTF is going on with Jensen! And we thought Elon was the horny one?' Almost 25 million views, and no context at all. And I was literally like… wait, what? Did he actually say that? [click] So I go on Narro. I click the search bar, type a simple word, 'Jensen', and there it is, that exact story. I click on it."<br><br>1 · [click] "What loads first is what Narro found: the first step of our AI. On top, the original news sources. At the bottom, the posts. And the AI draws the links between them. Each colour tells you how a post changed the source: told it the same, left something out, exaggerated it, or added something. And this percentage? That's how sure the AI is."<br><br>2 · [click] "Now look at this solid line. I click on it, and it's already been verified by 128 citizens. Once a story goes through the AI and through people, Narro builds the full picture: the verified route. Look how clear it is. The real article where it started, how it moved onto social media, the exact moment someone added that fake Trump screenshot, and what the community concluded. Nobody tells you what to think. You just see the whole journey."<br><br>3 · [click] "Now, what if I want to see the same thing for another story on the same topic? Let's try this one: a letter supposedly written by Nvidia's staff. I open its verified route and… oh. It hasn't been made yet. And that's exactly where you come in. When the AI isn't sure, it doesn't guess. It asks people."<br><br>[click] "AI and humans, together." (Shake hands on stage.)<br><br>4 · [click] "So I click 'Help make it', and Narro takes me to a link nobody has checked yet. Here's the source, here's the post. How are they related? I pick an answer, I can add a little explanation if I want, and… submit. That's it. I just added my grain of sand, for everyone."<br><br>5 · [click] "And it's not only about Jensen Huang. Economy, politics, health, tech… every story has its place on this map, and you can see how they connect."<br><br>The blue "next" chip lights up when a clip has finished.</aside>
 </section>
 
-<!-- ===================== 6 · MEET NONO ===================== -->
-<section class="slide" id="s-nono" data-steps="3">
+<!-- ===================== 6 · MEET NARRO ===================== -->
+<section class="slide" id="s-narro" data-steps="3">
   <svg class="abs wires" id="nonoWires" viewBox="0 0 1920 1080" fill="none" stroke="#000091" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round">
     <path id="w1" d="M880 270 C 640 320, 420 340, 400 420"/><path id="w2" d="M960 372 V 420"/><path id="w3" d="M1040 270 C 1280 320, 1500 340, 1520 420"/></svg>
-  <div class="abs hero"><svg class="nono" id="nonoHero" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg><b>Nono</b></div>
+  <div class="abs hero"><svg class="narro" id="nonoHero" viewBox="-6 -4 84 72" data-vigie="inviting" aria-hidden="true"></svg><b>Narro</b></div>
   <div class="job j1"><div class="hd"><span class="ic"><svg viewBox="0 0 64 64" fill="#fff"><path d="M28 6 L33 25 L52 30 L33 35 L28 54 L23 35 L4 30 L23 25 Z"/><path d="M50 4 L52.5 11.5 L60 14 L52.5 16.5 L50 24 L47.5 16.5 L40 14 L47.5 11.5 Z"/></svg></span><h4>The AI</h4></div><p>Reads the posts and the sources, and suggests the first links.</p>
     <svg class="viz" viewBox="0 0 470 230"><g id="engViz"></g></svg></div>
   <div class="job j2"><div class="hd"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 4 L56 13 V31 C56 46 45 56 32 60 C19 56 8 46 8 31 V13 Z"/><path d="M21 32 l8 8 l14 -16"/></svg></span><h4>The guard</h4></div><p>A fake crowd counts as one voice. A link needs separate groups to agree.</p>
     <svg class="viz" viewBox="0 0 470 230"><g id="guardViz"></g></svg></div>
   <div class="job j3"><div class="hd"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><rect x="6" y="10" width="52" height="44" rx="7"/><path d="M6 23h52"/><path d="M28 34h6a4 4 0 1 1 8 0h5v13H28z" fill="#fff" stroke="none"/></svg></span><h4>With you</h4></div><p>A browser extension, right where you scroll.</p>
     <svg class="viz" viewBox="0 0 470 230"><g id="extViz"></g></svg></div>
-  <aside class="note-src">"Now, maybe you noticed this little guy during the demo. Say hi to Nono. Nono is here to guide everyone who uses the platform, and Nono has three jobs. [click] First, Nono is the AI. It reads the posts and the sources, and suggests those first links you saw. [click] Second, Nono is the guard. When accounts team up to cheat the votes, Nono spots them, so a fake crowd can't push a link onto the map. [click] And third, Nono goes with you, as a browser extension. Because let's be honest: you don't find rumours on our website. You find them scrolling your feed."</aside>
+  <aside class="note-src">"Now, maybe you noticed this little guy during the demo. Say hi to Narro. Narro is here to guide everyone who uses the platform, and Narro has three jobs. [click] First, Narro is the AI. It reads the posts and the sources, and suggests those first links you saw. [click] Second, Narro is the guard. When accounts team up to cheat the votes, Narro spots them, so a fake crowd can't push a link onto the map. [click] And third, Narro goes with you, as a browser extension. Because let's be honest: you don't find rumours on our website. You find them scrolling your feed."</aside>
 </section>
 
 <!-- ===================== 7 · THE EXTENSION ===================== -->
 <section class="slide" id="s-ext" data-steps="2">
-  <div class="browser" id="extBrowser"><div class="bar"><i></i><i></i><i></i><span class="addr">your feed</span><span class="exts"><i class="g"></i><i class="g"></i><span class="ext" id="extBtn"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg><i class="badge"></i></span></span></div>
+  <div class="browser" id="extBrowser"><div class="bar"><i></i><i></i><i></i><span class="addr">your feed</span><span class="exts"><i class="g"></i><i class="g"></i><span class="ext" id="extBtn"><svg class="narro" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg><i class="badge"></i></span></span></div>
     <div class="feed">
       <div class="side"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="col" id="extCol">
         <div class="ghostpost" style="top:-110px"></div>
         <div class="xpost" id="extPost" style="top:80px">
           <div class="who"><i></i><div><b>Viral Daily</b><small>@viraldaily · 12 Nov</small></div></div>
-          <span class="nchip" id="extChip"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg>Narro knows this</span>
+          <span class="nchip" id="extChip"><svg class="narro" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg>Narro knows this</span>
           <div class="shot"><div class="who"><i style="background:linear-gradient(135deg,#d9b48a,#9a6a3c)"></i><div><b>Donald J. Trump</b><small>screenshot</small></div></div>
             <p>WTF is going on with Jensen! <mark id="extMark">And we thought Elon was the horny one</mark></p></div>
           <div class="stats"><span><b>24.9M</b> views</span><span><b>182k</b> reposts</span></div>
         </div>
         <div class="xpost" id="extPost2" style="top:560px">
           <div class="who"><i style="background:linear-gradient(135deg,#9FB3C8,#4E6A86)"></i><div><b>NewsNow24</b><small>@newsnow24 · 3 h</small></div></div>
-          <span class="nchip q" id="extChip2"><svg class="nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>New to Nono</span>
+          <span class="nchip q" id="extChip2"><svg class="narro" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>New to Narro</span>
           <div class="shot"><p style="margin-top:0">You won’t believe what this minister just said 😳</p><div class="vthumb"><i><svg viewBox="0 0 30 30" width="30" height="30"><path d="M10 6 L24 15 L10 24 Z" fill="#1C1C1C"/></svg></i></div></div>
           <div class="stats"><span><b>1.2M</b> views</span><span>no source</span></div>
         </div>
       </div>
       <div class="panel" id="extPanel">
         <div class="pv" id="pKnown">
-          <h5><svg class="nono" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg>Nono knows this one</h5>
+          <h5><svg class="narro" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg>Narro knows this one</h5>
           <div class="row"><small>Where it started</small><div class="src"><span class="th"><svg viewBox="0 0 64 64" fill="none" stroke="#1C1C1C" stroke-width="4.5" stroke-linejoin="round"><path d="M8 12h36v38a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z M44 22h12v28a6 6 0 0 1-12 0 M16 22h20 M16 32h20 M16 42h12"/></svg></span><div><b>businessinsider.com · 9 Nov</b><span>“Trump backs Jensen Huang after the Nvidia CEO confirmed his affair”</span></div></div></div>
           <div class="row"><small>What changed</small><div class="diff"><div class="k"><i style="background:var(--kept)"></i>Kept: Trump, Jensen, the affair</div><div class="a"><i style="background:var(--cut)"></i>Added: a tweet Trump never posted</div></div></div>
           <svg class="mini" viewBox="0 0 500 90"><path d="M24 40 H170" stroke="#1C1C1C" stroke-width="7"/><path d="M170 40 H330" stroke="#1C1C1C" stroke-width="7"/><path d="M330 40 H400" stroke="#D7261E" stroke-width="7"/><path d="M400 40 H476" stroke="#0E7C55" stroke-width="7"/><circle cx="24" cy="40" r="15" fill="#fff" stroke="#1C1C1C" stroke-width="6"/><circle cx="170" cy="40" r="15" fill="#fff" stroke="#1C1C1C" stroke-width="6"/><circle cx="330" cy="40" r="15" fill="#fff" stroke="#D7261E" stroke-width="6"/><circle cx="476" cy="40" r="15" fill="#0E7C55"/><g font-family="Barlow Condensed" font-size="17" font-weight="700" text-anchor="middle" fill="#5E5E5E"><text x="24" y="82">SOURCE</text><text x="170" y="82">SHARED</text><text x="330" y="82" fill="#D7261E">TWISTED</text><text x="470" y="82" fill="#0E7C55">NOTE</text></g></svg>
@@ -703,9 +703,9 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
           <span class="open">Open the full route on Narro →</span>
         </div>
         <div class="pv" id="pNew">
-          <h5><svg class="nono" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>Never seen this one</h5>
+          <h5><svg class="narro" viewBox="-6 -4 84 72" data-vigie="curious" aria-hidden="true"></svg>Never seen this one</h5>
           <p class="newq">I don’t know where this video comes from yet.</p>
-          <span class="sendbtn" id="sendBtn"><svg viewBox="0 0 34 34" fill="#fff"><path d="M4 16 L30 4 L24 30 L16 20 Z"/></svg>Send it to Nono</span>
+          <span class="sendbtn" id="sendBtn"><svg viewBox="0 0 34 34" fill="#fff"><path d="M4 16 L30 4 L24 30 L16 20 Z"/></svg>Send it to Narro</span>
         </div>
       </div>
     </div>
@@ -719,7 +719,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
       <div class="checkers"><span style="background:#3E63B8"><svg viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="13" r="8"/><path d="M5 38c0-10 7-15 15-15s15 5 15 15z"/></svg><em><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9 l3 3 l7-7"/></svg></em></span><span style="background:#7E57A8"><svg viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="13" r="8"/><path d="M5 38c0-10 7-15 15-15s15 5 15 15z"/></svg><em><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9 l3 3 l7-7"/></svg></em></span><span style="background:#2B7C8C"><svg viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="13" r="8"/><path d="M5 38c0-10 7-15 15-15s15 5 15 15z"/></svg><em><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9 l3 3 l7-7"/></svg></em></span></div>
       <p class="sec">90 seconds each</p></div>
   </div>
-  <aside class="note-src">"So Nono lights up: 'hey, I know this one.' [click] One click, and right there on the post you see where it started and what changed. [click] And if Nono has never seen it? You send it, and people check it on Narro."</aside>
+  <aside class="note-src">"So Narro lights up: 'hey, I know this one.' [click] One click, and right there on the post you see where it started and what changed. [click] And if Narro has never seen it? You send it, and people check it on Narro."</aside>
 </section>
 
 <!-- ===================== 8 · SCALE ===================== -->
@@ -731,7 +731,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     <svg class="arrow-r" viewBox="0 0 70 34" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 H62 M48 5 L64 17 L48 29"/></svg>
     <div class="yes"><b>more citizens, 90 s each</b></div>
   </div>
-  <aside class="note-src">"Now you might be wondering: okay, but thousands of new stories come out every day. How does this keep up? [click] Here's the thing: the AI does the heavy work on every story, and people only step in where the AI isn't sure, or where they think it got something wrong. Anything the AI puts on the map is marked as not checked by people yet, and anyone can challenge it. AI and people, working together. Nono keeps the voting honest, without an army of moderators. So going from a few stories to thousands doesn't mean hiring thousands of fact-checkers. It means more citizens, 90 seconds each."</aside>
+  <aside class="note-src">"Now you might be wondering: okay, but thousands of new stories come out every day. How does this keep up? [click] Here's the thing: the AI does the heavy work on every story, and people only step in where the AI isn't sure, or where they think it got something wrong. Anything the AI puts on the map is marked as not checked by people yet, and anyone can challenge it. AI and people, working together. Narro keeps the voting honest, without an army of moderators. So going from a few stories to thousands doesn't mean hiring thousands of fact-checkers. It means more citizens, 90 seconds each."</aside>
 </section>
 
 <!-- ===================== 9 · NEXT ===================== -->
@@ -777,7 +777,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     </div>
   </div>
   <p class="abs twist" id="closeTwist">Will anyone see <em>the twist<svg class="sq" viewBox="0 0 600 56" preserveAspectRatio="none" fill="none"><path id="closeSq" d="M6 30 C 60 2, 110 54, 165 28 S 270 2, 325 28 S 430 54, 485 28 S 565 6, 594 26" stroke="#D7261E" stroke-width="9" stroke-linecap="round"/></svg></em> in time?</p>
-  <div class="abs could" id="closeCould"><b>Millions could.</b><svg class="nono" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg></div>
+  <div class="abs could" id="closeCould"><b>Millions could.</b><svg class="narro" viewBox="-6 -4 84 72" data-vigie="noted" aria-hidden="true"></svg></div>
   <p class="abs help" id="closeHelp">Help us get there<br><b>before the first round.</b></p>
   <aside class="note-src">"And this matters right now. In under five months, France elects a president. And Romania already showed us that an election can be won, and lost, on social media. [click] So the question isn't whether rumours will flood 2027. They will. The question is: will anyone see the twist in time? [click] With Narrative Observatory France, millions of citizens could. Help us get there before the first round. We're Team MX7. I don't want the elections in my country to be flawed. Do you? Thank you."</aside>
 </section>
@@ -788,7 +788,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
   <p class="who">Team MX7<small>Narrative Observatory France · Narro</small></p>
   <div class="schools"><img src="assets/logo-polytechnique.png" alt="École Polytechnique" style="height:112px"><i></i><img src="assets/logo-ensae.png" alt="ENSAE" style="height:112px"><i></i><img src="assets/logo-hec.png" alt="HEC Paris" style="height:68px"></div>
   <figure class="team"><img src="assets/team.jpg" alt="Team MX7 at the hackathon"></figure>
-  <svg class="nono" viewBox="-6 -4 84 72" data-vigie="inviting" data-white="1" aria-hidden="true"></svg>
+  <svg class="narro" viewBox="-6 -4 84 72" data-vigie="inviting" data-white="1" aria-hidden="true"></svg>
   <div class="qr"><p data-fr="<b>Envie d’essayer ?</b>Ou d’en savoir plus sur nous : scannez le code."><b>Want to try it?</b>Or to know more about us: scan the code.</p><img src="assets/qr-phone.svg" alt="QR code to the Narro phone site"></div>
   <aside class="note-src">Thank you. Questions? (Appendix: press End, or open ?slide=12.)</aside>
 </section>
@@ -807,7 +807,7 @@ html[lang=fr] #s-close .twist { font-size: 160px; }
     <button data-go="a-3">A3 · The AI reader<small>what changed, word for word</small></button>
     <button data-go="a-4">A4 · How good it is<small>tests, and where it is weak</small></button>
     <button data-go="a-5">A5 · The people<small>how citizens take part</small></button>
-    <button data-go="a-6">A6 · Nono guard<small>how votes stay honest</small></button>
+    <button data-go="a-6">A6 · Narro guard<small>how votes stay honest</small></button>
     <button data-go="a-7">A7 · Build &amp; privacy<small>architecture and guardrails</small></button>
   </div>
   <p class="foot">Q&amp;A bank: docs/pitch/2026-12-04-qa-bank.md</p>
@@ -870,7 +870,7 @@ Jensen Huang is resigning, a detail not present in Post A…"</span></pre></div>
 <section class="slide ap" id="a-5" data-appendix="5" data-steps="0">
   <div class="head"><span class="sign" data-fr="A5 · Les citoyens">A5 · The people</span><h3 class="h3" data-fr="Un lien, quatre réponses, quatre-vingt-dix secondes.">One link, four answers, ninety seconds.</h3></div>
   <p class="q">Q13–Q16</p>
-  <div class="blk" style="top:250px"><div class="flow "><div class="st "><i class="ic" data-ic="gauge"></i><b data-fr="L’IA hésite">The AI is unsure</b><span data-fr="un lien noté entre 45 et 80 % (A2)">a link scored 45–80% (A2)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="link"></i><b data-fr="Un lien">One link</b><span data-fr="une source et un post, côte à côte">a source and a post, side by side</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st wide"><i class="ic" data-ic="clock"></i><b data-fr="Quatre réponses · 90 s">Four answers · 90 s</b><div class="ans"><i style="background:var(--faithful)" data-fr="Fidèle">Faithful</i><i style="background:var(--omission)" data-fr="Omission">Omission</i><i style="background:var(--exag)" data-fr="Exagération">Exaggeration</i><i style="background:var(--addition)" data-fr="Ajout">Addition</i></div><span data-fr="pas de bouton vrai / faux">no true / false button</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="shield"></i><b data-fr="Nono garde">Nono guard</b><span data-fr="pondère chaque vote (A6)">weighs every vote (A6)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st green"><i class="ic" data-ic="check"></i><b data-fr="Un lien plein">A solid link</b><span data-fr="sur la carte, pour tout le monde">on the map, for everyone</span></div></div></div>
+  <div class="blk" style="top:250px"><div class="flow "><div class="st "><i class="ic" data-ic="gauge"></i><b data-fr="L’IA hésite">The AI is unsure</b><span data-fr="un lien noté entre 45 et 80 % (A2)">a link scored 45–80% (A2)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="link"></i><b data-fr="Un lien">One link</b><span data-fr="une source et un post, côte à côte">a source and a post, side by side</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st wide"><i class="ic" data-ic="clock"></i><b data-fr="Quatre réponses · 90 s">Four answers · 90 s</b><div class="ans"><i style="background:var(--faithful)" data-fr="Fidèle">Faithful</i><i style="background:var(--omission)" data-fr="Omission">Omission</i><i style="background:var(--exag)" data-fr="Exagération">Exaggeration</i><i style="background:var(--addition)" data-fr="Ajout">Addition</i></div><span data-fr="pas de bouton vrai / faux">no true / false button</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="shield"></i><b data-fr="Narro garde">Narro guard</b><span data-fr="pondère chaque vote (A6)">weighs every vote (A6)</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st green"><i class="ic" data-ic="check"></i><b data-fr="Un lien plein">A solid link</b><span data-fr="sur la carte, pour tout le monde">on the map, for everyone</span></div></div></div>
   <div class="blk" style="top:600px"><div class="chips"><span class="lbl" data-fr="Court questionnaire, jamais de politique :">Short survey, never about politics:</span><span class="chip"><i class="ic" data-ic="pin"></i><span data-fr="ville">city</span></span><span class="chip"><i class="ic" data-ic="people"></i><span data-fr="tranche d’âge">age band</span></span><span class="chip"><i class="ic" data-ic="work"></i><span data-fr="métier">work</span></span><span class="chip"><i class="ic" data-ic="clock"></i><span data-fr="quand vous scrollez">when you scroll</span></span><span class="chip"><i class="ic" data-ic="star"></i><span data-fr="deux centres d’intérêt">two interests</span></span></div></div>
   <div class="tn"><div class="today"><small data-fr="Aujourd’hui">Today</small><span data-fr="L’écran de vote est construit. Les votants de la démo sont simulés (300 volontaires, 5 villes).">The vote screen is built. The voters in the demo are simulated (300 volunteers, 5 cities).</span></div><div class="ar2"><svg viewBox="0 0 36 36" width="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="next"><small data-fr="Ensuite">Next</small><span data-fr="Un premier pilote avec une école ou une rédaction régionale ; les partenaires amènent des joueurs : écoles, associations, rédactions, bibliothèques.">A first pilot with a school or a regional newsroom; partners bring players: schools, associations, newsrooms, libraries.</span></div></div>
   <p class="foot" data-fr="viewer/src/aifield/voteCategories.ts · vigie/config.yaml (profils du questionnaire)">viewer/src/aifield/voteCategories.ts · vigie/config.yaml (survey profiles)</p>
@@ -879,10 +879,10 @@ Jensen Huang is resigning, a detail not present in Post A…"</span></pre></div>
 
 <!-- A6 · GUARD -->
 <section class="slide ap" id="a-6" data-appendix="6" data-steps="0">
-  <div class="head"><span class="sign" data-fr="A6 · Nono garde">A6 · Nono guard</span><h3 class="h3" data-fr="On peut fabriquer un profil. Pas un comportement.">You can fake a profile. Not a behaviour.</h3></div>
+  <div class="head"><span class="sign" data-fr="A6 · Narro garde">A6 · Narro guard</span><h3 class="h3" data-fr="On peut fabriquer un profil. Pas un comportement.">You can fake a profile. Not a behaviour.</h3></div>
   <p class="q">Q17–Q20</p>
   <div class="blk" style="top:250px"><div class="flow tight"><div class="st "><i class="ic" data-ic="check"></i><b data-fr="Un vote">A vote</b><span data-fr="un citoyen confirme un lien">a citizen confirms a link</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="share"></i><b data-fr="Qui vient avec qui">Who came with whom</b><span data-fr="graphe d’invitations découpé en communautés">invite graph split into communities</span><code>Louvain · seed 42</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="people"></i><b data-fr="Qui est différent">Who is different</b><span data-fr="réponses au questionnaire en 8 profils">survey answers grouped into 8 profiles</span><code>k-means · k = 8</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="bot"></i><b data-fr="Audit de coordination">Coordination audit</b><span data-fr="mêmes votes, ou 6 en 5 s → le groupe = une voix">same votes, or 6 in 5 s → the group is one voice</span><code>Jaccard ≥ 0.75</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="decoy"></i><b data-fr="Leurres">Decoys</b><span data-fr="confirmez une fausse histoire, votre poids chute">confirm a fake story, your weight drops</span><code>w × 0.1 · floor 0.05</code></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st green"><i class="ic" data-ic="shield"></i><b data-fr="Publication">Release</b><span data-fr="3 paires profil × communauté indépendantes">3 independent profile × community pairs</span><code>matching ≥ 3 · w ≥ 1</code></div></div></div>
-  <div class="blk" style="top:560px"><div class="attack"><p class="cap" data-fr="Test d’attaque · 200 faux comptes · une rumeur sur l’eau du robinet à Lyon">Attack test · 200 fake accounts · a tap-water rumour in Lyon</p><div class="row bad"><span class="who" data-fr="Simple comptage">Plain vote count</span><span class="what" data-fr="rumeur publiée après &lt;b&gt;12&lt;/b&gt; faux comptes">rumour published after <b>12</b> fake accounts</span><span class="p" data-fr="précision &lt;b&gt;0,8&lt;/b&gt;">precision <b>0.8</b></span></div><div class="row good"><span class="who" data-fr="Nono garde">Nono guard</span><span class="what" data-fr="&lt;b&gt;rien&lt;/b&gt; de publié · &lt;b&gt;2&lt;/b&gt; attaques bloquées"><b>nothing</b> published · <b>2</b> attacks blocked</span><span class="p" data-fr="précision &lt;b&gt;1,0&lt;/b&gt;">precision <b>1.0</b></span></div></div></div>
+  <div class="blk" style="top:560px"><div class="attack"><p class="cap" data-fr="Test d’attaque · 200 faux comptes · une rumeur sur l’eau du robinet à Lyon">Attack test · 200 fake accounts · a tap-water rumour in Lyon</p><div class="row bad"><span class="who" data-fr="Simple comptage">Plain vote count</span><span class="what" data-fr="rumeur publiée après &lt;b&gt;12&lt;/b&gt; faux comptes">rumour published after <b>12</b> fake accounts</span><span class="p" data-fr="précision &lt;b&gt;0,8&lt;/b&gt;">precision <b>0.8</b></span></div><div class="row good"><span class="who" data-fr="Narro garde">Narro guard</span><span class="what" data-fr="&lt;b&gt;rien&lt;/b&gt; de publié · &lt;b&gt;2&lt;/b&gt; attaques bloquées"><b>nothing</b> published · <b>2</b> attacks blocked</span><span class="p" data-fr="précision &lt;b&gt;1,0&lt;/b&gt;">precision <b>1.0</b></span></div></div></div>
   <div class="tn"><div class="today"><small data-fr="Aujourd’hui">Today</small><span data-fr="Un moteur déterministe (seed 42), 28 tests, l’attaque simulée.">A deterministic engine (seed 42), 28 tests, the attack simulated.</span></div><div class="ar2"><svg viewBox="0 0 36 36" width="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="next"><small data-fr="Ensuite">Next</small><span data-fr="Contre les attaquants patients : quotas d’invitations, âge des comptes, et tests d’intrusion externes.">Against patient attackers: invite budgets, account age, and outside red-team tests.</span></div></div>
   <p class="foot" data-fr="vigie/ · engine.py, audit.py (appariement Hopcroft–Karp), communities.py, survey_clusters.py · tous les seuils dans config.yaml">vigie/ · engine.py, audit.py (Hopcroft–Karp matching), communities.py, survey_clusters.py · all numbers in config.yaml</p>
   <aside class="note-src">How the layer of protection works.</aside>
@@ -892,7 +892,7 @@ Jensen Huang is resigning, a detail not present in Post A…"</span></pre></div>
 <section class="slide ap" id="a-7" data-appendix="7" data-steps="0">
   <div class="head"><span class="sign" data-fr="A7 · Construction et vie privée">A7 · Build &amp; privacy</span><h3 class="h3" data-fr="Des fichiers statiques, aucun pistage, la vie privée par défaut.">Static files, no tracking, private by design.</h3></div>
   <p class="q">Q3, Q21</p>
-  <div class="blk" style="top:250px"><div class="flow arch"><div class="engs"><div class="eng"><i class="ic" data-ic="code"></i><div><b data-fr="Collecteur">Collector</b><span data-fr="Python · X, Telegram, web → SQLite">Python · X, Telegram, web → SQLite</span></div></div><div class="eng"><i class="ic" data-ic="finger"></i><div><b data-fr="Notebooks IA">AI notebooks</b><span data-fr="Albert · empreintes, scores, étiquettes">Albert · fingerprints, scores, labels</span></div></div><div class="eng"><i class="ic" data-ic="shield"></i><div><b data-fr="Nono garde">Nono guard</b><span data-fr="Python · le moteur de vote">Python · the vote engine</span></div></div></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="file"></i><b data-fr="Fichiers JSON">JSON files</b><span data-fr="la seule chose que lit le site">the only thing the site reads</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st dark"><i class="ic" data-ic="site"></i><b data-fr="Le site">The website</b><span data-fr="React · TypeScript · Vite">React · TypeScript · Vite</span></div></div></div>
+  <div class="blk" style="top:250px"><div class="flow arch"><div class="engs"><div class="eng"><i class="ic" data-ic="code"></i><div><b data-fr="Collecteur">Collector</b><span data-fr="Python · X, Telegram, web → SQLite">Python · X, Telegram, web → SQLite</span></div></div><div class="eng"><i class="ic" data-ic="finger"></i><div><b data-fr="Notebooks IA">AI notebooks</b><span data-fr="Albert · empreintes, scores, étiquettes">Albert · fingerprints, scores, labels</span></div></div><div class="eng"><i class="ic" data-ic="shield"></i><div><b data-fr="Narro garde">Narro guard</b><span data-fr="Python · le moteur de vote">Python · the vote engine</span></div></div></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st "><i class="ic" data-ic="file"></i><b data-fr="Fichiers JSON">JSON files</b><span data-fr="la seule chose que lit le site">the only thing the site reads</span></div><div class="ar"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="st dark"><i class="ic" data-ic="site"></i><b data-fr="Le site">The website</b><span data-fr="React · TypeScript · Vite">React · TypeScript · Vite</span></div></div></div>
   <div class="blk" style="top:560px"><div class="chips"><span class="chip"><i class="ic" data-ic="lock"></i><span data-fr="pas de backend, pas de base à pirater">no backend, no database to break into</span></span><span class="chip"><i class="ic" data-ic="eye"></i><span data-fr="aucun pistage">no tracking</span></span><span class="chip"><i class="ic" data-ic="mask"></i><span data-fr="comptes de moins de 10 000 abonnés → « Compte X #N »">accounts under 10,000 followers → “X account #N”</span></span><span class="chip"><i class="ic" data-ic="mask"></i><span data-fr="@mentions effacées">@mentions scrubbed</span></span><span class="chip"><i class="ic" data-ic="check"></i><span data-fr="aucun vrai / faux nulle part">no true / false anywhere</span></span><span class="chip"><i class="ic" data-ic="link"></i><span data-fr="liens prouvés et supposés n’ont pas le même aspect">proven and guessed links look different</span></span><span class="chip"><i class="ic" data-ic="people"></i><span data-fr="le questionnaire ne parle jamais de politique">the survey never asks about politics</span></span><span class="chip"><i class="ic" data-ic="bot"></i><span data-fr="les simulations disent qu’elles en sont">simulations say they are simulations</span></span></div></div>
   <div class="tn"><div class="today"><small data-fr="Aujourd’hui">Today</small><span data-fr="Un site statique : pas de serveur, fonctionne hors ligne.">A static site: no server, works offline.</span></div><div class="ar2"><svg viewBox="0 0 36 36" width="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h22M20 10l8 8-8 8"/></svg></div><div class="next"><small data-fr="Ensuite">Next</small><span data-fr="Un petit backend de vote sur un hébergement souverain français, et une AIPD plus un examen CNIL avant tout lancement public.">A small vote backend on French sovereign hosting, and a DPIA plus a CNIL review before any public launch.</span></div></div>
   <p class="foot" data-fr="Dépôt : collector/ · vigie/ · viewer/">Repo: collector/ · vigie/ · viewer/</p>
@@ -913,7 +913,7 @@ import { gsap } from '../vendor/gsap.module.js';
 import { FR, FR_UI, FR_NOTES } from './fr.js';
 
 /* ===========================================
-   NONO, drawn by mood: the round bubble with its "retold" echo
+   NARRO, drawn by mood: the round bubble with its "retold" echo
    =========================================== */
 const BUB = 'M 32 8 A 22 22 0 1 1 19.8 48.3 L 9 56 L 13.4 43.5 A 22 22 0 0 1 32 8 Z';
 function nonoMarkup(mood, white) {
@@ -1145,7 +1145,7 @@ scene('s-shift', (tl, s) => {
     .to('#oldQ .strike', { scaleX: 1, duration: 0.5, ease: 'power2.in' })
     .to('#oldQ', { scale: 0.92, opacity: 0.55, duration: 0.5 }, '+=0.1')
     .fromTo('#newQ', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE }, '<')
-    .from('#newQ .nono', { scale: 0, rotation: -30, duration: 0.6, ease: 'back.out(2.5)' }, '-=0.3')
+    .from('#newQ .narro', { scale: 0, rotation: -30, duration: 0.6, ease: 'back.out(2.5)' }, '-=0.3')
     .addLabel('s1');
 });
 
@@ -1265,7 +1265,7 @@ function demoStep(slide, k, animate) {
     if (video.readyState >= 1) first(); else video.addEventListener('loadedmetadata', first, { once: true });
     if (animate) {
       gsap.from($('.xpost', slide), { y: 70, opacity: 0, duration: 0.8, ease: EASE });
-      gsap.from($('.wtf .nono', slide), { scale: 0, rotation: -40, duration: 0.6, delay: 0.7, ease: 'back.out(2.5)' });
+      gsap.from($('.wtf .narro', slide), { scale: 0, rotation: -40, duration: 0.6, delay: 0.7, ease: 'back.out(2.5)' });
       gsap.from($('.wtf .say', slide), { scale: 0.3, opacity: 0, duration: 0.5, delay: 0.9, ease: 'back.out(2)', transformOrigin: '0 100%' });
     }
     return;
@@ -1294,7 +1294,7 @@ function demoStep(slide, k, animate) {
   playBeat(slide, what, animate);
 }
 
-/* ── meet Nono: each job grows out of Nono ── */
+/* ── meet Narro: each job grows out of Narro ── */
 function buildJobViz() {
   const eng = $('#engViz'); eng.innerHTML = '';
   const tops = [80, 235, 390], bots = [40, 140, 230, 330, 430];
@@ -1349,20 +1349,20 @@ function buildJobViz() {
   el('path', { d: 'M 318 168 H 446', stroke: '#1C1C1C', 'stroke-width': 5 }, pn);
   [318, 360, 404, 446].forEach((x2, i) => el('circle', { cx: x2, cy: 168, r: 8, fill: i === 3 ? '#0E7C55' : '#fff', stroke: i === 2 ? '#D7261E' : i === 3 ? '#0E7C55' : '#1C1C1C', 'stroke-width': 4 }, pn));
 }
-scene('s-nono', (tl, s) => {
+scene('s-narro', (tl, s) => {
   buildJobViz();
   const hero = $('#nonoHero');
   const wires = ['#w1', '#w2', '#w3'].map((id) => $(id));
   gsap.set(wires, { opacity: 0 });
   tl.set($$('.job', s), { opacity: 0 })
     .from(hero, { scale: 0.2, rotation: -25, duration: 0.8, ease: 'back.out(2)', transformOrigin: '50% 80%' })
-    .from('#s-nono .hero b', { y: 30, opacity: 0, duration: 0.5, ease: EASE }, '<0.3')
+    .from('#s-narro .hero b', { y: 30, opacity: 0, duration: 0.5, ease: EASE }, '<0.3')
     .to(hero, { y: -14, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' })
     .addLabel('s0');
   const grow = (n, extra) => {
     tl.to(wires[n - 1], { opacity: 1, duration: 0.3 })
-      .fromTo(`#s-nono .j${n}`, { opacity: 0, scale: 0.15, x: [560, 0, -560][n - 1], y: -300, transformOrigin: '50% 0%' }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.8, ease: 'back.out(1.4)' }, '<0.05')
-      .fromTo(`#s-nono .j${n} .ic`, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.5)' }, '-=0.3')
+      .fromTo(`#s-narro .j${n}`, { opacity: 0, scale: 0.15, x: [560, 0, -560][n - 1], y: -300, transformOrigin: '50% 0%' }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.8, ease: 'back.out(1.4)' }, '<0.05')
+      .fromTo(`#s-narro .j${n} .ic`, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.5)' }, '-=0.3')
       .to(hero, { rotation: [-10, 0, 10][n - 1], duration: 0.4, ease: 'power2.out' }, '<');
     extra();
     tl.addLabel('s' + n);
@@ -1389,9 +1389,9 @@ scene('s-nono', (tl, s) => {
       .from('#extViz .pn', { x: 170, duration: 0.6, ease: EASE });
   });
 });
-document.addEventListener('slidechange', (e) => { if (e.detail.slide.id === 's-nono') drawNono($('#nonoHero'), 'inviting'); });
+document.addEventListener('slidechange', (e) => { if (e.detail.slide.id === 's-narro') drawNono($('#nonoHero'), 'inviting'); });
 
-/* ── extension: Nono knows the post; then a post it has never seen goes to citizens ── */
+/* ── extension: Narro knows the post; then a post it has never seen goes to citizens ── */
 scene('s-ext', (tl, s) => {
   const hidden = ['#pNew', '#extFlow h3', '#naroCard', '#extFlyer', '#extChip', '#extChip2', '#extKnow', '#extCursor'];
   tl.set(hidden, { opacity: 0 })
@@ -1401,7 +1401,7 @@ scene('s-ext', (tl, s) => {
     .from('#extPost', { y: 40, opacity: 0, duration: 0.5, ease: EASE }, '<0.2')
     .to('#extBtn', { backgroundColor: '#E5E5FF', duration: 0.3 }, '+=0.2')
     .to('#extBtn .badge', { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '<')
-    .to('#extBtn .nono', { y: -6, duration: 0.16, yoyo: true, repeat: 3, ease: 'power1.inOut' }, '<')
+    .to('#extBtn .narro', { y: -6, duration: 0.16, yoyo: true, repeat: 3, ease: 'power1.inOut' }, '<')
     .fromTo('#extKnow', { opacity: 0, scale: 0.4, transformOrigin: '100% 0%' }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, '<0.2')
     .fromTo('#extChip', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2.5)' }, '<0.2')
     .addLabel('s0')
@@ -1496,8 +1496,8 @@ function buildPipe() {
     return g;
   };
   node('src', '#fff', '#1C1C1C', '<g fill="#fff" stroke="#1C1C1C" stroke-width="4" stroke-linejoin="round"><rect x="16" y="2" width="40" height="30" rx="5"/><rect x="10" y="14" width="40" height="30" rx="5"/><rect x="4" y="26" width="40" height="30" rx="5"/></g><path d="M12 38 h24 M12 46 h16" stroke="#9C9C97" stroke-width="4" stroke-linecap="round"/>', L('1,000s of stories', FR_UI.stories[0]), L('every day', FR_UI.stories[1]));
-  const aiNode = node('ai', '#000091', '#000091', `<g transform="translate(-2 -2) scale(0.9)">${nonoMarkup('noted', 1)}</g>`, L('Nono AI', FR_UI.nonoAi[0]), L('drafts every link', FR_UI.nonoAi[1]));
-  node('ppl', '#fff', '#D7261E', '<g fill="#D7261E"><circle cx="20" cy="16" r="9"/><path d="M4 50c0-12 7-18 16-18s16 6 16 18z"/><circle cx="44" cy="20" r="7"/><path d="M34 50c0-10 4-15 10-15s12 5 12 15z" opacity=".7"/></g>', L('Citizens', FR_UI.citizens[0]), L('90 s each · Nono guards the vote', FR_UI.citizens[1]));
+  const aiNode = node('ai', '#000091', '#000091', `<g transform="translate(-2 -2) scale(0.9)">${nonoMarkup('noted', 1)}</g>`, L('Narro AI', FR_UI.nonoAi[0]), L('drafts every link', FR_UI.nonoAi[1]));
+  node('ppl', '#fff', '#D7261E', '<g fill="#D7261E"><circle cx="20" cy="16" r="9"/><path d="M4 50c0-12 7-18 16-18s16 6 16 18z"/><circle cx="44" cy="20" r="7"/><path d="M34 50c0-10 4-15 10-15s12 5 12 15z" opacity=".7"/></g>', L('Citizens', FR_UI.citizens[0]), L('90 s each · Narro guards the vote', FR_UI.citizens[1]));
   const mapNode = node('map', '#0E7C55', '#0E7C55', '<path d="M8 32 l14 14 l30 -32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>', L('The observatory', FR_UI.observatory[0]), L('for everyone', FR_UI.observatory[1]));
   mapNode.querySelectorAll('text').forEach((t, i) => t.setAttribute('y', i ? 222 : 190)); // below the lower lane, clear of the line
   aiNode.querySelector('circle').setAttribute('id', 'aiCore');
@@ -1574,7 +1574,7 @@ scene('s-close', (tl, s) => {
     .addLabel('s1')
     .to('#closeTwist', { y: -180, scale: 0.5, transformOrigin: '0 0', duration: 0.7, ease: 'power3.inOut' })
     .fromTo('#closeCould', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: EASE }, '<0.3')
-    .from('#closeCould .nono', { scale: 0, rotation: -30, duration: 0.6, ease: 'back.out(2.5)' }, '<0.3')
+    .from('#closeCould .narro', { scale: 0, rotation: -30, duration: 0.6, ease: 'back.out(2.5)' }, '<0.3')
     .fromTo('#closeHelp', { opacity: 0 }, { opacity: 1, duration: 0.6 }, '<0.3')
     .addLabel('s2');
 });
@@ -1586,8 +1586,8 @@ scene('s-thanks', (tl, s) => {
     .from('#s-thanks .schools > *', { y: 20, opacity: 0, duration: 0.5, stagger: 0.12, ease: EASE }, '<0.2')
     .from('#s-thanks .qr', { y: 40, opacity: 0, duration: 0.6, ease: EASE }, '<0.2')
     .from('#s-thanks .team', { y: 80, rotation: -6, opacity: 0, duration: 0.9, ease: EASE }, '<0.1')
-    .from('#s-thanks .nono', { scale: 0.2, rotation: -30, duration: 0.8, ease: 'back.out(2)' }, '<0.4')
-    .to('#s-thanks .nono', { y: -24, duration: 0.3, yoyo: true, repeat: 3, ease: 'power2.out' })
+    .from('#s-thanks .narro', { scale: 0.2, rotation: -30, duration: 0.8, ease: 'back.out(2)' }, '<0.4')
+    .to('#s-thanks .narro', { y: -24, duration: 0.3, yoyo: true, repeat: 3, ease: 'power2.out' })
     .addLabel('s0');
 });
 

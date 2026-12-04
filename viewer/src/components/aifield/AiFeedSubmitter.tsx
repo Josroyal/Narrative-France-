@@ -759,16 +759,16 @@ export function AiFeedSubmitter({
       : [];
 
     const framingShift = !passed
-      ? `The post and the source share only ${shared.length} words, so Nono does not link them.`
+      ? `The post and the source share only ${shared.length} words, so Narro does not link them.`
       : matchedPreset && pClean === matchedPreset.postText.trim()
         ? matchedPreset.framingShift
         : `The ${shortPlatformLabel(postPlatform)} post and ${sourceAuthor.trim() || shortPlatformLabel(sourcePlatform)} share ${shared.length} words. A person should check whether the post changes what the source says.`;
 
     const reason = passed
       ? confidence >= grayHigh
-        ? `Nono is ${Math.round(confidence * 100)}% sure these are linked. A person still needs to check.`
-        : `Nono is ${Math.round(confidence * 100)}% sure: likely linked, a person needs to check.`
-      : `Nono is only ${Math.round(confidence * 100)}% sure, under the ${Math.round(grayLow * 100)}% minimum, so it is not added.`;
+        ? `Narro is ${Math.round(confidence * 100)}% sure these are linked. A person still needs to check.`
+        : `Narro is ${Math.round(confidence * 100)}% sure: likely linked, a person needs to check.`
+      : `Narro is only ${Math.round(confidence * 100)}% sure, under the ${Math.round(grayLow * 100)}% minimum, so it is not added.`;
 
     return {
       passed,
@@ -1651,7 +1651,7 @@ export function AiFeedSubmitter({
                     if (bodyRef.current) bodyRef.current.scrollTop = 0;
                   }}
                 >
-                  {tx('See what Nono finds ›')}
+                  {tx('See what Narro finds ›')}
                 </button>
               </>
             ) : (

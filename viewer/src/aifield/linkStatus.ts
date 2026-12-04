@@ -16,7 +16,7 @@ export function linkStatus(state: AiVerificationState, vigieStatus: AiVigieStatu
 export const STATUS_SENTENCE: Record<LinkStatus, string> = {
   confirmed: 'Confirmed: separate groups of volunteers agree (simulated).',
   blocked: 'Blocked: all the votes came through one invite chain (simulated).',
-  split: 'Nono read this two ways, so people need to decide.',
+  split: 'Narro read this two ways, so people need to decide.',
   weak: 'Too weak to show to people.',
   open: 'Not checked by people yet.',
 };

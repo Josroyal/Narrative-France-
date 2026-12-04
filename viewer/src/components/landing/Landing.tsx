@@ -3,12 +3,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { buildRoute } from '../../routemap/buildRoute';
-import { buildEcosystem, type EcoModel, type EcosystemFile } from '../../universe/ecosystem';
+import type { EcosystemFile } from '../../universe/ecosystem';
 import type { CaseGraph } from '../../types';
-import { MiniMap } from './MiniMap';
-import { StampDesk } from './StampDesk';
-import { Translated } from './Translated';
 import { EngineDiagram } from './EngineDiagram';
+import { Translated } from './Translated';
+import { AddSourceBar, LinkVote } from '../aifield/LinkVote';
 import { Vigie, type VigieMood } from '../mascot/Vigie';
 import { assetUrl } from '../../assetUrl';
 import '../routemap/routemap.css';
@@ -20,11 +19,12 @@ interface LandingProps {
   availableFiles: string[];
   /** Called with the point the hand-off should grow from (the button's centre). */
   onExplore: (from?: { x: number; y: number }) => void;
-  onPlay: () => void;
+  onAbout: () => void;
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HERO = 'fr-006';
+/* the story the page tells, and the link the reader can vote on */
+const STORY = { id: 'tech-001', title: 'Jensen Huang: fake Trump tweet on the affair' };
 
 /* the guide is drawn once at hero size and scaled down to whatever spot it stands on */
 const BIG = 190;
@@ -36,19 +36,19 @@ const TALL = BIG * 0.9;
  * closing board), so the guide moves left and right with the page and never covers anything.
  */
 const STOPS: { id: string; line: string; mood: VigieMood; tone: string; spot: string; look?: string }[] = [
-  { id: 'hero', line: 'Hi! I’m Nono.\nScroll, I’ll show you around.', mood: 'curious', tone: 'big', spot: '.ld-hero-spot' },
+  { id: 'hero', line: 'Hi! I’m Narro.\nScroll, I’ll show you around.', mood: 'curious', tone: 'big', spot: '.ld-hero-spot' },
   { id: 'how', line: 'Come explore with me!', mood: 'curious', tone: '', spot: '[data-spot="how"]', look: '.ld-how-head h2' },
   { id: 'step-0', line: '', mood: 'curious', tone: '', spot: '[data-spot="step-0"]', look: '.ld-card.tg' },
   { id: 'step-1', line: '', mood: 'twisted', tone: 'cut', spot: '[data-spot="step-1"]', look: '.ld-card.x' },
   { id: 'step-2', line: '', mood: 'noted', tone: 'note', spot: '[data-spot="step-2"]', look: '.ld-card.note' },
-  { id: 'switch', line: 'Join the game!', mood: 'inviting', tone: '', spot: '[data-spot="switch"]', look: '.sd' },
+  { id: 'vote', line: 'What do you think?', mood: 'inviting', tone: '', spot: '[data-spot="vote"]', look: '.ld-vote' },
   { id: 'engine', line: '', mood: 'inviting', tone: '', spot: '[data-spot="engine"]' },
-  { id: 'go', line: 'Your turn!', mood: 'inviting', tone: 'ink', spot: '.ld-board-spot' },
+  { id: 'go', line: 'Let’s go!', mood: 'inviting', tone: 'ink', spot: '.ld-board-spot' },
 ];
 
 type Place = { x: number; y: number; s: number };
 
-export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
+export function Landing({ availableFiles, onExplore, onAbout }: LandingProps) {
   const tx = useT();
   const rootRef = useRef<HTMLDivElement>(null);
   const guideRef = useRef<HTMLDivElement>(null);
@@ -56,13 +56,14 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
   const sayRef = useRef<HTMLDivElement>(null);
   const [graphs, setGraphs] = useState<{ file: string; graph: CaseGraph }[]>([]);
   const [eco, setEco] = useState<EcosystemFile | null>(null);
-  const [model, setModel] = useState<EcoModel | null>(null);
   const [stop, setStop] = useState(0);
   const [arrived, setArrived] = useState(0);
   const [look, setLook] = useState<Element | null>(null);
   const [step, setStep] = useState(-1);
-  /** the last story step the reader has scrolled far enough into to read its posts in English */
-  const [read, setRead] = useState(-1);
+  /** after a vote, the box to suggest a source opens under it */
+  const [askSource, setAskSource] = useState(false);
+  /** the reader first sees the question; scrolling on a little presses No and opens the rest */
+  const [voteOpen, setVoteOpen] = useState(false);
   /* Vigie reacts to what the pointer is on: the twisted claim, the Note, the buttons */
   const [react, setReact] = useState<{ mood: VigieMood; el: HTMLElement } | null>(null);
   const notice = (mood: VigieMood) => ({
@@ -91,16 +92,6 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
       .then(setEco)
       .catch(() => setEco(null));
   }, []);
-  // the ecosystem layout is computed once the page is idle, from real accounts only
-  useEffect(() => {
-    if (!eco || !graphs.length) return;
-    const id = window.setTimeout(() => {
-      const real = { ...eco, nodes: eco.nodes.filter((n) => !n.synthetic), links: eco.links.filter((l) => !l.synthetic), meta: { ...eco.meta, synthetic: 0 } };
-      setModel(buildEcosystem(real, graphs));
-    }, 600);
-    return () => window.clearTimeout(id);
-  }, [eco, graphs]);
-
   /* the race: for each real story, how long until its Note was shown, and how often it had been seen */
   const race = useMemo(
     () =>
@@ -146,14 +137,6 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
           end: 'bottom 62%',
           onToggle: (self) => self.isActive && setStep(i),
         });
-        // the post is read in its own language first; scrolling on into the step translates it
-        ScrollTrigger.create({
-          trigger: `[data-section="step-${i}"]`,
-          scroller: root,
-          start: 'top 30%',
-          onEnter: () => setRead((r) => Math.max(r, i)),
-          onLeaveBack: () => setRead(i - 1),
-        });
       });
       // each stop holds until the next one reaches the same line, so the guide is never between stops
       STOPS.forEach((s, i) => {
@@ -173,6 +156,24 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
     }, root);
     return () => ctx.revert();
   }, [graphs.length]);
+
+  /* the vote presses No once its question has risen past 40% of the screen (measured live: images above it load late) */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || voteOpen) return;
+    const check = () => {
+      const q = root.querySelector('.ld-vote .lv');
+      if (q && q.getBoundingClientRect().top < window.innerHeight * 0.4) setVoteOpen(true);
+    };
+    root.addEventListener('scroll', check, { passive: true });
+    return () => root.removeEventListener('scroll', check);
+  }, [voteOpen]);
+
+  // the vote grew (No opened, a vote was saved, the source box came): the stops below it moved down
+  useEffect(() => {
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 50);
+    return () => window.clearTimeout(id);
+  }, [voteOpen, askSource]);
 
   /* ── the guide: one Vigie that walks the reader through the page, spot to spot ── */
   const stopRef = useRef(stop);
@@ -271,15 +272,15 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
   const STEPS = [
     {
       title: 'It starts as a report.',
-      body: 'At 04:44 on 29 December, Russia’s defence ministry posts its overnight tally on Telegram: 89 drones intercepted, 18 of them over the Novgorod region. Plain numbers.',
+      body: 'On 9 November, Business Insider reports that Donald Trump stood by Nvidia’s CEO Jensen Huang after Huang admitted an affair. Trump’s words: “I think he’s an honorable guy.”',
     },
     {
-      title: 'It loses its context.',
-      body: 'Ten and a half hours later, the night turns up on X as an attempt to assassinate Vladimir Putin at his residence, credited to Russia’s foreign minister. The ministry’s report said nothing of the kind. We call that jump a context cut.',
+      title: 'It gets twisted.',
+      body: 'Three days later, under a post by Elon Musk, a screenshot of a Trump tweet appears on X: “WTF is going on with Jensen! And we thought Elon was the horny one.” The affair is real. The tweet is not: Trump never wrote it.',
     },
     {
       title: 'Someone puts the context back.',
-      body: 'X users can attach a Community Note to a post: context written and rated by other users. One was added under a post that quoted the claim, citing the ministry’s own report: only 18 drones in the region.',
+      body: 'X users can attach a Community Note to a post: context written and rated by other users. Almost nine hours later, one appears under the screenshot: it is a parody meme, not a real tweet.',
     },
   ];
 
@@ -313,7 +314,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
           <div className="ld-hero-copy">
             <h1>{tx('Rumours change as they travel. We follow them.')}</h1>
             <p className="ld-lead">
-              {tx('We map how a story changes as it moves from Telegram to X to the press, and show exactly where it was twisted. We never ask anyone, human or AI, to judge what is true.')}
+              {tx('Our AI maps how narratives evolve, citizens check where they were twisted. We never seek to judge what is true.')}
             </p>
           </div>
           <div className="ld-hero-side">
@@ -373,69 +374,49 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                     ))}
                   </div>
 
-                  <figure className={`ld-art s${step}`} aria-label={tx('Case 06: a ministry report on Telegram returns on X as an assassination claim, then a Community Note adds the context')}>
+                  <figure className={`ld-art s${step}`} aria-label={tx('A press report on Trump and Jensen Huang returns on X as a fake Trump tweet, then a Community Note adds the context')}>
                     <div className="ld-cards">
                       <svg className="ld-lines" viewBox="0 0 460 560" aria-hidden="true">
                         <path className="ld-draw cut" pathLength={1} d="M 120 128 L 120 236 Q 120 262 146 262 L 210 262" />
-                        <path className="ld-draw note" pathLength={1} d="M 330 402 L 330 496 Q 330 518 308 518 L 270 518" />
+                        <path className="ld-draw note" pathLength={1} d="M 330 364 L 330 424 Q 330 446 308 446 L 270 446" />
                       </svg>
-                      <div className="ld-card tg">
-                        <div className="ld-who">
-                          <span className="rm-av dark">MO</span>mod_russia <small>Telegram · {tx('29 Dec')} 04:44</small>
+                      <article className="ld-card tg news">
+                        <div className="ld-news-mast">
+                          <span>Business Insider</span>
+                          <small>{tx('Press')} · {tx('9 Nov')}</small>
                         </div>
-                        <p className="ld-msg">
-                          <Translated
-                            from="ru"
-                            badge="tag"
-                            on={read >= 0}
-                            english={
-                              <>
-                                …89 Ukrainian drones intercepted: <b>18 over the Novgorod region</b>…
-                              </>
-                            }
-                            french={
-                              <>
-                                …89 drones ukrainiens interceptés : <b>18 au-dessus de la région de Novgorod</b>…
-                              </>
-                            }
-                          >
-                            …перехвачены 89 украинских БПЛА: <b>18 – над Новгородской областью</b>…
-                          </Translated>
-                        </p>
-                      </div>
+                        <div className="ld-news-body">
+                          <img src={assetUrl('/media/web_59b283a5aab908ef.jpg')} alt="" />
+                          <h5>
+                            <Translated from="en" badge="tag" on={step >= 0} english={null} french="Trump soutient Jensen Huang après que le PDG de Nvidia a reconnu sa liaison">
+                              Trump backs Jensen Huang after Nvidia CEO confirmed his affair
+                            </Translated>
+                          </h5>
+                        </div>
+                      </article>
                       <div className="ld-cutsign" {...notice('twisted')}>
-                        {tx('CONTEXT CUT')}
+                        {tx('FAKE TWEET')}
                       </div>
                       <div className="ld-card x">
-                        <div className="ld-thumb">
-                          <img src={assetUrl('/media/x_2005660173562716404.jpg')} alt="" />
+                        <div className="ld-thumb shot" {...notice('twisted')}>
+                          <img src={assetUrl('/media/x_2120689016198897691.jpg')} alt={tx('Screenshot of a fake Donald Trump tweet')} />
                         </div>
                         <div className="ld-cb">
                           <div className="ld-who">
-                            <span className="rm-av">#1</span>Compte X #1 <small>X · 15:20</small>
+                            <span className="rm-av">DE</span>@deba215 <small>X · {tx('12 Nov')} 01:23</small>
                           </div>
                           <p>
-                            <Translated
-                              from="fr"
-                              badge="tag"
-                              on={read >= 1}
-                              english={
-                                <>
-                                  Ukraine allegedly tried to <span className="ld-added" {...notice('twisted')}>ASSASSINATE</span> Vladimir Putin…
-                                </>
-                              }
-                            >
-                              L’Ukraine aurait tenté d’<span className="ld-added" {...notice('twisted')}>ASSASSINER</span> Vladimir Poutine…
+                            <Translated from="en" badge="tag" on={step >= 1} delay={900} english={null} french="@elonmusk @zerohedge En effet 😉">
+                              @elonmusk @zerohedge Indeed 😉
                             </Translated>
                           </p>
-                          <span className="ld-alias-note">{tx('“Compte X #1”: an account under 10,000 followers, never named')}</span>
                         </div>
                       </div>
                       <div className="ld-card note" {...notice('noted')}>
                         <div className="ld-nh">{tx('COMMUNITY NOTE')}</div>
                         <p>
-                          <Translated from="fr" badge="tag" on={read >= 2} english="“The ministry only reported 18 drones in the region.”">
-                            « Le ministère n’a communiqué que sur 18 drones dans la région. »
+                          <Translated from="en" badge="tag" on={step >= 2} delay={900} english={null} french="« L’image est un mème parodique, pas un vrai tweet de Donald Trump. »">
+                            “The image is a parody meme, not a real tweet from Donald Trump.”
                           </Translated>
                         </p>
                       </div>
@@ -444,22 +425,59 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                 </div>
               </div>
             </li>
-            <li className="ld-station ld-reveal" data-guide="switch">
+            <li className="ld-station ld-reveal" data-guide="vote">
               <span className="ld-stop" aria-hidden="true" />
               <div className="ld-station-body">
                 <h3>
                   <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
-                    <rect x="15" y="4" width="10" height="14" rx="2" fill="#1C1C1C" />
-                    <rect x="7" y="18" width="26" height="8" rx="2" fill="#1C1C1C" />
-                    <rect x="5" y="30" width="30" height="6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeDasharray="4 2" />
+                    <circle cx="9" cy="20" r="5" fill="#fff" stroke="#1C1C1C" strokeWidth="2.5" />
+                    <circle cx="31" cy="20" r="5" fill="#1C1C1C" />
+                    <path d="M 14 20 L 26 20" stroke="#1C1C1C" strokeWidth="2.5" strokeDasharray="2 3" />
+                    <path d="M 15 33 l 4 4 l 8 -8" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  Nono Switchboard
+                  {tx('The link vote')}
                 </h3>
-                <p>{tx('A 90-second daily game. Compare two posts and stamp what happened between them. You pick everyday topics; nobody asks for your politics. Try one:')}</p>
+                <p>{tx('When Narro is not sure about a link, readers check it. Look at two posts, say if Narro read the change right, and add a source if you know one. It takes a few seconds. Try it on this story:')}</p>
                 <div className="ld-row">
-                  <StampDesk />
+                  <div className="ld-vote">
+                    <div className="ld-pair">
+                      <figure className="ld-post">
+                        <span className="ld-post-n">{tx('Post 1')}</span>
+                        <img src={assetUrl('/media/web_59b283a5aab908ef.jpg')} alt="" />
+                        <figcaption>
+                          <small>businessinsider.com · {tx('9 Nov')}</small>
+                          <Translated from="en" english={null} french="Trump soutient Jensen Huang après que le PDG de Nvidia a reconnu sa liaison">
+                            Trump backs Jensen Huang after Nvidia CEO confirmed his affair
+                          </Translated>
+                        </figcaption>
+                      </figure>
+                      <span className="ld-pair-arrow" aria-hidden="true" />
+                      <figure className="ld-post">
+                        <span className="ld-post-n">{tx('Post 2')}</span>
+                        <img src={assetUrl('/media/x_2120689016198897691.jpg')} alt={tx('Screenshot of a fake Donald Trump tweet')} />
+                        <figcaption>
+                          <small>@deba215 · X · {tx('12 Nov')}</small>
+                          <Translated from="en" english={null} french="@elonmusk @zerohedge En effet 😉">
+                            @elonmusk @zerohedge Indeed 😉
+                          </Translated>
+                        </figcaption>
+                      </figure>
+                    </div>
+                    <LinkVote
+                      linkId={`landing:${STORY.id}`}
+                      relation="TWISTED_IT"
+                      disputed={false}
+                      fresh
+                      openWhy={voteOpen}
+                      confidencePct={75}
+                      hasNext={false}
+                      onNext={() => {}}
+                      onVoted={() => setAskSource(true)}
+                    />
+                    {askSource && <AddSourceBar caseId={STORY.id} storyTitle={STORY.title} onDismiss={() => setAskSource(false)} />}
+                  </div>
                   <div className="ld-spot-zone">
-                    <span className="ld-spot" data-spot="switch" />
+                    <span className="ld-spot" data-spot="vote" />
                   </div>
                 </div>
               </div>
@@ -471,15 +489,14 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
                   <div>
                     <h3>
                       <svg className="ld-ico" viewBox="0 0 40 40" aria-hidden="true">
-                        <circle cx="12" cy="14" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                        <circle cx="28" cy="14" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                        <circle cx="20" cy="27" r="7" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
-                        <path d="M 16 27 l 3 3 l 6 -6" fill="none" stroke="#1C1C1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <rect x="4" y="7" width="32" height="26" rx="4" fill="none" stroke="#1C1C1C" strokeWidth="2.5" />
+                        <path d="M 4 14 H 36" stroke="#1C1C1C" strokeWidth="2.5" />
+                        <circle cx="30.5" cy="10.5" r="2" fill="#000091" />
                       </svg>
-                      {tx('The Nono engine')}
+                      {tx('Narro extension')}
                     </h3>
                     <p>
-                      {tx('Nono extension spots stories where people read and sends the pairs it is unsure about to the Switchboard. Nono guard then checks the people who stamp them, so that only links that separate groups agree on reach the map.')}
+                      {tx('Narro comes with you outside our site. On X, Instagram and news sites, it recognises the stories we follow, marks the words that changed, and sends the links it is unsure about to the link vote.')}
                     </p>
                   </div>
                 </div>
@@ -491,7 +508,7 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
 
         {/* ── 3. the map itself, with a station board beside it ── */}
         <section className="ld-go" data-section="go" data-guide="go">
-          <span className="ld-stn">{tx('THE MAP')}</span>
+          <span className="ld-stn">{tx('JOIN US')}</span>
           <div className="ld-board ld-reveal">
             <span className="ld-board-spot" aria-hidden="true" />
             <h2>{tx('It is your turn.')}</h2>
@@ -514,13 +531,10 @@ export function Landing({ availableFiles, onExplore, onPlay }: LandingProps) {
               <button className="ld-btn primary big" onClick={explore} {...notice('inviting')}>
                 {tx('Open the Observatory')} <span aria-hidden="true">›</span>
               </button>
-              <button className="ld-btn big" onClick={onPlay} {...notice('curious')}>
-                {tx('Play today’s shift')}
+              <button className="ld-btn big" onClick={onAbout} {...notice('curious')}>
+                {tx('Learn more about us')}
               </button>
             </div>
-          </div>
-          <div className="ld-go-map ld-reveal" aria-hidden="true">
-            {model && <MiniMap model={model} focus={HERO} />}
           </div>
         </section>
       </div>

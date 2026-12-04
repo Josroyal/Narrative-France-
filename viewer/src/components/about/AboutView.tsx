@@ -28,16 +28,12 @@ const QA: { q: string; a: string }[] = [
     a: 'Narrative Observatory France, Narro for short, maps how a story changes as it moves across platforms, and lets anyone check it in 90 seconds. We are not another fact-checker: we never say what is true or false. We show what changed.',
   },
   {
-    q: 'Does Nono decide what is true?',
-    a: 'No. Nono, our AI, reads the posts and the sources and suggests the links between them, with how sure it is. Anything it puts on the map is marked as not checked by people yet, and anyone can challenge it.',
+    q: 'Does Narro decide what is true?',
+    a: 'No. Narro, our AI, reads the posts and the sources and suggests the links between them, with how sure it is. Anything it puts on the map is marked as not checked by people yet, and anyone can challenge it.',
   },
   {
     q: 'Who checks the links?',
     a: 'Citizens, in 90 seconds. When the AI is unsure about a link, you see the source and the post side by side and pick one of four answers: faithful, omission, exaggeration or addition. There is no true or false button.',
-  },
-  {
-    q: 'How do you stop fake accounts from gaming the votes?',
-    a: 'With Nono guard. Accounts that team up to cheat count as one voice, and a link only reaches the map when separate groups of people agree. In this demo the voters are simulated.',
   },
   {
     q: 'What makes the network durable?',
@@ -53,7 +49,7 @@ const QA: { q: string; a: string }[] = [
   },
   {
     q: 'What comes next?',
-    a: 'Nono as a browser extension, right where you scroll. Then more sources, like newspapers and official websites, and more kinds of content: video, audio, images.',
+    a: 'Narro as a browser extension, right where you scroll. Then more sources, like newspapers and official websites, and more kinds of content: video, audio, images.',
   },
 ];
 
@@ -192,7 +188,7 @@ export function AboutView({ onExplore }: Props) {
         <h2>{tx('See it working.')}</h2>
         <div className="ab-end-ctas">
           <button type="button" className="ab-btn primary" onClick={onExplore}>
-            {tx('Open the map')}
+            {tx('Open the Observatory')}
           </button>
         </div>
       </section>

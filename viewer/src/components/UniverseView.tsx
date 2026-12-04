@@ -67,7 +67,7 @@ const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…
 const NETWORK_TOUR: TourStep[] = [
   { target: `[data-pin="${HERO_CASE_ID}"]`, title: 'Each picture is one story', body: 'A misleading post that later got a Community Note. The grey cloud around it is everyone who shared or answered it.' },
   { target: '.eco-findings', title: 'Start with these facts', body: 'Click one and the map lights up the accounts behind it. Click a story’s picture to open it.' },
-  { target: '.uv-toolbar .gv-seg', title: 'Two ways to look', body: 'Network: who spread what. Nono AI: the links Nono found between posts.' },
+  { target: '.uv-toolbar .gv-seg', title: 'Two ways to look', body: 'Network: who spread what. Narro AI: the links Narro found between posts.' },
 ];
 const SHOWN_FINDINGS = ['recurring', 'speed', 'cut'];
 const PANEL = 316;
@@ -1185,7 +1185,7 @@ export function UniverseView({
           <div className="rm-title">
             <h1>
               {lens === 'network' && t('{n} stories and the {a} accounts that spread them', { n: model.cases.length, a: realAccountsCount })}
-              {lens === 'ai' && t('Links Nono found between posts')}
+              {lens === 'ai' && t('Links Narro found between posts')}
             </h1>
             <div className="rm-sub">
               {lens === 'network' && t('Each grey cloud is the crowd around one story. Click a story’s picture to follow it.')}
@@ -1221,7 +1221,7 @@ export function UniverseView({
             {t('Network')}
           </button>
           <button type="button" role="tab" aria-selected={lens === 'ai'} className={lens === 'ai' ? 'on' : ''} onClick={() => onLensChange('ai')}>
-            {t('Nono AI')}
+            {t('Narro AI')}
           </button>
         </div>
 

@@ -17,7 +17,7 @@ export function CaseLayerSwitch({
   return (
     <div className="case-switch" role="tablist" aria-label={t('How to read this case')}>
       <button type="button" role="tab" aria-selected={active === 'ai'} onClick={active === 'ai' ? undefined : onAi}>
-        {t('What Nono found')}
+        {t('What Narro found')}
       </button>
       <button
         type="button"

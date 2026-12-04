@@ -4,6 +4,7 @@
 // Run with the viewer dev server up (npm --prefix viewer run dev), from a folder where
 // Playwright 1.47 is installed:
 //   node scripts/record_demo.mjs http://localhost:5173
+// Off macOS, set FFMPEG to an ffmpeg with libvpx; PW_CHANNEL=chrome uses the installed Chrome.
 // Output: viewer/public/deck/assets/demo/demo.webm and demo.json
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -16,7 +17,7 @@ const BASE = process.argv[2] || 'http://localhost:5173';
 const ROOT = process.env.REPO_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'viewer/public/deck/assets/demo');
 fs.mkdirSync(OUT, { recursive: true });
-const FFMPEG = path.join(os.homedir(), 'Library/Caches/ms-playwright/ffmpeg-1010/ffmpeg-mac');
+const FFMPEG = process.env.FFMPEG || path.join(os.homedir(), 'Library/Caches/ms-playwright/ffmpeg-1010/ffmpeg-mac');
 const FPS = 30;
 const TOURS = ['map-network', 'ai-case', 'ai-case-sheet', 'case', 'map-ai', 'map-ai-story', 'compare'];
 
@@ -41,9 +42,9 @@ function cursorScript() {
 
 /* ── frames from the screencast, written at a steady FPS into ffmpeg ── */
 async function startCapture(page, file) {
-  const ff = spawn(FFMPEG, ['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', 'pipe:0',
-    '-c:v', 'libvpx', '-b:v', '9M', '-maxrate', '14M', '-bufsize', '14M', '-crf', '5', '-qmin', '0', '-qmax', '24',
-    '-deadline', 'good', '-cpu-used', '2', '-auto-alt-ref', '0', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'ignore', 'inherit'] });
+  // frames are only stored while recording (no encoding to slow the page down), then encoded once at the end
+  const raw = file + '.raw.mkv';
+  const ff = spawn(FFMPEG, ['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', 'pipe:0', '-c:v', 'copy', raw], { stdio: ['pipe', 'ignore', 'inherit'] });
   const cdp = await page.context().newCDPSession(page);
   let last = null, lastT = null, written = 0;
   const t0 = Date.now();
@@ -64,6 +65,11 @@ async function startCapture(page, file) {
       if (last) write(last, Math.max(1, Math.round(end * FPS) - written));
       ff.stdin.end();
       await new Promise((r) => ff.on('close', r));
+      const enc = spawn(FFMPEG, ['-y', '-i', raw,
+        '-c:v', 'libvpx', '-b:v', '9M', '-maxrate', '14M', '-bufsize', '14M', '-crf', '5', '-qmin', '0', '-qmax', '24',
+        '-deadline', 'good', '-cpu-used', '2', '-auto-alt-ref', '0', '-pix_fmt', 'yuv420p', file], { stdio: ['ignore', 'ignore', 'inherit'] });
+      await new Promise((r) => enc.on('close', r));
+      fs.rmSync(raw, { force: true });
       return end;
     },
   };
@@ -75,13 +81,16 @@ let mouse = { x: 960, y: 600 };
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 async function glide(page, x, y, ms = 750) {
   const from = { ...mouse };
-  const steps = Math.max(12, Math.round(ms / 16));
-  for (let i = 1; i <= steps; i++) {
-    const k = ease(i / steps);
+  // paced by the clock, so slow timers or a busy page don't stretch the move
+  const t0 = Date.now();
+  for (let done = false; !done; ) {
+    const p = Math.min(1, (Date.now() - t0) / ms);
+    done = p >= 1;
+    const k = ease(p);
     // a slight arc, the way a hand moves
     const arc = Math.sin(Math.PI * k) * Math.min(60, Math.hypot(x - from.x, y - from.y) * 0.08);
     await page.mouse.move(from.x + (x - from.x) * k, from.y + (y - from.y) * k - arc);
-    await sleep(ms / steps);
+    if (!done) await sleep(16);
   }
   mouse = { x, y };
 }
@@ -101,7 +110,7 @@ async function click(page, loc, { ms = 750, before = 260, after = 300 } = {}) {
 async function type(page, text, perKey = 120) { for (const ch of text) { await page.keyboard.type(ch); await sleep(perKey + Math.random() * 50); } }
 
 /* ── the demo ── */
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL });
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 await ctx.addInitScript((tours) => { for (const t of tours) localStorage.setItem('tour-seen:' + t, '1'); localStorage.setItem('lang', 'en'); }, TOURS);
 await ctx.addInitScript(cursorScript);
@@ -141,7 +150,7 @@ await page.getByRole('heading', { name: /Jensen Huang: fake Trump tweet/ }).firs
 await sleep(3200);
 mark('search', 'I search “Jensen”');
 
-// 2 · What Nono found: the links draw themselves; point at a colour and a percentage
+// 2 · What Narro found: the links draw themselves; point at a colour and a percentage
 await sleep(5200);
 const exag = page.getByRole('button', { name: /75%.*Exaggeration/ }).first();
 await zoom({ x: 680, y: 380, width: 1000, height: 300 }, 1.35);
@@ -152,7 +161,7 @@ await point(page, unsure, 800).catch(() => {});
 await sleep(1300);
 unzoom();
 await sleep(500);
-mark('found', 'What Nono found');
+mark('found', 'What Narro found');
 
 // 3 · The verified link, then the Verified route plays
 const verified = page.getByRole('button', { name: /87% Verified by readers/ });

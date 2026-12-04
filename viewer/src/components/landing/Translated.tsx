@@ -9,12 +9,20 @@ import { LANG_NAMES, useLang, useT } from '../../i18n/i18n';
  * tag with the source language's flag says so. `on` lets the page decide when (a story step);
  * without it, the text translates itself shortly after scrolling into view.
  */
-type Lang = 'ru' | 'fr';
+type Lang = 'ru' | 'fr' | 'en';
 
 function Flag({ lang }: { lang: Lang }) {
   return (
     <svg className="tr-flag" viewBox="0 0 18 12" aria-hidden="true">
-      {lang === 'ru' ? (
+      {lang === 'en' ? (
+        <>
+          <rect width="18" height="12" fill="#fff" />
+          {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+            <rect key={i} y={(i * 12) / 13} width="18" height={12 / 13} fill="#B22234" />
+          ))}
+          <rect width="8" height="6.5" fill="#3C3B6E" />
+        </>
+      ) : lang === 'ru' ? (
         <>
           <rect width="18" height="4" fill="#fff" />
           <rect y="4" width="18" height="4" fill="#0039A6" />
